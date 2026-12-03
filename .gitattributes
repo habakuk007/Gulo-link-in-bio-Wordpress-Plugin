@@ -44,3 +44,4 @@ phpunit.xml.dist    export-ignore
 tests/              export-ignore
 .wp-env.json        export-ignore
 README.md          export-ignore
+languages/readme-translations/ export-ignore
