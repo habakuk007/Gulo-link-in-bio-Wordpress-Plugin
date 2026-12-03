@@ -92,6 +92,8 @@ composer run test           # integration tests (needs $WP_TESTS_DIR)
 npm install && npm run lint:js && npm run lint:css
 composer run make:pot       # re-extract strings → languages/gulo-link-in-bio.pot
 composer run make:mo        # compile all PO files → MO binaries
+bash .github/scripts/build-release.sh   # release file set + ZIP (needs rsync, unzip, zip)
+npx markdownlint-cli2 && node .github/scripts/check-doc-links.mjs   # docs: lint + relative links
 bash .agents/scripts/sync-github-copies.sh --check   # AI config copies in sync?
 ```
 

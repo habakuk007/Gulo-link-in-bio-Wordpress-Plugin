@@ -1,0 +1,73 @@
+name: Bug report
+description: Something does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report.
+        **Security problem?** Do not use this form. Report it in private: https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/security/advisories/new
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe what you see, and what you expected to see instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the relevant settings. Remove private data.
+      placeholder: |
+        1. Gulo Link-in-Bio settings: ...
+        2. Open the page with the Gulo Link-in-Bio template
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Settings page
+        - Link-in-bio page (frontend)
+        - Activation / uninstall
+        - Translations
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: "0.3.2"
+    validations:
+      required: true
+  - type: input
+    id: wp-version
+    attributes:
+      label: WordPress version
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme and caching plugin
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages
+      description: Messages from the PHP error log or from the browser console, if there are any.
+      render: text
+    validations:
+      required: false

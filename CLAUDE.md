@@ -43,6 +43,16 @@ opencode.json                     OpenCode config (reads AGENTS.md)
 .mcp.json / .vscode/mcp.json      MCP server definitions (Claude Code / VS Code)
 .vscode/settings.json             VS Code editor settings
 .vscode/extensions.json           VS Code recommended extensions
+SECURITY.md                       Security policy: private reporting, response goals, disclosure
+.distignore                       Files excluded from the WordPress.org release (10up deploy + release ZIP)
+.markdownlint-cli2.jsonc          markdownlint config for README.md and docs/
+docs/                             Developer docs (README.md index, dev/architecture, dev/security-model, dev/release) - not shipped
+.github/CODEOWNERS                Workflows, .distignore and AI config need maintainer review
+.github/pull_request_template.md  PR checklist incl. security checklist
+.github/ISSUE_TEMPLATE/           Bug report + feature request forms (security reports go to private advisories)
+.github/scripts/                  build-release.sh (release file set + ZIP), check-doc-links.mjs (relative links)
+.github/workflows/plugin-check.yml  WordPress.org Plugin Check on the release file set
+.github/workflows/release-zip.yml   Builds the release ZIP and attaches it to the GitHub release on a tag
 .agents/                          SINGLE SOURCE OF TRUTH for AI config (see ai-tool-sync.instructions.md)
 .agents/instructions/             Instruction files (WP, WPCS, CSS, a11y, readme.txt, translations, AI sync)
 .agents/agents/                   Agent definitions (code-review, wp-security-review, refine-issue)
@@ -51,6 +61,10 @@ opencode.json                     OpenCode config (reads AGENTS.md)
 .agents/scripts/sync-github-copies.sh  Refreshes/checks the .github copies
 .claude/commands/                 Slash commands, one per agent and skill
 ```
+
+## Documentation
+
+Developer documentation lives in `docs/` (index: `docs/README.md`). Keep `docs/dev/architecture.md`, `docs/dev/security-model.md` and `docs/dev/release.md` in step with code changes. CI job `docs` runs markdownlint and a relative-link check; run `npx markdownlint-cli2` and `node .github/scripts/check-doc-links.mjs` locally. Security problems are reported privately per `SECURITY.md`, never in public issues.
 
 ## Two WordPress Options
 
@@ -129,6 +143,13 @@ composer run make:pot
 
 # Compile all PO files to MO binaries (requires WP-CLI)
 composer run make:mo
+
+# Build and check the release file set + ZIP like the deploy action (needs rsync, unzip, zip; on Windows use WSL)
+bash .github/scripts/build-release.sh
+
+# Docs: markdownlint and relative links
+npx markdownlint-cli2
+node .github/scripts/check-doc-links.mjs
 ```
 
 ## Agents
