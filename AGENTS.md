@@ -29,6 +29,13 @@ npm run lint:css
 composer run make:pot   # -> languages/gulo-link-in-bio.pot
 composer run make:mo    # compile all languages/*.po to .mo
 
+# Build and check the release file set + ZIP (needs rsync, unzip, zip; on Windows use WSL)
+bash .github/scripts/build-release.sh
+
+# Docs: markdownlint and relative links (CI job "Docs")
+npx markdownlint-cli2
+node .github/scripts/check-doc-links.mjs
+
 # Check that the .github copies match .agents/
 bash .agents/scripts/sync-github-copies.sh --check
 
@@ -44,6 +51,12 @@ No build system. Composer and npm are used for dev tooling only.
 gulo-link-in-bio.php              <- Plugin header + bootstrap (constants, requires, hooks)
 uninstall.php                     <- Removes options + capability on plugin deletion
 readme.txt                        <- WordPress.org directory listing
+SECURITY.md                       <- Security policy (private reporting, response goals)
+.distignore                       <- Files excluded from the WordPress.org release
+docs/                             <- Developer docs: dev/architecture, dev/security-model, dev/release (not shipped)
+.github/scripts/                  <- build-release.sh (release file set + ZIP), check-doc-links.mjs
+.github/workflows/                <- ci, deploy, release-zip (ZIP on tag), plugin-check, codacy
+.github/CODEOWNERS, pull_request_template.md, ISSUE_TEMPLATE/   <- review rules and templates
 includes/
   class-guloli-plugin.php         <- Singleton boot class; activate/deactivate statics
   class-guloli-settings.php       <- get(), get_links(), sanitize callbacks

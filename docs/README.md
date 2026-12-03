@@ -1,0 +1,19 @@
+# Documentation: Gulo Link-in-Bio
+
+This documentation belongs to the WordPress plugin "Gulo Link-in-Bio". It describes the state of the current development branch; the released version is on [WordPress.org](https://wordpress.org/plugins/gulo-link-in-bio/). Questions about using the plugin are answered in the [support forum](https://wordpress.org/support/plugin/gulo-link-in-bio/).
+
+A short description is also in the [README](../README.md) and in `readme.txt` (the plugin page on WordPress.org).
+
+## For developers
+
+| Page | Content |
+|------|---------|
+| [Architecture](dev/architecture.md) | Files, classes, data flow, options and constants |
+| [Security model](dev/security-model.md) | Trust boundaries and guarantees |
+| [Release process](dev/release.md) | Branches, release and deploy to WordPress.org |
+
+How to contribute and run the tests is described in [CONTRIBUTING.md](../CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](../SECURITY.md).
+
+## Other sources
+
+- [Issues and wishes](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues)
