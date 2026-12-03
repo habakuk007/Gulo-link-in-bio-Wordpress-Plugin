@@ -1,0 +1,48 @@
+# Files and folders that must not end up in the WordPress.org release (used by 10up/action-wordpress-plugin-deploy).
+.agents
+.distignore
+.claude
+.opencode
+.git
+.github
+.gitattributes
+.gitignore
+.mcp.json
+.vscode
+.wordpress-org
+.wp-env.json
+.editorconfig
+.eslintrc.json
+.stylelintrc.json
+.markdownlint-cli2.jsonc
+.phpunit.result.cache
+.playwright-mcp
+AGENTS.md
+CLAUDE.md
+CONTRIBUTING.md
+README.md
+SECURITY.md
+docs
+bin
+build
+opencode.json
+node_modules
+package.json
+package-lock.json
+vendor
+composer.json
+composer.lock
+phpcs.xml
+phpcs.xml.dist
+phpunit.unit.xml
+phpunit.xml.dist
+tests
+*.zip
+
+# Translations of the readme.txt (for the import at translate.wordpress.org), not loaded by WordPress.
+languages/readme-translations
+
+# The .pot template is only for translators and the i18n tooling, not needed at runtime (the .po/.mo files are shipped).
+languages/gulo-link-in-bio.pot
+
+# LICENSE is shipped on purpose: the GPL asks that every recipient gets a copy of the license text.

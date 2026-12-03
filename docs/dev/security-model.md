@@ -1,0 +1,30 @@
+# Security model
+
+This page states what the plugin guarantees and what it trusts. It contains no exploit details. To report a problem, follow [SECURITY.md](../../SECURITY.md); please do not open a public issue.
+
+## Trust boundaries
+
+| Source | Trusted? | Handling |
+|--------|----------|----------|
+| Administrator or editor (settings page) | Yes, but input is validated | Settings API with nonce, capability check `guloli_manage_settings`, a `sanitize_*` callback per field |
+| Visitor (URL and form values) | **No** | The plugin reads no visitor input; the page shows stored settings only |
+| Other plugins and the theme | Not controlled | Output is escaped at the point of printing |
+
+## Guarantees
+
+- **Capability.** Every write goes through the Settings API and requires `guloli_manage_settings`, which only administrators and editors hold. `manage_options` is never used.
+- **Sanitizing.** Text uses `sanitize_text_field()`, URLs `esc_url_raw()`, colors `sanitize_hex_color()`, the background and button style an allowlist. Links are validated one by one and stored as JSON with `wp_json_encode()`.
+- **Escaping.** Every value is escaped late: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`. The inline CSS custom properties are built from escaped values and passed through `wp_strip_all_tags()`.
+- **No inline script or style tags.** CSS custom properties are added with `wp_add_inline_style()`; there is no inline JavaScript.
+- **External links.** Links that open in a new tab announce "(opens in new tab)".
+- **No remote assets.** All CSS and JavaScript are bundled; nothing is loaded from a CDN. The plugin sends no data to external servers and stores no data about visitors.
+- **Assets only where needed.** The frontend stylesheet loads on the selected page only.
+- **Uninstall.** `uninstall.php` removes both options and the capability.
+
+## What the visitor's browser contacts
+
+Besides your site, the browser contacts only servers the administrator entered: the profile image URL and the link targets. The plugin itself makes no outbound requests.
+
+## Reviewing a change
+
+When a change prints a stored value, reads request data or changes a `sanitize_*` callback, run the review of `/wp-security-review` and keep the unit tests for `GULOLI_Settings` green.

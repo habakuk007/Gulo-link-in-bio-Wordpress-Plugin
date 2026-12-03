@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+# Every job only checks out and tests; the token needs nothing but read access.
+permissions:
+  contents: read
+
 jobs:
   # ── PHP Lint & Code Standards ────────────────────────────────────
   php-lint:
@@ -137,3 +141,85 @@ jobs:
         run: composer run test
         env:
           WP_TESTS_DIR: /tmp/wordpress-tests-lib
+
+  # ── AI tool config copies ────────────────────────────────────────
+  ai-config-sync:
+    name: AI config copies in sync
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: .github/agents and .github/instructions match .agents/
+        run: bash .agents/scripts/sync-github-copies.sh --check
+
+  # ── cross-review skill: tests of its helper script ───────────────
+  # Standard library only, needs no network and no AI tool.
+  cross-review-tests:
+    name: Cross-review script tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run the tests
+        run: python -m unittest discover -s .agents/skills/cross-review/scripts -v
+
+  # ── Release files: what the deploy workflow would ship ───────────
+  # Builds the file set like 10up/action-wordpress-plugin-deploy (rsync with
+  # .distignore as the exclude list), fails if development or tooling files are
+  # in it, and builds the release ZIP (same script as the release workflow).
+  release-files:
+    name: Release files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and check the release file set and the ZIP
+        run: bash .github/scripts/build-release.sh "${RUNNER_TEMP}/release"
+
+      - name: Upload the release ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gulo-link-in-bio-release-zip
+          path: ${{ runner.temp }}/release/gulo-link-in-bio-*.zip
+          retention-days: 14
+          if-no-files-found: error
+
+  # ── Docs: markdownlint and relative links in README.md and docs/ ──
+  # Configuration: .markdownlint-cli2.jsonc. The link check needs no network.
+  docs:
+    name: Docs (markdownlint, links)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: markdownlint
+        run: npx --yes markdownlint-cli2@0.18.1
+
+      - name: Relative links
+        run: node .github/scripts/check-doc-links.mjs

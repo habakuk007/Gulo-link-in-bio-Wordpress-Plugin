@@ -55,6 +55,9 @@ gulo-link-in-bio/
 │   ├── gulo-link-in-bio-es_ES.mo      ← Spanish (compiled)
 │   ├── gulo-link-in-bio-uk.po         ← Ukrainian (source)
 │   └── gulo-link-in-bio-uk.mo         ← Ukrainian (compiled)
+├── docs/                         ← Developer docs (architecture, security model, release)
+├── SECURITY.md                   ← Security policy (report problems privately)
+├── .distignore                   ← Files excluded from the WordPress.org release
 ├── bin/
 │   ├── build-zip.php         ← Cross-platform release ZIP builder (used by `composer run package`)
 │   ├── build-zip.sh          ← Bash/PowerShell release ZIP builder (alternative)

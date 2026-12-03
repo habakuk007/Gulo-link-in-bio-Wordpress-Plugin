@@ -168,7 +168,7 @@ duplicate meta tags.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, coding standards, and the PR process.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, coding standards, and the PR process. Developer documentation is in [docs/](docs/README.md). Please report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ---
 
