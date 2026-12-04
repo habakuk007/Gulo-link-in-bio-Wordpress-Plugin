@@ -4,14 +4,16 @@
  *
  * Included from templates/page-simple-bio-links.php, which sets:
  *   $guloli_settings   array   Plugin settings (profile, colors, etc.)
- *   $guloli_links      array   All link items [{title, url, active}]
+ *   $guloli_links      array   All link items [{type, title, url, active}] (type: link|heading)
  *
  * @package GuloLinkInBio
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$guloli_active_links = array_filter( $guloli_links, static fn( array $guloli_link ) => ! empty( $guloli_link['active'] ) );
+// Active items only; headings without a visible link below them are dropped.
+$guloli_items        = GULOLI_Settings::get_visible_items( $guloli_links );
+$guloli_active_links = array_filter( $guloli_items, static fn( array $guloli_link ) => GULOLI_Settings::TYPE_HEADING !== ( $guloli_link['type'] ?? '' ) );
 
 // CSS class added to container when glass button style is selected.
 $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-btn-glass' : '';
@@ -87,7 +89,20 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 			<ul class="lib-links-list" role="list">
 				<?php
 				$guloli_index = 0;
-				foreach ( $guloli_active_links as $guloli_link ) :
+				foreach ( $guloli_items as $guloli_link ) :
+					if ( GULOLI_Settings::TYPE_HEADING === ( $guloli_link['type'] ?? '' ) ) :
+						?>
+						<li
+							class="lib-heading-item"
+							role="listitem"
+							style="--lib-item-index:<?php echo esc_attr( (string) $guloli_index ); ?>"
+						>
+							<h2 class="lib-heading"><?php echo esc_html( $guloli_link['title'] ); ?></h2>
+						</li>
+						<?php
+						++$guloli_index;
+						continue;
+					endif;
 					?>
 					<li
 						class="lib-link-item"

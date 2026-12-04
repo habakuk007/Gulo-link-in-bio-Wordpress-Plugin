@@ -31,7 +31,7 @@ msgstr ""
 #. Description of the plugin
 #: gulo-link-in-bio.php:5
 msgid "A self-hosted link-in-bio page for WordPress. Configure your profile in the admin menu, then assign the template to any Page."
-msgstr "Une page link-in-bio auto-hébergée pour WordPress. Configurez votre profil dans le menu d’administration, puis assignez le gabarit à n’importe quelle page."
+msgstr "Une page link-in-bio auto-hébergée pour WordPress. Configurez votre profil dans le menu d’administration, puis assignez le modèle à n’importe quelle page."
 
 #. Author of the plugin
 #: gulo-link-in-bio.php:9
@@ -45,7 +45,7 @@ msgstr ""
 
 #: includes/class-guloli-admin.php:46
 msgid "Gulo Link-in-Bio Settings"
-msgstr "Paramètres de Gulo Link-in-Bio"
+msgstr "Réglages de Gulo Link-in-Bio"
 
 #: includes/class-guloli-admin.php:115
 msgid "Select Profile Image"
@@ -57,11 +57,11 @@ msgstr "Utiliser cette image"
 
 #: includes/class-guloli-admin.php:117
 msgid "Remove this link?"
-msgstr "Supprimer ce lien ?"
+msgstr "Retirer ce lien ?"
 
 #: includes/class-guloli-admin.php:133
 msgid "Settings"
-msgstr "Paramètres"
+msgstr "Réglages"
 
 #: includes/class-guloli-admin.php:146
 msgid "You do not have permission to access this page."
@@ -69,7 +69,7 @@ msgstr "Vous n’avez pas la permission d’accéder à cette page."
 
 #: includes/class-guloli-admin.php:157
 msgid "Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically."
-msgstr "Créez n’importe quelle page WordPress, puis sélectionnez-la ci-dessous — le plugin affichera automatiquement la mise en page Gulo Link-in-Bio pour cette page."
+msgstr "Créez n’importe quelle page WordPress, puis sélectionnez-la ci-dessous — l’extension affichera automatiquement la mise en page Gulo Link-in-Bio pour cette page."
 
 #: includes/class-guloli-admin.php:165
 msgid "Gulo Link-in-Bio Page"
@@ -110,7 +110,7 @@ msgstr "Sélectionner une image"
 
 #: includes/class-guloli-admin.php:241
 msgid "Remove"
-msgstr "Supprimer"
+msgstr "Retirer"
 
 #: includes/class-guloli-admin.php:249
 #: includes/class-guloli-admin.php:256
@@ -186,8 +186,8 @@ msgid "Links"
 msgstr "Liens"
 
 #: includes/class-guloli-admin.php:404
-msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link without deleting it."
-msgstr "Faites glisser les lignes pour les réorganiser. Décochez « Actif » pour masquer un lien sans le supprimer."
+msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
+msgstr "Faites glisser les lignes pour les réorganiser. Décochez « Actif » pour masquer un lien ou un titre sans le supprimer."
 
 #: includes/class-guloli-admin.php:411
 msgid "Manage links"
@@ -196,6 +196,26 @@ msgstr "Gérer les liens"
 #: includes/class-guloli-admin.php:418
 msgid "Add Link"
 msgstr "Ajouter un lien"
+
+#: includes/class-guloli-admin.php
+msgid "A heading is only shown when a visible link follows it."
+msgstr "Un titre n’est affiché que si un lien visible le suit."
+
+#: includes/class-guloli-admin.php
+msgid "Add Heading"
+msgstr "Ajouter un titre"
+
+#: includes/class-guloli-admin.php
+msgid "Heading"
+msgstr "Titre"
+
+#: includes/class-guloli-admin.php
+msgid "Heading text"
+msgstr "Texte du titre"
+
+#: includes/class-guloli-admin.php
+msgid "Remove heading"
+msgstr "Retirer le titre"
 
 #: includes/class-guloli-admin.php:432
 msgid "Legal"
@@ -231,7 +251,7 @@ msgstr "Ajoute une balise noindex à la page. Utilisez ceci si vous préférez q
 
 #: includes/class-guloli-admin.php:496
 msgid "Save Settings"
-msgstr "Enregistrer les paramètres"
+msgstr "Enregistrer les réglages"
 
 #: includes/class-guloli-admin.php:504
 msgid "Buy me a coffee (opens in new tab)"
@@ -278,3 +298,23 @@ msgstr "Politique de confidentialité"
 #, php-format
 msgid "Powered by %s"
 msgstr "Propulsé par %s"
+
+#: includes/class-guloli-admin.php
+msgid "Drag to reorder"
+msgstr "Faire glisser pour réorganiser"
+
+#: includes/class-guloli-admin.php
+msgid "Link title"
+msgstr "Titre du lien"
+
+#: includes/class-guloli-admin.php
+msgid "Link URL"
+msgstr "URL du lien"
+
+#: includes/class-guloli-admin.php
+msgid "Active"
+msgstr "Actif"
+
+#: includes/class-guloli-admin.php
+msgid "Remove link"
+msgstr "Retirer le lien"

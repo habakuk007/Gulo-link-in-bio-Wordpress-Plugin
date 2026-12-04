@@ -96,6 +96,7 @@ Key rules that differ from English conventions or from each other — consult th
 - **Voice**: informal **tú** throughout — never formal *usted*; this applies to imperatives ("Configura tu perfil", not "Configure su perfil"), possessives ("tu", not "su"), and object pronouns ("úsalo", not "úselo")
 - **"add"**: always **añadir** — the glossary explicitly forbids *agregar*; check all derived forms (añade, añadir, añadido)
 - **"manage"**: **gestionar** — not *administrar*
+- **"remove"**: **quitar** (glossary: almost always); **"tagline"**: **descripción corta**; **"powered by"**: **funciona con**
 - **"settings"**: **ajustes** — not *configuración*
 - **"dashboard"**: **Escritorio** (capital E) — not *tablero* or *panel de control*
 - Quotation marks: use « » (guillemets) for inline quotations
@@ -103,9 +104,9 @@ Key rules that differ from English conventions or from each other — consult th
 
 ### fr_FR (French — France)
 
-- **"template"** (page template): **gabarit** — not *modèle* (modern WP block-editor convention)
+- **"template"**: **modèle** (glossary) — not *gabarit*; **"plugin"**: **extension**; **"remove"**: **retirer** (*supprimer* only for users, plugins, themes)
 - **"tagline"**: **Slogan** — not *accroche*
-- **"settings"**: **Paramètres** — not *réglages*
+- **"settings"**: **Réglages** (glossary) — not *paramètres*
 - **"save"**: **Enregistrer** — not *sauvegarder*
 - **"footer"**: **pied de page** — not *footer*
 - Glossary: https://translate.wordpress.org/locale/fr/default/glossary/
@@ -114,6 +115,7 @@ Key rules that differ from English conventions or from each other — consult th
 
 - **"settings"**: **налаштування**
 - **"template"**: **шаблон**
+- **"tagline"**: **ключова фраза**; **"appearance"**: **вигляд**; **"footer"**: **футер**; **"layout"**: **компонування**
 - **"plugin"**: **плагін**
 - **"theme"**: **тема**
 - Glossary: https://translate.wordpress.org/locale/uk/default/glossary/

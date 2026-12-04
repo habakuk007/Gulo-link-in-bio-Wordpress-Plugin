@@ -157,9 +157,30 @@
 	height: auto !important;
 }
 
+/* ── Heading row ────────────────────────────────────────────────── */
+
+.lib-heading-row {
+	background: #f0f0f1;
+	border-left: 4px solid #007cba;
+}
+
+.lib-heading-badge {
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #1d2327;
+	align-self: center;
+}
+
+.lib-heading-row .lib-link-title {
+	font-weight: 600;
+}
+
 /* ── Add Link Button ────────────────────────────────────────────── */
 
 .lib-add-link-btn {
+	margin-right: 0.5rem;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
