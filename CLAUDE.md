@@ -151,6 +151,7 @@ bash .github/scripts/build-release.sh
 # Docs: markdownlint and relative links
 npx markdownlint-cli2
 node .github/scripts/check-doc-links.mjs
+node .github/scripts/check-blueprints.mjs   # Playground blueprints (CI job "Docs")
 ```
 
 ## Agents

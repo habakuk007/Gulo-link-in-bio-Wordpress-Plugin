@@ -35,6 +35,7 @@ bash .github/scripts/build-release.sh
 # Docs: markdownlint and relative links (CI job "Docs")
 npx markdownlint-cli2
 node .github/scripts/check-doc-links.mjs
+node .github/scripts/check-blueprints.mjs   # Playground blueprints: seed steps identical, keys match get_defaults()
 
 # Check that the .github copies match .agents/
 bash .agents/scripts/sync-github-copies.sh --check
@@ -52,9 +53,10 @@ gulo-link-in-bio.php              <- Plugin header + bootstrap (constants, requi
 uninstall.php                     <- Removes options + capability on plugin deletion
 readme.txt                        <- WordPress.org directory listing
 SECURITY.md                       <- Security policy (private reporting, response goals)
+.wordpress-org/blueprints/           <- Playground blueprint for the Live Preview (SVN assets, not in the ZIP); docs/dev/playground/ = develop variant
 .distignore                       <- Files excluded from the WordPress.org release
 docs/                             <- Developer docs: dev/architecture, dev/security-model, dev/release (not shipped)
-.github/scripts/                  <- build-release.sh (release file set + ZIP), check-doc-links.mjs
+.github/scripts/                  <- build-release.sh (release file set + ZIP), check-doc-links.mjs, check-blueprints.mjs (Playground blueprint seed check)
 .github/workflows/                <- ci, deploy, release-zip (ZIP on tag), plugin-check, codacy
 .github/CODEOWNERS, pull_request_template.md, ISSUE_TEMPLATE/   <- review rules and templates
 includes/

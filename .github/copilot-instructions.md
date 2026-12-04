@@ -94,6 +94,7 @@ composer run make:pot       # re-extract strings → languages/gulo-link-in-bio.
 composer run make:mo        # compile all PO files → MO binaries
 bash .github/scripts/build-release.sh   # release file set + ZIP (needs rsync, unzip, zip)
 npx markdownlint-cli2 && node .github/scripts/check-doc-links.mjs   # docs: lint + relative links
+node .github/scripts/check-blueprints.mjs   # Playground blueprints: seed steps identical, keys match get_defaults()
 bash .agents/scripts/sync-github-copies.sh --check   # AI config copies in sync?
 ```
 
