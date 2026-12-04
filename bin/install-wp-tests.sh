@@ -54,6 +54,8 @@ install_test_suite() {
 		local TAG='trunk'
 	elif [[ "$WP_VERSION" =~ ^([0-9]+\.[0-9]+)-(alpha|beta|RC)[0-9]*$ ]]; then
 		# Pre-releases have no tag in the develop repository; use the release branch.
+		# The branch moves on, so the suite can be newer than the pinned core
+		# archive. Acceptable for a temporary pre-release CI job.
 		local TAG="branches/${BASH_REMATCH[1]}"
 	else
 		local TAG="tags/$WP_VERSION"
