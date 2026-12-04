@@ -47,7 +47,7 @@ No build system. Composer and npm are used for dev tooling only.
 
 ## Project Structure
 
-```
+```text
 gulo-link-in-bio.php              <- Plugin header + bootstrap (constants, requires, hooks)
 uninstall.php                     <- Removes options + capability on plugin deletion
 readme.txt                        <- WordPress.org directory listing

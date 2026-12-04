@@ -1,5 +1,5 @@
 {
-  // Config of markdownlint-cli2 for docs/ and README.md (CI job "Docs", see .github/workflows/ci.yml).
+  // Config of markdownlint-cli2 for docs/, README.md, CLAUDE.md, AGENTS.md and the agent/skill definitions in .agents/ (instructions/ and skill references/ are vendored upstream text and stay out) (CI job "Docs", see .github/workflows/ci.yml).
   "config": {
     "default": true,
     // Long lines are fine: tables and German sentences are not wrapped.
@@ -11,6 +11,6 @@
     // Ordered lists use 1. 2. 3.
     "MD029": { "style": "ordered" }
   },
-  "globs": ["README.md", "docs/**/*.md"],
+  "globs": ["README.md", "docs/**/*.md", "CLAUDE.md", "AGENTS.md", ".agents/agents/*.md", ".agents/skills/*/SKILL.md"],
   "gitignore": true
 }

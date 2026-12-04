@@ -35,4 +35,4 @@ The package contains the plugin code, `includes/`, `templates/`, `assets/`, `lan
 
 ## Documentation
 
-`docs/` is not part of the release. The documentation is read on GitHub, on the default branch; it reaches readers with the release merge. CI checks the Markdown (markdownlint) and the relative links in `docs/` and `README.md`.
+`docs/` is not part of the release. The documentation is read on GitHub, on the default branch; it reaches readers with the release merge. CI checks the Markdown (markdownlint) and the relative links in `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` and `.agents/`.

@@ -80,6 +80,7 @@ gh pr review 17 --request-changes --body "Please add escaping."
 ### Releases
 
 WordPress plugin releases must follow this tagging convention:
+
 - Tag name = `Version:` field in `gulo-link-in-bio.php` = `Stable tag:` in `readme.txt`
 - Use SemVer: `1.9`, `1.9.1`, `2.0.0`
 
@@ -150,7 +151,7 @@ gh run download <run-id>
 
 | Problem | Solution |
 |---------|----------|
-| `gh: command not found` | Install from https://cli.github.com/ |
+| `gh: command not found` | Install from <https://cli.github.com/> |
 | `authentication required` | Run `gh auth login` |
 | `HTTP 422` on release | Tag already exists — use `gh release edit` instead |
 | PR creation fails | Ensure branch is pushed: `git push -u origin HEAD` |

@@ -46,12 +46,14 @@ Use one of these — in order of preference:
 
 1. **Relative path (recommended).** Write the body file *inside the repo* and pass it
    **relative** to the working directory:
+
    ```bash
    # 1. write the body to a file inside the repo, e.g. .gh-bot-comment-131.md
    # 2. post it by relative path, then clean up
    bash .agents/skills/gh-bot/gh-bot.sh comment 131 --body-file .gh-bot-comment-131.md
    rm .gh-bot-comment-131.md
    ```
+
    A relative path resolves in both the WSL shell (the existence check) and the Windows
    `gh.exe` the script hands it to.
 

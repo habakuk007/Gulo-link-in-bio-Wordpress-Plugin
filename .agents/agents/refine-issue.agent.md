@@ -26,12 +26,15 @@ Given an issue number or description in `$ARGUMENTS`:
 ## Sections to Add / Improve
 
 ### Acceptance Criteria
+
 Specific, testable conditions that define "done". Each criterion:
+
 - Starts with "Given / When / Then" or a checkbox statement
 - Is verifiable by a human tester or automated test
 - Covers the happy path AND at least one error/edge case
 
 ### Technical Considerations
+
 - Which files need to change (`gulo-link-in-bio.php`, `includes/class-guloli-*.php`, `templates/`, `assets/css/`, `assets/js/`, `languages/`)
 - Any backwards-compatibility constraint (see CLAUDE.md "Do Not Change" section)
 - Data model implications (does a new key need to be added to `guloli_settings` or to the `guloli_links` JSON, with a sanitize callback in `GULOLI_Settings`?)
@@ -41,12 +44,14 @@ Specific, testable conditions that define "done". Each criterion:
 - Translations (new strings need `composer run make:pot` and updated `.po` files; du-form for `de`, Sie-form for `de_DE_formal`)
 
 ### WordPress-Specific Implications
+
 - **WP version**: Which minimum WordPress version does this affect? (`Requires at least:`)
 - **Multisite**: Does this work correctly on WordPress multisite / network installs?
 - **Backwards compatibility**: Does this change an option key (`guloli_settings`, `guloli_links`), the capability slug, the template path, or a `GULOLI_` / `guloli_` prefix? If so, note the migration impact.
 - **Security**: Does this introduce any output that needs escaping, or any form input that needs sanitization + nonce verification?
 
 ### Edge Cases / Risks
+
 - What happens when the profile name, image, or link list is empty?
 - What happens with a link that has an invalid URL or `active` set to false?
 - What happens on a page-caching plugin setup (is the cache purged after saving)?
@@ -54,6 +59,7 @@ Specific, testable conditions that define "done". Each criterion:
 - Other edge cases specific to the issue
 
 ### Effort Estimate
+
 - Small (< 1 hour), Medium (half day), Large (multiple days)
 
 ## Output Format
