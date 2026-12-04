@@ -186,8 +186,8 @@ msgid "Links"
 msgstr "Посилання"
 
 #: includes/class-guloli-admin.php:404
-msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link without deleting it."
-msgstr "Перетягуйте рядки для зміни порядку. Зніміть позначку \"Активний\", щоб приховати посилання без видалення."
+msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
+msgstr "Перетягуйте рядки для зміни порядку. Зніміть позначку \"Активний\", щоб приховати посилання або заголовок без видалення."
 
 #: includes/class-guloli-admin.php:411
 msgid "Manage links"
@@ -196,6 +196,26 @@ msgstr "Керувати посиланнями"
 #: includes/class-guloli-admin.php:418
 msgid "Add Link"
 msgstr "Додати посилання"
+
+#: includes/class-guloli-admin.php
+msgid "A heading is only shown when a visible link follows it."
+msgstr "Заголовок відображається, лише якщо після нього йде видиме посилання."
+
+#: includes/class-guloli-admin.php
+msgid "Add Heading"
+msgstr "Додати заголовок"
+
+#: includes/class-guloli-admin.php
+msgid "Heading"
+msgstr "Заголовок"
+
+#: includes/class-guloli-admin.php
+msgid "Heading text"
+msgstr "Текст заголовка"
+
+#: includes/class-guloli-admin.php
+msgid "Remove heading"
+msgstr "Видалити заголовок"
 
 #: includes/class-guloli-admin.php:432
 msgid "Legal"
