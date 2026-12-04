@@ -47,10 +47,11 @@ SECURITY.md                       Security policy: private reporting, response g
 .distignore                       Files excluded from the WordPress.org release (10up deploy + release ZIP)
 .markdownlint-cli2.jsonc          markdownlint config for README.md, docs/, CLAUDE.md, AGENTS.md and .agents/ agent+skill files
 docs/                             Developer docs (README.md index, dev/architecture, dev/security-model, dev/release) - not shipped
+.wordpress-org/blueprints/           Playground blueprint for the plugin page Live Preview (SVN assets, not in the ZIP); docs/dev/playground/ holds the develop-branch variant
 .github/CODEOWNERS                Workflows, .distignore and AI config need maintainer review
 .github/pull_request_template.md  PR checklist incl. security checklist
 .github/ISSUE_TEMPLATE/           Bug report + feature request forms (security reports go to private advisories)
-.github/scripts/                  build-release.sh (release file set + ZIP), check-doc-links.mjs (relative links)
+.github/scripts/                  build-release.sh (release file set + ZIP), check-doc-links.mjs (relative links), check-blueprints.mjs (Playground blueprint seed check)
 .github/workflows/plugin-check.yml  WordPress.org Plugin Check on the release file set
 .github/workflows/release-zip.yml   Builds the release ZIP and attaches it to the GitHub release on a tag
 .agents/                          SINGLE SOURCE OF TRUTH for AI config (see ai-tool-sync.instructions.md)
