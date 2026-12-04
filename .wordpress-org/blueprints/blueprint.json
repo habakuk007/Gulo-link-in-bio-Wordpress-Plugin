@@ -1,0 +1,40 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Gulo Link-in-Bio demo",
+		"description": "Try the Gulo Link-in-Bio plugin with a pre-built demo page.",
+		"author": "habakuk",
+		"categories": [
+			"Links",
+			"Social"
+		]
+	},
+	"landingPage": "/link-in-bio-demo/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"siteOptions": {
+		"blogname": "Gulo Link-in-Bio Demo"
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "gulo-link-in-bio"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n$page_id = wp_insert_post( array(\n\t'post_title'   => 'Link-in-Bio Demo',\n\t'post_name'    => 'link-in-bio-demo',\n\t'post_status'  => 'publish',\n\t'post_type'    => 'page',\n\t'post_content' => '',\n) );\nupdate_option(\n\t'guloli_settings',\n\tarray(\n\t\t'page_id'            => (int) $page_id,\n\t\t'profile_name'       => 'Alex Example',\n\t\t'profile_bio'        => 'Demo profile. Everything here is placeholder content.',\n\t\t'profile_image'      => '',\n\t\t'background_type'    => 'gradient',\n\t\t'background_color'   => '#1a1a2e',\n\t\t'gradient_start'     => '#3a1c71',\n\t\t'gradient_end'       => '#d76d77',\n\t\t'button_style'       => 'glass',\n\t\t'button_bg_color'    => '#ffffff',\n\t\t'button_text_color'  => '#1a1a1a',\n\t\t'profile_text_color' => '#ffffff',\n\t\t'seo_noindex'        => true,\n\t\t'imprint_url'        => '',\n\t\t'privacy_url'        => '',\n\t)\n);\nupdate_option(\n\t'guloli_links',\n\twp_json_encode(\n\t\tarray(\n\t\t\tarray( 'title' => 'My Website', 'url' => 'https://example.com/', 'active' => true ),\n\t\t\tarray( 'title' => 'Latest Blog Post', 'url' => 'https://example.com/blog/', 'active' => true ),\n\t\t\tarray( 'title' => 'Follow Me', 'url' => 'https://example.com/social', 'active' => true ),\n\t\t\tarray( 'title' => 'Hidden Link (inactive)', 'url' => 'https://example.com/hidden', 'active' => false ),\n\t\t)\n\t)\n);\nupdate_option( 'permalink_structure', '/%postname%/' );\nflush_rewrite_rules();\n"
+		}
+	]
+}
