@@ -29,6 +29,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 
 * **Profile section** — circular avatar, name, and bio/tagline
 * **Unlimited links** — drag to reorder, toggle active/inactive without deleting
+* **Sub-headings** — add headings between links to group them into sections
 * **Theming** — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color
 * **SEO options** — optional noindex to keep the page out of search results
 * **Legal footer** — optional Imprint and Privacy Policy links for GDPR / Impressum compliance
@@ -115,6 +116,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 7. The live frontend profile page on a mobile screen (solid buttons).
 
 == Changelog ==
+
+= Unreleased =
+* Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged.
 
 = 0.3.2 =
 * Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries.

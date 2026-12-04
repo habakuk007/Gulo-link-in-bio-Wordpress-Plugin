@@ -186,8 +186,8 @@ msgid "Links"
 msgstr "Enlaces"
 
 #: includes/class-guloli-admin.php:404
-msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link without deleting it."
-msgstr "Arrastre las filas para reordenarlas. Desmarque \"Activo\" para ocultar un enlace sin eliminarlo."
+msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
+msgstr "Arrastre las filas para reordenarlas. Desmarque "Activo" para ocultar un enlace o un encabezado sin eliminarlo."
 
 #: includes/class-guloli-admin.php:411
 msgid "Manage links"
@@ -196,6 +196,26 @@ msgstr "Gestionar enlaces"
 #: includes/class-guloli-admin.php:418
 msgid "Add Link"
 msgstr "Añadir enlace"
+
+#: includes/class-guloli-admin.php
+msgid "A heading is only shown when a visible link follows it."
+msgstr "Un encabezado solo se muestra si le sigue un enlace visible."
+
+#: includes/class-guloli-admin.php
+msgid "Add Heading"
+msgstr "Añadir encabezado"
+
+#: includes/class-guloli-admin.php
+msgid "Heading"
+msgstr "Encabezado"
+
+#: includes/class-guloli-admin.php
+msgid "Heading text"
+msgstr "Texto del encabezado"
+
+#: includes/class-guloli-admin.php
+msgid "Remove heading"
+msgstr "Eliminar encabezado"
 
 #: includes/class-guloli-admin.php:432
 msgid "Legal"

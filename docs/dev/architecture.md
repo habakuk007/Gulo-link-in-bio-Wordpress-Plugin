@@ -38,14 +38,14 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 2. `update_option_guloli_settings` runs `GULOLI_Admin::purge_page_cache()`, which clears the object cache entry of the page and the caches of six known caching plugins.
 3. On a request, `GULOLI_Frontend::is_lib_page()` compares the page ID in `guloli_settings['page_id']` with the current page. Only on that page `template_include` returns `templates/page-simple-bio-links.php`.
 4. The same check gates `maybe_enqueue_assets()`: the stylesheet and the inline CSS custom properties (`wp_add_inline_style()`) are loaded on that page only.
-5. The template reads the settings and the links, and `display.php` prints the profile, the navigation and the footer, escaping every value late.
+5. The template reads the settings and the links, and `display.php` prints the profile, the navigation and the footer, escaping every value late. `GULOLI_Settings::get_visible_items()` removes inactive items and headings that have no visible link below them; headings render as `<li><h2 class="lib-heading">` inside the links list, so the skip link and the list structure stay intact.
 
 ## Options
 
 | Option key | Type | Content |
 |------------|------|---------|
 | `guloli_settings` | array | `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex` |
-| `guloli_links` | string (JSON) | list of `{title, url, active}` |
+| `guloli_links` | string (JSON) | list of `{type, title, url, active}`; `type` is `link` (default when absent) or `heading` (title only, `url` is always empty) |
 
 ## Constants
 
