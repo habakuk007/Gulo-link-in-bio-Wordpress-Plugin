@@ -30,11 +30,9 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 
 		<?php if ( ! empty( $guloli_settings['profile_image'] ) ) : ?>
 			<?php
-			$guloli_avatar_alt = sprintf(
-				/* translators: %s: profile name */
-				__( 'Profile photo of %s', 'gulo-link-in-bio' ),
-				$guloli_settings['profile_name']
-			);
+			// Alt text comes from the Media Library attachment; empty (decorative) when none is set.
+			$guloli_avatar_id  = attachment_url_to_postid( $guloli_settings['profile_image'] );
+			$guloli_avatar_alt = $guloli_avatar_id ? (string) get_post_meta( $guloli_avatar_id, '_wp_attachment_image_alt', true ) : '';
 
 			// AMP rejects <img> (and loading/decoding); use <amp-img> when an AMP plugin serves this request.
 			$guloli_is_amp = ( function_exists( 'amp_is_request' ) && amp_is_request() )

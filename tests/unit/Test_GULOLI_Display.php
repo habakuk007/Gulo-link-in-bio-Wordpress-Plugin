@@ -45,6 +45,17 @@ final class Test_GULOLI_Display extends TestCase {
 	}
 
 	/**
+	 * Stubs the Media Library lookup for the profile image.
+	 *
+	 * @param int    $id  Attachment ID (0 = image is not in the Media Library).
+	 * @param string $alt Attachment alt text.
+	 */
+	private function stub_media( int $id, string $alt ): void {
+		Functions\when( 'attachment_url_to_postid' )->justReturn( $id );
+		Functions\when( 'get_post_meta' )->justReturn( $alt );
+	}
+
+	/**
 	 * Renders the partial with a profile image and returns the HTML.
 	 *
 	 * @return string
@@ -67,12 +78,13 @@ final class Test_GULOLI_Display extends TestCase {
 	 * Without an AMP plugin the standard <img> is used.
 	 */
 	public function test_renders_img_when_amp_is_not_available(): void {
+		$this->stub_media( 42, 'Jane Doe portrait' );
 		$html = $this->render();
 
 		$this->assertStringContainsString( '<img', $html );
 		$this->assertStringContainsString( 'loading="eager"', $html );
 		$this->assertStringNotContainsString( '<amp-img', $html );
-		$this->assertStringContainsString( 'alt="Profile photo of Jane <Doe>"', $html );
+		$this->assertStringContainsString( 'alt="Jane Doe portrait"', $html );
 	}
 
 	/**
@@ -84,11 +96,12 @@ final class Test_GULOLI_Display extends TestCase {
 	public function test_renders_amp_img_on_amp_request(): void {
 		Functions\when( 'amp_is_request' )->justReturn( true );
 
+		$this->stub_media( 42, 'Jane Doe portrait' );
 		$html = $this->render();
 
 		$this->assertStringContainsString( '<amp-img', $html );
 		$this->assertStringContainsString( 'layout="fixed"', $html );
-		$this->assertStringContainsString( 'alt="Profile photo of Jane <Doe>"', $html );
+		$this->assertStringContainsString( 'alt="Jane Doe portrait"', $html );
 		$this->assertStringNotContainsString( '<img', $html );
 		$this->assertStringNotContainsString( 'loading=', $html );
 		$this->assertStringNotContainsString( 'decoding=', $html );
@@ -103,6 +116,7 @@ final class Test_GULOLI_Display extends TestCase {
 	public function test_renders_img_when_amp_is_request_false(): void {
 		Functions\when( 'amp_is_request' )->justReturn( false );
 
+		$this->stub_media( 42, 'Jane Doe portrait' );
 		$html = $this->render();
 
 		$this->assertStringContainsString( '<img', $html );
@@ -118,6 +132,16 @@ final class Test_GULOLI_Display extends TestCase {
 	public function test_falls_back_to_is_amp_endpoint(): void {
 		Functions\when( 'is_amp_endpoint' )->justReturn( true );
 
+		$this->stub_media( 42, 'Jane Doe portrait' );
 		$this->assertStringContainsString( '<amp-img', $this->render() );
+	}
+
+	/**
+	 * An image outside the Media Library has no alt text, so the alt is empty.
+	 */
+	public function test_alt_is_empty_without_attachment(): void {
+		$this->stub_media( 0, '' );
+
+		$this->assertStringContainsString( 'alt=""', $this->render() );
 	}
 }

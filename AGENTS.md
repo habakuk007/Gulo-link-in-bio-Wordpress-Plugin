@@ -96,7 +96,7 @@ Administrators and Editors (capability `guloli_manage_settings`) configure profi
 | JS | IIFE, no globals |
 | German | `de` = du/dein, `de_DE_formal` = Sie/Ihr |
 
-Accessibility (WCAG 2.2 AA): skip link `#lib-links` stays the first focusable element; `<h1>` profile name; `<nav aria-label>` for links; `:focus-visible` styles with 3:1 contrast; external links announce "(opens in new tab)"; `prefers-reduced-motion` suppresses transforms; profile image alt "Profile photo of [Name]".
+Accessibility (WCAG 2.2 AA): skip link `#lib-links` stays the first focusable element; `<h1>` profile name; `<nav aria-label>` for links; `:focus-visible` styles with 3:1 contrast; external links announce "(opens in new tab)"; `prefers-reduced-motion` suppresses transforms; profile image alt from the Media Library attachment alt text.
 
 ## Do Not Change
 

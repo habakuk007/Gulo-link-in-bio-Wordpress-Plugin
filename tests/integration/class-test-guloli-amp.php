@@ -34,9 +34,12 @@ final class Test_GULOLI_AMP_Integration extends WP_UnitTestCase {
 	 * @return string
 	 */
 	private function render(): string {
+		$attachment_id = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		update_post_meta( $attachment_id, '_wp_attachment_image_alt', 'Jane Doe portrait' );
+
 		$guloli_settings = wp_parse_args(
 			array(
-				'profile_image' => 'https://example.com/avatar.jpg',
+				'profile_image' => wp_get_attachment_url( $attachment_id ),
 				'profile_name'  => 'Jane Doe',
 			),
 			GULOLI_Settings::get_defaults()
@@ -69,7 +72,7 @@ final class Test_GULOLI_AMP_Integration extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( '<amp-img', $html );
 		$this->assertStringContainsString( 'layout="fixed"', $html );
-		$this->assertStringContainsString( 'alt="Profile photo of Jane Doe"', $html );
+		$this->assertStringContainsString( 'alt="Jane Doe portrait"', $html );
 		$this->assertStringNotContainsString( '<img', $html );
 		$this->assertStringNotContainsString( 'loading=', $html );
 		$this->assertStringNotContainsString( 'decoding=', $html );
