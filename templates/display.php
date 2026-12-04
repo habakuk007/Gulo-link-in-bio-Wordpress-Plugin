@@ -29,23 +29,36 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 	<section class="lib-profile" aria-label="<?php esc_attr_e( 'Profile', 'gulo-link-in-bio' ); ?>">
 
 		<?php if ( ! empty( $guloli_settings['profile_image'] ) ) : ?>
+			<?php
+			// Alt text comes from the Media Library attachment; empty (decorative) when none is set.
+			$guloli_avatar_id  = attachment_url_to_postid( $guloli_settings['profile_image'] );
+			$guloli_avatar_alt = $guloli_avatar_id ? (string) get_post_meta( $guloli_avatar_id, '_wp_attachment_image_alt', true ) : '';
+
+			// AMP rejects <img> (and loading/decoding); use <amp-img> when an AMP plugin serves this request.
+			$guloli_is_amp = function_exists( 'amp_is_request' )
+				? amp_is_request()
+				: ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() );
+			?>
 			<div class="lib-avatar">
-				<img
-					src="<?php echo esc_url( $guloli_settings['profile_image'] ); ?>"
-					alt="
-					<?php
-					printf(
-						/* translators: %s: profile name */
-						esc_attr__( 'Profile photo of %s', 'gulo-link-in-bio' ),
-						esc_attr( $guloli_settings['profile_name'] )
-					);
-					?>
-					"
-					width="96"
-					height="96"
-					loading="eager"
-					decoding="async"
-				/>
+				<?php if ( $guloli_is_amp ) : ?>
+					<amp-img
+						src="<?php echo esc_url( $guloli_settings['profile_image'] ); ?>"
+						alt="<?php echo esc_attr( $guloli_avatar_alt ); ?>"
+						width="96"
+						height="96"
+						layout="fixed"
+						object-fit="cover"
+					></amp-img>
+				<?php else : ?>
+					<img
+						src="<?php echo esc_url( $guloli_settings['profile_image'] ); ?>"
+						alt="<?php echo esc_attr( $guloli_avatar_alt ); ?>"
+						width="96"
+						height="96"
+						loading="eager"
+						decoding="async"
+					/>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 

@@ -10,6 +10,7 @@
 	<testsuites>
 		<testsuite name="Unit">
 			<file>tests/unit/Test_GULOLI_Settings.php</file>
+			<file>tests/unit/Test_GULOLI_Display.php</file>
 		</testsuite>
 	</testsuites>
 

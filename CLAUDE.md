@@ -109,7 +109,7 @@ When writing or reviewing German translations, use **du/dein** for the `de` file
 - All link buttons must have `:focus-visible` styles with minimum 3:1 contrast
 - External links (`target="_blank"`) must announce "(opens in new tab)" via `aria-label`
 - `prefers-reduced-motion` must suppress `transform` animations
-- Image `alt` must read "Profile photo of [Name]"
+- Profile image `alt` comes from the Media Library attachment alt text (empty when none is set)
 
 ## Development Commands
 

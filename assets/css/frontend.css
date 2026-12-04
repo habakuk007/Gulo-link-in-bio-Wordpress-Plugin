@@ -139,7 +139,8 @@ body.lib-page {
 	margin-bottom: 1rem;
 }
 
-.lib-avatar img {
+.lib-avatar img,
+.lib-avatar amp-img {
 	display: block;
 	width: 96px;
 	height: 96px;
@@ -320,7 +321,8 @@ body.lib-page {
 		padding-block: 4rem 5rem;
 	}
 
-	.lib-avatar img {
+	.lib-avatar img,
+	.lib-avatar amp-img {
 		width: 120px;
 		height: 120px;
 	}
@@ -334,7 +336,8 @@ body.lib-page {
 		animation: none;
 	}
 
-	.lib-avatar img {
+	.lib-avatar img,
+	.lib-avatar amp-img {
 		animation: none;
 	}
 
