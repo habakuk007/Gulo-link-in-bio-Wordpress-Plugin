@@ -322,7 +322,7 @@ body.lib-page {
 	}
 
 	.lib-avatar img,
-.lib-avatar amp-img {
+	.lib-avatar amp-img {
 		width: 120px;
 		height: 120px;
 	}
@@ -337,7 +337,7 @@ body.lib-page {
 	}
 
 	.lib-avatar img,
-.lib-avatar amp-img {
+	.lib-avatar amp-img {
 		animation: none;
 	}
 

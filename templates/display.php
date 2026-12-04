@@ -35,8 +35,9 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 			$guloli_avatar_alt = $guloli_avatar_id ? (string) get_post_meta( $guloli_avatar_id, '_wp_attachment_image_alt', true ) : '';
 
 			// AMP rejects <img> (and loading/decoding); use <amp-img> when an AMP plugin serves this request.
-			$guloli_is_amp = ( function_exists( 'amp_is_request' ) && amp_is_request() )
-				|| ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() );
+			$guloli_is_amp = function_exists( 'amp_is_request' )
+				? amp_is_request()
+				: ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() );
 			?>
 			<div class="lib-avatar">
 				<?php if ( $guloli_is_amp ) : ?>
@@ -46,6 +47,7 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						width="96"
 						height="96"
 						layout="fixed"
+						object-fit="cover"
 					></amp-img>
 				<?php else : ?>
 					<img
