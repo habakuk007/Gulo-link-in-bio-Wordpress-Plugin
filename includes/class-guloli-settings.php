@@ -21,6 +21,12 @@ class GULOLI_Settings {
 	/** WordPress option key for the links JSON array. */
 	const OPTION_LINKS = 'guloli_links';
 
+	/** Item type: a regular link button (default when `type` is absent). */
+	public const TYPE_LINK = 'link';
+
+	/** Item type: a sub-heading that structures the links (title only, no URL). */
+	public const TYPE_HEADING = 'heading';
+
 	/**
 	 * Returns default settings values.
 	 *
@@ -63,12 +69,6 @@ class GULOLI_Settings {
 
 		return isset( $settings[ $key ] ) ? $settings[ $key ] : $fallback;
 	}
-
-	/** Item type: a regular link button (default when `type` is absent). */
-	const TYPE_LINK = 'link';
-
-	/** Item type: a sub-heading that structures the links (title only, no URL). */
-	const TYPE_HEADING = 'heading';
 
 	/**
 	 * Retrieves the list items (links and headings).

@@ -180,7 +180,7 @@
 /* ── Add Link Button ────────────────────────────────────────────── */
 
 .lib-add-link-btn {
-	margin-right: 0.5rem !important;
+	margin-right: 0.5rem;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;

@@ -100,6 +100,7 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 							<h2 class="lib-heading"><?php echo esc_html( $guloli_link['title'] ); ?></h2>
 						</li>
 						<?php
+						++$guloli_index;
 						continue;
 					endif;
 					?>

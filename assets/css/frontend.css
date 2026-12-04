@@ -218,7 +218,6 @@ body.lib-page {
 	text-align: center;
 	line-height: 1.3;
 	color: var(--lib-text-color);
-	opacity: 0.9;
 	text-shadow: 0 1px 8px rgba(0 0 0 / 0.35);
 }
 

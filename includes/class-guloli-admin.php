@@ -116,7 +116,6 @@ class GULOLI_Admin {
 				'mediaButton'   => __( 'Use this image', 'gulo-link-in-bio' ),
 				'removeConfirm' => __( 'Remove this link?', 'gulo-link-in-bio' ),
 				'i18n'          => array(
-					'headingTitle'       => __( 'Heading', 'gulo-link-in-bio' ),
 					'headingPlaceholder' => __( 'Heading text', 'gulo-link-in-bio' ),
 					'headingLabel'       => __( 'Heading text', 'gulo-link-in-bio' ),
 					'removeHeading'      => __( 'Remove heading', 'gulo-link-in-bio' ),
