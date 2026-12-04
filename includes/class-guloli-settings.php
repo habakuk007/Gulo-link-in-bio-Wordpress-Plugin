@@ -64,15 +64,77 @@ class GULOLI_Settings {
 		return isset( $settings[ $key ] ) ? $settings[ $key ] : $fallback;
 	}
 
+	/** Item type: a regular link button (default when `type` is absent). */
+	const TYPE_LINK = 'link';
+
+	/** Item type: a sub-heading that structures the links (title only, no URL). */
+	const TYPE_HEADING = 'heading';
+
 	/**
-	 * Retrieves the links array.
+	 * Retrieves the list items (links and headings).
 	 *
-	 * @return array<int, array{title: string, url: string, active: bool}>
+	 * Items saved before sub-headings existed have no `type` key; they are
+	 * returned as regular links.
+	 *
+	 * @return array<int, array{type: string, title: string, url: string, active: bool}>
 	 */
 	public static function get_links(): array {
 		$json  = get_option( self::OPTION_LINKS, '[]' );
-		$links = json_decode( $json, true );
-		return is_array( $links ) ? $links : array();
+		$links = json_decode( is_string( $json ) ? $json : '[]', true );
+		if ( ! is_array( $links ) ) {
+			return array();
+		}
+
+		$items = array();
+		foreach ( $links as $link ) {
+			if ( ! is_array( $link ) ) {
+				continue;
+			}
+			$link['type'] = self::normalize_type( $link['type'] ?? null );
+			$items[]      = $link;
+		}
+		return $items;
+	}
+
+	/**
+	 * Returns the items to display on the frontend.
+	 *
+	 * Drops inactive items, and drops headings that have no visible link below
+	 * them (before the next heading or the end of the list).
+	 *
+	 * @param array<int, array<string, mixed>> $items Items from get_links().
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function get_visible_items( array $items ): array {
+		$visible = array();
+		$pending = null;
+
+		foreach ( $items as $item ) {
+			if ( empty( $item['active'] ) ) {
+				continue;
+			}
+			if ( self::TYPE_HEADING === self::normalize_type( $item['type'] ?? null ) ) {
+				$pending = $item;
+				continue;
+			}
+			if ( null !== $pending ) {
+				$visible[] = $pending;
+				$pending   = null;
+			}
+			$visible[] = $item;
+		}
+
+		return $visible;
+	}
+
+	/**
+	 * Maps a raw `type` value to a known item type; anything else is a link.
+	 *
+	 * @param mixed $type Raw type value.
+	 * @return string
+	 */
+	private static function normalize_type( $type ): string {
+		return self::TYPE_HEADING === $type ? self::TYPE_HEADING : self::TYPE_LINK;
 	}
 
 	/**
@@ -170,8 +232,23 @@ class GULOLI_Settings {
 				continue;
 			}
 
+			$type  = self::normalize_type( $link['type'] ?? null );
 			$title = sanitize_text_field( $link['title'] ?? '' );
-			$url   = esc_url_raw( $link['url'] ?? '' );
+
+			// Headings carry a title only: no URL, and an untitled heading is dropped.
+			if ( self::TYPE_HEADING === $type ) {
+				if ( '' !== $title ) {
+					$sanitized[] = array(
+						'type'   => self::TYPE_HEADING,
+						'title'  => $title,
+						'url'    => '',
+						'active' => (bool) ( $link['active'] ?? true ),
+					);
+				}
+				continue;
+			}
+
+			$url = esc_url_raw( $link['url'] ?? '' );
 
 			// Skip empty links.
 			if ( '' === $title && '' === $url ) {
@@ -179,6 +256,7 @@ class GULOLI_Settings {
 			}
 
 			$sanitized[] = array(
+				'type'   => self::TYPE_LINK,
 				'title'  => $title,
 				'url'    => $url,
 				'active' => (bool) ( $link['active'] ?? true ),

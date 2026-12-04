@@ -115,6 +115,13 @@ class GULOLI_Admin {
 				'mediaTitle'    => __( 'Select Profile Image', 'gulo-link-in-bio' ),
 				'mediaButton'   => __( 'Use this image', 'gulo-link-in-bio' ),
 				'removeConfirm' => __( 'Remove this link?', 'gulo-link-in-bio' ),
+				'i18n'          => array(
+					'headingTitle'       => __( 'Heading', 'gulo-link-in-bio' ),
+					'headingPlaceholder' => __( 'Heading text', 'gulo-link-in-bio' ),
+					'headingLabel'       => __( 'Heading text', 'gulo-link-in-bio' ),
+					'removeHeading'      => __( 'Remove heading', 'gulo-link-in-bio' ),
+					'headingBadge'       => __( 'Heading', 'gulo-link-in-bio' ),
+				),
 				'nonce'         => wp_create_nonce( 'guloli-admin' ),
 			)
 		);
@@ -401,7 +408,8 @@ class GULOLI_Admin {
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Links', 'gulo-link-in-bio' ); ?></h2>
 					<p class="description">
-						<?php esc_html_e( 'Drag rows to reorder. Uncheck "Active" to hide a link without deleting it.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'Drag rows to reorder. Uncheck "Active" to hide a link or heading without deleting it.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'A heading is only shown when a visible link follows it.', 'gulo-link-in-bio' ); ?>
 					</p>
 
 					<div
@@ -416,6 +424,11 @@ class GULOLI_Admin {
 					<button type="button" id="lib-add-link" class="button button-secondary lib-add-link-btn">
 						<span aria-hidden="true">+</span>
 						<?php esc_html_e( 'Add Link', 'gulo-link-in-bio' ); ?>
+					</button>
+
+					<button type="button" id="lib-add-heading" class="button button-secondary lib-add-link-btn">
+						<span aria-hidden="true">+</span>
+						<?php esc_html_e( 'Add Heading', 'gulo-link-in-bio' ); ?>
 					</button>
 
 					<!-- Hidden input: JS serializes link rows to JSON here before submit -->
