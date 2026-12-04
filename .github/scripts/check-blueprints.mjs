@@ -1,7 +1,8 @@
 // Checks the Playground blueprints (CI job "Docs").
 //
 // 1. The two blueprints must be identical except for the plugin source (steps[0].pluginData)
-//    and meta.description, so their seed steps cannot drift apart.
+//    and meta.description, so their seed steps cannot drift apart. The develop variant may append
+//    extra debug steps after the shared ones (SCRIPT_DEBUG, Editor test user).
 // 2. The keys seeded into guloli_settings must be exactly the keys of GULOLI_Settings::get_defaults(),
 //    so a settings schema change that is not reflected in the blueprints fails the build.
 //
@@ -30,6 +31,7 @@ if ( blueprints.every( Boolean ) ) {
 		const copy = JSON.parse( JSON.stringify( bp ) );
 		delete copy.meta.description;
 		delete copy.steps[ 0 ].pluginData;
+		copy.steps = copy.steps.slice( 0, blueprints[ 0 ].steps.length );
 		return JSON.stringify( copy );
 	};
 	if ( normalize( blueprints[ 0 ] ) !== normalize( blueprints[ 1 ] ) ) {

@@ -46,6 +46,11 @@ The directory build can be older than `develop`. To test the current code, [`doc
 
 Playground URL parameters can be added: `&url=/wp-admin/admin.php?page=gulo-link-in-bio` opens the settings page instead of the demo page, `&wp=beta` or `&wp=nightly` selects another WordPress version (for compatibility smoke tests), `&php=7.4` selects the PHP version. To test another branch, change two things: the branch name in the raw URL, and the `ref` inside `blueprint-develop.json` (it points at `develop`).
 
+The develop blueprint also carries two extra steps after the shared seed steps, for the WordPress compatibility smoke tests (issue #21). They are only in the develop variant, never in the directory blueprint, and `check-blueprints.mjs` allows such trailing steps:
+
+- `defineWpConfigConsts` sets `SCRIPT_DEBUG` to `true`. WordPress then loads unminified core scripts, and the browser console shows jQuery Migrate warnings (open the console on `/wp-admin/admin.php?page=gulo-link-in-bio`).
+- A second user with the `editor` role, to check that Editors reach the settings page through the `guloli_manage_settings` capability. Log in as `editor` with the password `password` at `/wp-login.php` inside the Playground (log out of the admin first). This is a Playground-only demo credential for a throwaway in-browser site with the placeholder address `editor@example.com`; never reuse it anywhere real.
+
 When the settings schema changes (new, renamed or removed keys in `GULOLI_Settings::get_defaults()` or a changed links format), update the seed code in both blueprint files and check them against the schema at `https://playground.wordpress.net/blueprint-schema.json`. CI job `docs` runs `node .github/scripts/check-blueprints.mjs`: it fails when the two files differ beyond the plugin source and `meta.description`, or when the seeded `guloli_settings` keys differ from `GULOLI_Settings::get_defaults()`. A blueprint that writes old keys would silently show defaults. After a release, confirm that the Live Preview button appears on the plugin page.
 
 ## Documentation
