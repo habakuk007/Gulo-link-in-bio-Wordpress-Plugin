@@ -33,6 +33,21 @@ Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged 
 
 The package contains the plugin code, `includes/`, `templates/`, `assets/`, `languages/` (`.po` and `.mo`), `readme.txt`, `changelog.txt` and `LICENSE`. Everything in `.distignore` is excluded: tests, tooling, AI and editor files, `.github`, `docs/`, `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, the readme translations and the `.pot` template. CI checks the file set on every pull request (`.github/scripts/build-release.sh`; it needs `rsync`, `unzip` and `zip` or Python, on Windows use WSL). Screenshots, banner and icon come from `.wordpress-org/` and go to the SVN `assets/` folder, not into the plugin. `composer run package` still builds a ZIP for manual uploads.
 
+## Playground blueprint (Live Preview)
+
+`.wordpress-org/blueprints/blueprint.json` makes the plugin page on WordPress.org show a **Live Preview** button. Like the other assets it is deployed to the SVN `assets/` folder by the deploy action and is not part of the release ZIP. It installs and activates the plugin from WordPress.org by its slug, then seeds a published page `link-in-bio-demo`, the options `guloli_settings` (with `page_id` pointing at that page) and `guloli_links` (placeholder links, one of them inactive), and opens the page as the landing page. The demo has no profile image and uses only `example.com` links, so it holds no real person's data. `seo_noindex` is deliberately on, and the demo defaults to PHP 8.3 (use `&php=7.4` to test the minimum). The page is selected by `page_id` in `guloli_settings`; the blueprint does not need to set `_wp_page_template`.
+
+The directory build can be older than `develop`. To test the current code, [`docs/dev/playground/blueprint-develop.json`](playground/blueprint-develop.json) holds the same seed data but installs the plugin from the `develop` branch of the GitHub repository (`git:directory` resource). It lives in `docs/` so it is not deployed to the directory. Open them like this:
+
+| What | URL |
+|------|-----|
+| Released plugin (what Live Preview shows) | `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/develop/.wordpress-org/blueprints/blueprint.json` |
+| Current `develop` code | `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/develop/docs/dev/playground/blueprint-develop.json` |
+
+Playground URL parameters can be added: `&url=/wp-admin/admin.php?page=gulo-link-in-bio` opens the settings page instead of the demo page, `&wp=beta` or `&wp=nightly` selects another WordPress version (for compatibility smoke tests), `&php=7.4` selects the PHP version. To test another branch, change two things: the branch name in the raw URL, and the `ref` inside `blueprint-develop.json` (it points at `develop`).
+
+When the settings schema changes (new, renamed or removed keys in `GULOLI_Settings::get_defaults()` or a changed links format), update the seed code in both blueprint files and check them against the schema at `https://playground.wordpress.net/blueprint-schema.json`. CI job `docs` runs `node .github/scripts/check-blueprints.mjs`: it fails when the two files differ beyond the plugin source and `meta.description`, or when the seeded `guloli_settings` keys differ from `GULOLI_Settings::get_defaults()`. A blueprint that writes old keys would silently show defaults. After a release, confirm that the Live Preview button appears on the plugin page.
+
 ## Documentation
 
 `docs/` is not part of the release. The documentation is read on GitHub, on the default branch; it reaches readers with the release merge. CI checks the Markdown (markdownlint) and the relative links in `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` and `.agents/`.
