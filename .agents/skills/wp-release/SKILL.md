@@ -28,6 +28,7 @@ git log --oneline $(git describe --tags --abbrev=0)..HEAD
 ```
 
 Semantic Versioning, always three parts (`MAJOR.MINOR.PATCH`):
+
 - **Patch** (`0.3.2` → `0.3.3`): bug fixes, no API changes
 - **Minor** (`0.3.2` → `0.4.0`): new features, backwards-compatible
 - **Major**: breaking changes (option key renames, capability rename, class renames)
@@ -55,7 +56,7 @@ git log $(git describe --tags --abbrev=0)..HEAD --format="%s%n%b"
 
 Add the entry at the TOP of `== Changelog ==` in `readme.txt` (and mirror it in `changelog.txt` as the repo does), following `.agents/instructions/readme-txt.instructions.md`:
 
-```
+```text
 = X.Y.Z =
 * Fixed: <description>
 * Added: <description>
@@ -115,7 +116,7 @@ gh release create X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
 
 ### Step 9: Validate readme.txt (recommended before the tag)
 
-Open https://wordpress.org/plugins/developers/readme-validator/ and paste the contents of `readme.txt`.
+Open <https://wordpress.org/plugins/developers/readme-validator/> and paste the contents of `readme.txt`.
 
 ## Troubleshooting
 

@@ -1,17 +1,17 @@
-// Checks the relative links in README.md and docs/**/*.md (CI job "Docs").
+// Checks the relative links in README.md, docs/, CLAUDE.md, AGENTS.md and .agents/ (CI job "Docs").
 //
 // For every Markdown link and image with a relative target it checks that the file exists
 // and, if the link has a #anchor, that the target Markdown file has a heading with that anchor
 // (GitHub's rules for the anchor of a heading). External links (http, https, mailto) are not
 // checked here: the check needs no network. Links inside fenced code blocks and inline code are ignored.
 //
-// Usage: node .github/scripts/check-doc-links.mjs [file-or-folder ...]   (default: README.md docs)
+// Usage: node .github/scripts/check-doc-links.mjs [file-or-folder ...]   (default: README.md docs CLAUDE.md AGENTS.md .agents)
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve, relative, sep } from 'node:path';
 
 const root = process.cwd();
-const targets = process.argv.length > 2 ? process.argv.slice( 2 ) : [ 'README.md', 'docs' ];
+const targets = process.argv.length > 2 ? process.argv.slice( 2 ) : [ 'README.md', 'docs', 'CLAUDE.md', 'AGENTS.md', '.agents' ];
 
 function collect( path, files ) {
 	const stat = statSync( path );

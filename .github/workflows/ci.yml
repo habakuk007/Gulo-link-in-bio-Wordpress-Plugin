@@ -201,7 +201,7 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-  # ── Docs: markdownlint and relative links in README.md and docs/ ──
+  # ── Docs: markdownlint and relative links in README.md, docs/, CLAUDE.md, AGENTS.md, .agents/ ──
   # Configuration: .markdownlint-cli2.jsonc. The link check needs no network.
   docs:
     name: Docs (markdownlint, links)

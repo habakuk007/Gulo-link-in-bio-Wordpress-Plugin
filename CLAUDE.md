@@ -9,7 +9,7 @@ The result is displayed by creating a WordPress Page and selecting **Gulo Link-i
 
 ## File Map
 
-```
+```text
 gulo-link-in-bio.php                   Plugin header + bootstrap (constants, requires, hooks)
 uninstall.php                     Runs on plugin deletion: removes options + capability
 readme.txt                        WordPress.org directory listing (required for submission)
@@ -45,7 +45,7 @@ opencode.json                     OpenCode config (reads AGENTS.md)
 .vscode/extensions.json           VS Code recommended extensions
 SECURITY.md                       Security policy: private reporting, response goals, disclosure
 .distignore                       Files excluded from the WordPress.org release (10up deploy + release ZIP)
-.markdownlint-cli2.jsonc          markdownlint config for README.md and docs/
+.markdownlint-cli2.jsonc          markdownlint config for README.md, docs/, CLAUDE.md, AGENTS.md and .agents/ agent+skill files
 docs/                             Developer docs (README.md index, dev/architecture, dev/security-model, dev/release) - not shipped
 .github/CODEOWNERS                Workflows, .distignore and AI config need maintainer review
 .github/pull_request_template.md  PR checklist incl. security checklist
