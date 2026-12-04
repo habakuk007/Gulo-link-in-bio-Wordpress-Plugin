@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gulo Link-in-Bio 0.3.1\n"
+"Project-Id-Version: Gulo Link-in-Bio 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gulo-link-in-bio\n"
 "POT-Creation-Date: 2026-05-28T20:06:16+00:00\n"
 "PO-Revision-Date: 2026-06-11T00:00:00+00:00\n"
@@ -57,7 +57,7 @@ msgstr "Usar esta imagen"
 
 #: includes/class-guloli-admin.php:117
 msgid "Remove this link?"
-msgstr "¿Eliminar este enlace?"
+msgstr "¿Quitar este enlace?"
 
 #: includes/class-guloli-admin.php:133
 msgid "Settings"
@@ -110,7 +110,7 @@ msgstr "Seleccionar imagen"
 
 #: includes/class-guloli-admin.php:241
 msgid "Remove"
-msgstr "Eliminar"
+msgstr "Quitar"
 
 #: includes/class-guloli-admin.php:249
 #: includes/class-guloli-admin.php:256
@@ -203,7 +203,7 @@ msgstr "Legal"
 
 #: includes/class-guloli-admin.php:434
 msgid "Optional links shown in the page footer above \"Powered by\". Leave blank to hide."
-msgstr "Enlaces opcionales en el pie de página sobre \"Desarrollado por\". Déjalo en blanco para ocultar."
+msgstr "Enlaces opcionales en el pie de página sobre «Desarrollado por». Déjalo en blanco para ocultar."
 
 #: includes/class-guloli-admin.php:439
 msgid "Imprint URL (Impressum)"

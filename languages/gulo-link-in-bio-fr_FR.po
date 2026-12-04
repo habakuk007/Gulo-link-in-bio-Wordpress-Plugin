@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gulo Link-in-Bio 0.3.1\n"
+"Project-Id-Version: Gulo Link-in-Bio 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gulo-link-in-bio\n"
 "POT-Creation-Date: 2026-05-28T20:06:16+00:00\n"
 "PO-Revision-Date: 2026-06-11T00:00:00+00:00\n"
@@ -31,7 +31,7 @@ msgstr ""
 #. Description of the plugin
 #: gulo-link-in-bio.php:5
 msgid "A self-hosted link-in-bio page for WordPress. Configure your profile in the admin menu, then assign the template to any Page."
-msgstr "Une page link-in-bio auto-hébergée pour WordPress. Configurez votre profil dans le menu d'administration, puis assignez le gabarit à n'importe quelle page."
+msgstr "Une page link-in-bio auto-hébergée pour WordPress. Configurez votre profil dans le menu d’administration, puis assignez le gabarit à n’importe quelle page."
 
 #. Author of the plugin
 #: gulo-link-in-bio.php:9
@@ -57,7 +57,7 @@ msgstr "Utiliser cette image"
 
 #: includes/class-guloli-admin.php:117
 msgid "Remove this link?"
-msgstr "Supprimer ce lien ?"
+msgstr "Supprimer ce lien ?"
 
 #: includes/class-guloli-admin.php:133
 msgid "Settings"
@@ -65,11 +65,11 @@ msgstr "Paramètres"
 
 #: includes/class-guloli-admin.php:146
 msgid "You do not have permission to access this page."
-msgstr "Vous n'avez pas la permission d'accéder à cette page."
+msgstr "Vous n’avez pas la permission d’accéder à cette page."
 
 #: includes/class-guloli-admin.php:157
 msgid "Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically."
-msgstr "Créez n'importe quelle page WordPress, puis sélectionnez-la ci-dessous — le plugin affichera automatiquement la mise en page Gulo Link-in-Bio pour cette page."
+msgstr "Créez n’importe quelle page WordPress, puis sélectionnez-la ci-dessous — le plugin affichera automatiquement la mise en page Gulo Link-in-Bio pour cette page."
 
 #: includes/class-guloli-admin.php:165
 msgid "Gulo Link-in-Bio Page"
@@ -102,7 +102,7 @@ msgstr "Bio / Slogan"
 
 #: includes/class-guloli-admin.php:225
 msgid "Profile Image URL"
-msgstr "URL de l'image du profil"
+msgstr "URL de l’image du profil"
 
 #: includes/class-guloli-admin.php:238
 msgid "Select Image"
@@ -115,7 +115,7 @@ msgstr "Supprimer"
 #: includes/class-guloli-admin.php:249
 #: includes/class-guloli-admin.php:256
 msgid "Profile image preview"
-msgstr "Aperçu de l'image de profil"
+msgstr "Aperçu de l’image de profil"
 
 #: includes/class-guloli-admin.php:266
 msgid "Appearance"
@@ -127,7 +127,7 @@ msgstr "Arrière-plan"
 
 #: includes/class-guloli-admin.php:272
 msgid "Background type"
-msgstr "Type d'arrière-plan"
+msgstr "Type d’arrière-plan"
 
 #: includes/class-guloli-admin.php:281
 msgid "Gradient"
@@ -147,7 +147,7 @@ msgstr "Fin du dégradé"
 
 #: includes/class-guloli-admin.php:318
 msgid "Background Color"
-msgstr "Couleur d'arrière-plan"
+msgstr "Couleur d’arrière-plan"
 
 #: includes/class-guloli-admin.php:332
 msgid "Profile Text Color"
@@ -227,7 +227,7 @@ msgstr "Exclure cette page des moteurs de recherche (noindex)"
 
 #: includes/class-guloli-admin.php:489
 msgid "Adds a noindex tag to the page. Use this if you prefer the page not to appear in Google or Bing results."
-msgstr "Ajoute une balise noindex à la page. Utilisez ceci si vous préférez que la page n'apparaisse pas dans les résultats Google ou Bing."
+msgstr "Ajoute une balise noindex à la page. Utilisez ceci si vous préférez que la page n’apparaisse pas dans les résultats Google ou Bing."
 
 #: includes/class-guloli-admin.php:496
 msgid "Save Settings"

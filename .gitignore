@@ -47,3 +47,4 @@ clover.xml
 # Temporary comment bodies of the gh-bot / cross-review skills, and Python caches
 .gh-bot-comment-*.md
 __pycache__/
+.gh-bot-pr-*-body.md

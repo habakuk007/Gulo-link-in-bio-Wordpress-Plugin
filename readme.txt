@@ -57,7 +57,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 = First setup =
 
 1. In the admin menu, click **Gulo Link-in-Bio**.
-2. Set your **Name**, **Bio**, and **Profile Image**.
+2. Set your **Name**, **Bio / Tagline**, and **Profile Image**.
 3. Choose a **Background** (gradient or solid color) and **Button Style**.
 4. Under **Gulo Link-in-Bio Page**, select the WordPress Page that should show the profile.
 5. Add your **Links** (title + URL). Drag rows to reorder.
@@ -76,7 +76,7 @@ Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the pa
 
 = Which user roles can edit the settings? =
 
-Administrators and Editors. The plugin grants both roles the `gulo_manage_settings` capability on activation. Authors, Contributors, and Subscribers cannot access the settings.
+Administrators and Editors. The plugin grants both roles the `guloli_manage_settings` capability on activation. Authors, Contributors, and Subscribers cannot access the settings.
 
 = Does it work with Yoast SEO? =
 

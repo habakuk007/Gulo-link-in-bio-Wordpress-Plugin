@@ -109,7 +109,7 @@ npm run lint:css
 
 - **Prefix**: Classes `GULO_`, WordPress options `gulo_`, JS globals `guloAdmin.*`
 - **Text domain**: `gulo-link-in-bio` in every i18n call
-- **Capability**: Use `gulo_manage_settings` (not `manage_options`) for all permission checks
+- **Capability**: Use `guloli_manage_settings` (not `manage_options`) for all permission checks
 - **Escape on output**: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`
 - **Sanitize on input**: `sanitize_text_field()`, `sanitize_hex_color()`, `esc_url_raw()`
 - **No inline JS/CSS** — CSS custom properties are injected via `wp_add_inline_style()`
