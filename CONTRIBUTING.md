@@ -66,7 +66,7 @@ gulo-link-in-bio/
 │   ├── bootstrap.php                 ← Integration test bootstrap (WP env)
 │   ├── unit/
 │   │   ├── bootstrap.php             ← Unit test bootstrap (Brain\Monkey)
-│   │   └── Test_GULO_Settings.php     ← Unit tests for GULO_Settings
+│   │   └── Test_GULOLI_Settings.php     ← Unit tests for GULOLI_Settings
 │   └── integration/
 │       └── class-test-gulo-plugin.php ← Integration tests (WP_UnitTestCase)
 ├── .github/
@@ -107,7 +107,7 @@ npm run lint:css
 
 ### Key conventions
 
-- **Prefix**: Classes `GULO_`, WordPress options `gulo_`, JS globals `guloAdmin.*`
+- **Prefix**: Classes `GULOLI_`, functions, hooks and options `guloli_`, JS globals `guloAdmin.*`
 - **Text domain**: `gulo-link-in-bio` in every i18n call
 - **Capability**: Use `guloli_manage_settings` (not `manage_options`) for all permission checks
 - **Escape on output**: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`
@@ -206,7 +206,7 @@ docs: add translation workflow to README
 4. Link any related issue in the PR description.
 
 PRs that introduce new options must:
-- Add a sanitize callback in `GULO_Settings`
+- Add a sanitize callback in `GULOLI_Settings`
 - Add the key to the settings table in `README.md`
 - Update `CLAUDE.md` if the key is important for AI context
 
@@ -215,7 +215,7 @@ PRs that introduce new options must:
 ## Release Process
 
 1. Update the version string in **all three places**:
-   - `gulo-link-in-bio.php` — plugin header `Version:` and `GULO_VERSION` constant
+   - `gulo-link-in-bio.php` — plugin header `Version:` and `GULOLI_VERSION` constant
    - `package.json` — `"version"` field
    - `readme.txt` — `Stable tag:` header (use a plain version number, e.g. `1.0.0`)
 2. Add a `== Changelog ==` entry in `readme.txt`.
@@ -268,7 +268,7 @@ Before the automated deploy can work, the plugin must be manually submitted for 
 - [ ] No obfuscated code, no minified code without source
 - [ ] Plugin uses WordPress's bundled libraries (jQuery, etc.) — does not bundle its own
 - [ ] All linters pass: `composer run lint:php`, `npm run lint:js`, `npm run lint:css`
-- [ ] Plugin deactivation removes the custom capability cleanly (via `GULO_Plugin::deactivate()`)
+- [ ] Plugin deactivation removes the custom capability cleanly (via `GULOLI_Plugin::deactivate()`)
 - [ ] Plugin deletion removes all options and capabilities cleanly (via `uninstall.php`)
 - [ ] Screenshots and banner artwork are in `.wordpress-org/`
 - [ ] `readme.txt` `Screenshots` section matches the number of screenshot files
