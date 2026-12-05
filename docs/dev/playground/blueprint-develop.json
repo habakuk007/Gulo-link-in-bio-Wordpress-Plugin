@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Gulo Link-in-Bio demo",
-		"description": "Developer smoke test: installs the plugin from the develop branch of the GitHub repository.",
+		"description": "Developer smoke test: installs the plugin from the develop branch of the GitHub repository, with SCRIPT_DEBUG on and an extra Editor user (editor / password).",
 		"author": "habakuk",
 		"categories": [
 			"Links",
@@ -37,6 +37,16 @@
 		{
 			"step": "runPHP",
 			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$page_id = wp_insert_post( array(\n\t'post_title'   => 'Link-in-Bio Demo',\n\t'post_name'    => 'link-in-bio-demo',\n\t'post_status'  => 'publish',\n\t'post_type'    => 'page',\n\t'post_content' => '',\n) );\nif ( is_wp_error( $page_id ) || ! $page_id ) {\n\tthrow new Exception( 'Could not create the demo page.' );\n}\nupdate_option(\n\t'guloli_settings',\n\tarray(\n\t\t'page_id'            => (int) $page_id,\n\t\t'profile_name'       => 'Alex Example',\n\t\t'profile_bio'        => 'Demo profile. Everything here is placeholder content.',\n\t\t'profile_image'      => '',\n\t\t'background_type'    => 'gradient',\n\t\t'background_color'   => '#1a1a2e',\n\t\t'gradient_start'     => '#3a1c71',\n\t\t'gradient_end'       => '#d76d77',\n\t\t'button_style'       => 'glass',\n\t\t'button_bg_color'    => '#ffffff',\n\t\t'button_text_color'  => '#1a1a1a',\n\t\t'profile_text_color' => '#ffffff',\n\t\t'seo_noindex'        => true,\n\t\t'imprint_url'        => '',\n\t\t'privacy_url'        => '',\n\t)\n);\nupdate_option(\n\t'guloli_links',\n\twp_json_encode(\n\t\tarray(\n\t\t\tarray( 'title' => 'My Website', 'url' => 'https://example.com/', 'active' => true ),\n\t\t\tarray( 'title' => 'Latest Blog Post', 'url' => 'https://example.com/blog/', 'active' => true ),\n\t\t\tarray( 'title' => 'Follow Me', 'url' => 'https://example.com/social', 'active' => true ),\n\t\t\tarray( 'title' => 'Hidden Link (inactive)', 'url' => 'https://example.com/hidden', 'active' => false ),\n\t\t)\n\t)\n);\nupdate_option( 'permalink_structure', '/%postname%/' );\nflush_rewrite_rules();\n"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$user_id = wp_insert_user( array(\n\t'user_login'   => 'editor',\n\t'user_pass'    => 'password',\n\t'user_email'   => 'editor@example.com',\n\t'display_name' => 'Demo Editor',\n\t'role'         => 'editor',\n) );\nif ( is_wp_error( $user_id ) ) {\n\tthrow new Exception( $user_id->get_error_message() );\n}\n"
+		},
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"SCRIPT_DEBUG": true
+			}
 		}
 	]
 }
