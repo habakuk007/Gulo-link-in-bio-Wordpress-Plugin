@@ -47,7 +47,25 @@ if ( blueprints.every( Boolean ) ) {
 	files.slice( 1 ).forEach( ( file, i ) => {
 		const editorVariant = file.endsWith( 'blueprint-develop-editor.json' );
 		if ( normalize( blueprints[ 0 ], editorVariant ) !== normalize( blueprints[ i + 1 ], editorVariant ) ) {
-			errors.push( `${ files[ 0 ] } and ${ file } differ beyond the plugin source and meta.description. Keep the seed steps identical.` );
+			errors.push( `${ files[ 0 ] } and ${ file } differ beyond the plugin source, meta.description${ editorVariant ? ', meta.title, login, landingPage' : '' } and the trailing debug steps. Keep the seed steps identical.` );
+		}
+	} );
+
+	// The trailing steps are exempt from the comparison above, so check them here. The develop
+	// variants may only append these steps, in this order: the Editor user, then (Editor variant)
+	// the login as that user, then SCRIPT_DEBUG. The login must come before SCRIPT_DEBUG, otherwise
+	// the page opens as administrator.
+	const sharedCount = blueprints[ 0 ].steps.length;
+	files.slice( 1 ).forEach( ( file, i ) => {
+		const trailing = blueprints[ i + 1 ].steps.slice( sharedCount );
+		const kinds = trailing.map( ( step ) => step.step + ( step.step === 'runPHP' && /wp_insert_user/.test( step.code ) ? ':editor-user' : '' ) );
+		const expectedKinds = file.endsWith( 'blueprint-develop-editor.json' )
+			? [ 'runPHP:editor-user', 'login', 'defineWpConfigConsts' ]
+			: [ 'runPHP:editor-user', 'defineWpConfigConsts' ];
+		const login = trailing.find( ( step ) => step.step === 'login' );
+		const debugStep = trailing.find( ( step ) => step.step === 'defineWpConfigConsts' );
+		if ( kinds.join() !== expectedKinds.join() || ( login && login.username !== 'editor' ) || ! debugStep || debugStep.consts?.SCRIPT_DEBUG !== true ) {
+			errors.push( `${ file }: trailing steps are (${ kinds.join( ', ' ) }), expected (${ expectedKinds.join( ', ' ) }) with SCRIPT_DEBUG true and a login as "editor".` );
 		}
 	} );
 
