@@ -111,7 +111,7 @@
 		const $handle = $( '<span>', {
 			class: 'lib-drag-handle',
 			'aria-hidden': 'true',
-			title: 'Drag to reorder',
+			title: i18n.dragHandle || 'Drag to reorder',
 			html: '&#9776;',
 		} );
 
@@ -120,9 +120,9 @@
 		const $titleInput = $( '<input>', {
 			type: 'text',
 			class: 'lib-link-title',
-			placeholder: 'Link Title',
+			placeholder: i18n.linkTitle || 'Link title',
 			value: title || '',
-			'aria-label': 'Link title',
+			'aria-label': i18n.linkTitle || 'Link title',
 		} );
 
 		const $urlInput = $( '<input>', {
@@ -130,7 +130,7 @@
 			class: 'lib-link-url',
 			placeholder: 'https://example.com',
 			value: url || '',
-			'aria-label': 'Link URL',
+			'aria-label': i18n.linkUrl || 'Link URL',
 		} );
 
 		const $activeLabel = $( '<label>' );
@@ -139,15 +139,15 @@
 			class: 'lib-link-active',
 			checked: false !== active,
 		} );
-		$activeLabel.append( $activeCheck ).append( ' Active' );
+		$activeLabel.append( $activeCheck ).append( ' ' + ( i18n.active || 'Active' ) );
 
 		$fields.append( $titleInput, $urlInput, $activeLabel );
 
 		const $removeBtn = $( '<button>', {
 			type: 'button',
 			class: 'lib-remove-link button button-link-delete',
-			html: 'Remove',
-			'aria-label': 'Remove link',
+			text: i18n.remove || 'Remove',
+			'aria-label': i18n.removeLink || 'Remove link',
 		} );
 
 		$row.append( $handle, $fields, $removeBtn );

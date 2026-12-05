@@ -120,6 +120,12 @@ class GULOLI_Admin {
 					'headingLabel'       => __( 'Heading text', 'gulo-link-in-bio' ),
 					'removeHeading'      => __( 'Remove heading', 'gulo-link-in-bio' ),
 					'headingBadge'       => __( 'Heading', 'gulo-link-in-bio' ),
+					'dragHandle'         => __( 'Drag to reorder', 'gulo-link-in-bio' ),
+					'linkTitle'          => __( 'Link title', 'gulo-link-in-bio' ),
+					'linkUrl'            => __( 'Link URL', 'gulo-link-in-bio' ),
+					'active'             => __( 'Active', 'gulo-link-in-bio' ),
+					'remove'             => __( 'Remove', 'gulo-link-in-bio' ),
+					'removeLink'         => __( 'Remove link', 'gulo-link-in-bio' ),
 				),
 				'nonce'         => wp_create_nonce( 'guloli-admin' ),
 			)

@@ -48,3 +48,4 @@ clover.xml
 .gh-bot-comment-*.md
 .gh-bot-pr-*-body.md
 __pycache__/
+.gh-bot-pr-*-body.md

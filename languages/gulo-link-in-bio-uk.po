@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gulo Link-in-Bio 0.3.1\n"
+"Project-Id-Version: Gulo Link-in-Bio 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gulo-link-in-bio\n"
 "POT-Creation-Date: 2026-05-28T20:06:16+00:00\n"
 "PO-Revision-Date: 2026-06-11T00:00:00+00:00\n"
@@ -69,7 +69,7 @@ msgstr "У вас немає дозволу для доступу до цієї 
 
 #: includes/class-guloli-admin.php:157
 msgid "Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically."
-msgstr "Створіть будь-яку сторінку WordPress, потім виберіть її нижче — плагін автоматично покаже макет Gulo Link-in-Bio для цієї сторінки."
+msgstr "Створіть будь-яку сторінку WordPress, потім виберіть її нижче — плагін автоматично покаже компонування Gulo Link-in-Bio для цієї сторінки."
 
 #: includes/class-guloli-admin.php:165
 msgid "Gulo Link-in-Bio Page"
@@ -85,7 +85,7 @@ msgstr "— Вибрати сторінку —"
 
 #: includes/class-guloli-admin.php:184
 msgid "The selected page will display the Gulo Link-in-Bio profile layout, bypassing the active theme."
-msgstr "Вибрана сторінка відображатиме макет профілю Gulo Link-in-Bio, обходячи активну тему."
+msgstr "Вибрана сторінка відображатиме компонування профілю Gulo Link-in-Bio, обходячи активну тему."
 
 #: includes/class-guloli-admin.php:193
 #: templates/display.php:29
@@ -94,11 +94,11 @@ msgstr "Профіль"
 
 #: includes/class-guloli-admin.php:197
 msgid "Name"
-msgstr "Ім'я"
+msgstr "Ім’я"
 
 #: includes/class-guloli-admin.php:212
 msgid "Bio / Tagline"
-msgstr "Біо / Слоган"
+msgstr "Біо / Ключова фраза"
 
 #: includes/class-guloli-admin.php:225
 msgid "Profile Image URL"
@@ -119,7 +119,7 @@ msgstr "Попередній перегляд зображення профіл�
 
 #: includes/class-guloli-admin.php:266
 msgid "Appearance"
-msgstr "Зовнішній вигляд"
+msgstr "Вигляд"
 
 #: includes/class-guloli-admin.php:269
 msgid "Background"
@@ -139,11 +139,11 @@ msgstr "Суцільний колір"
 
 #: includes/class-guloli-admin.php:297
 msgid "Gradient Start"
-msgstr "Початок градієнту"
+msgstr "Початок градієнта"
 
 #: includes/class-guloli-admin.php:306
 msgid "Gradient End"
-msgstr "Кінець градієнту"
+msgstr "Кінець градієнта"
 
 #: includes/class-guloli-admin.php:318
 msgid "Background Color"
@@ -187,7 +187,7 @@ msgstr "Посилання"
 
 #: includes/class-guloli-admin.php:404
 msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
-msgstr "Перетягуйте рядки для зміни порядку. Зніміть позначку \"Активний\", щоб приховати посилання або заголовок без видалення."
+msgstr "Перетягуйте рядки для зміни порядку. Зніміть позначку «Діючий», щоб приховати посилання або заголовок без видалення."
 
 #: includes/class-guloli-admin.php:411
 msgid "Manage links"
@@ -223,7 +223,7 @@ msgstr "Юридичні відомості"
 
 #: includes/class-guloli-admin.php:434
 msgid "Optional links shown in the page footer above \"Powered by\". Leave blank to hide."
-msgstr "Необов'язкові посилання у нижній частині сторінки над \"Працює на\". Залиште порожнім, щоб приховати."
+msgstr "Необов’язкові посилання у футері сторінки над «Працює на». Залиште порожнім, щоб приховати."
 
 #: includes/class-guloli-admin.php:439
 msgid "Imprint URL (Impressum)"
@@ -298,3 +298,23 @@ msgstr "Політика конфіденційності"
 #, php-format
 msgid "Powered by %s"
 msgstr "Працює на %s"
+
+#: includes/class-guloli-admin.php
+msgid "Drag to reorder"
+msgstr "Перетягніть, щоб змінити порядок"
+
+#: includes/class-guloli-admin.php
+msgid "Link title"
+msgstr "Назва посилання"
+
+#: includes/class-guloli-admin.php
+msgid "Link URL"
+msgstr "URL посилання"
+
+#: includes/class-guloli-admin.php
+msgid "Active"
+msgstr "Діючий"
+
+#: includes/class-guloli-admin.php
+msgid "Remove link"
+msgstr "Видалити посилання"

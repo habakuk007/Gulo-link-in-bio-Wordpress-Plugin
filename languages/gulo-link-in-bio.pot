@@ -296,3 +296,23 @@ msgstr ""
 #, php-format
 msgid "Powered by %s"
 msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Drag to reorder"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Link title"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Link URL"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Active"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Remove link"
+msgstr ""
