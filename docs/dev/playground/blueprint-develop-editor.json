@@ -17,10 +17,6 @@
 	"features": {
 		"networking": true
 	},
-	"login": {
-		"username": "editor",
-		"password": "password"
-	},
 	"siteOptions": {
 		"blogname": "Gulo Link-in-Bio Demo"
 	},
@@ -50,6 +46,11 @@
 		{
 			"step": "runPHP",
 			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$user_id = wp_insert_user( array(\n\t'user_login'   => 'editor',\n\t'user_pass'    => 'password',\n\t'user_email'   => 'editor@example.com',\n\t'display_name' => 'Demo Editor',\n\t'role'         => 'editor',\n) );\nif ( is_wp_error( $user_id ) ) {\n\tthrow new Exception( $user_id->get_error_message() );\n}\n"
+		},
+		{
+			"step": "login",
+			"username": "editor",
+			"password": "password"
 		}
 	]
 }

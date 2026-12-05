@@ -51,14 +51,14 @@ The develop blueprint also carries two extra steps after the shared seed steps, 
 - `defineWpConfigConsts` sets `SCRIPT_DEBUG` to `true`. WordPress then loads unminified core scripts, and the browser console shows jQuery Migrate warnings (open the console on `/wp-admin/admin.php?page=gulo-link-in-bio`).
 - A second user with the `editor` role (login `editor`, password `password`), to check that Editors reach the settings page through the `guloli_manage_settings` capability. This is a Playground-only demo credential for a throwaway in-browser site with the placeholder address `editor@example.com`; never reuse it anywhere real. The plugin activation grants the capability to the `editor` role, so no extra step is needed.
 
-Playground's auto-login of the administrator is hard to undo (logging out can be reversed by the next request), so [`docs/dev/playground/blueprint-develop-editor.json`](playground/blueprint-develop-editor.json) is a copy of the develop blueprint that logs in as the Editor and opens the settings page directly:
+Playground's auto-login of the administrator is hard to undo (logging out can be reversed by the next request), so [`docs/dev/playground/blueprint-develop-editor.json`](playground/blueprint-develop-editor.json) is a copy of the develop blueprint that ends with a `login` step for the Editor and opens the settings page directly:
 
 | Variant | URL |
 |---|---|
 | Develop, logged in as administrator | `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/develop/docs/dev/playground/blueprint-develop.json` |
 | Develop, logged in as Editor | `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/develop/docs/dev/playground/blueprint-develop-editor.json` |
 
-The Editor variant must stay identical to the develop blueprint except for `meta.title`, `meta.description`, `landingPage` and `login`; `check-blueprints.mjs` enforces this.
+The Editor variant must stay identical to the develop blueprint except for `meta.title`, `meta.description` and `landingPage`, and ends with a `login` step for the Editor (the step must come after the user is created; the top-level `login` shorthand runs too early); `check-blueprints.mjs` enforces this.
 
 When the settings schema changes (new, renamed or removed keys in `GULOLI_Settings::get_defaults()` or a changed links format), update the seed code in both blueprint files and check them against the schema at `https://playground.wordpress.net/blueprint-schema.json`. CI job `docs` runs `node .github/scripts/check-blueprints.mjs`: it fails when the two files differ beyond the plugin source and `meta.description`, or when the seeded `guloli_settings` keys differ from `GULOLI_Settings::get_defaults()`. A blueprint that writes old keys would silently show defaults. After a release, confirm that the Live Preview button appears on the plugin page.
 
