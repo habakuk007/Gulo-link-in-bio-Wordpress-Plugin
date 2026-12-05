@@ -89,7 +89,7 @@ For a full list of supported locale codes see https://make.wordpress.org/polyglo
 
 ## Locale-Specific Style Notes
 
-Key rules that differ from English conventions or from each other — consult the full locale style guide for details.
+Key rules that differ from English conventions or from each other — consult the full locale style guide for details. The official glossary (checked against the complete tables on 2026-12-05) always wins over the notes below; if a note contradicts the glossary, fix the note.
 
 ### es_ES (Spanish — Spain)
 
@@ -98,6 +98,7 @@ Key rules that differ from English conventions or from each other — consult th
 - **"manage"**: **gestionar** — not *administrar*
 - **"remove"**: **quitar** (glossary: almost always); **"tagline"**: **descripción corta**; **"powered by"**: **funciona con**
 - **"settings"**: **ajustes** — not *configuración*
+- **"heading"**: **encabezado**; **"hide"**: **ocultar** (not *esconder*); **"tab"**: **pestaña**; **"link"**: **enlace** (not *vínculo*)
 - **"dashboard"**: **Escritorio** (capital E) — not *tablero* or *panel de control*
 - Quotation marks: use « » (guillemets) for inline quotations
 - Glossary: https://translate.wordpress.org/locale/es/default/glossary/
@@ -109,6 +110,8 @@ Key rules that differ from English conventions or from each other — consult th
 - **"settings"**: **Réglages** (glossary) — not *paramètres*
 - **"save"**: **Enregistrer** — not *sauvegarder*
 - **"footer"**: **pied de page** — not *footer*
+- **"heading"**: **titre**; **"layout"**: **mise en page**; **"preview"**: **aperçu**; **"hide"**: **masquer**; **"edit"**: **modifier**
+- Typography: non-breaking space (U+00A0) before `:` `?` `!` `;` and inside « »; typographic apostrophe ’ as in the glossary
 - Glossary: https://translate.wordpress.org/locale/fr/default/glossary/
 
 ### uk (Ukrainian)
@@ -117,6 +120,8 @@ Key rules that differ from English conventions or from each other — consult th
 - **"template"**: **шаблон**
 - **"tagline"**: **ключова фраза**; **"appearance"**: **вигляд**; **"footer"**: **футер**; **"layout"**: **компонування**
 - **"plugin"**: **плагін**
+- **"active"**: **діючий**; **"heading"**: **заголовок**; **"preview"**: **попередній перегляд**; **"image"**: **зображення**
+- Typography: «…» quotes and the apostrophe ’ (U+2019), as in the glossary; plural header has 3 forms
 - **"theme"**: **тема**
 - Glossary: https://translate.wordpress.org/locale/uk/default/glossary/
 
