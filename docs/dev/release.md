@@ -51,7 +51,7 @@ The develop blueprint also carries two extra steps after the shared seed steps, 
 - `defineWpConfigConsts` sets `SCRIPT_DEBUG` to `true`. WordPress then loads unminified core scripts, and the browser console shows jQuery Migrate warnings (open the console on `/wp-admin/admin.php?page=gulo-link-in-bio`).
 - A second user with the `editor` role (login `editor`, password `password`), to check that Editors reach the settings page through the `guloli_manage_settings` capability. This is a Playground-only demo credential for a throwaway in-browser site with the placeholder address `editor@example.com`; never reuse it anywhere real. The plugin activation grants the capability to the `editor` role, so no extra step is needed.
 
-Playground's auto-login of the administrator is hard to undo (logging out can be reversed by the next request), so [`docs/dev/playground/blueprint-develop-editor.json`](playground/blueprint-develop-editor.json) is a copy of the develop blueprint that ends with a `login` step for the Editor and opens the settings page directly:
+Playground's auto-login of the administrator is hard to undo (logging out can be reversed by the next request), so [`docs/dev/playground/blueprint-develop-editor.json`](playground/blueprint-develop-editor.json) is a copy of the develop blueprint that ends with a `login` step for the Editor (before the `SCRIPT_DEBUG` step, which would otherwise reset the login) and opens the settings page directly:
 
 | Variant | URL |
 |---|---|
