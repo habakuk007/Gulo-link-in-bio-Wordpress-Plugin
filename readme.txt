@@ -3,7 +3,7 @@ Contributors: habakuk
 Tags: link in bio, linktree, links, profile, social links
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.3.2
+Stable tag: 0.4.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -117,8 +117,12 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
-= Unreleased =
+= 0.4.0 =
+* Changed: Tested up to WordPress 7.2.
 * Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged.
+* Added: The profile image now uses the alt text from the Media Library.
+* Fixed: The profile image is now shown on AMP pages (`?amp=1`).
+* Changed: Updated development dependencies to fix npm audit findings; no change to plugin runtime code.
 
 = 0.3.2 =
 * Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries.
