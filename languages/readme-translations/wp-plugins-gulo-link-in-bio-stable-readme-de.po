@@ -14,7 +14,7 @@ msgstr ""
 #. Short description.
 #, gp-priority: high
 msgid "A self-hosted link-in-bio page for WordPress. Alternative to Linktree — assign the template to any Page. No shortcodes, no page builders."
-msgstr "Eine selbst gehostete Link-in-Bio-Seite für WordPress. Alternative zu Linktree – weise das Template einfach einer beliebigen Seite zu. Keine Shortcodes, keine Page-Builder."
+msgstr "Eine selbst gehostete Link-in-Bio-Seite für WordPress. Alternative zu Linktree – Template einer Seite zuweisen. Keine Shortcodes, keine Page-Builder."
 
 #. Plugin name.
 #, gp-priority: high
@@ -302,7 +302,7 @@ msgstr "CI-Workflows um Subversion-Unterstützung vor dem WP-Test-Bootstrap erwe
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Committed <code>package-lock.json</code> and <code>composer.lock</code>, and pinned PHPUnit for reproducible installs and stable CI."
-msgstr "<code>package-lock.json</code> und <code>composer.lock</code> committet und PHPUnit festgelegt, für reproduzierbare Installationen und eine stabile CI."
+msgstr "<code>package-lock.json</code> und <code>composer.lock</code> eingecheckt und PHPUnit auf eine feste Version festgelegt, für reproduzierbare Installationen und eine stabile CI."
 
 #. Found in changelog list item.
 #, gp-priority: low
