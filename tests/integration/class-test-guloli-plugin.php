@@ -113,4 +113,23 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 
 		$this->assertSame( array(), $decoded );
 	}
+
+	/**
+	 * Tests that the capability options.php checks when saving the settings is the plugin
+	 * capability, held by Editors but not by Authors (options.php defaults to manage_options).
+	 */
+	public function test_editor_may_save_settings_but_author_may_not(): void {
+		new GULOLI_Admin();
+
+		$editor_role = get_role( 'editor' );
+		$editor_role->add_cap( 'guloli_manage_settings' );
+
+		$capability = apply_filters( 'option_page_capability_' . GULOLI_Admin::SETTINGS_GROUP, 'manage_options' );
+
+		$this->assertSame( 'guloli_manage_settings', $capability );
+		$this->assertTrue( user_can( self::factory()->user->create( array( 'role' => 'editor' ) ), $capability ) );
+		$this->assertFalse( user_can( self::factory()->user->create( array( 'role' => 'author' ) ), $capability ) );
+
+		$editor_role->remove_cap( 'guloli_manage_settings' );
+	}
 }

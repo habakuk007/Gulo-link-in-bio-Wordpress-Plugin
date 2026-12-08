@@ -29,8 +29,24 @@ class GULOLI_Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_filter( 'plugin_action_links_' . GULOLI_PLUGIN_BASENAME, array( $this, 'add_action_links' ) );
 
+		// Let users with the plugin capability save the settings (options.php defaults to manage_options).
+		add_filter( 'option_page_capability_' . self::SETTINGS_GROUP, array( $this, 'settings_capability' ) );
+
 		// Purge page cache after settings are saved.
 		add_action( 'update_option_' . GULOLI_Settings::OPTION_SETTINGS, array( $this, 'purge_page_cache' ), 10, 2 );
+	}
+
+	/**
+	 * Returns the capability required to save the plugin settings.
+	 *
+	 * The Settings API saves through wp-admin/options.php, which checks
+	 * manage_options unless this filter overrides it. Without it, Editors
+	 * could open the page but never save it.
+	 *
+	 * @return string Capability slug.
+	 */
+	public function settings_capability(): string {
+		return 'guloli_manage_settings';
 	}
 
 	/**
