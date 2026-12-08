@@ -8,6 +8,7 @@
 use Brain\Monkey;
 use PHPUnit\Framework\TestCase;
 
+require_once dirname( __DIR__, 2 ) . '/includes/class-guloli-settings.php';
 require_once dirname( __DIR__, 2 ) . '/includes/class-guloli-admin.php';
 
 /**
