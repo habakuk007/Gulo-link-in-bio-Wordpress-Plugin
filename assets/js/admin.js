@@ -137,8 +137,7 @@
 		const $activeCheck = $( '<input>', {
 			type: 'checkbox',
 			class: 'lib-link-active',
-			checked: false !== active,
-		} );
+		} ).prop( 'checked', false !== active );
 		$activeLabel.append( $activeCheck ).append( ' ' + ( i18n.active || 'Active' ) );
 
 		$fields.append( $titleInput, $urlInput, $activeLabel );
