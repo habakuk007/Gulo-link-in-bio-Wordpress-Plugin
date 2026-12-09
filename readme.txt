@@ -122,6 +122,8 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged.
 * Added: The profile image now uses the alt text from the Media Library.
 * Fixed: The profile image is now shown on AMP pages (`?amp=1`).
+* Fixed: Editors can now save the settings page. Before, they could open it but saving failed with a permission error.
+* Fixed: The links list in the settings page no longer triggers a jQuery Migrate deprecation warning (prepares for jQuery 4).
 * Changed: Updated development dependencies to fix npm audit findings; no change to plugin runtime code.
 
 = 0.3.2 =
