@@ -9,16 +9,17 @@ This page describes how a version gets from a branch to WordPress.org. The step-
 | `main` | The released state, what is on WordPress.org. Version tags are created on `main` |
 | `develop` | Integration branch for further development. Pull requests go against it |
 | `feature/<issue>-<topic>`, `fix/<issue>-<topic>`, `chore/<issue>-<topic>`, `docs/<issue>-<topic>` | Short-lived work branches |
-| `release/X.Y.Z` | Optional: version bump and changelog before the release pull request |
+| `release/X.Y.Z` | Cut from `develop`: version bump and changelog. Its pull request goes into `main` |
 
-Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged back into `develop`. See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow.
+Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged back into `develop` the same way as after a release (step 5). See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow.
 
 ## Release
 
-1. **Prepare on `develop`:** all changes are merged and CI is green. Run the Plugin Check including the runtime checks, and run `/wp-security-review` on the release diff.
-2. **Version and changelog:** in a pull request, set `Version:` and `GULOLI_VERSION` in `gulo-link-in-bio.php` and `Stable tag:` in `readme.txt` (all identical), update `Tested up to`, and add the changelog entry (and an Upgrade Notice only for breaking changes). Follow [.agents/instructions/readme-txt.instructions.md](../../.agents/instructions/readme-txt.instructions.md).
-3. **Release pull request:** `develop` into `main`. Open it with `bash .agents/skills/gh-bot/gh-bot.sh pr develop "Release X.Y.Z" --body-file <path>` (as the bot, so the developer can approve). CI must pass, including the job "Release files" that builds the file set and the ZIP.
+1. **Prepare on `develop`:** all changes for the release are merged and CI is green. Run the Plugin Check including the runtime checks, and run `/wp-security-review` on the release diff.
+2. **Release branch:** cut `release/X.Y.Z` from `develop`. `develop` can keep receiving changes for the next release; they do not ship. Set `Version:` and `GULOLI_VERSION` in `gulo-link-in-bio.php` and `Stable tag:` in `readme.txt` (all identical), update `Tested up to`, and add the changelog entry (and an Upgrade Notice only for breaking changes). Follow [.agents/instructions/readme-txt.instructions.md](../../.agents/instructions/readme-txt.instructions.md).
+3. **Release pull request:** `release/X.Y.Z` into `main`. Open it with `bash .agents/skills/gh-bot/gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>` (as the bot, so the developer can approve). CI must pass, including the job "Release files" that builds the file set and the ZIP.
 4. **Tag:** create the tag (`X.Y.Z`) on the merge commit on `main` and push it.
+5. **Back-merge:** open a pull request from `main` into `develop` (`gh-bot.sh pr main "Merge main back into develop (X.Y.Z)"`) so `develop` gets the version bump and changelog. Use a merge commit, not squash, so `main` stays an ancestor of `develop`. Open it right after the tag, with no other commits on `main` in between, and before the next release branch is cut.
 
 ## What the tag starts
 

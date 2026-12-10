@@ -79,7 +79,7 @@ Administrators and Editors (capability `guloli_manage_settings`) configure profi
 
 - `main` = released state. Version tags are created on `main` and trigger the deploy workflow.
 - `develop` = integration branch; work in short-lived `feature/…`, `fix/…`, `chore/…` branches and open PRs **against `develop`**.
-- Release: `release/X.Y.Z` -> `develop` -> `main`, then tag (see `/wp-release`).
+- Release: `release/X.Y.Z` -> `main`, tag on `main`, then back-merge `main` -> `develop` (see `/wp-release`).
 - AI-authored PRs and PR comments go through `/gh-bot` (identity `habakuk-ai`); commits and pushes stay `habakuk007`. Never approve or merge as the bot.
 
 ## Key Conventions

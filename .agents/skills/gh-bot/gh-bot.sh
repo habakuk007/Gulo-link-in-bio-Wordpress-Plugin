@@ -9,7 +9,7 @@
 #
 # Usage:
 #   gh-bot.sh check
-#   gh-bot.sh pr <branch> "<title>" ["<body>"]   # hotfix/* or develop (release PR) -> main; else develop
+#   gh-bot.sh pr <branch> "<title>" ["<body>"]   # release/* or hotfix/* -> main; else develop (incl. the main -> develop back-merge)
 #   gh-bot.sh comment <pr-number> "<text>"
 #   gh-bot.sh comment <pr-number> --body-file <path>
 #   gh-bot.sh list
@@ -32,7 +32,7 @@ usage() {
   cat >&2 <<'EOF'
 Usage:
   gh-bot.sh check                                verify the bot token
-  gh-bot.sh pr <branch> "<title>" ["<body>" | --body-file <path>]  open a PR as the bot (base: develop, except hotfix/* and the develop branch (release PR) -> main)
+  gh-bot.sh pr <branch> "<title>" ["<body>" | --body-file <path>]  open a PR as the bot (base: develop, except release/* and hotfix/* -> main)
   gh-bot.sh comment <pr-number> "<text>"         comment on a PR as the bot
   gh-bot.sh comment <pr-number> --body-file <path>  comment on a PR as the bot (body from a file)
   gh-bot.sh list                                 list open PRs
@@ -107,9 +107,11 @@ cmd_pr() {
   if [ $# -eq 3 ] && [ "$3" = "--body-file" ]; then usage; fi
   local branch="$1" title="$2" base
   case "$branch" in
-    hotfix/*|develop) base="main" ;;  # develop -> main is the release PR
+    release/*|hotfix/*) base="main" ;;  # release/X.Y.Z -> main is the release PR; main -> develop is the back-merge (default)
     *) base="develop" ;;
   esac
+  [ "$branch" != "$base" ] || { printf 'ERROR: head and base are both %s; nothing to merge (the release PR is opened from release/X.Y.Z)
+' "$branch" >&2; exit 64; }
   # Optional body: a 3rd positional arg, or `--body-file <path>` (4th).
   if [ $# -eq 4 ] && [ "$3" = "--body-file" ]; then
     # Resolve the body file for this (WSL / Git-Bash) shell and the Windows
