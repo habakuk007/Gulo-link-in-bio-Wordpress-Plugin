@@ -45,6 +45,7 @@ git switch -c release/X.Y.Z
 Update all of these to `X.Y.Z` (they must be identical):
 
 - `gulo-link-in-bio.php`: the `Version:` header and `define( 'GULOLI_VERSION', 'X.Y.Z' );`
+- `package.json`: the `"version"` field
 - `readme.txt`: `Stable tag:` (and `Tested up to:` if tested against a newer WordPress version)
 - `languages/gulo-link-in-bio.pot`: the `Project-Id-Version` header
 

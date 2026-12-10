@@ -11,7 +11,7 @@ This page describes how a version gets from a branch to WordPress.org. The step-
 | `feature/<issue>-<topic>`, `fix/<issue>-<topic>`, `chore/<issue>-<topic>`, `docs/<issue>-<topic>` | Short-lived work branches |
 | `release/X.Y.Z` | Cut from `develop`: version bump and changelog. Its pull request goes into `main` |
 
-Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged back into `develop`. See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow.
+Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged back into `develop` the same way as after a release (step 5). See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow.
 
 ## Release
 
