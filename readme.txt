@@ -1,6 +1,6 @@
 === Gulo Link-in-Bio ===
 Contributors: habakuk
-Tags: link in bio, linktree, links, profile, social links
+Tags: link in bio, linktree, bio link, instagram, landing page
 Requires at least: 6.0
 Tested up to: 7.2
 Stable tag: 0.4.0
