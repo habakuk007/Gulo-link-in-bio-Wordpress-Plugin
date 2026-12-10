@@ -221,6 +221,7 @@ Branches: `main` is the released state, `develop` is the integration branch. A r
    - `gulo-link-in-bio.php` — plugin header `Version:` and `GULOLI_VERSION` constant
    - `package.json` — `"version"` field
    - `readme.txt` — `Stable tag:` header (use a plain version number, e.g. `1.0.0`)
+   - `languages/gulo-link-in-bio.pot` — the `Project-Id-Version` header
 3. Add a `== Changelog ==` entry in `readme.txt` (and `changelog.txt`), and an `== Upgrade Notice ==` entry if the update needs user action.
 4. Run all linters and tests (`composer run lint:php`, `composer run test:unit`, `npm run lint:js`, `npm run lint:css`).
 5. Run `composer run make:pot` and update PO files if strings changed, then `composer run make:mo` to recompile the MO files.

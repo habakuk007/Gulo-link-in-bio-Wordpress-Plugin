@@ -81,7 +81,7 @@ If strings changed: `composer run make:pot` and `composer run make:mo` (see `/tr
 ### Step 6: Commit and open the release PR into `main`
 
 ```bash
-git add gulo-link-in-bio.php readme.txt changelog.txt languages/
+git add gulo-link-in-bio.php package.json readme.txt changelog.txt languages/
 git commit -m "chore(release): prepare version X.Y.Z"
 git push -u origin release/X.Y.Z
 bash .agents/skills/gh-bot/gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>
@@ -115,7 +115,7 @@ So that `develop` gets the version bump, the changelog and any fixes made on the
 bash .agents/skills/gh-bot/gh-bot.sh pr main "Merge main back into develop (X.Y.Z)" "<body>"
 ```
 
-It needs no content review (it only syncs). Merge it with a merge commit, not squash or rebase, so `main` stays an ancestor of `develop`. Do this right after the tag, before the next release branch is cut. If it conflicts, resolve the conflicts in favour of `main` for the version and changelog files.
+It needs no content review (it only syncs). Merge it with a merge commit, not squash or rebase, so `main` stays an ancestor of `develop`. Open it right after the tag, with no other commits on `main` in between (otherwise they ride along unnoticed), and before the next release branch is cut. If it conflicts, resolve the version and changelog files in favour of `main`; for any other file keep the `develop` side if the change landed on `develop` after the release branch was cut, and ask the user when unsure.
 
 ### Step 9: Validate readme.txt (recommended before merging the release PR)
 

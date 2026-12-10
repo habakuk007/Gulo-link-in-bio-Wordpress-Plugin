@@ -110,6 +110,8 @@ cmd_pr() {
     release/*|hotfix/*) base="main" ;;  # release/X.Y.Z -> main is the release PR; main -> develop is the back-merge (default)
     *) base="develop" ;;
   esac
+  [ "$branch" != "$base" ] || { printf 'ERROR: head and base are both %s; nothing to merge (the release PR is opened from release/X.Y.Z)
+' "$branch" >&2; exit 64; }
   # Optional body: a 3rd positional arg, or `--body-file <path>` (4th).
   if [ $# -eq 4 ] && [ "$3" = "--body-file" ]; then
     # Resolve the body file for this (WSL / Git-Bash) shell and the Windows

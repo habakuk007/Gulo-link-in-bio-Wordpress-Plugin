@@ -19,7 +19,7 @@ Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged 
 2. **Release branch:** cut `release/X.Y.Z` from `develop`. `develop` can keep receiving changes for the next release; they do not ship. Set `Version:` and `GULOLI_VERSION` in `gulo-link-in-bio.php` and `Stable tag:` in `readme.txt` (all identical), update `Tested up to`, and add the changelog entry (and an Upgrade Notice only for breaking changes). Follow [.agents/instructions/readme-txt.instructions.md](../../.agents/instructions/readme-txt.instructions.md).
 3. **Release pull request:** `release/X.Y.Z` into `main`. Open it with `bash .agents/skills/gh-bot/gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>` (as the bot, so the developer can approve). CI must pass, including the job "Release files" that builds the file set and the ZIP.
 4. **Tag:** create the tag (`X.Y.Z`) on the merge commit on `main` and push it.
-5. **Back-merge:** open a pull request from `main` into `develop` (`gh-bot.sh pr main "Merge main back into develop (X.Y.Z)"`) so `develop` gets the version bump and changelog. Use a merge commit, not squash, so `main` stays an ancestor of `develop`. Do it before the next release branch is cut.
+5. **Back-merge:** open a pull request from `main` into `develop` (`gh-bot.sh pr main "Merge main back into develop (X.Y.Z)"`) so `develop` gets the version bump and changelog. Use a merge commit, not squash, so `main` stays an ancestor of `develop`. Open it right after the tag, with no other commits on `main` in between, and before the next release branch is cut.
 
 ## What the tag starts
 
