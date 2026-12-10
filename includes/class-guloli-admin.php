@@ -29,8 +29,24 @@ class GULOLI_Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_filter( 'plugin_action_links_' . GULOLI_PLUGIN_BASENAME, array( $this, 'add_action_links' ) );
 
+		// Let users with the plugin capability save the settings (options.php defaults to manage_options).
+		add_filter( 'option_page_capability_' . self::SETTINGS_GROUP, array( $this, 'settings_capability' ) );
+
 		// Purge page cache after settings are saved.
 		add_action( 'update_option_' . GULOLI_Settings::OPTION_SETTINGS, array( $this, 'purge_page_cache' ), 10, 2 );
+	}
+
+	/**
+	 * Returns the capability required to save the plugin settings.
+	 *
+	 * The Settings API saves through wp-admin/options.php, which checks
+	 * manage_options unless this filter overrides it. Without it, Editors
+	 * could open the page but never save it.
+	 *
+	 * @return string Capability slug.
+	 */
+	public function settings_capability(): string {
+		return 'guloli_manage_settings';
 	}
 
 	/**
@@ -115,6 +131,18 @@ class GULOLI_Admin {
 				'mediaTitle'    => __( 'Select Profile Image', 'gulo-link-in-bio' ),
 				'mediaButton'   => __( 'Use this image', 'gulo-link-in-bio' ),
 				'removeConfirm' => __( 'Remove this link?', 'gulo-link-in-bio' ),
+				'i18n'          => array(
+					'headingPlaceholder' => __( 'Heading text', 'gulo-link-in-bio' ),
+					'headingLabel'       => __( 'Heading text', 'gulo-link-in-bio' ),
+					'removeHeading'      => __( 'Remove heading', 'gulo-link-in-bio' ),
+					'headingBadge'       => __( 'Heading', 'gulo-link-in-bio' ),
+					'dragHandle'         => __( 'Drag to reorder', 'gulo-link-in-bio' ),
+					'linkTitle'          => __( 'Link title', 'gulo-link-in-bio' ),
+					'linkUrl'            => __( 'Link URL', 'gulo-link-in-bio' ),
+					'active'             => __( 'Active', 'gulo-link-in-bio' ),
+					'remove'             => __( 'Remove', 'gulo-link-in-bio' ),
+					'removeLink'         => __( 'Remove link', 'gulo-link-in-bio' ),
+				),
 				'nonce'         => wp_create_nonce( 'guloli-admin' ),
 			)
 		);
@@ -401,7 +429,8 @@ class GULOLI_Admin {
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Links', 'gulo-link-in-bio' ); ?></h2>
 					<p class="description">
-						<?php esc_html_e( 'Drag rows to reorder. Uncheck "Active" to hide a link without deleting it.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'Drag rows to reorder. Uncheck "Active" to hide a link or heading without deleting it.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'A heading is only shown when a visible link follows it.', 'gulo-link-in-bio' ); ?>
 					</p>
 
 					<div
@@ -416,6 +445,11 @@ class GULOLI_Admin {
 					<button type="button" id="lib-add-link" class="button button-secondary lib-add-link-btn">
 						<span aria-hidden="true">+</span>
 						<?php esc_html_e( 'Add Link', 'gulo-link-in-bio' ); ?>
+					</button>
+
+					<button type="button" id="lib-add-heading" class="button button-secondary lib-add-link-btn">
+						<span aria-hidden="true">+</span>
+						<?php esc_html_e( 'Add Heading', 'gulo-link-in-bio' ); ?>
 					</button>
 
 					<!-- Hidden input: JS serializes link rows to JSON here before submit -->

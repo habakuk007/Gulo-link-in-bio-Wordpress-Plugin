@@ -12,7 +12,7 @@ This page states what the plugin guarantees and what it trusts. It contains no e
 
 ## Guarantees
 
-- **Capability.** Every write goes through the Settings API and requires `guloli_manage_settings`, which only administrators and editors hold. `manage_options` is never used.
+- **Capability.** Every write goes through the Settings API and requires `guloli_manage_settings`, which only administrators and editors hold. `manage_options` is never used: the filter `option_page_capability_guloli_settings_group` replaces the `manage_options` default that `wp-admin/options.php` checks when saving, so editors can save as well as open the page.
 - **Sanitizing.** Text uses `sanitize_text_field()`, URLs `esc_url_raw()`, colors `sanitize_hex_color()`, the background and button style an allowlist. Links are validated one by one and stored as JSON with `wp_json_encode()`.
 - **Escaping.** Every value is escaped late: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`. The inline CSS custom properties are built from escaped values and passed through `wp_strip_all_tags()`.
 - **No inline script or style tags.** CSS custom properties are added with `wp_add_inline_style()`; there is no inline JavaScript.

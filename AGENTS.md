@@ -47,7 +47,7 @@ No build system. Composer and npm are used for dev tooling only.
 
 ## Project Structure
 
-```
+```text
 gulo-link-in-bio.php              <- Plugin header + bootstrap (constants, requires, hooks)
 uninstall.php                     <- Removes options + capability on plugin deletion
 readme.txt                        <- WordPress.org directory listing
@@ -79,7 +79,7 @@ Administrators and Editors (capability `guloli_manage_settings`) configure profi
 
 - `main` = released state. Version tags are created on `main` and trigger the deploy workflow.
 - `develop` = integration branch; work in short-lived `feature/…`, `fix/…`, `chore/…` branches and open PRs **against `develop`**.
-- Release: `release/X.Y.Z` -> `develop` -> `main`, then tag (see `/wp-release`).
+- Release: `release/X.Y.Z` -> `main`, tag on `main`, then back-merge `main` -> `develop` (see `/wp-release`).
 - AI-authored PRs and PR comments go through `/gh-bot` (identity `habakuk-ai`); commits and pushes stay `habakuk007`. Never approve or merge as the bot.
 
 ## Key Conventions
@@ -96,7 +96,7 @@ Administrators and Editors (capability `guloli_manage_settings`) configure profi
 | JS | IIFE, no globals |
 | German | `de` = du/dein, `de_DE_formal` = Sie/Ihr |
 
-Accessibility (WCAG 2.2 AA): skip link `#lib-links` stays the first focusable element; `<h1>` profile name; `<nav aria-label>` for links; `:focus-visible` styles with 3:1 contrast; external links announce "(opens in new tab)"; `prefers-reduced-motion` suppresses transforms; profile image alt "Profile photo of [Name]".
+Accessibility (WCAG 2.2 AA): skip link `#lib-links` stays the first focusable element; `<h1>` profile name; `<nav aria-label>` for links; `:focus-visible` styles with 3:1 contrast; external links announce "(opens in new tab)"; `prefers-reduced-motion` suppresses transforms; profile image alt from the Media Library attachment alt text.
 
 ## Do Not Change
 

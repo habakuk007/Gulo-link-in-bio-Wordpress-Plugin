@@ -2,8 +2,8 @@
 Contributors: habakuk
 Tags: link in bio, linktree, links, profile, social links
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 0.3.2
+Tested up to: 7.2
+Stable tag: 0.4.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -29,6 +29,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 
 * **Profile section** — circular avatar, name, and bio/tagline
 * **Unlimited links** — drag to reorder, toggle active/inactive without deleting
+* **Sub-headings** — add headings between links to group them into sections
 * **Theming** — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color
 * **SEO options** — optional noindex to keep the page out of search results
 * **Legal footer** — optional Imprint and Privacy Policy links for GDPR / Impressum compliance
@@ -57,7 +58,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 = First setup =
 
 1. In the admin menu, click **Gulo Link-in-Bio**.
-2. Set your **Name**, **Bio**, and **Profile Image**.
+2. Set your **Name**, **Bio / Tagline**, and **Profile Image**.
 3. Choose a **Background** (gradient or solid color) and **Button Style**.
 4. Under **Gulo Link-in-Bio Page**, select the WordPress Page that should show the profile.
 5. Add your **Links** (title + URL). Drag rows to reorder.
@@ -76,7 +77,7 @@ Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the pa
 
 = Which user roles can edit the settings? =
 
-Administrators and Editors. The plugin grants both roles the `gulo_manage_settings` capability on activation. Authors, Contributors, and Subscribers cannot access the settings.
+Administrators and Editors. The plugin grants both roles the `guloli_manage_settings` capability on activation. Authors, Contributors, and Subscribers cannot access the settings.
 
 = Does it work with Yoast SEO? =
 
@@ -115,6 +116,15 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 7. The live frontend profile page on a mobile screen (solid buttons).
 
 == Changelog ==
+
+= 0.4.0 =
+* Changed: Tested up to WordPress 7.2.
+* Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged.
+* Added: The profile image now uses the alt text from the Media Library.
+* Fixed: The profile image is now shown on AMP pages (`?amp=1`).
+* Fixed: Editors can now save the settings page. Before, they could open it but saving failed with a permission error.
+* Fixed: The links list in the settings page no longer triggers a jQuery Migrate deprecation warning (prepares for jQuery 4).
+* Changed: Updated development dependencies to fix npm audit findings; no change to plugin runtime code.
 
 = 0.3.2 =
 * Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries.

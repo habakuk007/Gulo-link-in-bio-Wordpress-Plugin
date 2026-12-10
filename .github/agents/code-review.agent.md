@@ -51,6 +51,7 @@ Group annotations by rule and file (one sniff often repeats on many lines) and t
 ## What NOT to Change
 
 Do not suggest renaming or restructuring:
+
 - Option keys: `guloli_settings`, `guloli_links`
 - The capability slug `guloli_manage_settings`
 - The path of `templates/page-simple-bio-links.php` (hardcoded in `GULOLI_Frontend::load_template()`)
@@ -59,7 +60,7 @@ Do not suggest renaming or restructuring:
 
 ## Output Format
 
-```
+```text
 ## Code Review: <filename or PR>
 
 ### CRITICAL

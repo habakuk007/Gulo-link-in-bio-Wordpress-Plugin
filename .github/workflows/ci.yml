@@ -16,7 +16,7 @@ jobs:
 
     strategy:
       matrix:
-        php: ['7.4', '8.0', '8.1', '8.2', '8.3']
+        php: ['7.4', '8.5']
 
     steps:
       - name: Checkout
@@ -72,7 +72,7 @@ jobs:
 
     strategy:
       matrix:
-        php: ['8.1', '8.2', '8.3']
+        php: ['8.1', '8.5']
 
     steps:
       - name: Checkout
@@ -109,9 +109,12 @@ jobs:
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
 
     strategy:
+      fail-fast: false
       matrix:
-        php: ['8.1', '8.2']
-        wp: ['latest', '6.4']
+        include:
+          - { php: '8.1', wp: '6.4' }
+          - { php: '8.4', wp: 'latest' }
+          - { php: '8.4', wp: '7.2-RC4' } # drop once 7.2 is 'latest'
 
     steps:
       - name: Checkout
@@ -201,10 +204,10 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-  # ── Docs: markdownlint and relative links in README.md and docs/ ──
+  # ── Docs: markdownlint and relative links in README.md, docs/, CLAUDE.md, AGENTS.md, .agents/ ──
   # Configuration: .markdownlint-cli2.jsonc. The link check needs no network.
   docs:
-    name: Docs (markdownlint, links)
+    name: Docs (markdownlint, links, blueprints)
     runs-on: ubuntu-latest
 
     steps:
@@ -223,3 +226,6 @@ jobs:
 
       - name: Relative links
         run: node .github/scripts/check-doc-links.mjs
+
+      - name: Playground blueprints
+        run: node .github/scripts/check-blueprints.mjs

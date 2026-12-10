@@ -5,7 +5,7 @@ description: Execute the full release workflow for the Gulo Link-in-Bio WordPres
 
 # WordPress Plugin Release — Gulo Link-in-Bio
 
-Release workflow: release branch → version bump → changelog → release PR → tag → deploy to WordPress.org.
+Release workflow (git-flow): release branch → version bump → changelog → release PR into `main` → tag on `main` → deploy to WordPress.org → back-merge `main` into `develop`.
 
 ## When to Use
 
@@ -17,7 +17,7 @@ Release workflow: release branch → version bump → changelog → release PR �
 
 - `gh` CLI authenticated (`gh auth status`)
 - Clean working tree (`git status`)
-- All features merged into `develop`; start from an up-to-date `develop`
+- All features for the release merged into `develop`; start from an up-to-date `develop`. Once the release branch is cut, `develop` may keep receiving features for the next release; they do not ship
 
 ## Workflow
 
@@ -28,6 +28,7 @@ git log --oneline $(git describe --tags --abbrev=0)..HEAD
 ```
 
 Semantic Versioning, always three parts (`MAJOR.MINOR.PATCH`):
+
 - **Patch** (`0.3.2` → `0.3.3`): bug fixes, no API changes
 - **Minor** (`0.3.2` → `0.4.0`): new features, backwards-compatible
 - **Major**: breaking changes (option key renames, capability rename, class renames)
@@ -44,6 +45,7 @@ git switch -c release/X.Y.Z
 Update all of these to `X.Y.Z` (they must be identical):
 
 - `gulo-link-in-bio.php`: the `Version:` header and `define( 'GULOLI_VERSION', 'X.Y.Z' );`
+- `package.json`: the `"version"` field
 - `readme.txt`: `Stable tag:` (and `Tested up to:` if tested against a newer WordPress version)
 - `languages/gulo-link-in-bio.pot`: the `Project-Id-Version` header
 
@@ -55,7 +57,7 @@ git log $(git describe --tags --abbrev=0)..HEAD --format="%s%n%b"
 
 Add the entry at the TOP of `== Changelog ==` in `readme.txt` (and mirror it in `changelog.txt` as the repo does), following `.agents/instructions/readme-txt.instructions.md`:
 
-```
+```text
 = X.Y.Z =
 * Fixed: <description>
 * Added: <description>
@@ -76,28 +78,20 @@ npm run lint:css
 
 If strings changed: `composer run make:pot` and `composer run make:mo` (see `/translate-de`). Run `/wp-security-review` on the release diff.
 
-### Step 6: Commit and open the release PR into `develop`
+### Step 6: Commit and open the release PR into `main`
 
 ```bash
-git add gulo-link-in-bio.php readme.txt changelog.txt languages/
+git add gulo-link-in-bio.php package.json readme.txt changelog.txt languages/
 git commit -m "chore(release): prepare version X.Y.Z"
 git push -u origin release/X.Y.Z
-bash .agents/skills/gh-bot/gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" "<body>"
+bash .agents/skills/gh-bot/gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>
 ```
 
-`gh-bot.sh pr` opens PRs against `develop` for every branch except `hotfix/*` and `develop`. The user reviews and merges; never merge as the bot.
+`gh-bot.sh pr` opens PRs against `main` for `release/*` and `hotfix/*`, and against `develop` for every other branch. The user reviews and merges; never merge as the bot. Validate `readme.txt` (Step 9) before merging.
 
-### Step 7: Release PR `develop` → `main`
+### Step 7: Tag on `main`
 
-After the release branch is merged into `develop`:
-
-```bash
-bash .agents/skills/gh-bot/gh-bot.sh pr develop "Release X.Y.Z" "<body>"
-```
-
-The user merges it. Tags are only created on `main`.
-
-### Step 8: Tag on `main`
+After the release PR is merged:
 
 ```bash
 git switch main && git pull
@@ -113,9 +107,19 @@ Pushing the tag starts `.github/workflows/deploy.yml` (10up deploy action, envir
 gh release create X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
 ```
 
-### Step 9: Validate readme.txt (recommended before the tag)
+### Step 8: Back-merge `main` into `develop`
 
-Open https://wordpress.org/plugins/developers/readme-validator/ and paste the contents of `readme.txt`.
+So that `develop` gets the version bump, the changelog and any fixes made on the release branch, open a PR from `main` into `develop`:
+
+```bash
+bash .agents/skills/gh-bot/gh-bot.sh pr main "Merge main back into develop (X.Y.Z)" "<body>"
+```
+
+It needs no content review (it only syncs). Merge it with a merge commit, not squash or rebase, so `main` stays an ancestor of `develop`. Open it right after the tag, with no other commits on `main` in between (otherwise they ride along unnoticed), and before the next release branch is cut. If it conflicts, resolve the version and changelog files in favour of `main`; for any other file keep the `develop` side if the change landed on `develop` after the release branch was cut, and ask the user when unsure.
+
+### Step 9: Validate readme.txt (recommended before merging the release PR)
+
+Open <https://wordpress.org/plugins/developers/readme-validator/> and paste the contents of `readme.txt`.
 
 ## Troubleshooting
 

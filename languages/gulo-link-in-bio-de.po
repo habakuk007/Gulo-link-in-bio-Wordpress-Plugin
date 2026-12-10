@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gulo Link-in-Bio 0.3.1\n"
+"Project-Id-Version: Gulo Link-in-Bio 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gulo-link-in-bio\n"
 "POT-Creation-Date: 2026-05-28T20:06:16+00:00\n"
 "PO-Revision-Date: 2026-06-11T00:00:00+00:00\n"
@@ -45,7 +45,7 @@ msgstr ""
 
 #: includes/class-guloli-admin.php:46
 msgid "Gulo Link-in-Bio Settings"
-msgstr "Gulo Link-in-Bio Einstellungen"
+msgstr "Einstellungen für Gulo Link-in-Bio"
 
 #: includes/class-guloli-admin.php:115
 msgid "Select Profile Image"
@@ -69,11 +69,11 @@ msgstr "Du hast keine Berechtigung, auf diese Seite zuzugreifen."
 
 #: includes/class-guloli-admin.php:157
 msgid "Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically."
-msgstr "Erstelle eine beliebige WordPress-Seite und wähle sie unten aus – das Plugin zeigt das Gulo Link-in-Bio Layout für diese Seite automatisch an."
+msgstr "Erstelle eine beliebige WordPress-Seite und wähle sie unten aus – das Plugin zeigt das Layout von Gulo Link-in-Bio für diese Seite automatisch an."
 
 #: includes/class-guloli-admin.php:165
 msgid "Gulo Link-in-Bio Page"
-msgstr "Gulo Link-in-Bio Seite"
+msgstr "Seite für Gulo Link-in-Bio"
 
 #: includes/class-guloli-admin.php:169
 msgid "Page"
@@ -85,7 +85,7 @@ msgstr "— Seite auswählen —"
 
 #: includes/class-guloli-admin.php:184
 msgid "The selected page will display the Gulo Link-in-Bio profile layout, bypassing the active theme."
-msgstr "Die ausgewählte Seite zeigt das Gulo Link-in-Bio Profil-Layout an und umgeht das aktive Theme."
+msgstr "Die ausgewählte Seite zeigt das Profil-Layout von Gulo Link-in-Bio an und umgeht das aktive Theme."
 
 #: includes/class-guloli-admin.php:193
 #: templates/display.php:29
@@ -186,8 +186,8 @@ msgid "Links"
 msgstr "Links"
 
 #: includes/class-guloli-admin.php:404
-msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link without deleting it."
-msgstr "Zeilen zum Neuanordnen ziehen. „Aktiv" deaktivieren, um einen Link zu verbergen, ohne ihn zu löschen."
+msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
+msgstr "Zeilen zum Neuanordnen ziehen. „Aktiv“ deaktivieren, um einen Link oder eine Überschrift zu verbergen, ohne sie zu löschen."
 
 #: includes/class-guloli-admin.php:411
 msgid "Manage links"
@@ -197,13 +197,33 @@ msgstr "Links verwalten"
 msgid "Add Link"
 msgstr "Link hinzufügen"
 
+#: includes/class-guloli-admin.php
+msgid "A heading is only shown when a visible link follows it."
+msgstr "Eine Überschrift wird nur angezeigt, wenn darunter ein sichtbarer Link folgt."
+
+#: includes/class-guloli-admin.php
+msgid "Add Heading"
+msgstr "Überschrift hinzufügen"
+
+#: includes/class-guloli-admin.php
+msgid "Heading"
+msgstr "Überschrift"
+
+#: includes/class-guloli-admin.php
+msgid "Heading text"
+msgstr "Text der Überschrift"
+
+#: includes/class-guloli-admin.php
+msgid "Remove heading"
+msgstr "Überschrift entfernen"
+
 #: includes/class-guloli-admin.php:432
 msgid "Legal"
 msgstr "Rechtliches"
 
 #: includes/class-guloli-admin.php:434
 msgid "Optional links shown in the page footer above \"Powered by\". Leave blank to hide."
-msgstr "Optionale Links im Seitenfooter über „Bereitgestellt von". Leer lassen, um sie auszublenden."
+msgstr "Optionale Links im Seitenfooter über „Bereitgestellt von“. Leer lassen, um sie auszublenden."
 
 #: includes/class-guloli-admin.php:439
 msgid "Imprint URL (Impressum)"
@@ -211,7 +231,7 @@ msgstr "Impressum-URL"
 
 #: includes/class-guloli-admin.php:455
 msgid "Privacy Policy URL (Datenschutzerklärung)"
-msgstr "Datenschutzerklärung-URL"
+msgstr "URL der Datenschutzerklärung"
 
 #: includes/class-guloli-admin.php:474
 msgid "SEO"
@@ -278,3 +298,23 @@ msgstr "Datenschutzerklärung"
 #, php-format
 msgid "Powered by %s"
 msgstr "Bereitgestellt von %s"
+
+#: includes/class-guloli-admin.php
+msgid "Drag to reorder"
+msgstr "Zum Neuanordnen ziehen"
+
+#: includes/class-guloli-admin.php
+msgid "Link title"
+msgstr "Link-Titel"
+
+#: includes/class-guloli-admin.php
+msgid "Link URL"
+msgstr "Link-URL"
+
+#: includes/class-guloli-admin.php
+msgid "Active"
+msgstr "Aktiv"
+
+#: includes/class-guloli-admin.php
+msgid "Remove link"
+msgstr "Link entfernen"

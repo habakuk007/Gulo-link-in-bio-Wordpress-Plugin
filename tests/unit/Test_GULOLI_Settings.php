@@ -519,4 +519,173 @@ public function test_sanitize_links_entry_with_title_only_is_kept(): void {
 
 	$this->assertCount( 1, $decoded );
 }
+
+	// ── Sub-headings (type: heading) ──────────────────────────────────────
+
+	/**
+	 * Tests that a heading is kept with an empty URL even if one is submitted.
+	 */
+public function test_sanitize_links_keeps_heading_without_url(): void {
+	$this->stub_sanitizers();
+
+	$input   = wp_json_encode(
+		array(
+			array(
+				'type'  => 'heading',
+				'title' => '<b>Social</b>',
+				'url'   => 'https://example.com',
+			),
+		)
+	);
+	$decoded = json_decode( GULOLI_Settings::sanitize_links( $input ), true );
+
+	$this->assertCount( 1, $decoded );
+	$this->assertSame( 'heading', $decoded[0]['type'] );
+	$this->assertSame( 'Social', $decoded[0]['title'] );
+	$this->assertSame( '', $decoded[0]['url'] );
+	$this->assertTrue( $decoded[0]['active'] );
+}
+
+	/**
+	 * Tests that a heading without a title is dropped.
+	 */
+public function test_sanitize_links_drops_heading_without_title(): void {
+	$this->stub_sanitizers();
+
+	$input = wp_json_encode(
+		array(
+			array(
+				'type'  => 'heading',
+				'title' => '  ',
+			),
+		)
+	);
+
+	$this->assertSame( '[]', GULOLI_Settings::sanitize_links( $input ) );
+}
+
+	/**
+	 * Tests that entries without a type are saved as links (backwards compatible).
+	 */
+public function test_sanitize_links_defaults_missing_type_to_link(): void {
+	$this->stub_sanitizers();
+
+	$input   = wp_json_encode(
+		array(
+			array(
+				'title' => 'GitHub',
+				'url'   => 'https://github.com',
+			),
+		)
+	);
+	$decoded = json_decode( GULOLI_Settings::sanitize_links( $input ), true );
+
+	$this->assertSame( 'link', $decoded[0]['type'] );
+	$this->assertSame( 'https://github.com', $decoded[0]['url'] );
+}
+
+	/**
+	 * Tests that an unknown type falls back to link and keeps its URL.
+	 */
+public function test_sanitize_links_unknown_type_is_a_link(): void {
+	$this->stub_sanitizers();
+
+	$input   = wp_json_encode(
+		array(
+			array(
+				'type'  => 'banner',
+				'title' => 'Site',
+				'url'   => 'https://example.com',
+			),
+		)
+	);
+	$decoded = json_decode( GULOLI_Settings::sanitize_links( $input ), true );
+
+	$this->assertSame( 'link', $decoded[0]['type'] );
+	$this->assertSame( 'https://example.com', $decoded[0]['url'] );
+}
+
+	/**
+	 * Tests that a link with an invalid URL but a title is not dropped.
+	 */
+public function test_sanitize_links_keeps_link_with_invalid_url(): void {
+	$this->stub_sanitizers();
+	Functions\when( 'esc_url_raw' )->justReturn( '' );
+
+	$input   = wp_json_encode(
+		array(
+			array(
+				'type'  => 'link',
+				'title' => 'Broken',
+				'url'   => 'javascript:alert(1)',
+			),
+		)
+	);
+	$decoded = json_decode( GULOLI_Settings::sanitize_links( $input ), true );
+
+	$this->assertCount( 1, $decoded );
+	$this->assertSame( '', $decoded[0]['url'] );
+}
+
+	/**
+	 * Tests that get_links() treats stored items without type as links.
+	 */
+public function test_get_links_defaults_missing_type_to_link(): void {
+	Functions\when( 'get_option' )->justReturn(
+		'[{"title":"Old","url":"https://old.example","active":true},{"type":"heading","title":"H","url":"","active":true}]'
+	);
+
+	$links = GULOLI_Settings::get_links();
+
+	$this->assertSame( 'link', $links[0]['type'] );
+	$this->assertSame( 'heading', $links[1]['type'] );
+}
+
+	/**
+	 * Tests that get_visible_items() drops inactive items and orphaned headings.
+	 */
+public function test_get_visible_items_drops_inactive_and_orphan_headings(): void {
+	$items = array(
+		array(
+			'type'   => 'heading',
+			'title'  => 'Empty section',
+			'active' => true,
+		),
+		array(
+			'type'   => 'heading',
+			'title'  => 'Social',
+			'active' => true,
+		),
+		array(
+			'title'  => 'A',
+			'url'    => 'https://a.example',
+			'active' => true,
+		),
+		array(
+			'title'  => 'Hidden',
+			'url'    => 'https://h.example',
+			'active' => false,
+		),
+		array(
+			'type'   => 'heading',
+			'title'  => 'Only hidden below',
+			'active' => true,
+		),
+		array(
+			'type'   => 'link',
+			'title'  => 'B',
+			'url'    => 'https://b.example',
+			'active' => false,
+		),
+		array(
+			'type'   => 'heading',
+			'title'  => 'Inactive heading',
+			'active' => false,
+		),
+	);
+
+	$visible = GULOLI_Settings::get_visible_items( $items );
+
+	$this->assertSame( array( 'Social', 'A' ), array_column( $visible, 'title' ) );
+}
 }

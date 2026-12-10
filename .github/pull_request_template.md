@@ -10,7 +10,7 @@
 
 ## Checklist
 
-- [ ] The pull request goes against `develop` (only `hotfix/*` branches and the release PR go against `main`).
+- [ ] The pull request goes against `develop` (only `release/*` and `hotfix/*` branches go against `main`; the `main` → `develop` back-merge after a release goes against `develop`).
 - [ ] `composer run lint:php` and `composer run test:unit` pass (`npm run lint:js` and `npm run lint:css` when JS or CSS changed).
 - [ ] Nothing from the "What NOT to Change Without Asking" list in `CLAUDE.md` was renamed (option names `guloli_settings` / `guloli_links`, the template path, the `GULOLI_` / `guloli_` prefixes, the `sanitize_*` callbacks, the capability slug).
 - [ ] `readme.txt` (changelog) is updated, if users notice the change.

@@ -26,13 +26,13 @@ Never use the bot for pushes.
 ## Commands
 
 - `bash .agents/skills/gh-bot/gh-bot.sh check` – verify the bot token (login, repo access, expiry)
-- `bash .agents/skills/gh-bot/gh-bot.sh pr <branch> "<title>" "<body>"` – open a PR (base `develop`; `hotfix/*` and the branch `develop` (release PR) → `main`)
+- `bash .agents/skills/gh-bot/gh-bot.sh pr <branch> "<title>" "<body>"` – open a PR (base `develop`; `release/*` and `hotfix/*` → `main`)
 - `bash .agents/skills/gh-bot/gh-bot.sh pr <branch> "<title>" --body-file <path>` – open a PR, reading the body from a file (multi-line bodies; same path rules as `comment --body-file`)
 - `bash .agents/skills/gh-bot/gh-bot.sh comment <pr-number> "<text>"` – comment on a PR (short bodies only)
 - `bash .agents/skills/gh-bot/gh-bot.sh comment <pr-number> --body-file <path>` – comment on a PR, reading the body from a file (multi-line bodies with quotes or newlines)
 - `bash .agents/skills/gh-bot/gh-bot.sh list` – list open PRs
 
-Release PR: `gh-bot.sh pr develop "Release X.Y.Z" --body-file <path>` opens `develop` → `main`.
+Release PR: `gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>` opens `release/X.Y.Z` → `main`. After the tag, `gh-bot.sh pr main "Merge main back into develop (X.Y.Z)" --body-file <path>` opens the back-merge `main` → `develop`.
 
 ### Posting a multi-line / formatted comment
 
@@ -46,12 +46,14 @@ Use one of these — in order of preference:
 
 1. **Relative path (recommended).** Write the body file *inside the repo* and pass it
    **relative** to the working directory:
+
    ```bash
    # 1. write the body to a file inside the repo, e.g. .gh-bot-comment-131.md
    # 2. post it by relative path, then clean up
    bash .agents/skills/gh-bot/gh-bot.sh comment 131 --body-file .gh-bot-comment-131.md
    rm .gh-bot-comment-131.md
    ```
+
    A relative path resolves in both the WSL shell (the existence check) and the Windows
    `gh.exe` the script hands it to.
 

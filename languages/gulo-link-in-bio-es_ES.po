@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gulo Link-in-Bio 0.3.1\n"
+"Project-Id-Version: Gulo Link-in-Bio 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gulo-link-in-bio\n"
 "POT-Creation-Date: 2026-05-28T20:06:16+00:00\n"
 "PO-Revision-Date: 2026-06-11T00:00:00+00:00\n"
@@ -57,7 +57,7 @@ msgstr "Usar esta imagen"
 
 #: includes/class-guloli-admin.php:117
 msgid "Remove this link?"
-msgstr "¿Eliminar este enlace?"
+msgstr "¿Quitar este enlace?"
 
 #: includes/class-guloli-admin.php:133
 msgid "Settings"
@@ -98,7 +98,7 @@ msgstr "Nombre"
 
 #: includes/class-guloli-admin.php:212
 msgid "Bio / Tagline"
-msgstr "Bio / Eslogan"
+msgstr "Bio / Descripción corta"
 
 #: includes/class-guloli-admin.php:225
 msgid "Profile Image URL"
@@ -110,7 +110,7 @@ msgstr "Seleccionar imagen"
 
 #: includes/class-guloli-admin.php:241
 msgid "Remove"
-msgstr "Eliminar"
+msgstr "Quitar"
 
 #: includes/class-guloli-admin.php:249
 #: includes/class-guloli-admin.php:256
@@ -186,8 +186,8 @@ msgid "Links"
 msgstr "Enlaces"
 
 #: includes/class-guloli-admin.php:404
-msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link without deleting it."
-msgstr "Arrastre las filas para reordenarlas. Desmarque \"Activo\" para ocultar un enlace sin eliminarlo."
+msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
+msgstr "Arrastra las filas para reordenarlas. Desmarca «Activo» para ocultar un enlace o un encabezado sin eliminarlo."
 
 #: includes/class-guloli-admin.php:411
 msgid "Manage links"
@@ -197,13 +197,33 @@ msgstr "Gestionar enlaces"
 msgid "Add Link"
 msgstr "Añadir enlace"
 
+#: includes/class-guloli-admin.php
+msgid "A heading is only shown when a visible link follows it."
+msgstr "Un encabezado solo se muestra si le sigue un enlace visible."
+
+#: includes/class-guloli-admin.php
+msgid "Add Heading"
+msgstr "Añadir encabezado"
+
+#: includes/class-guloli-admin.php
+msgid "Heading"
+msgstr "Encabezado"
+
+#: includes/class-guloli-admin.php
+msgid "Heading text"
+msgstr "Texto del encabezado"
+
+#: includes/class-guloli-admin.php
+msgid "Remove heading"
+msgstr "Quitar encabezado"
+
 #: includes/class-guloli-admin.php:432
 msgid "Legal"
 msgstr "Legal"
 
 #: includes/class-guloli-admin.php:434
 msgid "Optional links shown in the page footer above \"Powered by\". Leave blank to hide."
-msgstr "Enlaces opcionales en el pie de página sobre \"Desarrollado por\". Déjalo en blanco para ocultar."
+msgstr "Enlaces opcionales en el pie de página sobre «Funciona con». Déjalo en blanco para ocultar."
 
 #: includes/class-guloli-admin.php:439
 msgid "Imprint URL (Impressum)"
@@ -277,4 +297,24 @@ msgstr "Política de privacidad"
 #: templates/display.php:153
 #, php-format
 msgid "Powered by %s"
-msgstr "Desarrollado por %s"
+msgstr "Funciona con %s"
+
+#: includes/class-guloli-admin.php
+msgid "Drag to reorder"
+msgstr "Arrastra para reordenar"
+
+#: includes/class-guloli-admin.php
+msgid "Link title"
+msgstr "Título del enlace"
+
+#: includes/class-guloli-admin.php
+msgid "Link URL"
+msgstr "URL del enlace"
+
+#: includes/class-guloli-admin.php
+msgid "Active"
+msgstr "Activo"
+
+#: includes/class-guloli-admin.php
+msgid "Remove link"
+msgstr "Quitar enlace"

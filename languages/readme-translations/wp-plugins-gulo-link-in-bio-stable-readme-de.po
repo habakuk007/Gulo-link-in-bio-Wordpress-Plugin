@@ -1,0 +1,310 @@
+# Translation of Plugins - Gulo Link-in-Bio - Stable Readme (latest release) in German
+# This file is distributed under the same license as the Plugins - Gulo Link-in-Bio - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-06-11 21:49:20+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: de\n"
+"Project-Id-Version: Plugins - Gulo Link-in-Bio - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "A self-hosted link-in-bio page for WordPress. Alternative to Linktree — assign the template to any Page. No shortcodes, no page builders."
+msgstr "Eine selbst gehostete Link-in-Bio-Seite für WordPress. Alternative zu Linktree – Template einer Seite zuweisen. Keine Shortcodes, keine Page-Builder."
+
+#. Plugin name.
+#, gp-priority: high
+msgid "Gulo Link-in-Bio"
+msgstr "Gulo Link-in-Bio"
+
+#. Found in faq paragraph.
+msgid "If you want to preview translations locally before they are approved, you can use a plugin like <a href=\"https://wordpress.org/plugins/loco-translate/\">Loco Translate</a>."
+msgstr "Wenn du Übersetzungen vor ihrer Freigabe lokal testen möchtest, kannst du ein Plugin wie <a href=\"https://wordpress.org/plugins/loco-translate/\">Loco Translate</a> verwenden."
+
+#. Found in faq paragraph.
+msgid "Visit <a href=\"https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/\">translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/</a>, select your locale, and contribute translations. Once at least 90% of the strings are approved by a translation editor, a language pack is generated automatically and delivered to WordPress sites within 30 minutes — no action required from the plugin author."
+msgstr "Besuche <a href=\"https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/\">translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/</a>, wähle deine Sprache und steuere Übersetzungen bei. Sobald mindestens 90 % der Zeichenfolgen von einem Übersetzungseditor freigegeben wurden, wird automatisch ein Sprachpaket erstellt und innerhalb von 30 Minuten an WordPress-Websites ausgeliefert – der Plugin-Autor muss nichts tun."
+
+#. Found in description paragraph.
+msgid "This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells."
+msgstr "Dieses Plugin ist zu 100 % kostenlos und GPL-lizenziert – ohne Pro-Version, ohne Werbung und ohne aufdringliche Upsells."
+
+#. Found in description list item.
+msgid "<strong>Translated</strong> — ships with German, French, Spanish, and Ukrainian translations"
+msgstr "<strong>Übersetzt</strong> – wird mit deutschen, französischen, spanischen und ukrainischen Übersetzungen ausgeliefert"
+
+#. Found in description list item.
+msgid "<strong>Fully accessible</strong> — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support"
+msgstr "<strong>Vollständig barrierefrei</strong> – WCAG-2.2-AA-freundlich mit Sprunglink, semantischen Landmarken, sichtbarem Fokus und Unterstützung für reduzierte Bewegung"
+
+#. Found in description list item.
+msgid "<strong>Cache friendly</strong> — automatically clears WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler after saving settings"
+msgstr "<strong>Cache-freundlich</strong> – leert nach dem Speichern der Einstellungen automatisch WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache und Cache Enabler"
+
+#. Found in description list item.
+msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta tags"
+msgstr "<strong>Funktioniert sauber mit Yoast SEO</strong> – vermeidet doppelte Meta-Tags"
+
+#. Found in description list item.
+msgid "<strong>Legal footer</strong> — optional Imprint and Privacy Policy links for GDPR / Impressum compliance"
+msgstr "<strong>Rechtlicher Footer</strong> – optionale Links zu Impressum und Datenschutzerklärung für die Einhaltung von DSGVO und Impressumspflicht"
+
+#. Found in faq paragraph.
+msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
+msgstr "Auf <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
+
+#. Found in faq paragraph.
+msgid "By default, yes. To exclude it, check <strong>Exclude this page from search engines (noindex)</strong> in the SEO section of the settings. This adds a <code>noindex</code> meta tag (and instructs Yoast SEO to do the same if installed)."
+msgstr "Standardmäßig ja. Um sie auszuschließen, aktiviere im SEO-Bereich der Einstellungen die Option <strong>Diese Seite von Suchmaschinen ausschließen (noindex)</strong>. Dadurch wird ein <code>noindex</code>-Meta-Tag hinzugefügt (und Yoast SEO angewiesen, dasselbe zu tun, falls es installiert ist)."
+
+#. Found in faq paragraph.
+msgid "Yes. The plugin calls <code>wp_head()</code> and <code>wp_footer()</code> on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally."
+msgstr "Ja. Das Plugin ruft auf der Seite <code>wp_head()</code> und <code>wp_footer()</code> auf, sodass jeder Tracking-Code, der sich in diese Action-Hooks einhängt (Matomo über Connect Matomo, Google Site Kit usw.), ganz normal geladen wird."
+
+#. Found in faq paragraph.
+msgid "Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-in-Bio page from the following caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler. It also calls <code>clean_post_cache()</code> for WordPress's built-in object cache. If you use a different caching plugin, purge the page manually after saving settings."
+msgstr "Ja. Bei jedem Speichern der Einstellungen entfernt das Plugin die Gulo-Link-in-Bio-Seite automatisch aus den folgenden Caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache und Cache Enabler. Zusätzlich ruft es <code>clean_post_cache()</code> für den integrierten Objekt-Cache von WordPress auf. Wenn du ein anderes Caching-Plugin verwendest, leere den Cache für die Seite nach dem Speichern der Einstellungen manuell."
+
+#. Found in faq paragraph.
+msgid "Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (<code>wpseo_title</code>, <code>wpseo_opengraph_type</code>, <code>wpseo_opengraph_title</code>, <code>wpseo_robots</code>) instead of emitting competing HTML tags. There are no duplicate meta tags."
+msgstr "Ja. Ist Yoast SEO aktiv, nutzt das Plugin die eigenen Filter von Yoast (<code>wpseo_title</code>, <code>wpseo_opengraph_type</code>, <code>wpseo_opengraph_title</code>, <code>wpseo_robots</code>), anstatt konkurrierende HTML-Tags auszugeben. Es entstehen keine doppelten Meta-Tags."
+
+#. Found in faq paragraph.
+msgid "Administrators and Editors. The plugin grants both roles the <code>gulo_manage_settings</code> capability on activation. Authors, Contributors, and Subscribers cannot access the settings."
+msgstr "Administratoren und Redakteure. Das Plugin erteilt beiden Rollen bei der Aktivierung die Berechtigung <code>gulo_manage_settings</code>. Autoren, Mitwirkende und Abonnenten haben keinen Zugriff auf die Einstellungen."
+
+#. Found in faq paragraph.
+msgid "Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the page under <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Page</strong> in the settings."
+msgstr "Derzeit unterstützt das Plugin jeweils nur eine Gulo-Link-in-Bio-Seite. Wähle die Seite in den Einstellungen unter <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Seite</strong> aus."
+
+#. Found in faq paragraph.
+msgid "No. The plugin only affects the single WordPress Page you designate in settings. All other pages continue to use your active theme normally. The Gulo Link-in-Bio page is served as a completely standalone HTML document."
+msgstr "Nein. Das Plugin betrifft nur die eine WordPress-Seite, die du in den Einstellungen festlegst. Alle anderen Seiten verwenden weiterhin ganz normal dein aktives Theme. Die Gulo-Link-in-Bio-Seite wird als vollständig eigenständiges HTML-Dokument ausgeliefert."
+
+#. Found in faq header.
+msgid "Where can I report a bug or request a feature?"
+msgstr "Wo kann ich einen Fehler melden oder eine Funktion vorschlagen?"
+
+#. Found in faq header.
+msgid "How do I add a language not included in the plugin?"
+msgstr "Wie füge ich eine Sprache hinzu, die nicht im Plugin enthalten ist?"
+
+#. Found in faq header.
+msgid "Does the page appear in search results?"
+msgstr "Erscheint die Seite in den Suchergebnissen?"
+
+#. Found in faq header.
+msgid "Does it work with Matomo / other analytics?"
+msgstr "Funktioniert es mit Matomo / anderen Analyse-Tools?"
+
+#. Found in faq header.
+msgid "Does it work with caching plugins?"
+msgstr "Funktioniert es mit Caching-Plugins?"
+
+#. Found in faq header.
+msgid "Does it work with Yoast SEO?"
+msgstr "Funktioniert es mit Yoast SEO?"
+
+#. Found in faq header.
+msgid "Which user roles can edit the settings?"
+msgstr "Welche Benutzerrollen können die Einstellungen bearbeiten?"
+
+#. Found in faq header.
+msgid "Can I use it on more than one page?"
+msgstr "Kann ich es auf mehr als einer Seite verwenden?"
+
+#. Found in faq header.
+msgid "Does this replace my theme?"
+msgstr "Ersetzt dies mein Theme?"
+
+#. Found in installation list item.
+msgid "Visit the selected page — it will display the Gulo Link-in-Bio layout."
+msgstr "Rufe die ausgewählte Seite auf – sie zeigt das Gulo-Link-in-Bio-Layout an."
+
+#. Found in installation list item.
+msgid "Click <strong>Save Settings</strong>."
+msgstr "Klicke auf <strong>Einstellungen speichern</strong>."
+
+#. Found in installation list item.
+msgid "Add your <strong>Links</strong> (title + URL). Drag rows to reorder."
+msgstr "Füge deine <strong>Links</strong> hinzu (Titel + URL). Ziehe Zeilen, um sie neu anzuordnen."
+
+#. Found in installation list item.
+msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
+msgstr "Wähle unter <strong>Gulo Link-in-Bio Seite</strong> die WordPress-Seite aus, die das Profil anzeigen soll."
+
+#. Found in installation list item.
+msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."
+msgstr "Wähle einen <strong>Hintergrund</strong> (Verlauf oder Volltonfarbe) und einen <strong>Button-Stil</strong>."
+
+#. Found in installation list item.
+msgid "Set your <strong>Name</strong>, <strong>Bio</strong>, and <strong>Profile Image</strong>."
+msgstr "Lege deinen <strong>Namen</strong>, deine <strong>Bio</strong> und dein <strong>Profilbild</strong> fest."
+
+#. Found in installation list item.
+msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."
+msgstr "Klicke im Admin-Menü auf <strong>Gulo Link-in-Bio</strong>."
+
+#. Found in installation list item.
+msgid "Upload the ZIP and click <strong>Install Now</strong>, then <strong>Activate</strong>."
+msgstr "Lade die ZIP-Datei hoch und klicke auf <strong>Jetzt installieren</strong> und anschließend auf <strong>Aktivieren</strong>."
+
+#. Found in installation list item.
+msgid "Go to <strong>Plugins → Add New → Upload Plugin</strong>."
+msgstr "Gehe zu <strong>Plugins → Installieren → Plugin hochladen</strong>."
+
+#. Found in installation list item.
+msgid "Download the ZIP from the <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">plugin page</a> or <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">GitHub releases</a>."
+msgstr "Lade die ZIP-Datei von der <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">Plugin-Seite</a> oder von den <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">GitHub-Releases</a> herunter."
+
+#. Found in installation list item.
+msgid "Click <strong>Install Now</strong>, then <strong>Activate</strong>."
+msgstr "Klicke auf <strong>Jetzt installieren</strong> und anschließend auf <strong>Aktivieren</strong>."
+
+#. Found in installation list item.
+msgid "Search for <strong>Gulo Link-in-Bio</strong>."
+msgstr "Suche nach <strong>Gulo Link-in-Bio</strong>."
+
+#. Found in installation list item.
+msgid "Go to <strong>Plugins → Add New</strong>."
+msgstr "Gehe zu <strong>Plugins → Installieren</strong>."
+
+#. Found in installation header.
+msgid "First setup"
+msgstr "Ersteinrichtung"
+
+#. Found in installation header.
+msgid "Manual installation"
+msgstr "Manuelle Installation"
+
+#. Found in installation header.
+msgid "From the WordPress Plugin Directory"
+msgstr "Aus dem WordPress-Plugin-Verzeichnis"
+
+#. Found in description paragraph.
+msgid "The plugin serves a standalone HTML page (bypasses the active theme entirely), so your link-in-bio page looks identical no matter which theme is installed."
+msgstr "Das Plugin liefert eine eigenständige HTML-Seite aus (das aktive Theme wird vollständig umgangen), sodass deine Link-in-Bio-Seite unabhängig vom installierten Theme immer gleich aussieht."
+
+#. Found in description paragraph.
+msgid "<strong>Gulo Link-in-Bio</strong> turns a WordPress Page into a dedicated social landing page, without touching your active theme. It is a self-hosted alternative to Linktree and is ideal for social media bios, creator profiles, and landing pages that collect all your important links in one place."
+msgstr "<strong>Gulo Link-in-Bio</strong> verwandelt eine WordPress-Seite in eine eigene Social-Media-Landingpage, ohne dein aktives Theme anzutasten. Es ist eine selbst gehostete Alternative zu Linktree und ideal für Social-Media-Bios, Creator-Profile und Landingpages, die alle deine wichtigen Links an einem Ort bündeln."
+
+#. Found in description list item.
+msgid "<strong>No tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
+msgstr "<strong>Kein Tracking, keine Werbung, keine Pro-Version</strong> – vollständig kostenlos und Open Source (GPL-2.0-or-later)"
+
+#. Found in description list item.
+msgid "<strong>Admin bar shortcut</strong> — logged-in users with access see an \"Edit Gulo Link-in-Bio\" link directly on the frontend page"
+msgstr "<strong>Verknüpfung in der Adminleiste</strong> – angemeldete Benutzer mit Zugriff sehen direkt auf der Frontend-Seite einen Link „Gulo Link-in-Bio bearbeiten“"
+
+#. Found in description list item.
+msgid "<strong>Editor access</strong> — Administrators and Editors can manage the settings via a custom capability"
+msgstr "<strong>Zugriff für Redakteure</strong> – Administratoren und Redakteure können die Einstellungen über eine individuelle Berechtigung verwalten"
+
+#. Found in description list item.
+msgid "<strong>SEO options</strong> — optional noindex to keep the page out of search results"
+msgstr "<strong>SEO-Optionen</strong> – optionales noindex, um die Seite aus den Suchergebnissen herauszuhalten"
+
+#. Found in description list item.
+msgid "<strong>Theming</strong> — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color"
+msgstr "<strong>Gestaltung</strong> – Hintergrund mit Verlauf oder in Volltonfarbe, individuelle Button-Farben (ausgefüllt oder Glas-Stil/mattiert), individuelle Textfarbe"
+
+#. Found in description list item.
+msgid "<strong>Unlimited links</strong> — drag to reorder, toggle active/inactive without deleting"
+msgstr "<strong>Unbegrenzt viele Links</strong> – per Ziehen neu anordnen, aktiv/inaktiv schalten, ohne zu löschen"
+
+#. Found in description list item.
+msgid "<strong>Profile section</strong> — circular avatar, name, and bio/tagline"
+msgstr "<strong>Profilbereich</strong> – runder Avatar, Name und Bio/Untertitel"
+
+#. Found in description list item.
+msgid "Create any WordPress Page, select it in the settings, then publish it."
+msgstr "Erstelle eine beliebige WordPress-Seite, wähle sie in den Einstellungen aus und veröffentliche sie."
+
+#. Found in description list item.
+msgid "Go to <strong>Gulo Link-in-Bio</strong> in the admin menu and configure your profile."
+msgstr "Gehe im Admin-Menü zu <strong>Gulo Link-in-Bio</strong> und konfiguriere dein Profil."
+
+#. Found in description list item.
+msgid "Install and activate the plugin."
+msgstr "Installiere und aktiviere das Plugin."
+
+#. Found in description header.
+msgid "Features"
+msgstr "Funktionen"
+
+#. Found in description header.
+msgid "How it works"
+msgstr "So funktioniert es"
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen (solid buttons)."
+msgstr "Die Live-Profilseite im Frontend auf einem Mobilgerät (ausgefüllte Buttons)."
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen (glass buttons)."
+msgstr "Die Live-Profilseite im Frontend auf einem Mobilgerät (Glas-Buttons)."
+
+#. Screenshot description.
+msgid "The live frontend profile page as seen by a visitor (desktop view, with solid buttons, imprint and privacy policy)."
+msgstr "Die Live-Profilseite im Frontend aus Sicht eines Besuchers (Desktop-Ansicht, mit ausgefüllten Buttons, Impressum und Datenschutzerklärung)."
+
+#. Screenshot description.
+msgid "The legal and SEO settings area."
+msgstr "Der Bereich für rechtliche und SEO-Einstellungen."
+
+#. Screenshot description.
+msgid "The Links manager — drag-to-reorder rows with active toggle and URL fields."
+msgstr "Die Link-Verwaltung – per Ziehen neu anordenbare Zeilen mit Aktiv-Schalter und URL-Feldern."
+
+#. Screenshot description.
+msgid "The Appearance settings — background type, gradient/solid color pickers, and button style."
+msgstr "Die Einstellungen zum Erscheinungsbild – Hintergrundtyp, Farbauswahl für Verlauf/Volltonfarbe und Button-Stil."
+
+#. Screenshot description.
+msgid "The Gulo Link-in-Bio settings page — Profile and Page selection section."
+msgstr "Die Einstellungsseite von Gulo Link-in-Bio – Bereich für Profil und Seitenauswahl."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: Updated development dependencies (Composer and npm); no change to plugin runtime code."
+msgstr "Geändert: Entwicklungsabhängigkeiten (Composer und npm) aktualisiert; keine Änderung am Laufzeitcode des Plugins."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: Continuous integration now tests against the matching WordPress release instead of unreleased trunk."
+msgstr "Behoben: Die Continuous Integration testet jetzt gegen die passende WordPress-Version statt gegen den unveröffentlichten Trunk."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries."
+msgstr "Geändert: Die deutschen (informell und formell), spanischen und französischen Übersetzungen wurden an die offiziellen Glossare von WordPress.org angeglichen."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid "See <code>changelog.txt</code> for older entries."
+msgstr "Ältere Einträge findest du in der <code>changelog.txt</code>."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Cleaned up plugin metadata for WordPress.org review and compatibility validation."
+msgstr "Plugin-Metadaten für die Prüfung durch WordPress.org und die Kompatibilitätsvalidierung bereinigt."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Updated CI workflows with Subversion support before WP test bootstrap and refined deployment configuration."
+msgstr "CI-Workflows um Subversion-Unterstützung vor dem WP-Test-Bootstrap erweitert und die Deployment-Konfiguration verfeinert."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Committed <code>package-lock.json</code> and <code>composer.lock</code>, and pinned PHPUnit for reproducible installs and stable CI."
+msgstr "<code>package-lock.json</code> und <code>composer.lock</code> eingecheckt und PHPUnit auf eine feste Version festgelegt, für reproduzierbare Installationen und eine stabile CI."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Added WordPress.org packaging assets and compliance documentation for submission readiness."
+msgstr "WordPress.org-Paketierungs-Assets und Compliance-Dokumentation für die Einreichungsreife hinzugefügt."

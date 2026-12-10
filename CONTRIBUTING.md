@@ -66,7 +66,7 @@ gulo-link-in-bio/
 │   ├── bootstrap.php                 ← Integration test bootstrap (WP env)
 │   ├── unit/
 │   │   ├── bootstrap.php             ← Unit test bootstrap (Brain\Monkey)
-│   │   └── Test_GULO_Settings.php     ← Unit tests for GULO_Settings
+│   │   └── Test_GULOLI_Settings.php     ← Unit tests for GULOLI_Settings
 │   └── integration/
 │       └── class-test-gulo-plugin.php ← Integration tests (WP_UnitTestCase)
 ├── .github/
@@ -107,9 +107,9 @@ npm run lint:css
 
 ### Key conventions
 
-- **Prefix**: Classes `GULO_`, WordPress options `gulo_`, JS globals `guloAdmin.*`
+- **Prefix**: Classes `GULOLI_`, functions, hooks and options `guloli_`, JS globals `guloAdmin.*`
 - **Text domain**: `gulo-link-in-bio` in every i18n call
-- **Capability**: Use `gulo_manage_settings` (not `manage_options`) for all permission checks
+- **Capability**: Use `guloli_manage_settings` (not `manage_options`) for all permission checks
 - **Escape on output**: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`
 - **Sanitize on input**: `sanitize_text_field()`, `sanitize_hex_color()`, `esc_url_raw()`
 - **No inline JS/CSS** — CSS custom properties are injected via `wp_add_inline_style()`
@@ -200,13 +200,13 @@ docs: add translation workflow to README
 
 ## Pull Requests
 
-1. Fork the repository and create a feature branch from `main`.
+1. Fork the repository and create a feature branch from `develop`.
 2. Make your changes and ensure all linters and tests pass.
-3. Open a PR against `main` with a clear description of what changed and why.
+3. Open a PR against `develop` with a clear description of what changed and why. Only `release/*` and `hotfix/*` branches go against `main`.
 4. Link any related issue in the PR description.
 
 PRs that introduce new options must:
-- Add a sanitize callback in `GULO_Settings`
+- Add a sanitize callback in `GULOLI_Settings`
 - Add the key to the settings table in `README.md`
 - Update `CLAUDE.md` if the key is important for AI context
 
@@ -214,29 +214,28 @@ PRs that introduce new options must:
 
 ## Release Process
 
-1. Update the version string in **all three places**:
-   - `gulo-link-in-bio.php` — plugin header `Version:` and `GULO_VERSION` constant
+Branches: `main` is the released state, `develop` is the integration branch. A release is cut from `develop` as `release/X.Y.Z`, merged into `main`, tagged there, and `main` is merged back into `develop`. Urgent fixes use `hotfix/*` branches, which go against `main` and are merged back into `develop` the same way. The full process is in [docs/dev/release.md](docs/dev/release.md); the checklist for the person who releases is the `/wp-release` skill ([.agents/skills/wp-release/SKILL.md](.agents/skills/wp-release/SKILL.md)).
+
+1. Cut `release/X.Y.Z` from an up-to-date `develop`.
+2. Update the version string in **all** places:
+   - `gulo-link-in-bio.php` — plugin header `Version:` and `GULOLI_VERSION` constant
    - `package.json` — `"version"` field
    - `readme.txt` — `Stable tag:` header (use a plain version number, e.g. `1.0.0`)
-2. Add a `== Changelog ==` entry in `readme.txt`.
-3. Add an `== Upgrade Notice ==` entry if the update needs user action.
+   - `languages/gulo-link-in-bio.pot` — the `Project-Id-Version` header
+3. Add a `== Changelog ==` entry in `readme.txt` (and `changelog.txt`), and an `== Upgrade Notice ==` entry if the update needs user action.
 4. Run all linters and tests (`composer run lint:php`, `composer run test:unit`, `npm run lint:js`, `npm run lint:css`).
-5. Run `composer run make:pot` and update PO files if strings changed.
-6. Run `composer run make:mo` to recompile MO files.
-7. Commit with message: `chore: release X.Y.Z`
-8. Push the commit, then push the version tag:
+5. Run `composer run make:pot` and update PO files if strings changed, then `composer run make:mo` to recompile the MO files.
+6. Commit with message `chore(release): prepare version X.Y.Z`, push the branch and open a PR from `release/X.Y.Z` into `main`.
+7. After it is merged, tag the merge commit on `main` and push the tag:
    ```bash
-   git tag 1.0.0
-   git push origin 1.0.0
+   git switch main && git pull
+   git tag X.Y.Z
+   git push origin X.Y.Z
    ```
-9. The `deploy.yml` GitHub Actions workflow runs automatically and deploys to WordPress.org SVN.
-10. Build the distributable ZIP for GitHub releases:
-    ```bash
-    composer run package
-    ```
-    This runs `bin/build-zip.php`, which reads the version from the plugin header and produces
-    `gulo-link-in-bio-{version}.zip` (e.g. `gulo-link-in-bio-0.1.0.zip`) via `git archive`.
-    Alternatively, `bin/build-zip.sh` does the same using PowerShell's `Compress-Archive`.
+8. The `deploy.yml` GitHub Actions workflow runs on the tag (after the environment approval) and deploys to WordPress.org SVN. `release-zip.yml` attaches the release ZIP to the GitHub release.
+9. Open a PR from `main` into `develop` and merge it with a merge commit (not squash), so `develop` gets the version bump and changelog.
+
+`composer run package` still builds a ZIP for manual uploads: it runs `bin/build-zip.php`, which reads the version from the plugin header and produces `gulo-link-in-bio-{version}.zip` via `git archive`.
 
 ---
 
@@ -268,7 +267,7 @@ Before the automated deploy can work, the plugin must be manually submitted for 
 - [ ] No obfuscated code, no minified code without source
 - [ ] Plugin uses WordPress's bundled libraries (jQuery, etc.) — does not bundle its own
 - [ ] All linters pass: `composer run lint:php`, `npm run lint:js`, `npm run lint:css`
-- [ ] Plugin deactivation removes the custom capability cleanly (via `GULO_Plugin::deactivate()`)
+- [ ] Plugin deactivation removes the custom capability cleanly (via `GULOLI_Plugin::deactivate()`)
 - [ ] Plugin deletion removes all options and capabilities cleanly (via `uninstall.php`)
 - [ ] Screenshots and banner artwork are in `.wordpress-org/`
 - [ ] `readme.txt` `Screenshots` section matches the number of screenshot files
