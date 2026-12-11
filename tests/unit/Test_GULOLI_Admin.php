@@ -178,4 +178,34 @@ final class Test_GULOLI_Admin extends TestCase {
 		$this->assertStringNotContainsString( '<a ', $html );
 		$this->assertStringContainsString( 'Publish the selected page to view it.', $html );
 	}
+
+	/**
+	 * A trashed or deleted page asks for another page instead of publishing.
+	 *
+	 * @dataProvider gone_status_provider
+	 *
+	 * @param string|false $status Post status returned by get_post_status().
+	 */
+	public function test_render_prints_gone_hint_for_a_trashed_or_deleted_page( $status ): void {
+		$this->stub_output_functions();
+		Monkey\Functions\when( 'get_post_status' )->justReturn( $status );
+
+		$html = $this->render_link( 7 );
+
+		$this->assertStringNotContainsString( '<a ', $html );
+		$this->assertStringContainsString( 'The selected page no longer exists.', $html );
+		$this->assertStringNotContainsString( 'Publish the selected page', $html );
+	}
+
+	/**
+	 * Post statuses of a page that can no longer be published.
+	 *
+	 * @return array<string, array{0: string|false}>
+	 */
+	public function gone_status_provider(): array {
+		return array(
+			'trash'   => array( 'trash' ),
+			'missing' => array( false ),
+		);
+	}
 }

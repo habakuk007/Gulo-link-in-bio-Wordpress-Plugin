@@ -587,9 +587,15 @@ class GULOLI_Admin {
 			return;
 		}
 
-		$hint = $page_id > 0
-			? __( 'Publish the selected page to view it.', 'gulo-link-in-bio' )
-			: __( 'Select a page above and save the settings to view it.', 'gulo-link-in-bio' );
+		$status = $page_id > 0 ? get_post_status( $page_id ) : false;
+
+		if ( $page_id <= 0 ) {
+			$hint = __( 'Select a page above and save the settings to view it.', 'gulo-link-in-bio' );
+		} elseif ( false === $status || 'trash' === $status ) {
+			$hint = __( 'The selected page no longer exists. Select another page and save the settings.', 'gulo-link-in-bio' );
+		} else {
+			$hint = __( 'Publish the selected page to view it.', 'gulo-link-in-bio' );
+		}
 
 		printf(
 			'<span class="description lib-view-page-hint">%s</span>',
