@@ -6,7 +6,7 @@
 
 - PHP 7.4+
 - Composer
-- Node.js 18+
+- Node.js 20+ (needed by the npm lint tools)
 - npm
 - WP-CLI (for i18n commands — install from [wp-cli.org](https://wp-cli.org/))
 
