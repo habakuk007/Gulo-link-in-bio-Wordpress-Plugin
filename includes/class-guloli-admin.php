@@ -527,7 +527,10 @@ class GULOLI_Admin {
 					</table>
 				</div>
 
-				<?php submit_button( __( 'Save Settings', 'gulo-link-in-bio' ) ); ?>
+				<p class="submit lib-submit-row">
+					<?php submit_button( __( 'Save Settings', 'gulo-link-in-bio' ), 'primary', 'submit', false ); ?>
+					<?php $this->render_view_page_link( (int) $s['page_id'] ); ?>
+				</p>
 			</form>
 
 			<p class="lib-donate">
@@ -540,6 +543,58 @@ class GULOLI_Admin {
 			</p>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Returns the URL of the saved link-in-bio page when visitors can view it.
+	 *
+	 * Only a published page gets a URL: drafts, private and trashed pages
+	 * would show a 404 or a preview to the visitor.
+	 *
+	 * @param int $page_id Saved page ID (guloli_settings['page_id']).
+	 * @return string Permalink, or an empty string when there is nothing to view.
+	 */
+	public static function get_view_page_url( int $page_id ): string {
+		if ( $page_id <= 0 || 'publish' !== get_post_status( $page_id ) ) {
+			return '';
+		}
+
+		$url = get_permalink( $page_id );
+
+		return is_string( $url ) ? $url : '';
+	}
+
+	/**
+	 * Prints the "View page" link next to the save button, or a hint when there is no page to view.
+	 *
+	 * The link reflects the saved page; a page picked in the dropdown counts after saving.
+	 * render_page() checks guloli_manage_settings before this runs.
+	 *
+	 * @param int $page_id Saved page ID (guloli_settings['page_id']).
+	 * @return void
+	 */
+	public function render_view_page_link( int $page_id ): void {
+		$url = self::get_view_page_url( $page_id );
+
+		if ( '' !== $url ) {
+			printf(
+				'<a href="%1$s" class="button button-secondary lib-view-page" target="_blank" rel="noopener" aria-label="%2$s">%3$s'
+					. '<span class="dashicons dashicons-external" aria-hidden="true"></span></a>',
+				esc_url( $url ),
+				esc_attr__( 'View page (opens in new tab)', 'gulo-link-in-bio' ),
+				esc_html__( 'View page', 'gulo-link-in-bio' )
+			);
+			return;
+		}
+
+		$hint = $page_id > 0
+			? __( 'Publish the selected page to view it.', 'gulo-link-in-bio' )
+			: __( 'Select a page above and save the settings to view it.', 'gulo-link-in-bio' );
+
+		printf(
+			'<span class="description lib-view-page-hint">%s</span>',
+			esc_html( $hint )
+		);
 	}
 
 	/**

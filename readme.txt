@@ -117,6 +117,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
+= 0.5.0 =
+* Added: A "View page" button next to "Save Settings" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead.
+
 = 0.4.0 =
 * Changed: Tested up to WordPress 7.2.
 * Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged.
