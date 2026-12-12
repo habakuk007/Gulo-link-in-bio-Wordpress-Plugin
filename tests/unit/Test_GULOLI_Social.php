@@ -300,7 +300,18 @@ final class Test_GULOLI_Social extends TestCase {
 		);
 
 		$brand = GULOLI_Social::build_css( array( 'social_icon_style' => 'brand' ), $links );
-		$this->assertStringContainsString( '.lib-social-link--github{--lib-social-brand:#181717;}', $brand );
+		$this->assertStringContainsString( '.lib-social-link--github{--lib-social-brand:#181717;--lib-social-chip:#ffffff;}', $brand );
+
+		$yellow = GULOLI_Social::build_css(
+			array( 'social_icon_style' => 'brand' ),
+			array(
+				array(
+					'platform' => 'snapchat',
+					'color'    => 'fffc00',
+				),
+			)
+		);
+		$this->assertStringContainsString( '--lib-social-chip:#1a1a1a;', $yellow );
 
 		$custom = GULOLI_Social::build_css(
 			array(

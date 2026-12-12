@@ -358,10 +358,10 @@ body.lib-page {
 	color: var(--lib-social-color, var(--lib-btn-bg));
 }
 
-/* Brand colors sit on a light chip so dark logos stay visible on any background. */
+/* Brand colors sit on a fixed chip (white, or dark for light brand colors) so the 3:1 contrast holds on any theme. */
 .lib-social-brand .lib-social-link {
-	background: var(--lib-btn-bg);
-	color: var(--lib-social-brand, var(--lib-btn-color));
+	background: var(--lib-social-chip, #ffffff);
+	color: var(--lib-social-brand, #1a1a1a);
 }
 
 .lib-social-icon-svg {

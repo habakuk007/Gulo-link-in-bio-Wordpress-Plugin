@@ -86,7 +86,10 @@ class GULOLI_Social {
 			$group     = isset( $platform['group'] ) && is_string( $platform['group'] ) && isset( $groups[ $platform['group'] ] ) ? $platform['group'] : 'other';
 			$color     = isset( $platform['color'] ) && is_string( $platform['color'] ) ? ltrim( $platform['color'], '#' ) : '';
 			$icon      = isset( $platform['icon'] ) && is_string( $platform['icon'] ) && preg_match( '/^[a-z0-9_-]+$/', $platform['icon'] ) ? $platform['icon'] : $id;
-			$protocols = isset( $platform['protocols'] ) && is_array( $platform['protocols'] ) ? array_values( array_filter( $platform['protocols'], 'is_string' ) ) : array( 'http', 'https' );
+			$protocols = array( 'http', 'https' );
+			if ( isset( $platform['protocols'] ) && is_array( $platform['protocols'] ) ) {
+				$protocols = array_values( array_diff( array_filter( $platform['protocols'], 'is_string' ), array( 'javascript', 'data', 'vbscript' ) ) );
+			}
 
 			$normalized[ $id ] = array(
 				'name'        => $platform['name'],
@@ -315,10 +318,35 @@ class GULOLI_Social {
 					continue;
 				}
 				$done[ $link['platform'] ] = true;
-				$css                      .= '.lib-social-link--' . $link['platform'] . '{--lib-social-brand:#' . $link['color'] . ';}';
+				$css                      .= '.lib-social-link--' . $link['platform'] . '{--lib-social-brand:#' . $link['color'] . ';--lib-social-chip:' . self::chip_color( $link['color'] ) . ';}';
 			}
 		}
 
 		return $css;
+	}
+
+	/**
+	 * Picks the chip background for a brand-coloured icon.
+	 *
+	 * White unless the brand color has less than 3:1 contrast against it
+	 * (WCAG 1.4.11, e.g. yellow); then a dark chip when that contrasts better.
+	 *
+	 * @param string $hex Six-digit hex color without the hash.
+	 * @return string Hex color with hash.
+	 */
+	private static function chip_color( string $hex ): string {
+		$channels = array_map(
+			static function ( $part ) {
+				$value = hexdec( $part ) / 255;
+				return $value <= 0.03928 ? $value / 12.92 : pow( ( $value + 0.055 ) / 1.055, 2.4 );
+			},
+			str_split( $hex, 2 )
+		);
+		$lum      = 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+
+		$vs_white = 1.05 / ( $lum + 0.05 );
+		$vs_dark  = ( $lum + 0.05 ) / ( 0.0103 + 0.05 );
+
+		return ( $vs_white >= 3 || $vs_white >= $vs_dark ) ? '#ffffff' : '#1a1a1a';
 	}
 }

@@ -20,7 +20,15 @@ $guloli_new_tab = ! empty( $guloli_settings['social_open_new_tab'] );
 	aria-label="<?php esc_attr_e( 'Social media profiles', 'gulo-link-in-bio' ); ?>"
 >
 	<ul class="lib-social-list" role="list">
-		<?php foreach ( $guloli_social_links as $guloli_social ) : ?>
+		<?php
+		foreach ( $guloli_social_links as $guloli_social ) :
+			if ( $guloli_new_tab ) {
+				/* translators: %s: social network name */
+				$guloli_label = sprintf( __( '%s (opens in new tab)', 'gulo-link-in-bio' ), $guloli_social['name'] );
+			} else {
+				$guloli_label = $guloli_social['name'];
+			}
+			?>
 			<li class="lib-social-item">
 				<a
 					class="lib-social-link lib-social-link--<?php echo esc_attr( $guloli_social['platform'] ); ?>"
@@ -31,19 +39,7 @@ $guloli_new_tab = ! empty( $guloli_settings['social_open_new_tab'] );
 					<?php else : ?>
 						rel="me noopener"
 					<?php endif; ?>
-					aria-label="
-					<?php
-					if ( $guloli_new_tab ) {
-						printf(
-							/* translators: %s: social network name */
-							esc_attr__( '%s (opens in new tab)', 'gulo-link-in-bio' ),
-							esc_attr( $guloli_social['name'] )
-						);
-					} else {
-						echo esc_attr( $guloli_social['name'] );
-					}
-					?>
-					"
+					aria-label="<?php echo esc_attr( $guloli_label ); ?>"
 				>
 					<svg class="lib-social-icon-svg" aria-hidden="true" focusable="false">
 						<use href="#si-<?php echo esc_attr( $guloli_social['platform'] ); ?>"></use>

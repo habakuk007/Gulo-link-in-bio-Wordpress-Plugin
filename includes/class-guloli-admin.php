@@ -150,7 +150,6 @@ class GULOLI_Admin {
 					'socialAdded'        => __( '%s added to the list above.', 'gulo-link-in-bio' ),
 					/* translators: %s: social network name */
 					'socialRemoved'      => __( '%s removed.', 'gulo-link-in-bio' ),
-					'socialAlready'      => __( 'Already added', 'gulo-link-in-bio' ),
 				),
 				'social'        => array(
 					'platforms' => $this->get_social_platforms_for_js(),

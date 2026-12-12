@@ -352,10 +352,6 @@ msgid "Add a platform"
 msgstr "Plattform hinzufügen"
 
 #: includes/class-guloli-admin.php
-msgid "Already added"
-msgstr "Bereits hinzugefügt"
-
-#: includes/class-guloli-admin.php
 msgid "Below main links"
 msgstr "Unter den Hauptlinks"
 
