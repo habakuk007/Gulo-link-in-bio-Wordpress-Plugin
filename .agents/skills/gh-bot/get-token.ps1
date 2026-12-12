@@ -105,7 +105,7 @@ try {
             $canPush = [bool](($r2.Content | ConvertFrom-Json).permissions.push)
         } catch {
             # token is valid but cannot read the repository (403 or 404, as GitHub reports it)
-            $status = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 403 }
+            $status = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }  # no response = network problem
         }
     } catch {
         if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode } else { $status = 0 }
