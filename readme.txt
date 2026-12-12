@@ -117,6 +117,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
+= 0.5.0 =
+* Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
+
 = 0.4.0 =
 * Changed: Tested up to WordPress 7.2.
 * Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged.
