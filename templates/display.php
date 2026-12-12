@@ -15,6 +15,10 @@ defined( 'ABSPATH' ) || exit;
 $guloli_items        = GULOLI_Settings::get_visible_items( $guloli_links );
 $guloli_active_links = array_filter( $guloli_items, static fn( array $guloli_link ) => GULOLI_Settings::TYPE_HEADING !== ( $guloli_link['type'] ?? '' ) );
 
+// Social icon row: empty when disabled or no platform is filled in.
+$guloli_social_links    = GULOLI_Social::get_visible_links( $guloli_settings );
+$guloli_social_position = 'below-links' === ( $guloli_settings['social_position'] ?? '' ) ? 'below-links' : 'below-profile';
+
 // CSS class added to container when glass button style is selected.
 $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-btn-glass' : '';
 ?>
@@ -77,6 +81,10 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 		<?php endif; ?>
 
 	</section>
+
+	<?php if ( ! empty( $guloli_social_links ) && 'below-profile' === $guloli_social_position ) : ?>
+		<?php require __DIR__ . '/social-links.php'; ?>
+	<?php endif; ?>
 
 	<!-- ── Links ──────────────────────────────────────────────── -->
 	<?php if ( ! empty( $guloli_active_links ) ) : ?>
@@ -149,6 +157,10 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 				?>
 			</ul>
 		</nav>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $guloli_social_links ) && 'below-links' === $guloli_social_position ) : ?>
+		<?php require __DIR__ . '/social-links.php'; ?>
 	<?php endif; ?>
 
 	<!-- ── Footer ─────────────────────────────────────────────── -->
