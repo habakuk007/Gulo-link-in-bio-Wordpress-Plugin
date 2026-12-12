@@ -138,4 +138,64 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 			$editor_role->remove_cap( 'guloli_manage_settings' );
 		}
 	}
+
+	/**
+	 * Prints wp_head() on the link-in-bio page with the real escaping functions.
+	 *
+	 * @param array<string, string> $settings Settings overrides.
+	 * @return string wp_head() output.
+	 */
+	private function get_head_output( array $settings ): string {
+		$page_id = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+
+		update_option(
+			GULOLI_Settings::OPTION_SETTINGS,
+			array_merge( GULOLI_Settings::get_defaults(), array( 'page_id' => $page_id ), $settings )
+		);
+
+		$this->go_to( get_permalink( $page_id ) );
+
+		ob_start();
+		do_action( 'wp_head' );
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Tests the social meta tags in wp_head with the real esc_url() / esc_attr().
+	 */
+	public function test_social_meta_tags_are_printed_and_escaped(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_name'  => 'Jane "Doe" <b>',
+				'profile_bio'   => 'Designer & maker',
+				'profile_image' => 'https://example.com/jane.jpg?a=1&b=2',
+			)
+		);
+
+		$this->assertStringContainsString( '<meta property="og:title" content="Jane &quot;Doe&quot; &lt;b&gt;">', $head );
+		$this->assertStringContainsString( '<meta property="og:description" content="Designer &amp; maker">', $head );
+		$this->assertStringContainsString( '<meta property="og:image" content="https://example.com/jane.jpg?a=1&#038;b=2">', $head );
+		$this->assertStringContainsString( 'property="og:url"', $head );
+		$this->assertStringContainsString( '<meta name="twitter:card" content="summary_large_image">', $head );
+	}
+
+	/**
+	 * Tests that an unsafe image URL produces no image tag.
+	 */
+	public function test_social_meta_tags_skip_unsafe_image_url(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_name'  => 'Jane',
+				'profile_image' => 'javascript:alert(1)',
+			)
+		);
+
+		$this->assertStringNotContainsString( 'javascript:', $head );
+		$this->assertStringNotContainsString( 'og:image', $head );
+	}
 }

@@ -28,20 +28,33 @@ class GULOLI_Social_Meta {
 	/**
 	 * Detects which SEO plugin, if any, is already emitting social tags.
 	 *
+	 * The result can be overridden with the `guloli_social_meta_seo_plugin`
+	 * filter (e.g. for Slim SEO or SmartCrawl); invalid values are ignored.
+	 *
 	 * @return string One of the SEO_* constants.
 	 */
 	public static function detect_seo_plugin(): string {
-		if ( defined( 'WPSEO_VERSION' ) ) {
-			return self::SEO_YOAST;
-		}
+		$detected = self::SEO_NONE;
 
-		foreach ( array( 'RANK_MATH_VERSION', 'AIOSEO_VERSION', 'SEOPRESS_VERSION', 'THE_SEO_FRAMEWORK_VERSION' ) as $constant ) {
-			if ( defined( $constant ) ) {
-				return self::SEO_OTHER;
+		if ( defined( 'WPSEO_VERSION' ) ) {
+			$detected = self::SEO_YOAST;
+		} else {
+			foreach ( array( 'RANK_MATH_VERSION', 'AIOSEO_VERSION', 'SEOPRESS_VERSION', 'THE_SEO_FRAMEWORK_VERSION' ) as $constant ) {
+				if ( defined( $constant ) ) {
+					$detected = self::SEO_OTHER;
+					break;
+				}
 			}
 		}
 
-		return self::SEO_NONE;
+		/**
+		 * Filters the detected SEO plugin for social meta tags.
+		 *
+		 * @param string $detected One of '' (none), 'yoast' or 'other'.
+		 */
+		$filtered = apply_filters( 'guloli_social_meta_seo_plugin', $detected );
+
+		return in_array( $filtered, array( self::SEO_NONE, self::SEO_YOAST, self::SEO_OTHER ), true ) ? $filtered : $detected;
 	}
 
 	/**

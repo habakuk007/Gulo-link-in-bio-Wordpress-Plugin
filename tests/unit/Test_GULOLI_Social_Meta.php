@@ -6,6 +6,7 @@
  */
 
 use Brain\Monkey;
+use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase;
 
@@ -168,5 +169,23 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	 */
 	public function test_render_empty(): void {
 		$this->assertSame( '', GULOLI_Social_Meta::render( array() ) );
+	}
+
+	/**
+	 * Without SEO plugin constants the detection is empty and the filter can override it.
+	 */
+	public function test_detect_seo_plugin_filter_overrides_result(): void {
+		Filters\expectApplied( 'guloli_social_meta_seo_plugin' )->once()->andReturn( GULOLI_Social_Meta::SEO_OTHER );
+
+		$this->assertSame( GULOLI_Social_Meta::SEO_OTHER, GULOLI_Social_Meta::detect_seo_plugin() );
+	}
+
+	/**
+	 * Invalid filter values fall back to the detected value.
+	 */
+	public function test_detect_seo_plugin_ignores_invalid_filter_value(): void {
+		Filters\expectApplied( 'guloli_social_meta_seo_plugin' )->once()->andReturn( 'bogus' );
+
+		$this->assertSame( GULOLI_Social_Meta::SEO_NONE, GULOLI_Social_Meta::detect_seo_plugin() );
 	}
 }

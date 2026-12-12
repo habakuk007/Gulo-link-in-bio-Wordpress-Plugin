@@ -31,7 +31,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 | `GULOLI_Plugin` | Singleton. Loads the other classes, grants the capability `guloli_manage_settings` to administrators and editors on activation, removes it on deactivation |
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page, the plugin action link; purges page caches when the settings change |
-| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; detects Yoast and other SEO plugins so no duplicate tags are printed |
+| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; detects Yoast and other SEO plugins so no duplicate tags are printed; the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
 | `GULOLI_Frontend` | Replaces the template of the selected page, enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, integrates with Yoast SEO |
 
 ## Data flow
