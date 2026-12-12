@@ -149,6 +149,12 @@ class GULOLI_Admin {
 					/* translators: %s: social network name */
 					'socialAdded'        => __( '%s added to the list above.', 'gulo-link-in-bio' ),
 					/* translators: %s: social network name */
+					'socialMoveUp'       => __( 'Move %s up', 'gulo-link-in-bio' ),
+					/* translators: %s: social network name */
+					'socialMoveDown'     => __( 'Move %s down', 'gulo-link-in-bio' ),
+					/* translators: 1: social network name, 2: new position in the list */
+					'socialMoved'        => __( '%1$s moved to position %2$d.', 'gulo-link-in-bio' ),
+					/* translators: %s: social network name */
 					'socialRemoved'      => __( '%s removed.', 'gulo-link-in-bio' ),
 				),
 				'social'        => array(

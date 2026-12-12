@@ -498,3 +498,15 @@ msgstr "Ihre Social-Media-Links"
 #: includes/class-guloli-admin.php
 msgid "Drag rows to reorder the icons. Uncheck \"Show\" to hide an icon without deleting it. Rows without a URL are not saved."
 msgstr "Ziehen Sie die Zeilen, um die Icons neu zu sortieren. Entfernen Sie das Häkchen bei „Anzeigen“, um ein Icon auszublenden, ohne es zu löschen. Zeilen ohne URL werden nicht gespeichert."
+
+#: includes/class-guloli-admin.php
+msgid "Move %s up"
+msgstr "%s nach oben verschieben"
+
+#: includes/class-guloli-admin.php
+msgid "Move %s down"
+msgstr "%s nach unten verschieben"
+
+#: includes/class-guloli-admin.php
+msgid "%1$s moved to position %2$d."
+msgstr "%1$s an Position %2$d verschoben."

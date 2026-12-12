@@ -365,7 +365,22 @@
 			'aria-label': fill( i18n.socialRemove, platform.name ),
 		} );
 
-		return $row.append( $handle, $fields, $remove );
+		const $move = $( '<span>', { class: 'lib-social-move' } ).append(
+			$( '<button>', {
+				type: 'button',
+				class: 'lib-social-up button',
+				html: '&#8593;',
+				'aria-label': fill( i18n.socialMoveUp, platform.name ),
+			} ),
+			$( '<button>', {
+				type: 'button',
+				class: 'lib-social-down button',
+				html: '&#8595;',
+				'aria-label': fill( i18n.socialMoveDown, platform.name ),
+			} )
+		);
+
+		return $row.append( $handle, $fields, $move, $remove );
 	}
 
 	/** Disables picker buttons of platforms already in the list; toggles the empty hint. */
@@ -408,6 +423,28 @@
 		$row.remove();
 		refreshSocialState();
 		announce( fill( i18n.socialRemoved, name ) );
+	} );
+
+	// Non-drag alternative for reordering (WCAG 2.5.7): move buttons keep focus.
+	$socialList.on( 'click', '.lib-social-up, .lib-social-down', function() {
+		const $btn = $( this );
+		const $row = $btn.closest( '.lib-social-row' );
+		const up = $btn.hasClass( 'lib-social-up' );
+		const $other = up ? $row.prev() : $row.next();
+		if ( ! $other.length ) {
+			return;
+		}
+		if ( up ) {
+			$row.insertBefore( $other );
+		} else {
+			$row.insertAfter( $other );
+		}
+		$btn.trigger( 'focus' );
+		announce(
+			( i18n.socialMoved || '%1$s: %2$d' )
+				.replace( '%1$s', social.platforms[ $row.attr( 'data-platform' ) ].name )
+				.replace( '%2$d', $row.index() + 1 )
+		);
 	} );
 
 	$socialList.sortable( {

@@ -309,3 +309,8 @@
 	align-items: center;
 	gap: 6px;
 }
+
+.lib-social-move {
+	display: inline-flex;
+	gap: 4px;
+}
