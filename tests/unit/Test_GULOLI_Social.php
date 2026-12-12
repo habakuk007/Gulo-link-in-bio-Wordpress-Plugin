@@ -123,7 +123,7 @@ final class Test_GULOLI_Social extends TestCase {
 					'url'      => 'https://evil.example',
 				),
 				array(
-					'platform' => array( 'x' ),
+					'platform' => array( 'twitter' ),
 					'url'      => 'https://example.com',
 				),
 			)
@@ -146,7 +146,7 @@ final class Test_GULOLI_Social extends TestCase {
 						'enabled'  => false,
 					),
 					array(
-						'platform' => 'x',
+						'platform' => 'twitter',
 						'url'      => '',
 					),
 					array(
@@ -244,7 +244,7 @@ final class Test_GULOLI_Social extends TestCase {
 				'enabled'  => true,
 			),
 			array(
-				'platform' => 'x',
+				'platform' => 'twitter',
 				'url'      => 'https://x.com/a',
 				'enabled'  => false,
 			),

@@ -1,2 +1,2 @@
-The icons in this directory are from Simple Icons (https://simpleicons.org/), version 16.40.0, released under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Brand names and logos remain the property of their respective owners.
+The icons in this directory are from Simple Icons (https://simpleicons.org/), version 16.40.0 (twitter.svg: version 11.0.0, the last release with the Twitter bird), released under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Brand names and logos remain the property of their respective owners.
 email.svg and website.svg were drawn for this plugin and are released under the same CC0 terms.

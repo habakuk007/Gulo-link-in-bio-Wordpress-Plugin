@@ -31,11 +31,11 @@ return array(
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),
-	'x'             => array(
-		'name'        => 'X (Twitter)',
+	'twitter'       => array(
+		'name'        => 'Twitter',
 		'group'       => 'mainstream',
-		'color'       => '000000',
-		'icon'        => 'x',
+		'color'       => '1d9bf0',
+		'icon'        => 'twitter',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),
