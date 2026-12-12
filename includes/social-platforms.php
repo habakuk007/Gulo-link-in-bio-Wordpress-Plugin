@@ -98,8 +98,8 @@ return array(
 	'linkedin'      => array(
 		'name'        => 'LinkedIn',
 		'group'       => 'mainstream',
-		'color'       => '6B7280',
-		'icon'        => 'website',
+		'color'       => '0a66c2',
+		'icon'        => 'linkedin',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),
@@ -282,8 +282,8 @@ return array(
 	'slack'         => array(
 		'name'        => 'Slack',
 		'group'       => 'messaging',
-		'color'       => '6B7280',
-		'icon'        => 'website',
+		'color'       => '4a154b',
+		'icon'        => 'slack',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),
@@ -378,8 +378,8 @@ return array(
 	'codepen'       => array(
 		'name'        => 'CodePen',
 		'group'       => 'developer',
-		'color'       => '6B7280',
-		'icon'        => 'website',
+		'color'       => '000000',
+		'icon'        => 'codepen',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),
@@ -530,8 +530,8 @@ return array(
 	'amazon'        => array(
 		'name'        => 'Amazon storefront',
 		'group'       => 'shopping',
-		'color'       => '6B7280',
-		'icon'        => 'website',
+		'color'       => 'ff9900',
+		'icon'        => 'amazon',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),

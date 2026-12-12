@@ -50,7 +50,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 - The catalogue (`includes/social-platforms.php`) maps a platform ID to name, group, brand color, icon file, allowed URL schemes and a placeholder. `GULOLI_Social::get_platforms()` passes it through the `guloli_social_platforms` filter and normalizes the result; an added platform may set `icon` (a file name in `assets/images/si/`) or `icon_file` (absolute path to an `.svg`).
 - The admin page (`render_social_section()` and `admin.js`) keeps the list as sortable rows; a grouped, collapsible picker adds a platform. The rows are serialized to JSON into `guloli_settings[social_links]` on submit and sanitized by `GULOLI_Social::sanitize_links()`.
 - On the frontend, `display.php` includes `social-links.php` below the profile or below the links. `GULOLI_Frontend::output_social_sprite()` prints one inline `<svg>` sprite in `wp_footer` containing only the icons in use; the links reference it with `<use href="#si-<platform>">`.
-- Platforms whose logo is not in Simple Icons (LinkedIn, Slack, Amazon, CodePen, Beehiiv, Friendica, Hubzilla, BookWyrm, Funkwhale) use the generic `website` icon.
+- Platforms whose logo is not in Simple Icons (Beehiiv, Friendica, Hubzilla, BookWyrm, Funkwhale) use the generic `website` icon.
 
 ## Options
 
