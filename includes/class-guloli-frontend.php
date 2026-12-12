@@ -21,6 +21,7 @@ class GULOLI_Frontend {
 		add_filter( 'template_include', array( $this, 'load_template' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_assets' ) );
 		add_action( 'wp_head', array( $this, 'output_seo_meta' ), 5 );
+		add_action( 'wp_footer', array( $this, 'output_social_sprite' ) );
 		add_filter( 'document_title_parts', array( $this, 'filter_document_title' ) );
 
 		// Admin bar shortcut to settings — shown to admins and editors on the lib page.
@@ -68,10 +69,35 @@ class GULOLI_Frontend {
 			GULOLI_VERSION
 		);
 
+		$settings = GULOLI_Settings::get();
+
 		wp_add_inline_style(
 			'guloli-frontend',
-			wp_strip_all_tags( $this->build_custom_css( GULOLI_Settings::get() ) )
+			wp_strip_all_tags(
+				$this->build_custom_css( $settings )
+				. GULOLI_Social::build_css( $settings, GULOLI_Social::get_visible_links( $settings ) )
+			)
 		);
+	}
+
+	/**
+	 * Prints the inline SVG sprite for the social icons in the footer.
+	 *
+	 * Only icons of enabled platforms are included; nothing is loaded from an
+	 * external host. The markup is assembled from escaped path data.
+	 *
+	 * @return void
+	 */
+	public function output_social_sprite(): void {
+		if ( ! $this->is_lib_page() ) {
+			return;
+		}
+
+		$sprite = GULOLI_Social::build_sprite( GULOLI_Social::get_visible_links( GULOLI_Settings::get() ) );
+		if ( '' !== $sprite ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by GULOLI_Social::build_sprite() from escaped path data.
+			echo $sprite;
+		}
 	}
 
 	/**

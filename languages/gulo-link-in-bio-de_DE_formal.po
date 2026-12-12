@@ -338,3 +338,175 @@ msgstr "Aktiv"
 #: includes/class-guloli-admin.php
 msgid "Remove link"
 msgstr "Link entfernen"
+
+#: includes/class-guloli-admin.php
+msgid "%s added to the list above."
+msgstr "%s wurde zur Liste oben hinzugefügt."
+
+#: includes/class-guloli-admin.php
+msgid "%s removed."
+msgstr "%s entfernt."
+
+#: includes/class-guloli-admin.php
+msgid "Add a platform"
+msgstr "Plattform hinzufügen"
+
+#: includes/class-guloli-admin.php
+msgid "Below main links"
+msgstr "Unter den Hauptlinks"
+
+#: includes/class-guloli-admin.php
+msgid "Below profile photo"
+msgstr "Unter dem Profilfoto"
+
+#: includes/class-guloli-admin.php
+msgid "Brand colors"
+msgstr "Markenfarben"
+
+#: includes/class-guloli-admin.php
+msgid "Creator & monetization"
+msgstr "Creator & Monetarisierung"
+
+#: includes/class-guloli-admin.php
+msgid "Custom color"
+msgstr "Eigene Farbe"
+
+#: includes/class-guloli-admin.php
+msgid "Custom icon color"
+msgstr "Eigene Icon-Farbe"
+
+#: includes/class-guloli-admin.php
+msgid "Developer"
+msgstr "Entwicklung"
+
+#: includes/class-guloli-admin.php
+msgid "Fediverse"
+msgstr "Fediverse"
+
+#: includes/class-guloli-admin.php
+msgid "Icon color"
+msgstr "Icon-Farbe"
+
+#: includes/class-guloli-admin.php
+msgid "Icon size"
+msgstr "Icon-Größe"
+
+#: includes/class-guloli-admin.php
+msgid "Large"
+msgstr "Groß"
+
+#: includes/class-guloli-admin.php
+msgid "Mainstream social"
+msgstr "Beliebte soziale Netzwerke"
+
+#: includes/class-guloli-admin.php
+msgid "Medium"
+msgstr "Mittel"
+
+#: includes/class-guloli-admin.php
+msgid "Messaging & community"
+msgstr "Messaging & Community"
+
+#: includes/class-guloli-admin.php
+msgid "Monochrome (matches the button color)"
+msgstr "Einfarbig (passend zur Button-Farbe)"
+
+#: includes/class-guloli-admin.php
+msgid "Music, podcast & audio"
+msgstr "Musik, Podcast & Audio"
+
+#: includes/class-guloli-admin.php
+msgid "No social links yet. Add a platform below."
+msgstr "Noch keine Social-Media-Links vorhanden. Fügen Sie unten eine Plattform hinzu."
+
+#: includes/class-guloli-admin.php
+msgid "Open in a new tab"
+msgstr "In einem neuen Tab öffnen"
+
+#: includes/class-guloli-admin.php
+msgid "Other"
+msgstr "Sonstige"
+
+#: includes/class-guloli-admin.php
+msgid "Position"
+msgstr "Position"
+
+#: includes/class-guloli-admin.php
+msgid "Profile URL"
+msgstr "Profil-URL"
+
+#: includes/class-guloli-admin.php
+msgid "Remove %s"
+msgstr "%s entfernen"
+
+#: includes/class-guloli-admin.php
+msgid "Shopping"
+msgstr "Shopping"
+
+#: includes/class-guloli-admin.php
+msgid "Show"
+msgstr "Anzeigen"
+
+#: includes/class-guloli-admin.php
+msgid "Show the social icon row"
+msgstr "Social-Media-Icon-Leiste anzeigen"
+
+#: includes/class-guloli-admin.php
+msgid "Show your social profiles as a compact row of icons. Only platforms with a URL are shown."
+msgstr "Zeigen Sie Ihre Social-Media-Profile als kompakte Icon-Leiste. Es werden nur Plattformen mit einer URL angezeigt."
+
+#: includes/class-guloli-admin.php
+msgid "Small"
+msgstr "Klein"
+
+#: includes/class-guloli-admin.php
+msgid "Social Links"
+msgstr "Social-Media-Links"
+
+#: includes/class-guloli-admin.php
+msgid "Social icons"
+msgstr "Social-Media-Icons"
+
+#: includes/class-guloli-admin.php
+msgid "Social links"
+msgstr "Social-Media-Links"
+
+#: includes/class-guloli-admin.php
+msgid "Social media profiles"
+msgstr "Social-Media-Profile"
+
+#: includes/class-guloli-admin.php
+msgid "Universal"
+msgstr "Allgemein"
+
+#: includes/class-guloli-admin.php
+msgid "Video & streaming"
+msgstr "Video & Streaming"
+
+#: includes/class-guloli-admin.php
+msgid "Visual & portfolio"
+msgstr "Bild & Portfolio"
+
+#: includes/class-guloli-admin.php
+msgid "Writing & newsletters"
+msgstr "Texte & Newsletter"
+
+#: includes/class-guloli-admin.php
+msgid "Your social links"
+msgstr "Ihre Social-Media-Links"
+
+#: includes/class-guloli-admin.php
+msgid "Drag rows to reorder the icons. Uncheck \"Show\" to hide an icon without deleting it. Rows without a URL are not saved."
+msgstr "Ziehen Sie die Zeilen, um die Icons neu zu sortieren. Entfernen Sie das Häkchen bei „Anzeigen“, um ein Icon auszublenden, ohne es zu löschen. Zeilen ohne URL werden nicht gespeichert."
+
+#: includes/class-guloli-admin.php
+msgid "Move %s up"
+msgstr "%s nach oben verschieben"
+
+#: includes/class-guloli-admin.php
+msgid "Move %s down"
+msgstr "%s nach unten verschieben"
+
+#: includes/class-guloli-admin.php
+msgid "%1$s moved to position %2$d."
+msgstr "%1$s an Position %2$d verschoben."
