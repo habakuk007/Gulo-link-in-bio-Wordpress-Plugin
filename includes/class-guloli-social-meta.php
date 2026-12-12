@@ -70,7 +70,7 @@ class GULOLI_Social_Meta {
 			return array();
 		}
 
-		$tags  = array();
+		$tags = array();
 
 		if ( $own ) {
 			$tags[] = self::tag( 'property', 'og:type', 'profile' );
