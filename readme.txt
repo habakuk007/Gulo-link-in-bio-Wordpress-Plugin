@@ -19,7 +19,7 @@ This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no a
 
 = Icons =
 
-The social icons are from [Simple Icons](https://simpleicons.org/) (CC0 1.0 Universal) and are bundled with the plugin. Brand names and logos belong to their respective owners. Platforms without a bundled logo (Beehiiv, Friendica, Hubzilla, BookWyrm and Funkwhale) show a generic globe icon.
+The social icons are from [Simple Icons](https://simpleicons.org/) (CC0 1.0 Universal) and are bundled with the plugin. Brand names and logos belong to their respective owners. The Friendica logo is public domain; the Funkwhale icon is by Francis Gading, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and was changed to a single color. Platforms without a bundled logo (Beehiiv, Hubzilla and BookWyrm) show a generic globe icon.
 
 = How it works =
 

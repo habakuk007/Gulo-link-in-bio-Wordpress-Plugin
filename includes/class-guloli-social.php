@@ -241,12 +241,12 @@ class GULOLI_Social {
 			}
 			$done[ $id ] = true;
 
-			$paths = self::read_icon_paths( $platforms[ $id ] );
+			list( $view_box, $paths ) = self::read_icon_paths( $platforms[ $id ] );
 			if ( '' === $paths ) {
 				continue;
 			}
 
-			$symbols .= '<symbol id="' . esc_attr( 'si-' . $id ) . '" viewBox="0 0 24 24">' . $paths . '</symbol>';
+			$symbols .= '<symbol id="' . esc_attr( 'si-' . $id ) . '" viewBox="' . esc_attr( $view_box ) . '">' . $paths . '</symbol>';
 		}
 
 		if ( '' === $symbols ) {
@@ -260,19 +260,25 @@ class GULOLI_Social {
 	 * Reads an icon file and returns its path elements as escaped markup.
 	 *
 	 * @param array<string, mixed> $platform Normalized platform entry.
-	 * @return string Path markup, or an empty string when the file is unusable.
+	 * @return array{0: string, 1: string} viewBox and path markup; the markup is empty when the file is unusable.
 	 */
-	private static function read_icon_paths( array $platform ): string {
+	private static function read_icon_paths( array $platform ): array {
 		$file = '' !== $platform['icon_file'] ? $platform['icon_file'] : dirname( __DIR__ ) . '/assets/images/si/' . $platform['icon'] . '.svg';
 
 		if ( '.svg' !== substr( $file, -4 ) || ! is_readable( $file ) ) {
-			return '';
+			return array( '', '' );
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local bundled file, not a remote URL.
 		$svg = file_get_contents( $file );
 		if ( ! is_string( $svg ) || ! preg_match_all( '/<path\b([^>]*)>/i', $svg, $matches ) ) {
-			return '';
+			return array( '', '' );
+		}
+
+		// Only a plain four-number viewBox is accepted; anything else falls back to 24x24.
+		$view_box = '0 0 24 24';
+		if ( preg_match( '/<svg\b[^>]*\sviewBox="(-?[0-9.]+(?: -?[0-9.]+){3})"/i', $svg, $vb ) ) {
+			$view_box = $vb[1];
 		}
 
 		$out = '';
@@ -284,7 +290,7 @@ class GULOLI_Social {
 			$out    .= '<path' . $evenodd . ' d="' . esc_attr( $d[1] ) . '"/>';
 		}
 
-		return $out;
+		return array( $view_box, $out );
 	}
 
 	/**

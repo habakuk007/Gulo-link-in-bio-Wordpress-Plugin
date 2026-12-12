@@ -1,2 +1,5 @@
 The icons in this directory are from Simple Icons (https://simpleicons.org/), version 16.40.0 (twitter.svg: 11.0.0, the last release with the Twitter bird; linkedin.svg, slack.svg, amazon.svg and codepen.svg: 13.21.0, the last release with these), released under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Brand names and logos remain the property of their respective owners.
 email.svg and website.svg were drawn for this plugin and are released under the same CC0 terms.
+
+friendica.svg: monochrome redrawing of the Friendica logo (https://commons.wikimedia.org/wiki/File:Friendica_Logo.svg, public domain, by the Friendica project).
+funkwhale.svg: the Funkwhale icon by Francis Gading (https://commons.wikimedia.org/wiki/File:Funkwhale_icon.svg), licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); the colors were removed so the icon follows the chosen icon color. Use of this icon under CC BY-SA 4.0 requires this attribution and that changes to the file stay under the same license.

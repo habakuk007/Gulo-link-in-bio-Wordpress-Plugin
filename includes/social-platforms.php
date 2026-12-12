@@ -202,8 +202,8 @@ return array(
 	'friendica'     => array(
 		'name'        => 'Friendica',
 		'group'       => 'fediverse',
-		'color'       => '6B7280',
-		'icon'        => 'website',
+		'color'       => '1872a2',
+		'icon'        => 'friendica',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),
@@ -226,8 +226,8 @@ return array(
 	'funkwhale'     => array(
 		'name'        => 'Funkwhale',
 		'group'       => 'fediverse',
-		'color'       => '6B7280',
-		'icon'        => 'website',
+		'color'       => '009fe3',
+		'icon'        => 'funkwhale',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
 	),

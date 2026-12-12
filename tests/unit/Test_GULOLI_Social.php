@@ -285,6 +285,11 @@ final class Test_GULOLI_Social extends TestCase {
 		$this->assertStringContainsString( '<symbol id="si-rss"', $sprite );
 		$this->assertStringNotContainsString( 'si-mastodon', $sprite );
 		$this->assertStringNotContainsString( 'http://', str_replace( 'http://www.w3.org/2000/svg', '', $sprite ) );
+		$this->assertStringContainsString( 'viewBox="0 0 24 24"', $sprite );
+
+		$funk = GULOLI_Social::build_sprite( array( array( 'platform' => 'funkwhale' ) ) );
+		$this->assertStringContainsString( '<symbol id="si-funkwhale" viewBox="0 0 224 202">', $funk );
+
 		$this->assertSame( '', GULOLI_Social::build_sprite( array() ) );
 	}
 
