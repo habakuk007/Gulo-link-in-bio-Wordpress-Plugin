@@ -1,6 +1,6 @@
 # Architecture
 
-The plugin has no runtime dependencies and no build step. It stores one profile and a list of links in two options and renders them with its own page template. Composer (PHPCS, PHPUnit) and npm (ESLint, Stylelint) are used for development only.
+The plugin has no runtime dependencies and no build step. It stores one profile (with its social icon row) and a list of links in two options and renders them with its own page template. Composer (PHPCS, PHPUnit) and npm (ESLint, Stylelint) are used for development only.
 
 ## Files
 
@@ -10,12 +10,16 @@ uninstall.php                  removes the options and the capability
 includes/
   class-guloli-plugin.php      singleton boot class; activate and deactivate
   class-guloli-settings.php    GULOLI_Settings: get(), get_links(), sanitize callbacks
+  class-guloli-social.php      GULOLI_Social: platform catalogue, social link sanitizing, SVG sprite
+  social-platforms.php         default platform catalogue (returned array)
   class-guloli-admin.php       menu, Settings API registration, settings page, page cache purge
   class-guloli-frontend.php    template registration, lazy assets, SEO meta, admin bar
 templates/
   page-simple-bio-links.php    full HTML page (DOCTYPE to wp_footer)
   display.php                  profile, link navigation and footer partial
+  social-links.php             social icon row partial (included by display.php)
 assets/                        frontend.css, admin.css, admin.js (shipped)
+assets/images/si/              one Simple Icons SVG per platform plus LICENSE.txt (shipped)
 languages/                     .pot, .po and .mo files (shipped, except the .pot)
 tests/                         PHPUnit unit tests (Brain Monkey) and integration tests (not shipped)
 docs/                          this documentation (not shipped)
@@ -29,6 +33,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 |-------|------|
 | `GULOLI_Plugin` | Singleton. Loads the other classes, grants the capability `guloli_manage_settings` to administrators and editors on activation, removes it on deactivation |
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
+| `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; purges page caches when the settings change |
 | `GULOLI_Frontend` | Replaces the template of the selected page, enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, integrates with Yoast SEO |
 
@@ -40,11 +45,18 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 4. The same check gates `maybe_enqueue_assets()`: the stylesheet and the inline CSS custom properties (`wp_add_inline_style()`) are loaded on that page only.
 5. The template reads the settings and the links, and `display.php` prints the profile, the navigation and the footer, escaping every value late. `GULOLI_Settings::get_visible_items()` removes inactive items and headings that have no visible link below them; headings render as `<li><h2 class="lib-heading">` inside the links list, so the skip link and the list structure stay intact.
 
+### Social icon row
+
+- The catalogue (`includes/social-platforms.php`) maps a platform ID to name, group, brand color, icon file, allowed URL schemes and a placeholder. `GULOLI_Social::get_platforms()` passes it through the `guloli_social_platforms` filter and normalizes the result; an added platform may set `icon` (a file name in `assets/images/si/`) or `icon_file` (absolute path to an `.svg`).
+- The admin page (`render_social_section()` and `admin.js`) keeps the list as sortable rows; a grouped, collapsible picker adds a platform. The rows are serialized to JSON into `guloli_settings[social_links]` on submit and sanitized by `GULOLI_Social::sanitize_links()`.
+- On the frontend, `display.php` includes `social-links.php` below the profile or below the links. `GULOLI_Frontend::output_social_sprite()` prints one inline `<svg>` sprite in `wp_footer` containing only the icons in use; the links reference it with `<use href="#si-<platform>">`.
+- Platforms whose logo is not in Simple Icons (LinkedIn, Slack, Amazon, CodePen, Beehiiv, Friendica, Hubzilla, BookWyrm, Funkwhale) use the generic `website` icon.
+
 ## Options
 
 | Option key | Type | Content |
 |------------|------|---------|
-| `guloli_settings` | array | `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex` |
+| `guloli_settings` | array | `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex`, `social_enabled`, `social_position` (`below-profile`/`below-links`), `social_icon_size` (`sm`/`md`/`lg`), `social_icon_style` (`mono`/`brand`/`custom`), `social_icon_color`, `social_open_new_tab`, `social_links` (ordered list of `{platform, url, enabled}`; no extra option key) |
 | `guloli_links` | string (JSON) | list of `{type, title, url, active}`; `type` is `link` (default when absent) or `heading` (title only, `url` is always empty) |
 
 ## Constants
