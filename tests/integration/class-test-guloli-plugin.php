@@ -195,8 +195,10 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 			)
 		);
 
-		$this->assertStringNotContainsString( 'javascript:', $head );
+		// The raw option is written directly here (bypassing save-time sanitizing); the meta tags must still drop it.
+		$this->assertStringNotContainsString( 'content="javascript:', $head );
 		$this->assertStringNotContainsString( 'og:image', $head );
+		$this->assertStringNotContainsString( 'twitter:image', $head );
 	}
 
 	/**
