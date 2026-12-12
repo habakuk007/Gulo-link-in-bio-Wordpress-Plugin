@@ -63,9 +63,9 @@ class GULOLI_Social_Meta {
 	 * With Yoast only og:description and og:image are returned (Yoast prints
 	 * the rest); with any other SEO plugin nothing is returned.
 	 *
-	 * @param array<string, mixed> $settings Plugin settings.
-	 * @param string               $page_url Permalink of the link-in-bio page ('' if unknown).
-	 * @param string               $seo      SEO plugin in use (SEO_* constant).
+	 * @param array<string, mixed> $settings  Plugin settings.
+	 * @param string               $page_url  Permalink of the link-in-bio page ('' if unknown).
+	 * @param string               $seo       SEO plugin in use (SEO_* constant).
 	 * @param string               $image_alt Alt text of the profile image ('' if none).
 	 * @return array<int, array{attr: string, key: string, value: string, is_url: bool}>
 	 */
@@ -118,10 +118,14 @@ class GULOLI_Social_Meta {
 	/**
 	 * Returns the Media Library alt text for an image URL ('' if none or not in the library).
 	 *
+	 * Resolves relative URLs first, as attachment_url_to_postid() needs a full URL.
+	 *
 	 * @param string $url Image URL.
 	 * @return string
 	 */
 	public static function get_image_alt( string $url ): string {
+		$url = self::absolute_url( trim( $url ) );
+
 		if ( '' === $url ) {
 			return '';
 		}
@@ -134,19 +138,31 @@ class GULOLI_Social_Meta {
 	/**
 	 * Makes an image URL absolute (crawlers need absolute URLs).
 	 *
-	 * Protocol-relative and root-relative URLs are resolved against the site;
-	 * anything else without a scheme is dropped.
+	 * Protocol-relative and root-relative URLs are resolved against the scheme,
+	 * host and port of the site (a root-relative URL is relative to the host,
+	 * not to a WordPress subdirectory install); anything else without a scheme
+	 * is dropped. The stored value comes from the Media Library and is normally
+	 * absolute already.
 	 *
 	 * @param string $url Image URL.
 	 * @return string Absolute URL or ''.
 	 */
 	public static function absolute_url( string $url ): string {
-		if ( 0 === strpos( $url, '//' ) ) {
-			return 'https:' . $url;
-		}
+		$is_relative = 0 === strpos( $url, '/' );
 
-		if ( 0 === strpos( $url, '/' ) ) {
-			return home_url( $url );
+		if ( $is_relative ) {
+			$home   = (array) wp_parse_url( home_url() );
+			$scheme = isset( $home['scheme'] ) ? $home['scheme'] : 'https';
+
+			if ( 0 === strpos( $url, '//' ) ) {
+				return $scheme . ':' . $url;
+			}
+
+			if ( empty( $home['host'] ) ) {
+				return '';
+			}
+
+			return $scheme . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . $url;
 		}
 
 		return preg_match( '#^https?://#i', $url ) ? $url : '';

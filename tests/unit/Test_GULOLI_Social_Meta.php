@@ -172,7 +172,7 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	}
 
 	/**
-	 * Without SEO plugin constants the detection is empty and the filter can override it.
+	 * The filter can override the detected SEO plugin.
 	 */
 	public function test_detect_seo_plugin_filter_overrides_result(): void {
 		Filters\expectApplied( 'guloli_social_meta_seo_plugin' )->once()->andReturn( GULOLI_Social_Meta::SEO_OTHER );
@@ -225,13 +225,11 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	 * Relative image URLs are made absolute or dropped.
 	 */
 	public function test_image_url_is_made_absolute(): void {
-		Functions\when( 'home_url' )->alias(
-			static function ( $path = '' ) {
-				return 'https://example.com' . $path;
-			}
-		);
+		Functions\when( 'home_url' )->justReturn( 'https://example.com:8080/blog' );
+		Functions\when( 'wp_parse_url' )->alias( 'parse_url' );
 
-		$this->assertSame( 'https://example.com/wp-content/a.jpg', GULOLI_Social_Meta::absolute_url( '/wp-content/a.jpg' ) );
+		// Root-relative: host (and port) of the site, not the /blog subdirectory.
+		$this->assertSame( 'https://example.com:8080/wp-content/a.jpg', GULOLI_Social_Meta::absolute_url( '/wp-content/a.jpg' ) );
 		$this->assertSame( 'https://cdn.example.com/a.jpg', GULOLI_Social_Meta::absolute_url( '//cdn.example.com/a.jpg' ) );
 		$this->assertSame( 'http://example.com/a.jpg', GULOLI_Social_Meta::absolute_url( 'http://example.com/a.jpg' ) );
 		$this->assertSame( '', GULOLI_Social_Meta::absolute_url( 'a.jpg' ) );
@@ -239,7 +237,7 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 		$s                  = $this->settings();
 		$s['profile_image'] = '/wp-content/a.jpg';
 		$map                = $this->keys( GULOLI_Social_Meta::build_tags( $s, 'https://example.com/' ) );
-		$this->assertSame( 'https://example.com/wp-content/a.jpg', $map['og:image'] );
+		$this->assertSame( 'https://example.com:8080/wp-content/a.jpg', $map['og:image'] );
 
 		$s['profile_image'] = 'a.jpg';
 		$map                = $this->keys( GULOLI_Social_Meta::build_tags( $s, 'https://example.com/' ) );
@@ -250,6 +248,8 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	 * The alt lookup reads the Media Library attachment meta.
 	 */
 	public function test_get_image_alt_reads_attachment_meta(): void {
+		Functions\when( 'home_url' )->justReturn( 'https://example.com' );
+		Functions\when( 'wp_parse_url' )->alias( 'parse_url' );
 		Functions\when( 'attachment_url_to_postid' )->justReturn( 7 );
 		Functions\when( 'get_post_meta' )->justReturn( 'Portrait' );
 		$this->assertSame( 'Portrait', GULOLI_Social_Meta::get_image_alt( 'https://example.com/a.jpg' ) );

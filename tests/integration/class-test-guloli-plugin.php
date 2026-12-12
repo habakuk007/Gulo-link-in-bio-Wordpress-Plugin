@@ -198,4 +198,44 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'javascript:', $head );
 		$this->assertStringNotContainsString( 'og:image', $head );
 	}
+
+	/**
+	 * Tests og:image:alt from a real Media Library attachment.
+	 */
+	public function test_social_meta_tags_include_image_alt_from_attachment(): void {
+		$attachment_id = self::factory()->attachment->create(
+			array(
+				'post_mime_type' => 'image/jpeg',
+				'file'           => 'jane.jpg',
+			)
+		);
+		update_post_meta( $attachment_id, '_wp_attachment_image_alt', 'Portrait of Jane' );
+
+		$head = $this->get_head_output(
+			array(
+				'profile_name'  => 'Jane',
+				'profile_image' => (string) wp_get_attachment_url( $attachment_id ),
+			)
+		);
+
+		$this->assertStringContainsString( '<meta property="og:image:alt" content="Portrait of Jane">', $head );
+		$this->assertStringContainsString( '<meta name="twitter:image:alt" content="Portrait of Jane">', $head );
+	}
+
+	/**
+	 * Tests that the filter can switch the social tags off in the real wp_head.
+	 */
+	public function test_seo_plugin_filter_suppresses_social_tags(): void {
+		add_filter(
+			'guloli_social_meta_seo_plugin',
+			static function () {
+				return 'other';
+			}
+		);
+
+		$head = $this->get_head_output( array( 'profile_name' => 'Jane' ) );
+
+		$this->assertStringNotContainsString( 'og:title', $head );
+		$this->assertStringNotContainsString( 'twitter:card', $head );
+	}
 }

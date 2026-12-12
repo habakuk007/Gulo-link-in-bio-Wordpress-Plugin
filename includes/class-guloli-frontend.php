@@ -80,7 +80,7 @@ class GULOLI_Frontend {
 	 * When Yoast SEO is active it already emits canonical, og:type, og:title,
 	 * og:url, and Twitter card tags (all corrected via the wpseo_* filters above).
 	 * We skip those to avoid duplicate tags and only add what Yoast omits:
-	 * og:description, og:image, and the JSON-LD Person schema. With other SEO
+	 * og:description, og:image (+ og:image:alt), and the JSON-LD Person schema. With other SEO
 	 * plugins (Rank Math, AIOSEO, SEOPress, TSF) no social tags are added.
 	 *
 	 * @return void
@@ -111,8 +111,11 @@ class GULOLI_Frontend {
 		// Twitter tags itself (corrected via the filters above); other SEO plugins
 		// print everything. The builder returns only what is still missing.
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render().
+		$image_alt = GULOLI_Social_Meta::SEO_OTHER !== $seo && ! empty( $s['profile_image'] )
+			? GULOLI_Social_Meta::get_image_alt( (string) $s['profile_image'] )
+			: '';
 		echo GULOLI_Social_Meta::render(
-			GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, GULOLI_Social_Meta::get_image_alt( (string) $s['profile_image'] ) )
+			GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, $image_alt )
 		);
 		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
