@@ -95,13 +95,13 @@ try {
     $token = [Text.Encoding]::UTF8.GetString($bytes)
     $h = @{ Authorization = "Bearer $token"; 'User-Agent' = 'gh-bot-skill' }
     try {
-        $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://api.github.com/user' -Headers $h
+        $r = Invoke-WebRequest -UseBasicParsing -Uri 'https://api.github.com/user' -Headers $h -TimeoutSec 20
         $login = ($r.Content | ConvertFrom-Json).login
         $e = $r.Headers['github-authentication-token-expiration']
         if ($e) { $expHeader = [string]($e | Select-Object -First 1) }
         $status = 200
         try {
-            $r2 = Invoke-WebRequest -UseBasicParsing -Uri "https://api.github.com/repos/$Repo" -Headers $h
+            $r2 = Invoke-WebRequest -UseBasicParsing -Uri "https://api.github.com/repos/$Repo" -Headers $h -TimeoutSec 20
             $canPush = [bool](($r2.Content | ConvertFrom-Json).permissions.push)
         } catch {
             # token is valid but cannot read the repository (403 or 404, as GitHub reports it)

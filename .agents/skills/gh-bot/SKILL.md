@@ -38,9 +38,12 @@ Release PR: `gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>` open
 
 The `bash` that runs `gh-bot.sh` is **WSL / Git-Bash** — a Linux shell whose working
 directory is the repo. The `--body-file` check runs in *that* shell first, so a
-**Windows-style absolute path (`C:\…` / `C:/…`) fails** with
-`ERROR: --body-file: … not found`. (A relative path or the inline form never have this
-problem.)
+**Windows-style absolute path (`C:\…` / `C:/…`) fails under WSL** with
+`ERROR: --body-file: … not found` (Git Bash maps it with `cygpath`, so it works there).
+A relative path or the inline form never have this problem.
+
+Every external step (`powershell.exe`, `gh`) is capped at 120 s (`GH_BOT_TIMEOUT` to change)
+and failures print an `ERROR:` line naming the step; a timeout exits with code 124.
 
 Use one of these — in order of preference:
 

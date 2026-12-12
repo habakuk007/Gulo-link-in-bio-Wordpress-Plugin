@@ -27,6 +27,17 @@ winpath() {
   fi
 }
 GET_TOKEN="$(winpath "$DIR/get-token.ps1")"
+# Upper bound per external step (seconds); a stalled TLS handshake must not hang forever.
+STEP_TIMEOUT="${GH_BOT_TIMEOUT:-120}"
+
+# Explains a non-zero exit of a step; 124 is `timeout`'s code. Never prints output of the step.
+step_failed() {
+  if [ "$2" -eq 124 ]; then
+    printf 'ERROR: %s timed out after %ss (GitHub or powershell.exe not responding; retry, or set GH_BOT_TIMEOUT)\n' "$1" "$STEP_TIMEOUT" >&2
+  else
+    printf 'ERROR: %s failed (exit code %s)\n' "$1" "$2" >&2
+  fi
+}
 
 usage() {
   cat >&2 <<'EOF'
@@ -43,17 +54,18 @@ EOF
 # Prints one stored value; returns get-token.ps1's exit code (a pipe through tr would mask it).
 get_value() {
   local out rc
-  out="$(powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$GET_TOKEN" -Value "$1")"; rc=$?
+  out="$(timeout "$STEP_TIMEOUT" powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$GET_TOKEN" -Value "$1")"; rc=$?
+  [ "$rc" -eq 0 ] || { step_failed "reading the bot $1 (get-token.ps1)" "$rc"; return "$rc"; }
   printf '%s' "${out//$'\r'/}"
-  return "$rc"
 }
 
 # Runs get-token.ps1 -Value Check; exits with its code on failure, passes WARNING output through.
 preflight() {
   local out rc
-  out="$(powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$GET_TOKEN" -Value Check)"; rc=$?; out="${out//$'\r'/}"
+  out="$(timeout "$STEP_TIMEOUT" powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$GET_TOKEN" -Value Check)"; rc=$?; out="${out//$'\r'/}"
   if [ "$rc" -ne 0 ]; then
-    printf '%s\n' "$out"
+    [ -z "$out" ] || printf '%s\n' "$out"
+    step_failed "token preflight (get-token.ps1 -Value Check)" "$rc"
     exit "$rc"
   fi
   case "$out" in
@@ -90,13 +102,14 @@ ps_args() {
 # the -Command string.
 bot_gh() {
   local token rc cmd
-  token="$(get_value Token)" || return 1
+  token="$(get_value Token)" || { rc=$?; [ "$rc" -ne 0 ] || rc=1; return "$rc"; }
   [ -n "$token" ] || { echo "ERROR: empty bot token" >&2; return 1; }
   cmd="if (Test-Path Env:GITHUB_TOKEN) { Remove-Item Env:GITHUB_TOKEN };"
   cmd+=" gh$(ps_args "$@")"
   rc=0
-  GH_TOKEN="$token" WSLENV="GH_TOKEN${WSLENV:+:$WSLENV}" powershell.exe -NoProfile -Command "$cmd" || rc=$?
+  GH_TOKEN="$token" WSLENV="GH_TOKEN${WSLENV:+:$WSLENV}" timeout "$STEP_TIMEOUT" powershell.exe -NoProfile -Command "$cmd" || rc=$?
   unset token
+  [ "$rc" -eq 0 ] || step_failed "gh $1 $2" "$rc"
   return $rc
 }
 
@@ -185,7 +198,8 @@ cmd_list() {
 [ $# -ge 1 ] || usage
 sub="$1"; shift
 case "$sub" in
-  check)   [ $# -eq 0 ] || usage; powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$GET_TOKEN" -Value Check | tr -d '\r'; exit "${PIPESTATUS[0]}" ;;
+  check)   [ $# -eq 0 ] || usage; timeout "$STEP_TIMEOUT" powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$GET_TOKEN" -Value Check | tr -d '\r'; rc="${PIPESTATUS[0]}"
+           [ "$rc" -eq 0 ] || step_failed "token check (get-token.ps1 -Value Check)" "$rc"; exit "$rc" ;;
   pr)      preflight; cmd_pr "$@" ;;
   comment) preflight; cmd_comment "$@" ;;
   list)    [ $# -eq 0 ] || usage; preflight; cmd_list ;;
