@@ -34,21 +34,28 @@ class GULOLI_Settings {
 	 */
 	public static function get_defaults(): array {
 		return array(
-			'page_id'            => 0,
-			'profile_name'       => get_bloginfo( 'name' ),
-			'profile_bio'        => get_bloginfo( 'description' ),
-			'profile_image'      => '',
-			'background_type'    => 'gradient',
-			'background_color'   => '#1a1a2e',
-			'gradient_start'     => '#1a1a2e',
-			'gradient_end'       => '#16213e',
-			'button_style'       => 'filled',
-			'button_bg_color'    => '#ffffff',
-			'button_text_color'  => '#1a1a1a',
-			'profile_text_color' => '#ffffff',
-			'seo_noindex'        => false,
-			'imprint_url'        => '',
-			'privacy_url'        => '',
+			'page_id'             => 0,
+			'profile_name'        => get_bloginfo( 'name' ),
+			'profile_bio'         => get_bloginfo( 'description' ),
+			'profile_image'       => '',
+			'background_type'     => 'gradient',
+			'background_color'    => '#1a1a2e',
+			'gradient_start'      => '#1a1a2e',
+			'gradient_end'        => '#16213e',
+			'button_style'        => 'filled',
+			'button_bg_color'     => '#ffffff',
+			'button_text_color'   => '#1a1a1a',
+			'profile_text_color'  => '#ffffff',
+			'seo_noindex'         => false,
+			'imprint_url'         => '',
+			'privacy_url'         => '',
+			'social_enabled'      => false,
+			'social_position'     => 'below-profile',
+			'social_icon_size'    => 'md',
+			'social_icon_style'   => 'mono',
+			'social_icon_color'   => '#ffffff',
+			'social_open_new_tab' => true,
+			'social_links'        => array(),
 		);
 	}
 
@@ -156,6 +163,35 @@ class GULOLI_Settings {
 
 		// Checkbox — absent when unchecked, so default is false.
 		$output['seo_noindex'] = ! empty( $input['seo_noindex'] );
+
+		// Social links — checkboxes are absent when unchecked.
+		$output['social_enabled']      = ! empty( $input['social_enabled'] );
+		$output['social_open_new_tab'] = ! empty( $input['social_open_new_tab'] );
+
+		$social_enums = array(
+			'social_position'   => GULOLI_Social::POSITIONS,
+			'social_icon_size'  => GULOLI_Social::SIZES,
+			'social_icon_style' => GULOLI_Social::STYLES,
+		);
+		foreach ( $social_enums as $field => $allowed ) {
+			if ( isset( $input[ $field ] ) && is_string( $input[ $field ] ) ) {
+				$val = sanitize_key( $input[ $field ] );
+				if ( in_array( $val, $allowed, true ) ) {
+					$output[ $field ] = $val;
+				}
+			}
+		}
+
+		if ( isset( $input['social_icon_color'] ) && is_string( $input['social_icon_color'] ) ) {
+			$sanitized = sanitize_hex_color( $input['social_icon_color'] );
+			if ( $sanitized ) {
+				$output['social_icon_color'] = $sanitized;
+			}
+		}
+
+		if ( isset( $input['social_links'] ) ) {
+			$output['social_links'] = GULOLI_Social::sanitize_links( $input['social_links'] );
+		}
 
 		$text_fields = array( 'profile_name', 'profile_bio' );
 		foreach ( $text_fields as $field ) {
