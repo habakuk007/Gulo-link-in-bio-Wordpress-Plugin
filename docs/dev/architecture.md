@@ -61,3 +61,9 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 ## Tests and tooling
 
 `composer run test:unit` runs the unit tests without WordPress (Brain Monkey). `composer run test` runs the integration tests and needs a WordPress test environment. `composer run lint:php` runs WPCS, `npm run lint:js` and `npm run lint:css` check the assets. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+### PHP versions
+
+The plugin declares `Requires PHP: 7.4` and uses no PHP 8-only syntax; `phpcompatibility` and the PHP 7.4 lint job guard that. CI runs lint on 7.4, 8.5 and 8.6, unit tests on 8.1, 8.5 and 8.6, and integration tests on 8.1, 8.4 and 8.6. The PHP 8.6 jobs are marked `experimental` (`continue-on-error`) while 8.6 is not stable: a red 8.6 job does not fail the workflow, but read it. Remove the flag once 8.6 is stable and the jobs are green.
+
+Known dev-dependency risks on PHP 8.6: the dev tools are pinned to older majors (PHPUnit 9.6, WPCS 3, PHPCompatibility 9, `wp-cli-bundle`) and may emit deprecation notices on new PHP versions or lag behind. Composer resolves against `config.platform.php` 7.4, so installing works on any PHP. If an 8.6 job fails inside `vendor/`, it is a dev-tool blocker, not a plugin problem; note it here. A review of the plugin code found no removed or deprecated PHP functions, casts or syntax.
