@@ -64,6 +64,12 @@ class GULOLI_Social_Meta {
 		$bio   = isset( $settings['profile_bio'] ) ? trim( (string) $settings['profile_bio'] ) : '';
 		$image = isset( $settings['profile_image'] ) ? trim( (string) $settings['profile_image'] ) : '';
 		$own   = self::SEO_NONE === $seo;
+
+		// Nothing to preview: constant-only tags (og:type, twitter:card) are useless.
+		if ( '' === $name && '' === $bio && '' === $image ) {
+			return array();
+		}
+
 		$tags  = array();
 
 		if ( $own ) {

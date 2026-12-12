@@ -91,9 +91,9 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	}
 
 	/**
-	 * Empty data yields no tags for those fields.
+	 * Entirely empty data outputs nothing at all.
 	 */
-	public function test_empty_values_are_omitted(): void {
+	public function test_all_empty_outputs_nothing(): void {
 		$map = $this->keys(
 			GULOLI_Social_Meta::build_tags(
 				array(
@@ -105,7 +105,21 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 			)
 		);
 
-		$this->assertSame( array( 'og:type', 'twitter:card' ), array_keys( $map ) );
+		$this->assertSame( array(), $map );
+	}
+
+	/**
+	 * Single empty fields omit only their own tags.
+	 */
+	public function test_partial_empty_values_are_omitted(): void {
+		$s                  = $this->settings();
+		$s['profile_bio']   = '';
+		$s['profile_image'] = '';
+		$map                = $this->keys( GULOLI_Social_Meta::build_tags( $s, 'https://example.com/' ) );
+
+		$this->assertArrayNotHasKey( 'og:description', $map );
+		$this->assertArrayNotHasKey( 'og:image', $map );
+		$this->assertArrayHasKey( 'og:title', $map );
 	}
 
 	/**

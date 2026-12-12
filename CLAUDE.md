@@ -16,6 +16,7 @@ readme.txt                        WordPress.org directory listing (required for 
 includes/class-guloli-plugin.php     Singleton boot class; activate/deactivate statics
 includes/class-guloli-settings.php   Settings helper: get(), get_links(), sanitize callbacks
 includes/class-guloli-admin.php      Admin menu, Settings API registration, page render
+includes/class-guloli-social-meta.php OG / Twitter Card tag builder + renderer (unit-testable)
 includes/class-guloli-frontend.php   Page template registration + lazy asset enqueueing
 templates/page-simple-bio-links.php         Full HTML page (DOCTYPE → wp_footer); sets $guloli_settings/$guloli_links
 templates/display.php             Accessible link-in-bio HTML partial (profile + nav + footer)
@@ -25,6 +26,7 @@ assets/js/admin.js                Links repeater, WP media uploader, color picke
 tests/bootstrap.php               PHPUnit bootstrap for integration tests (needs WP env)
 tests/unit/bootstrap.php          PHPUnit bootstrap for unit tests (Brain\Monkey, no WP needed)
 tests/unit/Test_GULOLI_Settings.php  Unit tests for GULOLI_Settings (32 tests, Brain\Monkey)
+tests/unit/Test_GULOLI_Social_Meta.php  Unit tests for GULOLI_Social_Meta (Brain\Monkey)
 tests/integration/class-test-guloli-plugin.php  Integration tests (WP_UnitTestCase)
 phpcs.xml                         PHPCS / WPCS configuration
 phpunit.xml.dist                  PHPUnit config — integration tests (tests/integration/)
