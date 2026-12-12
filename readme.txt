@@ -120,6 +120,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 = 0.5.0 =
 * Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
 * Added: Filter `guloli_social_meta_seo_plugin` to override the detected SEO plugin for the social meta tags.
+* Added: Link previews now include the profile image alt text (`og:image:alt`), and relative image URLs are made absolute.
 
 = 0.4.0 =
 * Changed: Tested up to WordPress 7.2.

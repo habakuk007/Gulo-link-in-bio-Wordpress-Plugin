@@ -66,16 +66,18 @@ class GULOLI_Social_Meta {
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @param string               $page_url Permalink of the link-in-bio page ('' if unknown).
 	 * @param string               $seo      SEO plugin in use (SEO_* constant).
+	 * @param string               $image_alt Alt text of the profile image ('' if none).
 	 * @return array<int, array{attr: string, key: string, value: string, is_url: bool}>
 	 */
-	public static function build_tags( array $settings, string $page_url, string $seo = self::SEO_NONE ): array {
+	public static function build_tags( array $settings, string $page_url, string $seo = self::SEO_NONE, string $image_alt = '' ): array {
 		if ( self::SEO_OTHER === $seo ) {
 			return array();
 		}
 
 		$name  = isset( $settings['profile_name'] ) ? trim( (string) $settings['profile_name'] ) : '';
 		$bio   = isset( $settings['profile_bio'] ) ? trim( (string) $settings['profile_bio'] ) : '';
-		$image = isset( $settings['profile_image'] ) ? trim( (string) $settings['profile_image'] ) : '';
+		$image = isset( $settings['profile_image'] ) ? self::absolute_url( trim( (string) $settings['profile_image'] ) ) : '';
+		$alt   = '' !== $image ? trim( $image_alt ) : '';
 		$own   = self::SEO_NONE === $seo;
 
 		// Nothing to preview: constant-only tags (og:type, twitter:card) are useless.
@@ -93,12 +95,14 @@ class GULOLI_Social_Meta {
 
 		$tags[] = self::tag( 'property', 'og:description', $bio );
 		$tags[] = self::tag( 'property', 'og:image', $image, true );
+		$tags[] = self::tag( 'property', 'og:image:alt', $alt );
 
 		if ( $own ) {
 			$tags[] = self::tag( 'name', 'twitter:card', '' !== $image ? 'summary_large_image' : 'summary' );
 			$tags[] = self::tag( 'name', 'twitter:title', $name );
 			$tags[] = self::tag( 'name', 'twitter:description', $bio );
 			$tags[] = self::tag( 'name', 'twitter:image', $image, true );
+			$tags[] = self::tag( 'name', 'twitter:image:alt', $alt );
 		}
 
 		return array_values(
@@ -109,6 +113,43 @@ class GULOLI_Social_Meta {
 				}
 			)
 		);
+	}
+
+	/**
+	 * Returns the Media Library alt text for an image URL ('' if none or not in the library).
+	 *
+	 * @param string $url Image URL.
+	 * @return string
+	 */
+	public static function get_image_alt( string $url ): string {
+		if ( '' === $url ) {
+			return '';
+		}
+
+		$id = attachment_url_to_postid( $url );
+
+		return $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '';
+	}
+
+	/**
+	 * Makes an image URL absolute (crawlers need absolute URLs).
+	 *
+	 * Protocol-relative and root-relative URLs are resolved against the site;
+	 * anything else without a scheme is dropped.
+	 *
+	 * @param string $url Image URL.
+	 * @return string Absolute URL or ''.
+	 */
+	public static function absolute_url( string $url ): string {
+		if ( 0 === strpos( $url, '//' ) ) {
+			return 'https:' . $url;
+		}
+
+		if ( 0 === strpos( $url, '/' ) ) {
+			return home_url( $url );
+		}
+
+		return preg_match( '#^https?://#i', $url ) ? $url : '';
 	}
 
 	/**

@@ -188,4 +188,74 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 
 		$this->assertSame( GULOLI_Social_Meta::SEO_NONE, GULOLI_Social_Meta::detect_seo_plugin() );
 	}
+
+	/**
+	 * Alt text adds og:image:alt and twitter:image:alt next to the image.
+	 */
+	public function test_image_alt_tags(): void {
+		$map = $this->keys( GULOLI_Social_Meta::build_tags( $this->settings(), 'https://example.com/', GULOLI_Social_Meta::SEO_NONE, 'Portrait of Jane' ) );
+
+		$this->assertSame( 'Portrait of Jane', $map['og:image:alt'] );
+		$this->assertSame( 'Portrait of Jane', $map['twitter:image:alt'] );
+	}
+
+	/**
+	 * No alt text or no image: no alt tags.
+	 */
+	public function test_no_alt_tags_without_alt_or_image(): void {
+		$map = $this->keys( GULOLI_Social_Meta::build_tags( $this->settings(), 'https://example.com/' ) );
+		$this->assertArrayNotHasKey( 'og:image:alt', $map );
+
+		$s                  = $this->settings();
+		$s['profile_image'] = '';
+		$map                = $this->keys( GULOLI_Social_Meta::build_tags( $s, 'https://example.com/', GULOLI_Social_Meta::SEO_NONE, 'Orphan alt' ) );
+		$this->assertArrayNotHasKey( 'og:image:alt', $map );
+	}
+
+	/**
+	 * With Yoast only og:image:alt is added next to og:image.
+	 */
+	public function test_yoast_adds_og_image_alt_only(): void {
+		$map = $this->keys( GULOLI_Social_Meta::build_tags( $this->settings(), 'https://example.com/', GULOLI_Social_Meta::SEO_YOAST, 'Alt' ) );
+
+		$this->assertSame( array( 'og:description', 'og:image', 'og:image:alt' ), array_keys( $map ) );
+	}
+
+	/**
+	 * Relative image URLs are made absolute or dropped.
+	 */
+	public function test_image_url_is_made_absolute(): void {
+		Functions\when( 'home_url' )->alias(
+			static function ( $path = '' ) {
+				return 'https://example.com' . $path;
+			}
+		);
+
+		$this->assertSame( 'https://example.com/wp-content/a.jpg', GULOLI_Social_Meta::absolute_url( '/wp-content/a.jpg' ) );
+		$this->assertSame( 'https://cdn.example.com/a.jpg', GULOLI_Social_Meta::absolute_url( '//cdn.example.com/a.jpg' ) );
+		$this->assertSame( 'http://example.com/a.jpg', GULOLI_Social_Meta::absolute_url( 'http://example.com/a.jpg' ) );
+		$this->assertSame( '', GULOLI_Social_Meta::absolute_url( 'a.jpg' ) );
+
+		$s                  = $this->settings();
+		$s['profile_image'] = '/wp-content/a.jpg';
+		$map                = $this->keys( GULOLI_Social_Meta::build_tags( $s, 'https://example.com/' ) );
+		$this->assertSame( 'https://example.com/wp-content/a.jpg', $map['og:image'] );
+
+		$s['profile_image'] = 'a.jpg';
+		$map                = $this->keys( GULOLI_Social_Meta::build_tags( $s, 'https://example.com/' ) );
+		$this->assertArrayNotHasKey( 'og:image', $map );
+	}
+
+	/**
+	 * The alt lookup reads the Media Library attachment meta.
+	 */
+	public function test_get_image_alt_reads_attachment_meta(): void {
+		Functions\when( 'attachment_url_to_postid' )->justReturn( 7 );
+		Functions\when( 'get_post_meta' )->justReturn( 'Portrait' );
+		$this->assertSame( 'Portrait', GULOLI_Social_Meta::get_image_alt( 'https://example.com/a.jpg' ) );
+
+		Functions\when( 'attachment_url_to_postid' )->justReturn( 0 );
+		$this->assertSame( '', GULOLI_Social_Meta::get_image_alt( 'https://example.com/a.jpg' ) );
+		$this->assertSame( '', GULOLI_Social_Meta::get_image_alt( '' ) );
+	}
 }

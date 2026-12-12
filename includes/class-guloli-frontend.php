@@ -112,7 +112,7 @@ class GULOLI_Frontend {
 		// print everything. The builder returns only what is still missing.
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render().
 		echo GULOLI_Social_Meta::render(
-			GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo )
+			GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, GULOLI_Social_Meta::get_image_alt( (string) $s['profile_image'] ) )
 		);
 		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
