@@ -122,7 +122,8 @@ cmd_pr() {
         drv="${4:0:1}"; rest="${4:2}"
         rest="${rest//\\//}"
         rest="${rest#/}"
-        check_path="/mnt/$(printf '%s' "$drv" | tr '[:upper:]' '[:lower:]')/$rest"
+        if command -v cygpath >/dev/null 2>&1; then check_path="$(cygpath -u "$4")"
+        else check_path="/mnt/$(printf '%s' "$drv" | tr '[:upper:]' '[:lower:]')/$rest"; fi
         win_path="$4"
         ;;
       *)
@@ -159,7 +160,8 @@ cmd_comment() {
         drv="${body:0:1}"; rest="${body:2}"
         rest="${rest//\\//}"
         rest="${rest#/}"
-        check_path="/mnt/$(printf '%s' "$drv" | tr '[:upper:]' '[:lower:]')/$rest"
+        if command -v cygpath >/dev/null 2>&1; then check_path="$(cygpath -u "$body")"
+        else check_path="/mnt/$(printf '%s' "$drv" | tr '[:upper:]' '[:lower:]')/$rest"; fi
         win_path="$body"
         ;;
       *)
