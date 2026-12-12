@@ -61,3 +61,13 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 ## Tests and tooling
 
 `composer run test:unit` runs the unit tests without WordPress (Brain Monkey). `composer run test` runs the integration tests and needs a WordPress test environment. `composer run lint:php` runs WPCS, `npm run lint:js` and `npm run lint:css` check the assets. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+### PHP versions
+
+The plugin declares `Requires PHP: 7.4` and uses no PHP 8-only syntax; `phpcompatibility` and the PHP 7.4 lint job guard that. The PHP versions per job are listed in the matrices of `.github/workflows/ci.yml`; lint, unit and integration tests all include 8.6. The PHP 8.6 jobs are marked `experimental` (`continue-on-error`) while 8.6 is not stable: a red 8.6 job does not fail the workflow, but read it. Remove the flag once 8.6 is stable and the jobs are green.
+
+Observed result (first CI run of PR #68): `shivammathur/setup-php` installs PHP 8.6, and all three 8.6 jobs (PHPCS, unit tests, integration tests on WordPress latest) passed. Composer resolves against `config.platform.php` 7.4, so the dev tools install on any PHP. A review of the plugin code found no removed or deprecated PHP functions, casts or syntax. A passing job proves the tools run and the tests pass; it does not prove the absence of deprecation notices, because PHPUnit reports them without failing the run unless it is configured to. The configs currently use PHPUnit 10 attributes that PHPUnit 9.6 ignores with a validation warning, so deprecation details are not configured at all yet (tracked in #76).
+
+Known blockers on PHP 8.6 (add new ones here):
+
+- None observed. The dev tools are pinned to older majors (PHPUnit 9.6, WPCS 3, PHPCompatibility 9, `wp-cli-bundle`) and may lag behind new PHP versions. If an 8.6 job fails inside `vendor/`, it is a dev-tool blocker, not a plugin problem.
