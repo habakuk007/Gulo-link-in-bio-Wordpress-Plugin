@@ -80,7 +80,8 @@ class GULOLI_Frontend {
 	 * When Yoast SEO is active it already emits canonical, og:type, og:title,
 	 * og:url, and Twitter card tags (all corrected via the wpseo_* filters above).
 	 * We skip those to avoid duplicate tags and only add what Yoast omits:
-	 * og:description, og:image, and the JSON-LD Person schema.
+	 * og:description, og:image, and the JSON-LD Person schema. With other SEO
+	 * plugins (Rank Math, AIOSEO, SEOPress, TSF) no social tags are added.
 	 *
 	 * @return void
 	 */
@@ -91,7 +92,8 @@ class GULOLI_Frontend {
 
 		$s            = GULOLI_Settings::get();
 		$page_url     = get_permalink( (int) $s['page_id'] );
-		$yoast_active = defined( 'WPSEO_VERSION' );
+		$seo          = GULOLI_Social_Meta::detect_seo_plugin();
+		$yoast_active = GULOLI_Social_Meta::SEO_YOAST === $seo;
 
 		// Robots — noindex when opted in. Yoast handles this via filter_yoast_robots()
 		// when active, so only emit the tag when Yoast is absent.
@@ -105,49 +107,18 @@ class GULOLI_Frontend {
 			echo '<meta name="description" content="' . esc_attr( $s['profile_bio'] ) . '">' . "\n";
 		}
 
-		// Open Graph core tags — emitted by Yoast and corrected via its filters;
-		// skip them here to prevent duplicates.
-		if ( ! $yoast_active ) {
-			echo '<meta property="og:type" content="profile">' . "\n";
+		// Open Graph + Twitter Card tags. Yoast prints og:type/title/url and the
+		// Twitter tags itself (corrected via the filters above); other SEO plugins
+		// print everything. The builder returns only what is still missing.
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render().
+		echo GULOLI_Social_Meta::render(
+			GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo )
+		);
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
-			if ( ! empty( $s['profile_name'] ) ) {
-				echo '<meta property="og:title" content="' . esc_attr( $s['profile_name'] ) . '">' . "\n";
-			}
-
-			if ( $page_url ) {
-				echo '<meta property="og:url" content="' . esc_url( $page_url ) . '">' . "\n";
-				echo '<link rel="canonical" href="' . esc_url( $page_url ) . '">' . "\n";
-			}
-		}
-
-		// og:description — Yoast does not output this for pages without a Yoast
-		// meta desc entry, so always emit it.
-		if ( ! empty( $s['profile_bio'] ) ) {
-			echo '<meta property="og:description" content="' . esc_attr( $s['profile_bio'] ) . '">' . "\n";
-		}
-
-		// og:image — Yoast only outputs this when the page has a featured image.
-		// The profile image comes from plugin settings, not the post thumbnail.
-		if ( ! empty( $s['profile_image'] ) ) {
-			echo '<meta property="og:image" content="' . esc_url( $s['profile_image'] ) . '">' . "\n";
-		}
-
-		// Twitter / X card — emitted and corrected by Yoast; skip when active.
-		if ( ! $yoast_active ) {
-			$twitter_card = ! empty( $s['profile_image'] ) ? 'summary_large_image' : 'summary';
-			echo '<meta name="twitter:card" content="' . esc_attr( $twitter_card ) . '">' . "\n";
-
-			if ( ! empty( $s['profile_name'] ) ) {
-				echo '<meta name="twitter:title" content="' . esc_attr( $s['profile_name'] ) . '">' . "\n";
-			}
-
-			if ( ! empty( $s['profile_bio'] ) ) {
-				echo '<meta name="twitter:description" content="' . esc_attr( $s['profile_bio'] ) . '">' . "\n";
-			}
-
-			if ( ! empty( $s['profile_image'] ) ) {
-				echo '<meta name="twitter:image" content="' . esc_url( $s['profile_image'] ) . '">' . "\n";
-			}
+		// canonical — only when no SEO plugin manages it.
+		if ( GULOLI_Social_Meta::SEO_NONE === $seo && $page_url ) {
+			echo '<link rel="canonical" href="' . esc_url( $page_url ) . '">' . "\n";
 		}
 
 		// JSON-LD — Schema.org Person. Yoast's own schema does not include a

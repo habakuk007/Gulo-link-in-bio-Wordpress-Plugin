@@ -1,0 +1,132 @@
+<?php
+/**
+ * Open Graph and Twitter Card tag builder.
+ *
+ * @package GuloLinkInBio
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * GULOLI_Social_Meta class
+ *
+ * Builds and renders the Open Graph / Twitter Card tags for the link-in-bio
+ * page. Pure functions of the settings, so they are unit-testable without a
+ * WordPress environment. The caller decides when to print (template page only).
+ */
+class GULOLI_Social_Meta {
+
+	/** No SEO plugin that emits social tags is active. */
+	const SEO_NONE = '';
+
+	/** Yoast SEO is active; its og:title/url/type and Twitter tags are corrected via filters. */
+	const SEO_YOAST = 'yoast';
+
+	/** Another SEO plugin is active; it emits its own tags and we add none. */
+	const SEO_OTHER = 'other';
+
+	/**
+	 * Detects which SEO plugin, if any, is already emitting social tags.
+	 *
+	 * @return string One of the SEO_* constants.
+	 */
+	public static function detect_seo_plugin(): string {
+		if ( defined( 'WPSEO_VERSION' ) ) {
+			return self::SEO_YOAST;
+		}
+
+		foreach ( array( 'RANK_MATH_VERSION', 'AIOSEO_VERSION', 'SEOPRESS_VERSION', 'THE_SEO_FRAMEWORK_VERSION' ) as $constant ) {
+			if ( defined( $constant ) ) {
+				return self::SEO_OTHER;
+			}
+		}
+
+		return self::SEO_NONE;
+	}
+
+	/**
+	 * Builds the list of tags to print. Empty values yield no tag.
+	 *
+	 * With Yoast only og:description and og:image are returned (Yoast prints
+	 * the rest); with any other SEO plugin nothing is returned.
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @param string               $page_url Permalink of the link-in-bio page ('' if unknown).
+	 * @param string               $seo      SEO plugin in use (SEO_* constant).
+	 * @return array<int, array{attr: string, key: string, value: string, is_url: bool}>
+	 */
+	public static function build_tags( array $settings, string $page_url, string $seo = self::SEO_NONE ): array {
+		if ( self::SEO_OTHER === $seo ) {
+			return array();
+		}
+
+		$name  = isset( $settings['profile_name'] ) ? trim( (string) $settings['profile_name'] ) : '';
+		$bio   = isset( $settings['profile_bio'] ) ? trim( (string) $settings['profile_bio'] ) : '';
+		$image = isset( $settings['profile_image'] ) ? trim( (string) $settings['profile_image'] ) : '';
+		$own   = self::SEO_NONE === $seo;
+		$tags  = array();
+
+		if ( $own ) {
+			$tags[] = self::tag( 'property', 'og:type', 'profile' );
+			$tags[] = self::tag( 'property', 'og:title', $name );
+			$tags[] = self::tag( 'property', 'og:url', $page_url, true );
+		}
+
+		$tags[] = self::tag( 'property', 'og:description', $bio );
+		$tags[] = self::tag( 'property', 'og:image', $image, true );
+
+		if ( $own ) {
+			$tags[] = self::tag( 'name', 'twitter:card', '' !== $image ? 'summary_large_image' : 'summary' );
+			$tags[] = self::tag( 'name', 'twitter:title', $name );
+			$tags[] = self::tag( 'name', 'twitter:description', $bio );
+			$tags[] = self::tag( 'name', 'twitter:image', $image, true );
+		}
+
+		return array_values(
+			array_filter(
+				$tags,
+				static function ( array $tag ): bool {
+					return '' !== $tag['value'];
+				}
+			)
+		);
+	}
+
+	/**
+	 * Renders tags as escaped <meta> elements, one per line.
+	 *
+	 * @param array<int, array{attr: string, key: string, value: string, is_url: bool}> $tags Tags from build_tags().
+	 * @return string
+	 */
+	public static function render( array $tags ): string {
+		$html = '';
+
+		foreach ( $tags as $tag ) {
+			$value = $tag['is_url'] ? esc_url( $tag['value'] ) : esc_attr( $tag['value'] );
+			if ( '' === $value ) {
+				continue;
+			}
+			$html .= '<meta ' . esc_attr( $tag['attr'] ) . '="' . esc_attr( $tag['key'] ) . '" content="' . $value . '">' . "\n";
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Creates a tag descriptor.
+	 *
+	 * @param string $attr   Attribute name: 'property' or 'name'.
+	 * @param string $key    Tag key, e.g. og:title.
+	 * @param string $value  Raw value.
+	 * @param bool   $is_url Whether the value is a URL (escaped with esc_url).
+	 * @return array{attr: string, key: string, value: string, is_url: bool}
+	 */
+	private static function tag( string $attr, string $key, string $value, bool $is_url = false ): array {
+		return array(
+			'attr'   => $attr,
+			'key'    => $key,
+			'value'  => $value,
+			'is_url' => $is_url,
+		);
+	}
+}

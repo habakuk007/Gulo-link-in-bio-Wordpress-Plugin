@@ -11,6 +11,7 @@ includes/
   class-guloli-plugin.php      singleton boot class; activate and deactivate
   class-guloli-settings.php    GULOLI_Settings: get(), get_links(), sanitize callbacks
   class-guloli-admin.php       menu, Settings API registration, settings page, page cache purge
+  class-guloli-social-meta.php Open Graph / Twitter Card tag builder + renderer
   class-guloli-frontend.php    template registration, lazy assets, SEO meta, admin bar
 templates/
   page-simple-bio-links.php    full HTML page (DOCTYPE to wp_footer)
@@ -30,6 +31,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 | `GULOLI_Plugin` | Singleton. Loads the other classes, grants the capability `guloli_manage_settings` to administrators and editors on activation, removes it on deactivation |
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page, the plugin action link; purges page caches when the settings change |
+| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; detects Yoast and other SEO plugins so no duplicate tags are printed |
 | `GULOLI_Frontend` | Replaces the template of the selected page, enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, integrates with Yoast SEO |
 
 ## Data flow
