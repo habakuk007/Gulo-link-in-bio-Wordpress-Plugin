@@ -52,7 +52,7 @@ The banner appears at the top of the plugin's directory page.
 
 - Max file size: 4 MB per banner
 - Format: PNG (recommended for clean edges) or JPG
-- Background: use the plugin's gradient `#667eea` → `#764ba2` (top-left to bottom-right)
+- Background: keep the violet family of the icon (`#7c3aed` → `#3b1478`) with the amber accent `#ffb938` (top-left to bottom-right)
 - Include the plugin name "Gulo Link-in-Bio" in a clean sans-serif font
 - White or light text for contrast
 - Optionally show a stylized screenshot of the frontend profile page on the right side

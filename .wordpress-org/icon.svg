@@ -1,26 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#667eea"/>
-      <stop offset="100%" stop-color="#764ba2"/>
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#3b1478"/>
     </linearGradient>
   </defs>
 
   <!-- Background -->
   <rect width="256" height="256" rx="48" fill="url(#bg)"/>
 
-  <!-- Avatar / profile circle -->
-  <circle cx="128" cy="68" r="32" fill="white"/>
+  <!-- Wolverine ears -->
+  <circle cx="101" cy="37" r="13" fill="white"/>
+  <circle cx="155" cy="37" r="13" fill="white"/>
 
-  <!-- Shoulder arc — represents profile silhouette -->
-  <path d="M 72 118 Q 72 100 128 100 Q 184 100 184 118 L 184 128 Q 164 120 128 120 Q 92 120 72 128 Z" fill="white"/>
+  <!-- Head -->
+  <circle cx="128" cy="64" r="32" fill="white"/>
 
-  <!-- Link button 1 (fully opaque) -->
-  <rect x="44" y="140" width="168" height="32" rx="16" fill="white" opacity="0.92"/>
+  <!-- Face mask: eyes and nose -->
+  <circle cx="116" cy="62" r="4.5" fill="#3b1478"/>
+  <circle cx="140" cy="62" r="4.5" fill="#3b1478"/>
+  <circle cx="128" cy="76" r="5.5" fill="#ffb938"/>
 
-  <!-- Link button 2 (medium) -->
-  <rect x="44" y="182" width="168" height="32" rx="16" fill="white" opacity="0.65"/>
+  <!-- Shoulders -->
+  <path d="M 72 126 Q 72 108 128 108 Q 184 108 184 126 L 184 134 Q 164 128 128 128 Q 92 128 72 134 Z" fill="white"/>
 
-  <!-- Link button 3 (faded — suggests more below) -->
-  <rect x="44" y="224" width="168" height="32" rx="16" fill="white" opacity="0.38"/>
+  <!-- Link buttons: varying widths, amber accent -->
+  <rect x="44" y="144" width="168" height="28" rx="14" fill="white" opacity="0.95"/>
+  <rect x="44" y="180" width="132" height="28" rx="14" fill="#ffb938"/>
+  <rect x="44" y="216" width="88" height="28" rx="14" fill="white" opacity="0.6"/>
 </svg>
