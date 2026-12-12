@@ -310,7 +310,7 @@
 		svg.setAttribute( 'class', 'lib-social-icon' );
 		svg.setAttribute( 'aria-hidden', 'true' );
 		svg.setAttribute( 'focusable', 'false' );
-		use.setAttribute( 'href', '#si-' + id );
+		use.setAttribute( 'href', '#si-' + String( id ).replace( /[^a-z0-9_-]/g, '' ) );
 		svg.appendChild( use );
 		return svg;
 	}
