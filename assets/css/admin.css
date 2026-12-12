@@ -245,3 +245,67 @@
 	width: 16px;
 	height: 16px;
 }
+
+/* ── Social links ───────────────────────────────────────────────── */
+
+.lib-social-sprite {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+.lib-social-icon {
+	width: 20px;
+	height: 20px;
+	fill: currentcolor;
+	flex-shrink: 0;
+}
+
+.lib-social-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 190px;
+	font-weight: 600;
+}
+
+.lib-social-url {
+	flex: 1 1 240px;
+}
+
+.lib-social-style-option {
+	display: inline-block;
+	margin-right: 16px;
+}
+
+.lib-social-groups {
+	max-width: 760px;
+}
+
+.lib-social-group {
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	margin-bottom: 6px;
+	padding: 8px 12px;
+}
+
+.lib-social-group summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.lib-social-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none;
+	margin: 10px 0 4px;
+	padding: 0;
+}
+
+.lib-social-picker .button {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}

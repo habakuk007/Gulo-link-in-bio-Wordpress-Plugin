@@ -7,6 +7,7 @@
  *  - Background-type radio toggle (gradient vs. solid)
  *  - wp-color-picker initialization
  *  - JSON serialization of links into the hidden field before form submit
+ *  - Social links picker (add / remove / reorder platform rows)
  *
  * @param {Function} $ jQuery object.
  * @package
@@ -259,5 +260,190 @@
 		} );
 
 		$linksJson.val( JSON.stringify( links ) );
+	} );
+
+	// ── Social links ────────────────────────────────────────────────
+
+	const social = guloAdmin.social || { platforms: {}, links: [] };
+	const $socialList = $( '#lib-social-list' );
+	const $socialJson = $( '#lib-social-json' );
+	const $socialEmpty = $( '#lib-social-empty' );
+	const $socialStatus = $( '#lib-social-status' );
+	const $socialOptions = $( '#lib-social-options' );
+	const $socialEnabled = $( '#lib-social-enabled' );
+	const $socialStyle = $( '.lib-social-style-radio' );
+	const $socialCustom = $( '#lib-social-custom-color' );
+
+	/**
+	 * Replaces %s in a translated template with a value.
+	 *
+	 * @param {string} template Template containing %s.
+	 * @param {string} value    Replacement.
+	 * @return {string} The filled string.
+	 */
+	function fill( template, value ) {
+		return ( template || '%s' ).replace( '%s', value );
+	}
+
+	/**
+	 * Announces a message to screen readers.
+	 *
+	 * @param {string} message Text to announce.
+	 */
+	function announce( message ) {
+		$socialStatus.text( '' );
+		window.setTimeout( function() {
+			$socialStatus.text( message );
+		}, 50 );
+	}
+
+	/**
+	 * Builds an <svg><use/></svg> icon pointing at the admin sprite.
+	 *
+	 * @param {string} id Platform ID.
+	 * @return {SVGElement} The icon element.
+	 */
+	function buildSocialIcon( id ) {
+		const ns = 'http://www.w3.org/2000/svg';
+		const svg = document.createElementNS( ns, 'svg' );
+		const use = document.createElementNS( ns, 'use' );
+		svg.setAttribute( 'class', 'lib-social-icon' );
+		svg.setAttribute( 'aria-hidden', 'true' );
+		svg.setAttribute( 'focusable', 'false' );
+		use.setAttribute( 'href', '#si-' + id );
+		svg.appendChild( use );
+		return svg;
+	}
+
+	/**
+	 * Builds a social-link row (logo, name, URL, show toggle, drag handle).
+	 *
+	 * @param {string}  id      Platform ID.
+	 * @param {string}  url     Profile URL.
+	 * @param {boolean} enabled Whether the icon is shown.
+	 * @return {jQuery} The constructed row element.
+	 */
+	function buildSocialRow( id, url, enabled ) {
+		const platform = social.platforms[ id ];
+		const $row = $( '<div>', {
+			class: 'lib-link-row lib-social-row',
+			role: 'listitem',
+			'data-platform': id,
+		} );
+
+		const $handle = $( '<span>', {
+			class: 'lib-drag-handle',
+			'aria-hidden': 'true',
+			title: i18n.dragHandle || 'Drag to reorder',
+			html: '&#9776;',
+		} );
+
+		const $name = $( '<span>', { class: 'lib-social-name' } )
+			.append( buildSocialIcon( id ) )
+			.append( $( '<span>', { text: platform.name } ) );
+
+		const $fields = $( '<div>', { class: 'lib-link-fields' } );
+		const $urlInput = $( '<input>', {
+			type: 'text',
+			class: 'lib-social-url',
+			placeholder: platform.placeholder,
+			value: url || '',
+			'aria-label': platform.name + ': ' + ( i18n.socialUrl || 'Profile URL' ),
+		} );
+		const $label = $( '<label>' );
+		const $check = $( '<input>', {
+			type: 'checkbox',
+			class: 'lib-social-enabled-row',
+		} ).prop( 'checked', false !== enabled );
+		$label.append( $check ).append( ' ' + ( i18n.socialEnabled || 'Show' ) );
+		$fields.append( $name, $urlInput, $label );
+
+		const $remove = $( '<button>', {
+			type: 'button',
+			class: 'lib-social-remove button button-link-delete',
+			text: i18n.remove || 'Remove',
+			'aria-label': fill( i18n.socialRemove, platform.name ),
+		} );
+
+		return $row.append( $handle, $fields, $remove );
+	}
+
+	/** Disables picker buttons of platforms already in the list; toggles the empty hint. */
+	function refreshSocialState() {
+		const used = {};
+		$socialList.children( '.lib-social-row' ).each( function() {
+			used[ $( this ).attr( 'data-platform' ) ] = true;
+		} );
+		$( '.lib-social-add' ).each( function() {
+			const taken = !! used[ $( this ).attr( 'data-platform' ) ];
+			$( this ).prop( 'disabled', taken );
+		} );
+		$socialEmpty.toggleClass( 'hidden', $socialList.children().length > 0 );
+	}
+
+	$.each( social.links || [], function( i, link ) {
+		if ( social.platforms[ link.platform ] ) {
+			$socialList.append(
+				buildSocialRow( link.platform, link.url, link.enabled )
+			);
+		}
+	} );
+	refreshSocialState();
+
+	$( '.lib-social-add' ).on( 'click', function() {
+		const id = $( this ).attr( 'data-platform' );
+		if ( $socialList.children( '[data-platform="' + id + '"]' ).length ) {
+			return;
+		}
+		const $row = buildSocialRow( id, '', true );
+		$socialList.append( $row );
+		refreshSocialState();
+		announce( fill( i18n.socialAdded, social.platforms[ id ].name ) );
+		$row.find( '.lib-social-url' ).trigger( 'focus' );
+	} );
+
+	$socialList.on( 'click', '.lib-social-remove', function() {
+		const $row = $( this ).closest( '.lib-social-row' );
+		const name = social.platforms[ $row.attr( 'data-platform' ) ].name;
+		$row.remove();
+		refreshSocialState();
+		announce( fill( i18n.socialRemoved, name ) );
+	} );
+
+	$socialList.sortable( {
+		handle: '.lib-drag-handle',
+		placeholder: 'lib-link-row ui-sortable-placeholder',
+		tolerance: 'pointer',
+		axis: 'y',
+	} );
+
+	/** Shows the options only while the master toggle is on; the color picker only for "custom". */
+	function updateSocialVisibility() {
+		$socialOptions.toggleClass( 'hidden', ! $socialEnabled.is( ':checked' ) );
+		$socialCustom.toggleClass(
+			'hidden',
+			'custom' !== $socialStyle.filter( ':checked' ).val()
+		);
+	}
+
+	$socialEnabled.on( 'change', updateSocialVisibility );
+	$socialStyle.on( 'change', updateSocialVisibility );
+	updateSocialVisibility();
+
+	$socialList.closest( 'form' ).on( 'submit', function() {
+		const links = [];
+		$socialList.children( '.lib-social-row' ).each( function() {
+			const $r = $( this );
+			const url = $r.find( '.lib-social-url' ).val().trim();
+			if ( '' === url ) {
+				return;
+			}
+			links.push( {
+				platform: $r.attr( 'data-platform' ),
+				url,
+				enabled: $r.find( '.lib-social-enabled-row' ).is( ':checked' ),
+			} );
+		} );
+		$socialJson.val( JSON.stringify( links ) );
 	} );
 }( jQuery ) );

@@ -142,6 +142,19 @@ class GULOLI_Admin {
 					'active'             => __( 'Active', 'gulo-link-in-bio' ),
 					'remove'             => __( 'Remove', 'gulo-link-in-bio' ),
 					'removeLink'         => __( 'Remove link', 'gulo-link-in-bio' ),
+					'socialUrl'          => __( 'Profile URL', 'gulo-link-in-bio' ),
+					'socialEnabled'      => __( 'Show', 'gulo-link-in-bio' ),
+					/* translators: %s: social network name */
+					'socialRemove'       => __( 'Remove %s', 'gulo-link-in-bio' ),
+					/* translators: %s: social network name */
+					'socialAdded'        => __( '%s added to the list above.', 'gulo-link-in-bio' ),
+					/* translators: %s: social network name */
+					'socialRemoved'      => __( '%s removed.', 'gulo-link-in-bio' ),
+					'socialAlready'      => __( 'Already added', 'gulo-link-in-bio' ),
+				),
+				'social'        => array(
+					'platforms' => $this->get_social_platforms_for_js(),
+					'links'     => GULOLI_Settings::get( 'social_links', array() ),
 				),
 				'nonce'         => wp_create_nonce( 'guloli-admin' ),
 			)
@@ -461,6 +474,9 @@ class GULOLI_Admin {
 					/>
 				</div>
 
+				<!-- ── Social links ─────────────────────────────────── -->
+				<?php $this->render_social_section( $s ); ?>
+
 				<!-- ── Legal ───────────────────────────────────────────── -->
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Legal', 'gulo-link-in-bio' ); ?></h2>
@@ -541,6 +557,221 @@ class GULOLI_Admin {
 					aria-label="<?php esc_attr_e( 'Buy me a coffee (opens in new tab)', 'gulo-link-in-bio' ); ?>"
 				><?php esc_html_e( 'Buy me a coffee', 'gulo-link-in-bio' ); ?></a>
 			</p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Returns the platform data the admin script needs (names and URL hints only).
+	 *
+	 * @return array<string, array{name: string, placeholder: string}>
+	 */
+	private function get_social_platforms_for_js(): array {
+		$out = array();
+		foreach ( GULOLI_Social::get_platforms() as $id => $platform ) {
+			$out[ $id ] = array(
+				'name'        => $platform['name'],
+				'placeholder' => $platform['placeholder'],
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Renders the Social Links settings section.
+	 *
+	 * The platform rows are built by admin.js; this prints the options, the
+	 * (empty) sortable list, the grouped platform picker and the hidden field
+	 * the script serializes the list into.
+	 *
+	 * @param array<string, mixed> $s Settings.
+	 * @return void
+	 */
+	private function render_social_section( array $s ): void {
+		$platforms = GULOLI_Social::get_platforms();
+		$by_group  = array();
+		foreach ( $platforms as $id => $platform ) {
+			$by_group[ $platform['group'] ][ $id ] = $platform;
+		}
+
+		$positions = array(
+			'below-profile' => __( 'Below profile photo', 'gulo-link-in-bio' ),
+			'below-links'   => __( 'Below main links', 'gulo-link-in-bio' ),
+		);
+		$sizes     = array(
+			'sm' => __( 'Small', 'gulo-link-in-bio' ),
+			'md' => __( 'Medium', 'gulo-link-in-bio' ),
+			'lg' => __( 'Large', 'gulo-link-in-bio' ),
+		);
+		$styles    = array(
+			'mono'   => __( 'Monochrome (matches the button color)', 'gulo-link-in-bio' ),
+			'brand'  => __( 'Brand colors', 'gulo-link-in-bio' ),
+			'custom' => __( 'Custom color', 'gulo-link-in-bio' ),
+		);
+		?>
+		<div class="lib-section" id="lib-social-section">
+			<h2 class="lib-section-title"><?php esc_html_e( 'Social Links', 'gulo-link-in-bio' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'Show your social profiles as a compact row of icons. Only platforms with a URL are shown.', 'gulo-link-in-bio' ); ?>
+			</p>
+
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Social icons', 'gulo-link-in-bio' ); ?></th>
+					<td>
+						<label>
+							<input
+								type="checkbox"
+								id="lib-social-enabled"
+								name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[social_enabled]"
+								value="1"
+								<?php checked( ! empty( $s['social_enabled'] ) ); ?>
+							/>
+							<?php esc_html_e( 'Show the social icon row', 'gulo-link-in-bio' ); ?>
+						</label>
+					</td>
+				</tr>
+			</table>
+
+			<div id="lib-social-options">
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Position', 'gulo-link-in-bio' ); ?></th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Position', 'gulo-link-in-bio' ); ?></legend>
+								<?php foreach ( $positions as $value => $label ) : ?>
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[social_position]"
+											value="<?php echo esc_attr( $value ); ?>"
+											<?php checked( $s['social_position'], $value ); ?>
+										/>
+										<?php echo esc_html( $label ); ?>
+									</label>
+									&nbsp;&nbsp;
+								<?php endforeach; ?>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Icon size', 'gulo-link-in-bio' ); ?></th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Icon size', 'gulo-link-in-bio' ); ?></legend>
+								<?php foreach ( $sizes as $value => $label ) : ?>
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[social_icon_size]"
+											value="<?php echo esc_attr( $value ); ?>"
+											<?php checked( $s['social_icon_size'], $value ); ?>
+										/>
+										<?php echo esc_html( $label ); ?>
+									</label>
+									&nbsp;&nbsp;
+								<?php endforeach; ?>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Icon color', 'gulo-link-in-bio' ); ?></th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Icon color', 'gulo-link-in-bio' ); ?></legend>
+								<?php foreach ( $styles as $value => $label ) : ?>
+									<label class="lib-social-style-option">
+										<input
+											type="radio"
+											class="lib-social-style-radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[social_icon_style]"
+											value="<?php echo esc_attr( $value ); ?>"
+											<?php checked( $s['social_icon_style'], $value ); ?>
+										/>
+										<?php echo esc_html( $label ); ?>
+									</label>
+								<?php endforeach; ?>
+							</fieldset>
+							<div id="lib-social-custom-color" class="lib-color-group">
+								<label for="lib-social-icon-color"><?php esc_html_e( 'Custom icon color', 'gulo-link-in-bio' ); ?></label>
+								<input
+									type="text"
+									id="lib-social-icon-color"
+									name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[social_icon_color]"
+									value="<?php echo esc_attr( $s['social_icon_color'] ); ?>"
+									class="lib-color-picker"
+									data-default-color="#ffffff"
+								/>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Links', 'gulo-link-in-bio' ); ?></th>
+						<td>
+							<label>
+								<input
+									type="checkbox"
+									name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[social_open_new_tab]"
+									value="1"
+									<?php checked( ! empty( $s['social_open_new_tab'] ) ); ?>
+								/>
+								<?php esc_html_e( 'Open in a new tab', 'gulo-link-in-bio' ); ?>
+							</label>
+						</td>
+					</tr>
+				</table>
+
+				<h3><?php esc_html_e( 'Your social links', 'gulo-link-in-bio' ); ?></h3>
+				<p class="description">
+					<?php esc_html_e( 'Drag rows to reorder the icons. Uncheck "Show" to hide an icon without deleting it. Rows without a URL are not saved.', 'gulo-link-in-bio' ); ?>
+				</p>
+				<div id="lib-social-list" class="lib-links-list" role="list" aria-label="<?php esc_attr_e( 'Social links', 'gulo-link-in-bio' ); ?>"></div>
+				<p id="lib-social-empty" class="description hidden"><?php esc_html_e( 'No social links yet. Add a platform below.', 'gulo-link-in-bio' ); ?></p>
+				<p id="lib-social-status" class="screen-reader-text" role="status" aria-live="polite"></p>
+
+				<h3><?php esc_html_e( 'Add a platform', 'gulo-link-in-bio' ); ?></h3>
+				<div class="lib-social-groups">
+					<?php foreach ( GULOLI_Social::get_groups() as $group_key => $group_label ) : ?>
+						<?php
+						if ( empty( $by_group[ $group_key ] ) ) {
+							continue;
+						}
+						?>
+						<details class="lib-social-group">
+							<summary><?php echo esc_html( $group_label ); ?></summary>
+							<ul class="lib-social-picker">
+								<?php foreach ( $by_group[ $group_key ] as $id => $platform ) : ?>
+									<li>
+										<button type="button" class="button lib-social-add" data-platform="<?php echo esc_attr( $id ); ?>">
+											<svg class="lib-social-icon" aria-hidden="true" focusable="false"><use href="#si-<?php echo esc_attr( $id ); ?>"></use></svg>
+											<span><?php echo esc_html( $platform['name'] ); ?></span>
+										</button>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</details>
+					<?php endforeach; ?>
+				</div>
+
+				<!-- Hidden input: JS serializes the social rows to JSON here before submit. -->
+				<input
+					type="hidden"
+					id="lib-social-json"
+					name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[social_links]"
+					value="<?php echo esc_attr( wp_json_encode( $s['social_links'] ) ); ?>"
+				/>
+			</div>
+
+			<?php
+			// Icon sprite for the admin UI: bundled files only, built from escaped path data.
+			$sprite_links = array();
+			foreach ( array_keys( $platforms ) as $id ) {
+				$sprite_links[] = array( 'platform' => $id );
+			}
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by GULOLI_Social::build_sprite() from escaped path data.
+			echo GULOLI_Social::build_sprite( $sprite_links );
+			?>
 		</div>
 		<?php
 	}
