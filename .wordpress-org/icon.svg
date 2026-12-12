@@ -9,17 +9,17 @@
   <!-- Background -->
   <rect width="256" height="256" rx="48" fill="url(#bg)"/>
 
-  <!-- Wolverine ears -->
+  <!-- Animal ears -->
   <circle cx="101" cy="37" r="13" fill="white"/>
   <circle cx="155" cy="37" r="13" fill="white"/>
 
   <!-- Head -->
   <circle cx="128" cy="64" r="32" fill="white"/>
 
-  <!-- Face mask: eyes and nose -->
-  <circle cx="116" cy="62" r="4.5" fill="#3b1478"/>
-  <circle cx="140" cy="62" r="4.5" fill="#3b1478"/>
-  <circle cx="128" cy="76" r="5.5" fill="#ffb938"/>
+  <!-- Face: eyes and nose -->
+  <circle cx="116" cy="62" r="5.5" fill="#3b1478"/>
+  <circle cx="140" cy="62" r="5.5" fill="#3b1478"/>
+  <circle cx="128" cy="77" r="6.5" fill="#ffb938"/>
 
   <!-- Shoulders -->
   <path d="M 72 126 Q 72 108 128 108 Q 184 108 184 126 L 184 134 Q 164 128 128 128 Q 92 128 72 134 Z" fill="white"/>
@@ -27,5 +27,5 @@
   <!-- Link buttons: varying widths, amber accent -->
   <rect x="44" y="144" width="168" height="28" rx="14" fill="white" opacity="0.95"/>
   <rect x="44" y="180" width="132" height="28" rx="14" fill="#ffb938"/>
-  <rect x="44" y="216" width="88" height="28" rx="14" fill="white" opacity="0.6"/>
+  <rect x="44" y="216" width="88" height="28" rx="14" fill="white" opacity="0.72"/>
 </svg>

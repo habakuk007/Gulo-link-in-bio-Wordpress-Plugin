@@ -18,6 +18,8 @@ automatically when a version tag is pushed.
 
 ### How to export the PNG icons
 
+`icon.svg` is the source of truth for the icon colors (`#7c3aed` → `#3b1478`, amber `#ffb938`). Re-export both PNGs from it whenever it changes so the three files stay in step.
+
 Open `icon.svg` in a vector editor (Inkscape, Figma, Illustrator) or use a browser/CLI:
 
 ```bash
@@ -51,7 +53,7 @@ The banner appears at the top of the plugin's directory page.
 ### Design guidelines
 
 - Max file size: 4 MB per banner
-- Format: PNG (recommended for clean edges) or JPG
+- Background: stay in the violet family of the icon; the current banners already do. A banner refresh may add the icon amber accent `#ffb938`
 - Background: keep the violet family of the icon (`#7c3aed` → `#3b1478`) with the amber accent `#ffb938` (top-left to bottom-right)
 - Include the plugin name "Gulo Link-in-Bio" in a clean sans-serif font
 - White or light text for contrast
