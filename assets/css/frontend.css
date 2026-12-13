@@ -310,6 +310,78 @@ body.lib-page {
 		0 2px 12px rgba(0 0 0 / 0.15);
 }
 
+/* ── Social icon row ────────────────────────────────────────────── */
+
+.lib-social-sprite {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+.lib-social {
+	width: 100%;
+	max-width: 480px;
+
+	--lib-social-size: 28px;
+}
+
+.lib-social-sm {
+	--lib-social-size: 20px;
+}
+
+.lib-social-lg {
+	--lib-social-size: 36px;
+}
+
+.lib-social-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 0.75rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lib-social-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.5rem;
+	border-radius: 50%;
+	color: var(--lib-btn-bg);
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.lib-social-custom .lib-social-link {
+	color: var(--lib-social-color, var(--lib-btn-bg));
+}
+
+/* Brand colors sit on a fixed chip (white, or dark for light brand colors) so the 3:1 contrast holds on any theme. */
+.lib-social-brand .lib-social-link {
+	background: var(--lib-social-chip, #ffffff);
+	color: var(--lib-social-brand, #1a1a1a);
+}
+
+.lib-social-icon-svg {
+	width: var(--lib-social-size);
+	height: var(--lib-social-size);
+	fill: currentcolor;
+}
+
+.lib-social-link:hover {
+	transform: translateY(-2px);
+	opacity: 0.85;
+}
+
+/* WCAG 2.2 — 2.4.7 Focus Visible */
+.lib-social-link:focus-visible {
+	outline: 3px solid var(--lib-btn-bg);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 6px rgba(255 255 255 / 0.5);
+}
+
 /* ── Footer ─────────────────────────────────────────────────────── */
 
 .lib-footer {
@@ -374,6 +446,14 @@ body.lib-page {
 	}
 
 	.lib-link-btn:hover {
+		transform: none;
+	}
+
+	.lib-social-link {
+		transition: opacity 0.2s ease;
+	}
+
+	.lib-social-link:hover {
 		transform: none;
 	}
 
