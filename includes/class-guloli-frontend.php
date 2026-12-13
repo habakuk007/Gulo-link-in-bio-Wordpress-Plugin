@@ -110,8 +110,9 @@ class GULOLI_Frontend {
 	 * When Yoast SEO is active it already emits canonical, og:type, og:title,
 	 * og:url, and Twitter card tags (all corrected via the wpseo_* filters above).
 	 * We skip those to avoid duplicate tags and only add what Yoast omits:
-	 * og:description, og:image (+ og:image:alt), and the JSON-LD Person schema. With other SEO
-	 * plugins (Rank Math, AIOSEO, SEOPress, TSF) no social tags are added.
+	 * og:description, og:image (+ og:image:alt), the description meta and the JSON-LD Person
+	 * schema. With other SEO plugins (Rank Math, AIOSEO, SEOPress, TSF) no social tags, robots,
+	 * description or JSON-LD are added.
 	 *
 	 * @return void
 	 */
@@ -120,64 +121,33 @@ class GULOLI_Frontend {
 			return;
 		}
 
-		$s            = GULOLI_Settings::get();
-		$page_url     = get_permalink( (int) $s['page_id'] );
-		$seo          = GULOLI_Social_Meta::detect_seo_plugin();
-		$yoast_active = GULOLI_Social_Meta::SEO_YOAST === $seo;
+		$s        = GULOLI_Settings::get();
+		$page_url = get_permalink( (int) $s['page_id'] );
+		$seo      = GULOLI_Social_Meta::detect_seo_plugin();
 
-		// Robots — noindex when opted in. Yoast handles this via filter_yoast_robots()
-		// when active, so only emit the tag when Yoast is absent.
-		if ( ! $yoast_active && ! empty( $s['seo_noindex'] ) ) {
-			echo '<meta name="robots" content="noindex,follow">' . "\n";
-		}
-
-		// Description — Yoast only outputs this when a per-post Yoast meta desc is
-		// saved, which won't be set for the lib page. Safe to always emit.
-		if ( ! empty( $s['profile_bio'] ) ) {
-			echo '<meta name="description" content="' . esc_attr( $s['profile_bio'] ) . '">' . "\n";
-		}
+		// Robots (noindex) and description. Yoast handles robots via filter_yoast_robots();
+		// other SEO plugins print their own robots and description.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render_basic_meta().
+		echo GULOLI_Social_Meta::render_basic_meta( $s, $seo );
 
 		// Open Graph + Twitter Card tags. Yoast prints og:type/title/url and the
 		// Twitter tags itself (corrected via the filters above); other SEO plugins
 		// print everything. The builder returns only what is still missing.
-		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render().
 		$image_alt = GULOLI_Social_Meta::SEO_OTHER !== $seo && ! empty( $s['profile_image'] )
 			? GULOLI_Social_Meta::get_image_alt( (string) $s['profile_image'] )
 			: '';
-		echo GULOLI_Social_Meta::render(
-			GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, $image_alt )
-		);
-		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+		$tags      = GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, $image_alt );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render().
+		echo GULOLI_Social_Meta::render( $tags );
 
 		// canonical — only when no SEO plugin manages it.
 		if ( GULOLI_Social_Meta::SEO_NONE === $seo && $page_url ) {
 			echo '<link rel="canonical" href="' . esc_url( $page_url ) . '">' . "\n";
 		}
 
-		// JSON-LD — Schema.org Person. Yoast's own schema does not include a
-		// Person type with profile image, so always emit this block.
-		$ld = array(
-			'@context' => 'https://schema.org',
-			'@type'    => 'Person',
-		);
-
-		if ( ! empty( $s['profile_name'] ) ) {
-			$ld['name'] = $s['profile_name'];
-		}
-
-		if ( ! empty( $s['profile_image'] ) ) {
-			$ld['image'] = $s['profile_image'];
-		}
-
-		if ( $page_url ) {
-			$ld['url'] = $page_url;
-		}
-
-		if ( ! empty( $s['profile_bio'] ) ) {
-			$ld['description'] = $s['profile_bio'];
-		}
-
-		echo '<script type="application/ld+json">' . wp_json_encode( $ld ) . '</script>' . "\n";
+		// JSON-LD Person schema — skipped when another SEO plugin manages the schema.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped/encoded in GULOLI_Social_Meta::render_json_ld().
+		echo GULOLI_Social_Meta::render_json_ld( $s, $page_url ? $page_url : '', $seo );
 	}
 
 	/**

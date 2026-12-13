@@ -242,6 +242,71 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Tests that robots, description and JSON-LD are printed without an SEO plugin.
+	 */
+	public function test_robots_description_and_json_ld_printed_without_seo_plugin(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_name' => 'Jane',
+				'profile_bio'  => 'Designer',
+				'seo_noindex'  => true,
+			)
+		);
+
+		$this->assertStringContainsString( '<meta name="robots" content="noindex,follow">', $head );
+		$this->assertStringContainsString( '<meta name="description" content="Designer">', $head );
+		$this->assertStringContainsString( 'application/ld+json', $head );
+	}
+
+	/**
+	 * Tests that robots, description and JSON-LD are skipped when another SEO plugin is active.
+	 */
+	public function test_robots_description_and_json_ld_skipped_for_other_seo_plugin(): void {
+		add_filter(
+			'guloli_social_meta_seo_plugin',
+			static function () {
+				return 'other';
+			}
+		);
+
+		$head = $this->get_head_output(
+			array(
+				'profile_name' => 'Jane',
+				'profile_bio'  => 'Designer',
+				'seo_noindex'  => true,
+			)
+		);
+
+		$this->assertStringNotContainsString( 'name="robots"', $head );
+		$this->assertStringNotContainsString( 'name="description"', $head );
+		$this->assertStringNotContainsString( 'application/ld+json', $head );
+	}
+
+	/**
+	 * Tests that Yoast keeps description and JSON-LD but gets no robots tag from this plugin.
+	 */
+	public function test_yoast_keeps_description_and_json_ld_without_own_robots_tag(): void {
+		add_filter(
+			'guloli_social_meta_seo_plugin',
+			static function () {
+				return 'yoast';
+			}
+		);
+
+		$head = $this->get_head_output(
+			array(
+				'profile_name' => 'Jane',
+				'profile_bio'  => 'Designer',
+				'seo_noindex'  => true,
+			)
+		);
+
+		$this->assertStringNotContainsString( 'name="robots"', $head );
+		$this->assertStringContainsString( 'name="description"', $head );
+		$this->assertStringContainsString( 'application/ld+json', $head );
+	}
+
+	/**
 	 * Tests that Jetpack's Open Graph output is disabled on the lib page only.
 	 */
 	public function test_jetpack_open_graph_disabled_on_lib_page_only(): void {

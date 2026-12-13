@@ -117,6 +117,75 @@ class GULOLI_Social_Meta {
 	}
 
 	/**
+	 * Renders the robots and description meta tags.
+	 *
+	 * Printed unless another SEO plugin (not Yoast) is active, as it emits its
+	 * own. With Yoast the noindex is applied through its robots filter instead.
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @param string               $seo      SEO plugin in use (SEO_* constant).
+	 * @return string
+	 */
+	public static function render_basic_meta( array $settings, string $seo = self::SEO_NONE ): string {
+		if ( self::SEO_OTHER === $seo ) {
+			return '';
+		}
+
+		$html = '';
+
+		if ( self::SEO_NONE === $seo && ! empty( $settings['seo_noindex'] ) ) {
+			$html .= '<meta name="robots" content="noindex,follow">' . "\n";
+		}
+
+		if ( ! empty( $settings['profile_bio'] ) ) {
+			$html .= '<meta name="description" content="' . esc_attr( (string) $settings['profile_bio'] ) . '">' . "\n";
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Renders the Schema.org Person JSON-LD block.
+	 *
+	 * Skipped when another SEO plugin (not Yoast) is active, as it emits its
+	 * own schema graph. The image is made absolute like the og:image.
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @param string               $page_url Permalink of the link-in-bio page ('' if unknown).
+	 * @param string               $seo      SEO plugin in use (SEO_* constant).
+	 * @return string
+	 */
+	public static function render_json_ld( array $settings, string $page_url, string $seo = self::SEO_NONE ): string {
+		if ( self::SEO_OTHER === $seo ) {
+			return '';
+		}
+
+		$ld = array(
+			'@context' => 'https://schema.org',
+			'@type'    => 'Person',
+		);
+
+		if ( ! empty( $settings['profile_name'] ) ) {
+			$ld['name'] = $settings['profile_name'];
+		}
+
+		$image = isset( $settings['profile_image'] ) ? self::absolute_url( trim( (string) $settings['profile_image'] ) ) : '';
+		if ( '' !== $image ) {
+			$ld['image'] = $image;
+		}
+
+		if ( '' !== $page_url ) {
+			$ld['url'] = $page_url;
+		}
+
+		if ( ! empty( $settings['profile_bio'] ) ) {
+			$ld['description'] = $settings['profile_bio'];
+		}
+
+		return '<script type="application/ld+json">' . wp_json_encode( $ld ) . '</script>' . "\n";
+	}
+
+	/**
 	 * Returns the Media Library alt text for an image URL ('' if none or not in the library).
 	 *
 	 * Resolves relative URLs first, as attachment_url_to_postid() needs a full URL.

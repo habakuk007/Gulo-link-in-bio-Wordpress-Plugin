@@ -36,7 +36,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
 | `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; purges page caches when the settings change |
-| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; detects Yoast and other SEO plugins so no duplicate tags are printed; the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
+| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; also renders the robots/description meta and the JSON-LD Person block; detects Yoast and other SEO plugins so no duplicate tags are printed (with another SEO plugin, robots, description and JSON-LD are skipped too; with Yoast, robots is left to its filter); the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
 | `GULOLI_Frontend` | Replaces the template of the selected page, enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, integrates with Yoast SEO |
 
 ### Social meta filter
