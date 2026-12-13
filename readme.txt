@@ -17,10 +17,6 @@ A self-hosted link-in-bio page for WordPress. Alternative to Linktree — assign
 
 This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells.
 
-= Icons =
-
-The social icons are from [Simple Icons](https://simpleicons.org/) (CC0 1.0 Universal) and are bundled with the plugin. Brand names and logos belong to their respective owners. The Friendica logo is public domain; the Funkwhale icon is by Francis Gading, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and was changed to a single color. Platforms without a bundled logo (Beehiiv, Hubzilla and BookWyrm) show a generic globe icon.
-
 = How it works =
 
 1. Install and activate the plugin.
@@ -34,6 +30,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 * **Profile section** — circular avatar, name, and bio/tagline
 * **Unlimited links** — drag to reorder, toggle active/inactive without deleting
 * **Sub-headings** — add headings between links to group them into sections
+* **Social icon row** — 60+ platforms (including the Fediverse) as a compact row of icons, reorderable, in three sizes and color modes
 * **Theming** — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color
 * **SEO options** — optional noindex to keep the page out of search results
 * **Legal footer** — optional Imprint and Privacy Policy links for GDPR / Impressum compliance
