@@ -27,7 +27,7 @@ body.lib-page .lib-container {
 
 ## Custom properties
 
-All properties are set on `.lib-container`. The defaults give the built-in design, so no property has to be set.
+The properties below are set on `.lib-container`, except `--lib-social-size`. The defaults give the built-in design, so no property has to be set.
 
 | Property | Default | Effect |
 |----------|---------|--------|
@@ -40,8 +40,11 @@ All properties are set on `.lib-container`. The defaults give the built-in desig
 | `--lib-btn-padding` | `1rem 1.25rem` | Padding of link buttons |
 | `--lib-btn-font-size` | `1rem` | Font size of link buttons |
 | `--lib-btn-font-weight` | `600` | Font weight of link buttons |
-| `--lib-btn-shadow` | `0 2px 12px rgba(0 0 0 / 0.15)` | Shadow of link buttons at rest |
-| `--lib-btn-shadow-hover` | `0 8px 24px rgba(0 0 0 / 0.25)` | Shadow of link buttons on hover |
+| `--lib-btn-shadow` | `0 2px 12px rgba(0 0 0 / 0.15)` | Shadow of solid link buttons at rest |
+| `--lib-btn-shadow-hover` | `0 8px 24px rgba(0 0 0 / 0.25)` | Shadow of solid link buttons on hover |
+| `--lib-social-size` | `28px` (`20px` small, `36px` large) | Icon size of the social row; set it on `.lib-social` |
+
+The glass button style (`lib-btn-glass`) has its own shadows with an inner highlight, so the two shadow properties do not change it.
 
 The colors from the settings page are also custom properties: `--lib-bg`, `--lib-btn-bg`, `--lib-btn-color` and `--lib-text-color`. They are written by the plugin from the saved settings, so change them on the settings page rather than in CSS.
 
@@ -60,4 +63,4 @@ The following do not depend on the custom properties above, so an override canno
 - `:focus-visible` rings keep their fixed rings and contrast. A site owner who overrides them in Additional CSS is responsible for keeping 3:1 contrast.
 - `prefers-reduced-motion: reduce` switches off animations and `transform` effects.
 
-Keep sufficient color contrast when you change colors, and keep the skip link visible on focus.
+Keep sufficient color contrast when you change colors, keep link buttons at least 24 by 24 CSS pixels (WCAG 2.5.8) when you change `--lib-btn-radius`, `--lib-btn-padding` or `--lib-btn-font-size`, and keep the skip link visible on focus.
