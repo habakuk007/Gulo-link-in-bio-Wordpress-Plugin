@@ -84,6 +84,10 @@ Administrators and Editors. The plugin grants both roles the `guloli_manage_sett
 
 Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (`wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`) instead of emitting competing HTML tags. There are no duplicate meta tags.
 
+= Does it work with other SEO plugins (Rank Math, AIOSEO, SEOPress, Slim SEO ...)? =
+
+The plugin detects Rank Math, All in One SEO, SEOPress and The SEO Framework and then prints no social tags of its own. For other plugins, use the filter `guloli_social_meta_seo_plugin` and return `other`. Jetpack and Jetpack Social are switched off on the link-in-bio page automatically.
+
 = Does it work with caching plugins? =
 
 Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-in-Bio page from the following caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler. It also calls `clean_post_cache()` for WordPress's built-in object cache. If you use a different caching plugin, purge the page manually after saving settings.
@@ -121,6 +125,10 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 = 0.5.0 =
 * Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host.
 * Added: A "View page" button next to "Save Settings" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead.
+* Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
+* Added: Filter `guloli_social_meta_seo_plugin` to override the detected SEO plugin for the social meta tags.
+* Added: Link previews now include the profile image alt text (`og:image:alt`), and relative image URLs are made absolute.
+* Changed: Jetpack and Jetpack Social no longer print their own Open Graph tags on the link-in-bio page (no duplicate, conflicting link previews).
 
 = 0.4.0 =
 * Changed: Tested up to WordPress 7.2.

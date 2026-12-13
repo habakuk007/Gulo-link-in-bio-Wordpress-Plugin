@@ -138,4 +138,131 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 			$editor_role->remove_cap( 'guloli_manage_settings' );
 		}
 	}
+
+	/**
+	 * Prints wp_head() on the link-in-bio page with the real escaping functions.
+	 *
+	 * @param array<string, string> $settings Settings overrides.
+	 * @return string wp_head() output.
+	 */
+	private function get_head_output( array $settings ): string {
+		$page_id = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+
+		update_option(
+			GULOLI_Settings::OPTION_SETTINGS,
+			array_merge( GULOLI_Settings::get_defaults(), array( 'page_id' => $page_id ), $settings )
+		);
+
+		$this->go_to( get_permalink( $page_id ) );
+
+		ob_start();
+		do_action( 'wp_head' );
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Tests the social meta tags in wp_head with the real esc_url() / esc_attr().
+	 */
+	public function test_social_meta_tags_are_printed_and_escaped(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_name'  => 'Jane "Doe" <b>',
+				'profile_bio'   => 'Designer & maker',
+				'profile_image' => 'https://example.com/jane.jpg?a=1&b=2',
+			)
+		);
+
+		$this->assertStringContainsString( '<meta property="og:title" content="Jane &quot;Doe&quot; &lt;b&gt;">', $head );
+		$this->assertStringContainsString( '<meta property="og:description" content="Designer &amp; maker">', $head );
+		$this->assertStringContainsString( '<meta property="og:image" content="https://example.com/jane.jpg?a=1&#038;b=2">', $head );
+		$this->assertStringContainsString( 'property="og:url"', $head );
+		$this->assertStringContainsString( '<meta name="twitter:card" content="summary_large_image">', $head );
+	}
+
+	/**
+	 * Tests that an unsafe image URL produces no image tag.
+	 */
+	public function test_social_meta_tags_skip_unsafe_image_url(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_name'  => 'Jane',
+				'profile_image' => 'javascript:alert(1)',
+			)
+		);
+
+		// The raw option is written directly here (bypassing save-time sanitizing); the meta tags must still drop it.
+		$this->assertStringNotContainsString( 'content="javascript:', $head );
+		$this->assertStringNotContainsString( 'og:image', $head );
+		$this->assertStringNotContainsString( 'twitter:image', $head );
+	}
+
+	/**
+	 * Tests og:image:alt from a real Media Library attachment.
+	 */
+	public function test_social_meta_tags_include_image_alt_from_attachment(): void {
+		$attachment_id = self::factory()->attachment->create(
+			array(
+				'post_mime_type' => 'image/jpeg',
+				'file'           => 'jane.jpg',
+			)
+		);
+		update_post_meta( $attachment_id, '_wp_attachment_image_alt', 'Portrait of Jane' );
+
+		$head = $this->get_head_output(
+			array(
+				'profile_name'  => 'Jane',
+				'profile_image' => (string) wp_get_attachment_url( $attachment_id ),
+			)
+		);
+
+		$this->assertStringContainsString( '<meta property="og:image:alt" content="Portrait of Jane">', $head );
+		$this->assertStringContainsString( '<meta name="twitter:image:alt" content="Portrait of Jane">', $head );
+	}
+
+	/**
+	 * Tests that the filter can switch the social tags off in the real wp_head.
+	 */
+	public function test_seo_plugin_filter_suppresses_social_tags(): void {
+		add_filter(
+			'guloli_social_meta_seo_plugin',
+			static function () {
+				return 'other';
+			}
+		);
+
+		$head = $this->get_head_output( array( 'profile_name' => 'Jane' ) );
+
+		$this->assertStringNotContainsString( 'og:title', $head );
+		$this->assertStringNotContainsString( 'twitter:card', $head );
+	}
+
+	/**
+	 * Tests that Jetpack's Open Graph output is disabled on the lib page only.
+	 */
+	public function test_jetpack_open_graph_disabled_on_lib_page_only(): void {
+		$lib_page   = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+		$other_page = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+		update_option( GULOLI_Settings::OPTION_SETTINGS, array_merge( GULOLI_Settings::get_defaults(), array( 'page_id' => $lib_page ) ) );
+
+		$this->go_to( get_permalink( $lib_page ) );
+		$this->assertFalse( apply_filters( 'jetpack_enable_open_graph', true ) );
+
+		$this->go_to( get_permalink( $other_page ) );
+		$this->assertTrue( apply_filters( 'jetpack_enable_open_graph', true ) );
+	}
 }

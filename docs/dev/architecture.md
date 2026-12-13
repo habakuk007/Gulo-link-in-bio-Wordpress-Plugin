@@ -13,6 +13,7 @@ includes/
   class-guloli-social.php      GULOLI_Social: platform catalogue, social link sanitizing, SVG sprite
   social-platforms.php         default platform catalogue (returned array)
   class-guloli-admin.php       menu, Settings API registration, settings page, page cache purge
+  class-guloli-social-meta.php Open Graph / Twitter Card tag builder + renderer
   class-guloli-frontend.php    template registration, lazy assets, SEO meta, admin bar
 templates/
   page-simple-bio-links.php    full HTML page (DOCTYPE to wp_footer)
@@ -35,7 +36,16 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
 | `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; purges page caches when the settings change |
+| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; detects Yoast and other SEO plugins so no duplicate tags are printed; the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
 | `GULOLI_Frontend` | Replaces the template of the selected page, enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, integrates with Yoast SEO |
+
+### Social meta filter
+
+`guloli_social_meta_seo_plugin` filters the detected SEO plugin (`''` none, `'yoast'`, `'other'`). Return `'other'` to stop the plugin printing social tags, for example when Slim SEO or SmartCrawl handles them:
+
+```php
+add_filter( 'guloli_social_meta_seo_plugin', fn() => 'other' );
+```
 
 ## Data flow
 
