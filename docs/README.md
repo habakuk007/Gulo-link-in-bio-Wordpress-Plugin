@@ -12,6 +12,7 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 | [Security model](dev/security-model.md) | Trust boundaries and guarantees |
 | [Social icons](dev/social-icons.md) | Icon sources and licenses, how to add an icon |
 | [Release process](dev/release.md) | Branches, release and deploy to WordPress.org |
+| [Playground demo assets](dev/playground-demo-assets.md) | Source and licence of the demo avatar, placeholder social links |
 
 How to contribute and run the tests is described in [CONTRIBUTING.md](../CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](../SECURITY.md).
 
