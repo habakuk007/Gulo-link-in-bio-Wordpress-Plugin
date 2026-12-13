@@ -10,6 +10,7 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 |------|---------|
 | [Architecture](dev/architecture.md) | Files, classes, data flow, options and constants |
 | [Security model](dev/security-model.md) | Trust boundaries and guarantees |
+| [Styling API](dev/styling.md) | CSS custom properties, `lib-*` classes and Additional CSS |
 | [Social icons](dev/social-icons.md) | Icon sources and licenses, how to add an icon |
 | [Release process](dev/release.md) | Branches, release and deploy to WordPress.org |
 | [Playground demo assets](dev/playground-demo-assets.md) | Source and licence of the demo avatar, placeholder social links |
