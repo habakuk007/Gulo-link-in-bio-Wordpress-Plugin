@@ -24,7 +24,7 @@ A self-hosted link-in-bio page for WordPress: your domain, no subscription, no t
 * **Cost** — free, with no paid tier. Every feature is included and the number of links is not limited.
 * **Privacy** — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin.
 * **Your own domain** — the page lives on your WordPress site, under your address, with your own SEO and analytics tools.
-* **No limits** — unlimited links, sub-headings, 60+ social icons and your own colors, with no extra fees.
+* **No limits** — unlimited links, sub-headings, 60+ social icons and your own colors.
 
 = How it works =
 

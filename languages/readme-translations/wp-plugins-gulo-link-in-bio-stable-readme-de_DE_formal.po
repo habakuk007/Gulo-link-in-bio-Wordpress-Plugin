@@ -266,8 +266,8 @@ msgid "<strong>Your own domain</strong> — the page lives on your WordPress sit
 msgstr "<strong>Ihre eigene Domain</strong> – die Seite liegt auf Ihrer WordPress-Website, unter Ihrer Adresse, mit Ihren eigenen SEO- und Analyse-Tools."
 
 #. Found in description list item.
-msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors, with no extra fees."
-msgstr "<strong>Keine Grenzen</strong> – unbegrenzt Links, Zwischenüberschriften, über 60 Social-Icons und eigene Farben, ohne Zusatzkosten."
+msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors."
+msgstr "<strong>Keine Grenzen</strong> – unbegrenzt Links, Zwischenüberschriften, über 60 Social-Icons und eigene Farben."
 
 #. Found in description list item.
 msgid "<strong>Cache friendly</strong> — purges the page from popular caching plugins when you save"
@@ -304,6 +304,18 @@ msgstr "Nein. Das Plugin setzt keine Cookies und lädt auf der Link-in-Bio-Seite
 #. Found in upgrade notice paragraph.
 msgid "Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, set noindex in that SEO plugin instead of in Gulo Link-in-Bio."
 msgstr "Fügt eine Social-Icon-Zeile hinzu. Mit Rank Math, AIOSEO, SEOPress oder The SEO Framework setzen Sie noindex in diesem SEO-Plugin statt in Gulo Link-in-Bio."
+
+#. Screenshot description.
+msgid "The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles."
+msgstr "Die Einstellungen für Social Links – Optionen der Icon-Zeile (Position, Größe, Farbe) und eine sortierbare Liste der Social-Media-Profile."
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen with the social icon row below the profile photo."
+msgstr "Die Profilseite im Frontend auf einem Mobilbildschirm, mit der Social-Icon-Zeile unter dem Profilbild."
+
+#. Screenshot description.
+msgid "The settings page with the \"View page\" button next to \"Save Settings\"."
+msgstr "Die Einstellungsseite mit der Schaltfläche „Seite ansehen“ neben „Einstellungen speichern“."
 
 #. Found in changelog list item.
 #, gp-priority: low
