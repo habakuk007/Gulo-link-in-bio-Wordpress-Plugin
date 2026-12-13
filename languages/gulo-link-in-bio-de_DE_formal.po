@@ -253,6 +253,26 @@ msgstr "Fügt der Seite ein noindex-Tag hinzu. Verwenden Sie dies, wenn die Seit
 msgid "Save Settings"
 msgstr "Einstellungen speichern"
 
+#: includes/class-guloli-admin.php:584
+msgid "View page (opens in new tab)"
+msgstr "Seite ansehen (öffnet in neuem Tab)"
+
+#: includes/class-guloli-admin.php:585
+msgid "View page"
+msgstr "Seite ansehen"
+
+#: includes/class-guloli-admin.php:593
+msgid "Publish the selected page to view it."
+msgstr "Veröffentlichen Sie die ausgewählte Seite, um sie anzusehen."
+
+#: includes/class-guloli-admin.php:595
+msgid "The selected page no longer exists. Select another page and save the settings."
+msgstr "Die ausgewählte Seite existiert nicht mehr. Wählen Sie eine andere Seite aus und speichern Sie die Einstellungen."
+
+#: includes/class-guloli-admin.php:597
+msgid "Select a page above and save the settings to view it."
+msgstr "Wählen Sie oben eine Seite aus und speichern Sie die Einstellungen, um sie anzusehen."
+
 #: includes/class-guloli-admin.php:504
 msgid "Buy me a coffee (opens in new tab)"
 msgstr "Kaufen Sie mir einen Kaffee (öffnet in neuem Tab)"

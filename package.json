@@ -14,5 +14,14 @@
     "eslint": "^8.0.0",
     "stylelint": "^16.0.0",
     "stylelint-config-standard": "^36.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "flat-cache": {
+      "rimraf": "^6.1.4"
+    },
+    "glob": "^14.0.6"
   }
 }
