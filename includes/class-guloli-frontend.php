@@ -160,7 +160,7 @@ class GULOLI_Frontend {
 	 * Both would print duplicate, conflicting tags describing the WordPress page
 	 * instead of the profile; Jetpack Social does not skip for Yoast SEO.
 	 *
-	 * @param bool $enabled Whether Jetpack should print its Open Graph tags.
+	 * @param bool|mixed $enabled Whether Jetpack should print its Open Graph tags (third-party filter value).
 	 * @return bool
 	 */
 	public function filter_jetpack_open_graph( $enabled ): bool {

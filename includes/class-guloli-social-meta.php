@@ -98,6 +98,7 @@ class GULOLI_Social_Meta {
 		$tags[] = self::tag( 'property', 'og:image:alt', $alt );
 
 		if ( $own ) {
+			// Large card whenever there is an image (unchanged behaviour); a square avatar may be cropped.
 			$tags[] = self::tag( 'name', 'twitter:card', '' !== $image ? 'summary_large_image' : 'summary' );
 			$tags[] = self::tag( 'name', 'twitter:title', $name );
 			$tags[] = self::tag( 'name', 'twitter:description', $bio );
