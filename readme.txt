@@ -9,13 +9,22 @@ License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://trumpkin.de/donate
 
-A self-hosted link-in-bio page for WordPress. Alternative to Linktree — assign the template to any Page. No shortcodes, no page builders.
+A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes.
 
 == Description ==
 
+**Your link in bio belongs to you:** your domain, no subscription, and all the traffic stays with you.
+
 **Gulo Link-in-Bio** turns a WordPress Page into a dedicated social landing page, without touching your active theme. It is a self-hosted alternative to Linktree and is ideal for social media bios, creator profiles, and landing pages that collect all your important links in one place.
 
-This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells.
+**No account. No subscription. No third-party tracking.** This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells.
+
+= Why Gulo instead of Linktree? =
+
+* **Cost** — free, with no paid tier. Every feature is included and the number of links is not limited.
+* **Privacy** — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin.
+* **Your own domain** — the page lives on your WordPress site, under your address, with your own SEO and analytics tools.
+* **No limits** — unlimited links, sub-headings, 60+ social icons and your own colors, with no extra fees.
 
 = How it works =
 
@@ -35,12 +44,11 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 * **SEO options** — optional noindex to keep the page out of search results
 * **Legal footer** — optional Imprint and Privacy Policy links for GDPR / Impressum compliance
 * **Works cleanly with Yoast SEO** — avoids duplicate meta tags
-* **Cache friendly** — automatically clears WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler after saving settings
+* **Cache friendly** — purges the page from popular caching plugins when you save
 * **Editor access** — Administrators and Editors can manage the settings via a custom capability
-* **Admin bar shortcut** — logged-in users with access see an "Edit Gulo Link-in-Bio" link directly on the frontend page
 * **Fully accessible** — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support
 * **Translated** — ships with German, French, Spanish, and Ukrainian translations
-* **No tracking, no ads, no Pro version** — fully free and open source (GPL-2.0-or-later)
+* **No third-party tracking, no ads, no Pro version** — fully free and open source (GPL-2.0-or-later)
 
 == Installation ==
 
@@ -96,15 +104,21 @@ Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-
 
 Yes. The plugin calls `wp_head()` and `wp_footer()` on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally.
 
+= Is it really free? =
+
+Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page.
+
+= What happens when I uninstall it? =
+
+Deactivating the plugin keeps your settings. Deleting it under **Plugins** removes the saved settings (profile, colors, links and social icons) and the `guloli_manage_settings` capability from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted.
+
+= Does it use cookies? =
+
+No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected.
+
 = Does the page appear in search results? =
 
 By default, yes. To exclude it, check **Exclude this page from search engines (noindex)** in the SEO section of the settings. This adds a `noindex` meta tag (and instructs Yoast SEO to do the same if installed).
-
-= How do I add a language not included in the plugin? =
-
-Visit [translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/), select your locale, and contribute translations. Once at least 90% of the strings are approved by a translation editor, a language pack is generated automatically and delivered to WordPress sites within 30 minutes — no action required from the plugin author.
-
-If you want to preview translations locally before they are approved, you can use a plugin like [Loco Translate](https://wordpress.org/plugins/loco-translate/).
 
 = How do I change fonts, button corners or spacing? =
 
@@ -147,22 +161,13 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Fixed: The profile image is now shown on AMP pages (`?amp=1`).
 * Fixed: Editors can now save the settings page. Before, they could open it but saving failed with a permission error.
 * Fixed: The links list in the settings page no longer triggers a jQuery Migrate deprecation warning (prepares for jQuery 4).
-* Changed: Updated development dependencies to fix npm audit findings; no change to plugin runtime code.
 
 = 0.3.2 =
 * Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries.
-* Fixed: Continuous integration now tests against the matching WordPress release instead of unreleased trunk.
-* Changed: Updated development dependencies (Composer and npm); no change to plugin runtime code.
-
-= 0.3.1 =
-* Added WordPress.org packaging assets and compliance documentation for submission readiness.
-* Committed `package-lock.json` and `composer.lock`, and pinned PHPUnit for reproducible installs and stable CI.
-* Updated CI workflows with Subversion support before WP test bootstrap and refined deployment configuration.
-* Cleaned up plugin metadata for WordPress.org review and compatibility validation.
 
 See `changelog.txt` for older entries.
 
 == Upgrade Notice ==
 
-= 0.3.0 =
-Pre-final version; not yet stable. Please uninstall completely and reinstall.
+= 0.5.0 =
+Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, set noindex in that SEO plugin instead of in Gulo Link-in-Bio.

@@ -11,27 +11,10 @@ msgstr ""
 "Language: de\n"
 "Project-Id-Version: Plugins - Gulo Link-in-Bio - Stable Readme (latest release)\n"
 
-#. Short description.
-#, gp-priority: high
-msgid "A self-hosted link-in-bio page for WordPress. Alternative to Linktree — assign the template to any Page. No shortcodes, no page builders."
-msgstr "Eine selbst gehostete Link-in-Bio-Seite für WordPress. Alternative zu Linktree – Template einer Seite zuweisen. Keine Shortcodes, keine Page-Builder."
-
 #. Plugin name.
 #, gp-priority: high
 msgid "Gulo Link-in-Bio"
 msgstr "Gulo Link-in-Bio"
-
-#. Found in faq paragraph.
-msgid "If you want to preview translations locally before they are approved, you can use a plugin like <a href=\"https://wordpress.org/plugins/loco-translate/\">Loco Translate</a>."
-msgstr "Wenn du Übersetzungen vor ihrer Freigabe lokal testen möchtest, kannst du ein Plugin wie <a href=\"https://wordpress.org/plugins/loco-translate/\">Loco Translate</a> verwenden."
-
-#. Found in faq paragraph.
-msgid "Visit <a href=\"https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/\">translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/</a>, select your locale, and contribute translations. Once at least 90% of the strings are approved by a translation editor, a language pack is generated automatically and delivered to WordPress sites within 30 minutes — no action required from the plugin author."
-msgstr "Besuche <a href=\"https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/\">translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/</a>, wähle deine Sprache und steuere Übersetzungen bei. Sobald mindestens 90 % der Zeichenfolgen von einem Übersetzungseditor freigegeben wurden, wird automatisch ein Sprachpaket erstellt und innerhalb von 30 Minuten an WordPress-Websites ausgeliefert – der Plugin-Autor muss nichts tun."
-
-#. Found in description paragraph.
-msgid "This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells."
-msgstr "Dieses Plugin ist zu 100 % kostenlos und GPL-lizenziert – ohne Pro-Version, ohne Werbung und ohne aufdringliche Upsells."
 
 #. Found in description list item.
 msgid "<strong>Translated</strong> — ships with German, French, Spanish, and Ukrainian translations"
@@ -40,10 +23,6 @@ msgstr "<strong>Übersetzt</strong> – wird mit deutschen, französischen, span
 #. Found in description list item.
 msgid "<strong>Fully accessible</strong> — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support"
 msgstr "<strong>Vollständig barrierefrei</strong> – WCAG-2.2-AA-freundlich mit Sprunglink, semantischen Landmarken, sichtbarem Fokus und Unterstützung für reduzierte Bewegung"
-
-#. Found in description list item.
-msgid "<strong>Cache friendly</strong> — automatically clears WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler after saving settings"
-msgstr "<strong>Cache-freundlich</strong> – leert nach dem Speichern der Einstellungen automatisch WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache und Cache Enabler"
 
 #. Found in description list item.
 msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta tags"
@@ -88,10 +67,6 @@ msgstr "Nein. Das Plugin betrifft nur die eine WordPress-Seite, die du in den Ei
 #. Found in faq header.
 msgid "Where can I report a bug or request a feature?"
 msgstr "Wo kann ich einen Fehler melden oder eine Funktion vorschlagen?"
-
-#. Found in faq header.
-msgid "How do I add a language not included in the plugin?"
-msgstr "Wie füge ich eine Sprache hinzu, die nicht im Plugin enthalten ist?"
 
 #. Found in faq header.
 msgid "Does the page appear in search results?"
@@ -194,14 +169,6 @@ msgid "<strong>Gulo Link-in-Bio</strong> turns a WordPress Page into a dedicated
 msgstr "<strong>Gulo Link-in-Bio</strong> verwandelt eine WordPress-Seite in eine eigene Social-Media-Landingpage, ohne dein aktives Theme anzutasten. Es ist eine selbst gehostete Alternative zu Linktree und ideal für Social-Media-Bios, Creator-Profile und Landingpages, die alle deine wichtigen Links an einem Ort bündeln."
 
 #. Found in description list item.
-msgid "<strong>No tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
-msgstr "<strong>Kein Tracking, keine Werbung, keine Pro-Version</strong> – vollständig kostenlos und Open Source (GPL-2.0-or-later)"
-
-#. Found in description list item.
-msgid "<strong>Admin bar shortcut</strong> — logged-in users with access see an \"Edit Gulo Link-in-Bio\" link directly on the frontend page"
-msgstr "<strong>Verknüpfung in der Adminleiste</strong> – angemeldete Benutzer mit Zugriff sehen direkt auf der Frontend-Seite einen Link „Gulo Link-in-Bio bearbeiten“"
-
-#. Found in description list item.
 msgid "<strong>Editor access</strong> — Administrators and Editors can manage the settings via a custom capability"
 msgstr "<strong>Zugriff für Redakteure</strong> – Administratoren und Redakteure können die Einstellungen über eine individuelle Berechtigung verwalten"
 
@@ -269,15 +236,74 @@ msgstr "Die Einstellungen zum Erscheinungsbild – Hintergrundtyp, Farbauswahl f
 msgid "The Gulo Link-in-Bio settings page — Profile and Page selection section."
 msgstr "Die Einstellungsseite von Gulo Link-in-Bio – Bereich für Profil und Seitenauswahl."
 
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: Updated development dependencies (Composer and npm); no change to plugin runtime code."
-msgstr "Geändert: Entwicklungsabhängigkeiten (Composer und npm) aktualisiert; keine Änderung am Laufzeitcode des Plugins."
+#. Short description.
+#, gp-priority: high
+msgid "A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes."
+msgstr "Selbst gehostete Link-in-Bio-Seite für WordPress: deine Domain, kein Abo, kein Tracking durch Dritte. Template einer Seite zuweisen. Keine Shortcodes."
 
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fixed: Continuous integration now tests against the matching WordPress release instead of unreleased trunk."
-msgstr "Behoben: Die Continuous Integration testet jetzt gegen die passende WordPress-Version statt gegen den unveröffentlichten Trunk."
+#. Found in description paragraph.
+msgid "<strong>Your link in bio belongs to you:</strong> your domain, no subscription, and all the traffic stays with you."
+msgstr "<strong>Dein Link in Bio gehört dir:</strong> deine Domain, kein Abo, und der gesamte Traffic bleibt bei dir."
+
+#. Found in description paragraph.
+msgid "<strong>No account. No subscription. No third-party tracking.</strong> This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells."
+msgstr "<strong>Kein Konto. Kein Abo. Kein Tracking durch Dritte.</strong> Dieses Plugin ist zu 100 % kostenlos und GPL-lizenziert – ohne Pro-Version, ohne Werbung und ohne aufdringliche Upsells."
+
+#. Found in description header.
+msgid "Why Gulo instead of Linktree?"
+msgstr "Warum Gulo statt Linktree?"
+
+#. Found in description list item.
+msgid "<strong>Cost</strong> — free, with no paid tier. Every feature is included and the number of links is not limited."
+msgstr "<strong>Kosten</strong> – kostenlos, ohne Bezahlstufe. Alle Funktionen sind enthalten, und die Anzahl der Links ist nicht begrenzt."
+
+#. Found in description list item.
+msgid "<strong>Privacy</strong> — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin."
+msgstr "<strong>Datenschutz</strong> – kein Konto nötig, keine Cookies, und es wird nichts von einem externen Host geladen: Die Icons und Stile sind im Plugin enthalten."
+
+#. Found in description list item.
+msgid "<strong>Your own domain</strong> — the page lives on your WordPress site, under your address, with your own SEO and analytics tools."
+msgstr "<strong>Deine eigene Domain</strong> – die Seite liegt auf deiner WordPress-Website, unter deiner Adresse, mit deinen eigenen SEO- und Analyse-Tools."
+
+#. Found in description list item.
+msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors, with no extra fees."
+msgstr "<strong>Keine Grenzen</strong> – unbegrenzt Links, Zwischenüberschriften, über 60 Social-Icons und eigene Farben, ohne Zusatzkosten."
+
+#. Found in description list item.
+msgid "<strong>Cache friendly</strong> — purges the page from popular caching plugins when you save"
+msgstr "<strong>Cache-freundlich</strong> – leert die Seite beim Speichern aus gängigen Caching-Plugins"
+
+#. Found in description list item.
+msgid "<strong>No third-party tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
+msgstr "<strong>Kein Tracking durch Dritte, keine Werbung, keine Pro-Version</strong> – vollständig kostenlos und Open Source (GPL-2.0-or-later)"
+
+#. Found in faq header.
+msgid "Is it really free?"
+msgstr "Ist es wirklich kostenlos?"
+
+#. Found in faq paragraph.
+msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
+msgstr "Ja. Das Plugin ist zu 100 % kostenlos und unter der GPL-2.0-or-later lizenziert. Es gibt keine Pro-Version, keine Bezahlstufe und keine Werbung, und keine Funktion ist gesperrt. Wenn es dir gefällt, kannst du die Entwicklung über den Spendenlink auf dieser Seite unterstützen."
+
+#. Found in faq header.
+msgid "What happens when I uninstall it?"
+msgstr "Was passiert, wenn ich es deinstalliere?"
+
+#. Found in faq paragraph.
+msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> capability from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
+msgstr "Beim Deaktivieren bleiben deine Einstellungen erhalten. Wenn du das Plugin unter <strong>Plugins</strong> löschst, werden die gespeicherten Einstellungen (Profil, Farben, Links und Social-Icons) sowie die Berechtigung <code>guloli_manage_settings</code> von den Rollen Administrator und Redakteur entfernt. Hochgeladene Bilder bleiben in deiner Mediathek, und die von dir erstellte WordPress-Seite wird nicht gelöscht."
+
+#. Found in faq header.
+msgid "Does it use cookies?"
+msgstr "Verwendet es Cookies?"
+
+#. Found in faq paragraph.
+msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
+msgstr "Nein. Das Plugin setzt keine Cookies und lädt auf der Link-in-Bio-Seite nichts von einer anderen Website: kein CDN, keine externen Schriftarten, und die Icons sind im Plugin enthalten. Dein Webserver kann weiterhin die üblichen Zugriffsprotokolle schreiben; darauf hat das Plugin keinen Einfluss. Cookies anderer Plugins, die auf der Seite laufen, etwa eines Analyse-Plugins, bleiben davon unberührt."
+
+#. Found in upgrade notice paragraph.
+msgid "Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, set noindex in that SEO plugin instead of in Gulo Link-in-Bio."
+msgstr "Fügt eine Social-Icon-Zeile hinzu. Mit Rank Math, AIOSEO, SEOPress oder The SEO Framework setze noindex in diesem SEO-Plugin statt in Gulo Link-in-Bio."
 
 #. Found in changelog list item.
 #, gp-priority: low
@@ -288,23 +314,3 @@ msgstr "Geändert: Die deutschen (informell und formell), spanischen und franzö
 #, gp-priority: low
 msgid "See <code>changelog.txt</code> for older entries."
 msgstr "Ältere Einträge findest du in der <code>changelog.txt</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Cleaned up plugin metadata for WordPress.org review and compatibility validation."
-msgstr "Plugin-Metadaten für die Prüfung durch WordPress.org und die Kompatibilitätsvalidierung bereinigt."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Updated CI workflows with Subversion support before WP test bootstrap and refined deployment configuration."
-msgstr "CI-Workflows um Subversion-Unterstützung vor dem WP-Test-Bootstrap erweitert und die Deployment-Konfiguration verfeinert."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Committed <code>package-lock.json</code> and <code>composer.lock</code>, and pinned PHPUnit for reproducible installs and stable CI."
-msgstr "<code>package-lock.json</code> und <code>composer.lock</code> eingecheckt und PHPUnit auf eine feste Version festgelegt, für reproduzierbare Installationen und eine stabile CI."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added WordPress.org packaging assets and compliance documentation for submission readiness."
-msgstr "WordPress.org-Paketierungs-Assets und Compliance-Dokumentation für die Einreichungsreife hinzugefügt."
