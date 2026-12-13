@@ -106,6 +106,14 @@ Visit [translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/](https://tr
 
 If you want to preview translations locally before they are approved, you can use a plugin like [Loco Translate](https://wordpress.org/plugins/loco-translate/).
 
+= How do I change fonts, button corners or spacing? =
+
+Use WordPress' own Additional CSS (Appearance > Customize > Additional CSS, or Appearance > Editor > Styles > Additional CSS in block themes). It also loads on the link-in-bio page. Scope your rules so they only affect this page:
+
+`body.lib-page .lib-container { --lib-font: Georgia, serif; --lib-btn-radius: 0.25rem; --lib-gap: 1.25rem; --lib-avatar-size: 80px; --lib-btn-shadow: none; }`
+
+Available properties: `--lib-font`, `--lib-content-width`, `--lib-gap`, `--lib-avatar-size`, `--lib-name-size`, `--lib-btn-radius`, `--lib-btn-padding`, `--lib-btn-font-size`, `--lib-btn-font-weight`, `--lib-btn-shadow` and `--lib-btn-shadow-hover`. These properties and the `lib-*` class names are not renamed without a changelog note. Colors are set on the plugin's settings page.
+
 = Where can I report a bug or request a feature? =
 
 On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues).
@@ -128,6 +136,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
 * Added: Filter `guloli_social_meta_seo_plugin` to override the detected SEO plugin for the social meta tags.
 * Added: Link previews now include the profile image alt text (`og:image:alt`), and relative image URLs are made absolute.
+* Added: More design tokens as CSS custom properties (`--lib-font`, `--lib-btn-radius`, `--lib-gap`, `--lib-avatar-size`, `--lib-btn-shadow` and more) with the current values as defaults. They and the `lib-*` classes are a documented styling API for WordPress' Additional CSS; no visual change.
 * Changed: Jetpack and Jetpack Social no longer print their own Open Graph tags on the link-in-bio page (no duplicate, conflicting link previews).
 
 = 0.4.0 =
