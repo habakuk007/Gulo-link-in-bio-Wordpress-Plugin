@@ -137,9 +137,8 @@ class GULOLI_Social_Meta {
 			$html .= '<meta name="robots" content="noindex,follow">' . "\n";
 		}
 
-		$bio = isset( $settings['profile_bio'] ) ? (string) $settings['profile_bio'] : '';
-		if ( '' !== $bio ) {
-			$html .= '<meta name="description" content="' . esc_attr( $bio ) . '">' . "\n";
+		if ( ! empty( $settings['profile_bio'] ) ) {
+			$html .= '<meta name="description" content="' . esc_attr( (string) $settings['profile_bio'] ) . '">' . "\n";
 		}
 
 		return $html;

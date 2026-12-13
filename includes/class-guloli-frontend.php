@@ -127,7 +127,7 @@ class GULOLI_Frontend {
 
 		// Robots (noindex) and description. Yoast handles robots via filter_yoast_robots();
 		// other SEO plugins print their own robots and description.
-		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render_basic_meta().
 		echo GULOLI_Social_Meta::render_basic_meta( $s, $seo );
 
 		// Open Graph + Twitter Card tags. Yoast prints og:type/title/url and the
@@ -136,10 +136,9 @@ class GULOLI_Frontend {
 		$image_alt = GULOLI_Social_Meta::SEO_OTHER !== $seo && ! empty( $s['profile_image'] )
 			? GULOLI_Social_Meta::get_image_alt( (string) $s['profile_image'] )
 			: '';
-		echo GULOLI_Social_Meta::render(
-			GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, $image_alt )
-		);
-		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+		$tags      = GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, $image_alt );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render().
+		echo GULOLI_Social_Meta::render( $tags );
 
 		// canonical — only when no SEO plugin manages it.
 		if ( GULOLI_Social_Meta::SEO_NONE === $seo && $page_url ) {
