@@ -89,8 +89,18 @@ if ( blueprints.every( Boolean ) ) {
 if ( blueprints.every( Boolean ) ) {
 	const catalogue = readFileSync( 'includes/social-platforms.php', 'utf8' );
 	const platformIds = new Set( [ ...catalogue.matchAll( /^\t'([a-z0-9_-]+)'\s*=>\s*array\(/gm ) ].map( ( m ) => m[ 1 ] ) );
+	if ( ! platformIds.size ) {
+		errors.push( 'Could not read any platform ids from includes/social-platforms.php (layout changed?).' );
+	}
 	files.forEach( ( file, i ) => {
-		const code = blueprints[ i ].steps[ 1 ].code;
+		const seedStep = blueprints[ i ].steps.find( ( step ) => step.step === 'runPHP' && /guloli_settings/.test( step.code ) );
+		const code = seedStep ? seedStep.code : '';
+		if ( ! seedStep ) {
+			errors.push( `${ file }: no runPHP step seeding guloli_settings found.` );
+		}
+		if ( blueprints[ i ].features?.networking !== true ) {
+			errors.push( `${ file }: features.networking must be true, the demo avatar is downloaded at setup time.` );
+		}
 		const used = [ ...code.matchAll( /'platform'\s*=>\s*'([^']+)'/g ) ].map( ( m ) => m[ 1 ] );
 		if ( ! used.length ) {
 			errors.push( `${ file }: no social_links platforms are seeded.` );

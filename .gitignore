@@ -49,3 +49,6 @@ clover.xml
 .gh-bot-pr-*-body.md
 __pycache__/
 .gh-bot-pr-*-body.md
+
+# Playground demo avatar (docs/dev/playground-demo-assets.md)
+!docs/dev/playground/demo-avatar.png
