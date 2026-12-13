@@ -23,6 +23,10 @@ class GULOLI_Frontend {
 		add_action( 'wp_head', array( $this, 'output_seo_meta' ), 5 );
 		add_filter( 'document_title_parts', array( $this, 'filter_document_title' ) );
 
+		// Jetpack / Jetpack Social print their own og:* and twitter:* tags (page title,
+		// excerpt, featured image) on every singular page. Switch that off on the lib page.
+		add_filter( 'jetpack_enable_open_graph', array( $this, 'filter_jetpack_open_graph' ) );
+
 		// Admin bar shortcut to settings — shown to admins and editors on the lib page.
 		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_node' ), 100 );
 
@@ -148,6 +152,19 @@ class GULOLI_Frontend {
 		}
 
 		echo '<script type="application/ld+json">' . wp_json_encode( $ld ) . '</script>' . "\n";
+	}
+
+	/**
+	 * Disables Jetpack's (and Jetpack Social's) Open Graph output on the lib page.
+	 *
+	 * Both would print duplicate, conflicting tags describing the WordPress page
+	 * instead of the profile; Jetpack Social does not skip for Yoast SEO.
+	 *
+	 * @param bool $enabled Whether Jetpack should print its Open Graph tags.
+	 * @return bool
+	 */
+	public function filter_jetpack_open_graph( $enabled ): bool {
+		return $this->is_lib_page() ? false : (bool) $enabled;
 	}
 
 	/**

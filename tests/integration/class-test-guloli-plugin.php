@@ -240,4 +240,29 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'og:title', $head );
 		$this->assertStringNotContainsString( 'twitter:card', $head );
 	}
+
+	/**
+	 * Tests that Jetpack's Open Graph output is disabled on the lib page only.
+	 */
+	public function test_jetpack_open_graph_disabled_on_lib_page_only(): void {
+		$lib_page   = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+		$other_page = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+		update_option( GULOLI_Settings::OPTION_SETTINGS, array_merge( GULOLI_Settings::get_defaults(), array( 'page_id' => $lib_page ) ) );
+
+		$this->go_to( get_permalink( $lib_page ) );
+		$this->assertFalse( apply_filters( 'jetpack_enable_open_graph', true ) );
+
+		$this->go_to( get_permalink( $other_page ) );
+		$this->assertTrue( apply_filters( 'jetpack_enable_open_graph', true ) );
+	}
 }
