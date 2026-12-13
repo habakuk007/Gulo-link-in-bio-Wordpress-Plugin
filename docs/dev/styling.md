@@ -17,11 +17,11 @@ Scope every rule with `body.lib-page .lib-container`. This is more specific than
 
 ```css
 body.lib-page .lib-container {
-	--lib-font: Georgia, serif;
-	--lib-btn-radius: 0.25rem;
-	--lib-gap: 1.25rem;
-	--lib-avatar-size: 80px;
-	--lib-btn-shadow: none;
+  --lib-font: Georgia, serif;
+  --lib-btn-radius: 0.25rem;
+  --lib-gap: 1.25rem;
+  --lib-avatar-size: 80px;
+  --lib-btn-shadow: none;
 }
 ```
 
