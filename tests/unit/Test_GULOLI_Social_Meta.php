@@ -258,4 +258,75 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 		$this->assertSame( '', GULOLI_Social_Meta::get_image_alt( 'https://example.com/a.jpg' ) );
 		$this->assertSame( '', GULOLI_Social_Meta::get_image_alt( '' ) );
 	}
+
+	/**
+	 * Tests robots and description without an SEO plugin.
+	 */
+	public function test_basic_meta_without_seo_plugin(): void {
+		$html = GULOLI_Social_Meta::render_basic_meta( $this->settings() + array( 'seo_noindex' => true ), GULOLI_Social_Meta::SEO_NONE );
+
+		$this->assertStringContainsString( '<meta name="robots" content="noindex,follow">', $html );
+		$this->assertStringContainsString( '<meta name="description" content="Designer &amp; maker">', $html );
+	}
+
+	/**
+	 * Tests that with Yoast the robots tag is left to its filter, the description stays.
+	 */
+	public function test_basic_meta_with_yoast_keeps_description_only(): void {
+		$html = GULOLI_Social_Meta::render_basic_meta( $this->settings() + array( 'seo_noindex' => true ), GULOLI_Social_Meta::SEO_YOAST );
+
+		$this->assertStringNotContainsString( 'robots', $html );
+		$this->assertStringContainsString( 'name="description"', $html );
+	}
+
+	/**
+	 * Tests that another SEO plugin gets neither robots nor description.
+	 */
+	public function test_basic_meta_skipped_for_other_seo_plugin(): void {
+		$this->assertSame( '', GULOLI_Social_Meta::render_basic_meta( $this->settings() + array( 'seo_noindex' => true ), GULOLI_Social_Meta::SEO_OTHER ) );
+	}
+
+	/**
+	 * Tests that no robots tag is printed without the noindex opt-in, and no empty description.
+	 */
+	public function test_basic_meta_without_noindex_or_bio(): void {
+		$this->assertSame( '', GULOLI_Social_Meta::render_basic_meta( array( 'profile_name' => 'Jane' ) ) );
+	}
+
+	/**
+	 * Tests the JSON-LD block, including the absolute image URL.
+	 */
+	public function test_json_ld_uses_absolute_image_url(): void {
+		Functions\when( 'home_url' )->justReturn( 'https://example.com' );
+		Functions\when( 'wp_parse_url' )->alias( 'parse_url' );
+		Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
+
+		$settings                  = $this->settings();
+		$settings['profile_image'] = '/wp-content/uploads/jane.jpg';
+		$html                      = GULOLI_Social_Meta::render_json_ld( $settings, 'https://example.com/bio/', GULOLI_Social_Meta::SEO_YOAST );
+
+		$this->assertStringStartsWith( '<script type="application/ld+json">', $html );
+		$this->assertStringContainsString( '"image":"https:\/\/example.com\/wp-content\/uploads\/jane.jpg"', $html );
+		$this->assertStringContainsString( '"name":"Jane Doe"', $html );
+		$this->assertStringContainsString( '"url":"https:\/\/example.com\/bio\/"', $html );
+	}
+
+	/**
+	 * Tests that an unusable image URL is left out of the JSON-LD.
+	 */
+	public function test_json_ld_drops_unsafe_image(): void {
+		Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
+
+		$settings                  = $this->settings();
+		$settings['profile_image'] = 'javascript:alert(1)';
+
+		$this->assertStringNotContainsString( '"image"', GULOLI_Social_Meta::render_json_ld( $settings, '' ) );
+	}
+
+	/**
+	 * Tests that another SEO plugin gets no JSON-LD.
+	 */
+	public function test_json_ld_skipped_for_other_seo_plugin(): void {
+		$this->assertSame( '', GULOLI_Social_Meta::render_json_ld( $this->settings(), 'https://example.com/bio/', GULOLI_Social_Meta::SEO_OTHER ) );
+	}
 }
