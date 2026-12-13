@@ -38,9 +38,12 @@ Release PR: `gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>` open
 
 The `bash` that runs `gh-bot.sh` is **WSL / Git-Bash** — a Linux shell whose working
 directory is the repo. The `--body-file` check runs in *that* shell first, so a
-**Windows-style absolute path (`C:\…` / `C:/…`) fails** with
-`ERROR: --body-file: … not found`. (A relative path or the inline form never have this
-problem.)
+**Windows-style absolute path (`C:\…` / `C:/…`) fails under WSL** with
+`ERROR: --body-file: … not found` (Git Bash maps it with `cygpath`, so it works there).
+A relative path or the inline form never has this problem.
+
+Every external step (`powershell.exe`, `gh`) is capped at 120 s (`GH_BOT_TIMEOUT` to change)
+and failures print an `ERROR:` line naming the step; a timeout exits with code 124.
 
 Use one of these — in order of preference:
 
@@ -61,7 +64,7 @@ Use one of these — in order of preference:
    the shell, but keep the body short and free of heavy backtick / `$` / double-quote use.
 
 3. **Absolute Windows path (works, but avoid).** The script now maps a `C:\…` / `C:/…`
-   path into the WSL namespace for the existence check, so it no longer fails — but a
+   path into the shell's path namespace (`cygpath` on Git Bash, `/mnt/<drive>` on WSL) for the existence check, so it no longer fails — but a
    relative path (1) is simpler and more reliable. Prefer it.
 
 If a command fails with setup instructions, show them to the user **completely** and stop.
