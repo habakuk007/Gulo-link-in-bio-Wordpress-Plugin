@@ -5,10 +5,12 @@
 //    variants may append extra debug steps after the shared ones (SCRIPT_DEBUG, Editor test user).
 // 2. The keys seeded into guloli_settings must be exactly the keys of GULOLI_Settings::get_defaults(),
 //    so a settings schema change that is not reflected in the blueprints fails the build.
+// 3. The seeded social_links must use platform ids that exist in includes/social-platforms.php, and
+//    the demo avatar URL must point at a file that exists in the repository.
 //
 // Usage: node .github/scripts/check-blueprints.mjs
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const files = [
 	'.wordpress-org/blueprints/blueprint.json',
@@ -84,8 +86,28 @@ if ( blueprints.every( Boolean ) ) {
 	}
 }
 
+if ( blueprints.every( Boolean ) ) {
+	const catalogue = readFileSync( 'includes/social-platforms.php', 'utf8' );
+	const platformIds = new Set( [ ...catalogue.matchAll( /^\t'([a-z0-9_-]+)'\s*=>\s*array\(/gm ) ].map( ( m ) => m[ 1 ] ) );
+	files.forEach( ( file, i ) => {
+		const code = blueprints[ i ].steps[ 1 ].code;
+		const used = [ ...code.matchAll( /'platform'\s*=>\s*'([^']+)'/g ) ].map( ( m ) => m[ 1 ] );
+		if ( ! used.length ) {
+			errors.push( `${ file }: no social_links platforms are seeded.` );
+		}
+		used.filter( ( id ) => ! platformIds.has( id ) ).forEach( ( id ) => errors.push( `${ file }: seeded social platform "${ id }" is not in includes/social-platforms.php.` ) );
+		const image = code.match( /download_url\( '[^']*\/develop\/([^']+)' \)/ );
+		if ( ! image || ! existsSync( image[ 1 ] ) ) {
+			errors.push( `${ file }: demo avatar download_url() missing or its file (${ image ? image[ 1 ] : 'n/a' }) does not exist in the repository.` );
+		}
+		if ( ! /_wp_attachment_image_alt/.test( code ) ) {
+			errors.push( `${ file }: the demo avatar needs alt text (_wp_attachment_image_alt).` );
+		}
+	} );
+}
+
 if ( errors.length ) {
 	errors.forEach( ( e ) => console.error( `::error::${ e }` ) );
 	process.exit( 1 );
 }
-console.log( 'Playground blueprints: seed steps identical and settings keys match get_defaults().' );
+console.log( 'Playground blueprints: seed steps identical, settings keys match get_defaults(), social platforms and avatar valid.' );
