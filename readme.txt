@@ -127,6 +127,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 5. The live frontend profile page as seen by a visitor (desktop view, with solid buttons, imprint and privacy policy).
 6. The live frontend profile page on a mobile screen (glass buttons).
 7. The live frontend profile page on a mobile screen (solid buttons).
+8. The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles.
+9. The live frontend profile page on a mobile screen with the social icon row below the profile photo.
+10. The settings page with the "View page" button next to "Save Settings".
 
 == Changelog ==
 
