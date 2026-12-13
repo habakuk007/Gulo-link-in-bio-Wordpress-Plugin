@@ -30,6 +30,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 * **Profile section** — circular avatar, name, and bio/tagline
 * **Unlimited links** — drag to reorder, toggle active/inactive without deleting
 * **Sub-headings** — add headings between links to group them into sections
+* **Social icon row** — 60+ platforms (including the Fediverse) as a compact row of icons, reorderable, in three sizes and color modes
 * **Theming** — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color
 * **SEO options** — optional noindex to keep the page out of search results
 * **Legal footer** — optional Imprint and Privacy Policy links for GDPR / Impressum compliance
@@ -122,6 +123,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 == Changelog ==
 
 = 0.5.0 =
+* Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host.
 * Added: A "View page" button next to "Save Settings" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead.
 * Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
 * Added: Filter `guloli_social_meta_seo_plugin` to override the detected SEO plugin for the social meta tags.

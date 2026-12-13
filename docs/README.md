@@ -10,6 +10,7 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 |------|---------|
 | [Architecture](dev/architecture.md) | Files, classes, data flow, options and constants |
 | [Security model](dev/security-model.md) | Trust boundaries and guarantees |
+| [Social icons](dev/social-icons.md) | Icon sources and licenses, how to add an icon |
 | [Release process](dev/release.md) | Branches, release and deploy to WordPress.org |
 
 How to contribute and run the tests is described in [CONTRIBUTING.md](../CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](../SECURITY.md).
