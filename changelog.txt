@@ -1,3 +1,12 @@
+= 0.3.2 =
+* Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries.
+
+= 0.3.1 =
+* Added WordPress.org packaging assets and compliance documentation for submission readiness.
+* Committed `package-lock.json` and `composer.lock`, and pinned PHPUnit for reproducible installs and stable CI.
+* Updated CI workflows with Subversion support before WP test bootstrap and refined deployment configuration.
+* Cleaned up plugin metadata for WordPress.org review and compatibility validation.
+
 = 0.3.0 =
 * Restored plugin slug to `gulo-link-in-bio` (main file renamed from `simple-bio-links.php`) — required by WordPress.org plugin review
 * Restored text domain to `gulo-link-in-bio` across all PHP files, templates, and language files (POT + 4 PO/MO)
