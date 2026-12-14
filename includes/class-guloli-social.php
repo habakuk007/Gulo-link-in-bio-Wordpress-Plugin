@@ -55,6 +55,9 @@ class GULOLI_Social {
 	 * Returns the platform catalogue, passed through the `guloli_social_platforms` filter.
 	 *
 	 * Entries added by the filter are normalized; invalid ones are dropped.
+	 * The generic platform names are translated with __() on each call, so do
+	 * not call this before `init` (WordPress 6.7+ warns about translations
+	 * loaded too early).
 	 *
 	 * @return array<string, array{name: string, group: string, color: string, icon: string, protocols: string[], placeholder: string, icon_file: string}>
 	 */
