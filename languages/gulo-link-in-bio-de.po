@@ -510,3 +510,23 @@ msgstr "%s nach unten verschieben"
 #: includes/class-guloli-admin.php
 msgid "%1$s moved to position %2$d."
 msgstr "%1$s an Position %2$d verschoben."
+
+#. translators: Social platform name.
+#: includes/social-platforms.php
+msgid "Amazon storefront"
+msgstr "Amazon-Shop"
+
+#. translators: Social platform name.
+#: includes/social-platforms.php
+msgid "E-mail"
+msgstr "E-Mail"
+
+#. translators: Social platform name.
+#: includes/social-platforms.php
+msgid "RSS / Atom feed"
+msgstr "RSS-/Atom-Feed"
+
+#. translators: Social platform name.
+#: includes/social-platforms.php
+msgid "Website"
+msgstr "Website"
