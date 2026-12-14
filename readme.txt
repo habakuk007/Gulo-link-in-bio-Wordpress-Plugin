@@ -94,7 +94,7 @@ Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (title,
 
 = Does it work with other SEO plugins (Rank Math, AIOSEO, SEOPress, Slim SEO ...)? =
 
-The plugin detects Rank Math, All in One SEO, SEOPress and The SEO Framework and then prints no social tags of its own. For other plugins, use the filter `guloli_social_meta_seo_plugin` and return `other`. Jetpack and Jetpack Social are switched off on the link-in-bio page automatically.
+Yes for Rank Math, All in One SEO, SEOPress and The SEO Framework. The plugin prints no social tags of its own there; it hands the profile name, bio and image (and noindex, if set) to the plugin's own filters, so each tag appears once and describes the profile instead of the WordPress page. The profile values replace the page's own title, description and image on this page. For other plugins, use the filter `guloli_social_meta_seo_plugin` and return `other` to stop the plugin printing social tags (return an empty string to stop the hand-over to the four plugins above). Jetpack and Jetpack Social are switched off on the link-in-bio page automatically.
 
 = Does it work with caching plugins? =
 
@@ -151,7 +151,8 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host.
 * Added: A "View page" button next to "Save Settings" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead.
 * Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
-* Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the link-in-bio page no longer prints its own robots, description and JSON-LD tags (no duplicates), so set "noindex" in that SEO plugin instead; the JSON-LD image URL is now absolute.
+* Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the link-in-bio page no longer prints its own robots, description and JSON-LD tags (no duplicates),; the JSON-LD image URL is now absolute.
+* Added: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the profile name, bio and image (and the noindex setting) are passed to the SEO plugin's own filters for title, description and social tags.
 * Added: Filter `guloli_social_meta_seo_plugin` to override the detected SEO plugin for the social meta tags.
 * Added: Link previews now include the profile image alt text (`og:image:alt`), and relative image URLs are made absolute.
 * Added: More design tokens as CSS custom properties (`--lib-font`, `--lib-btn-radius`, `--lib-gap`, `--lib-avatar-size`, `--lib-btn-shadow` and more) with the current values as defaults. They and the `lib-*` classes are a documented styling API for WordPress' Additional CSS; no visual change.
@@ -170,4 +171,4 @@ See `changelog.txt` for older entries.
 == Upgrade Notice ==
 
 = 0.5.0 =
-Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, set noindex in that SEO plugin instead of in Gulo Link-in-Bio.
+Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, the noindex setting is passed to that SEO plugin.

@@ -27,6 +27,7 @@ define( 'GULOLI_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-settings.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-social.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-social-meta.php';
+require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-seo-compat.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-frontend.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-admin.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-plugin.php';
