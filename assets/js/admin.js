@@ -93,6 +93,117 @@
 		$( this ).addClass( 'hidden' );
 	} );
 
+	// ── Move up / down (non-drag alternative, WCAG 2.5.7) ───────────
+
+	const $linksStatus = $( '#lib-links-status' );
+
+	/**
+	 * Replaces %s in a translated template with a value.
+	 *
+	 * @param {string} template Template containing %s.
+	 * @param {string} value    Replacement.
+	 * @return {string} The filled string.
+	 */
+	function fill( template, value ) {
+		return ( template || '%s' ).replace( '%s', value );
+	}
+
+	/**
+	 * Announces a message to screen readers via a live region.
+	 *
+	 * @param {jQuery} $region Live region element.
+	 * @param {string} message Text to announce.
+	 */
+	function announceIn( $region, message ) {
+		$region.text( '' );
+		window.setTimeout( function() {
+			$region.text( message );
+		}, 50 );
+	}
+
+	/**
+	 * Builds the move up / move down button pair shared by both lists.
+	 * Labels are filled in by refreshMoveButtons().
+	 *
+	 * @return {jQuery} The wrapper holding both buttons.
+	 */
+	function buildMoveButtons() {
+		return $( '<span>', { class: 'lib-move' } ).append(
+			$( '<button>', {
+				type: 'button',
+				class: 'lib-move-up button',
+				html: '&#8593;',
+			} ),
+			$( '<button>', {
+				type: 'button',
+				class: 'lib-move-down button',
+				html: '&#8595;',
+			} )
+		);
+	}
+
+	/**
+	 * Refreshes the accessible names and the end-of-list state of one row's
+	 * move buttons. Uses aria-disabled so a pressed button keeps focus.
+	 *
+	 * @param {jQuery} $row The row.
+	 * @param {string} name Name of the item, used in the button labels.
+	 */
+	function refreshMoveButtons( $row, name ) {
+		const $up = $row.find( '.lib-move-up' );
+		const $down = $row.find( '.lib-move-down' );
+		$up.attr( 'aria-label', fill( i18n.socialMoveUp, name ) );
+		$down.attr( 'aria-label', fill( i18n.socialMoveDown, name ) );
+		$up.attr( 'aria-disabled', $row.is( ':first-child' ) ? 'true' : 'false' );
+		$down.attr( 'aria-disabled', $row.is( ':last-child' ) ? 'true' : 'false' );
+	}
+
+	/**
+	 * Wires move buttons, state refreshing and sortable updates for a list.
+	 *
+	 * @param {jQuery}   $list    The list container.
+	 * @param {string}   rowClass Row selector, e.g. '.lib-link-row'.
+	 * @param {Function} getName  Returns the display name of a row.
+	 * @param {jQuery}   $region  Live region for announcements.
+	 * @return {Function} Refresh function for all rows of the list.
+	 */
+	function initMovable( $list, rowClass, getName, $region ) {
+		function refreshAll() {
+			$list.children( rowClass ).each( function() {
+				refreshMoveButtons( $( this ), getName( $( this ) ) );
+			} );
+		}
+
+		$list.on( 'click', '.lib-move-up, .lib-move-down', function() {
+			const $btn = $( this );
+			if ( 'true' === $btn.attr( 'aria-disabled' ) ) {
+				return;
+			}
+			const $row = $btn.closest( rowClass );
+			const up = $btn.hasClass( 'lib-move-up' );
+			const $other = up ? $row.prev() : $row.next();
+			if ( ! $other.length ) {
+				return;
+			}
+			if ( up ) {
+				$row.insertBefore( $other );
+			} else {
+				$row.insertAfter( $other );
+			}
+			refreshAll();
+			$btn.trigger( 'focus' );
+			announceIn(
+				$region,
+				( i18n.socialMoved || '%1$s: %2$d' )
+					.replace( '%1$s', getName( $row ) )
+					.replace( '%2$d', $row.index() + 1 )
+			);
+		} );
+
+		$list.on( 'sortupdate', refreshAll );
+		return refreshAll;
+	}
+
 	// ── Link row template ───────────────────────────────────────────
 
 	/**
@@ -150,7 +261,7 @@
 			'aria-label': i18n.removeLink || 'Remove link',
 		} );
 
-		$row.append( $handle, $fields, $removeBtn );
+		$row.append( $handle, $fields, buildMoveButtons(), $removeBtn );
 		return $row;
 	}
 
@@ -210,6 +321,7 @@
 	$addLinkBtn.on( 'click', function() {
 		const $row = buildLinkRow( '', '', true );
 		$linksList.append( $row );
+		refreshLinkMoves();
 		$row.find( '.lib-link-title' ).trigger( 'focus' );
 	} );
 
@@ -218,6 +330,7 @@
 	$addHeadingBtn.on( 'click', function() {
 		const $row = buildHeadingRow( '', true );
 		$linksList.append( $row );
+		refreshLinkMoves();
 		$row.find( '.lib-link-title' ).trigger( 'focus' );
 	} );
 
@@ -225,6 +338,7 @@
 
 	$linksList.on( 'click', '.lib-remove-link', function() {
 		$( this ).closest( '.lib-link-row' ).remove();
+		refreshLinkMoves();
 	} );
 
 	// ── Drag-to-sort ────────────────────────────────────────────────
@@ -235,6 +349,34 @@
 		tolerance: 'pointer',
 		axis: 'y',
 	} );
+
+	/**
+	 * Display name of a links-list row: its title, or a generic name.
+	 *
+	 * @param {jQuery} $row The row.
+	 * @return {string} Name for labels and announcements.
+	 */
+	function getLinkName( $row ) {
+		const title = ( $row.find( '.lib-link-title' ).val() || '' ).trim();
+		if ( title ) {
+			return title;
+		}
+		return 'heading' === $row.attr( 'data-type' )
+			? i18n.untitledHeading || 'Untitled heading'
+			: i18n.untitledLink || 'Untitled link';
+	}
+
+	const refreshLinkMoves = initMovable(
+		$linksList,
+		'.lib-link-row',
+		getLinkName,
+		$linksStatus
+	);
+	$linksList.on( 'input', '.lib-link-title', function() {
+		const $row = $( this ).closest( '.lib-link-row' );
+		refreshMoveButtons( $row, getLinkName( $row ) );
+	} );
+	refreshLinkMoves();
 
 	// ── Serialize links to JSON before submit ───────────────────────
 
@@ -275,26 +417,12 @@
 	const $socialCustom = $( '#lib-social-custom-color' );
 
 	/**
-	 * Replaces %s in a translated template with a value.
-	 *
-	 * @param {string} template Template containing %s.
-	 * @param {string} value    Replacement.
-	 * @return {string} The filled string.
-	 */
-	function fill( template, value ) {
-		return ( template || '%s' ).replace( '%s', value );
-	}
-
-	/**
-	 * Announces a message to screen readers.
+	 * Announces a message in the social list's live region.
 	 *
 	 * @param {string} message Text to announce.
 	 */
 	function announce( message ) {
-		$socialStatus.text( '' );
-		window.setTimeout( function() {
-			$socialStatus.text( message );
-		}, 50 );
+		announceIn( $socialStatus, message );
 	}
 
 	/**
@@ -365,23 +493,19 @@
 			'aria-label': fill( i18n.socialRemove, platform.name ),
 		} );
 
-		const $move = $( '<span>', { class: 'lib-social-move' } ).append(
-			$( '<button>', {
-				type: 'button',
-				class: 'lib-social-up button',
-				html: '&#8593;',
-				'aria-label': fill( i18n.socialMoveUp, platform.name ),
-			} ),
-			$( '<button>', {
-				type: 'button',
-				class: 'lib-social-down button',
-				html: '&#8595;',
-				'aria-label': fill( i18n.socialMoveDown, platform.name ),
-			} )
-		);
-
-		return $row.append( $handle, $fields, $move, $remove );
+		$row.append( $handle, $fields, buildMoveButtons(), $remove );
+		return $row;
 	}
+
+	// Non-drag alternative for reordering (WCAG 2.5.7): shared with the links list.
+	const refreshSocialMoves = initMovable(
+		$socialList,
+		'.lib-social-row',
+		function( $row ) {
+			return social.platforms[ $row.attr( 'data-platform' ) ].name;
+		},
+		$socialStatus
+	);
 
 	/** Disables picker buttons of platforms already in the list; toggles the empty hint. */
 	function refreshSocialState() {
@@ -394,6 +518,7 @@
 			$( this ).prop( 'disabled', taken );
 		} );
 		$socialEmpty.toggleClass( 'hidden', $socialList.children().length > 0 );
+		refreshSocialMoves();
 	}
 
 	$.each( social.links || [], function( i, link ) {
@@ -423,28 +548,6 @@
 		$row.remove();
 		refreshSocialState();
 		announce( fill( i18n.socialRemoved, name ) );
-	} );
-
-	// Non-drag alternative for reordering (WCAG 2.5.7): move buttons keep focus.
-	$socialList.on( 'click', '.lib-social-up, .lib-social-down', function() {
-		const $btn = $( this );
-		const $row = $btn.closest( '.lib-social-row' );
-		const up = $btn.hasClass( 'lib-social-up' );
-		const $other = up ? $row.prev() : $row.next();
-		if ( ! $other.length ) {
-			return;
-		}
-		if ( up ) {
-			$row.insertBefore( $other );
-		} else {
-			$row.insertAfter( $other );
-		}
-		$btn.trigger( 'focus' );
-		announce(
-			( i18n.socialMoved || '%1$s: %2$d' )
-				.replace( '%1$s', social.platforms[ $row.attr( 'data-platform' ) ].name )
-				.replace( '%2$d', $row.index() + 1 )
-		);
 	} );
 
 	$socialList.sortable( {

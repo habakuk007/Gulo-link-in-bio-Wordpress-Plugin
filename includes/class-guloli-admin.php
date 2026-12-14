@@ -156,6 +156,8 @@ class GULOLI_Admin {
 					'socialMoved'        => __( '%1$s moved to position %2$d.', 'gulo-link-in-bio' ),
 					/* translators: %s: social network name */
 					'socialRemoved'      => __( '%s removed.', 'gulo-link-in-bio' ),
+					'untitledLink'       => __( 'Untitled link', 'gulo-link-in-bio' ),
+					'untitledHeading'    => __( 'Untitled heading', 'gulo-link-in-bio' ),
 				),
 				'social'        => array(
 					'platforms' => $this->get_social_platforms_for_js(),
@@ -490,6 +492,7 @@ class GULOLI_Admin {
 					>
 						<!-- Populated by admin.js from libAdmin.links -->
 					</div>
+					<p id="lib-links-status" class="screen-reader-text" role="status" aria-live="polite"></p>
 
 					<button type="button" id="lib-add-link" class="button button-secondary lib-add-link-btn">
 						<span aria-hidden="true">+</span>

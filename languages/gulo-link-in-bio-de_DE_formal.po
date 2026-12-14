@@ -348,6 +348,14 @@ msgid "%s removed."
 msgstr "%s entfernt."
 
 #: includes/class-guloli-admin.php
+msgid "Untitled link"
+msgstr "Link ohne Titel"
+
+#: includes/class-guloli-admin.php
+msgid "Untitled heading"
+msgstr "Überschrift ohne Text"
+
+#: includes/class-guloli-admin.php
 msgid "Add a platform"
 msgstr "Plattform hinzufügen"
 
