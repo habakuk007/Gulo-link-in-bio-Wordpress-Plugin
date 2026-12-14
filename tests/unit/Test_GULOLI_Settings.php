@@ -87,6 +87,7 @@ final class Test_GULOLI_Settings extends TestCase {
 			'button_text_color',
 			'profile_text_color',
 			'seo_noindex',
+			'clean_mode',
 			'imprint_url',
 			'privacy_url',
 			'profile_type',
@@ -105,6 +106,24 @@ final class Test_GULOLI_Settings extends TestCase {
 		Functions\when( 'get_bloginfo' )->justReturn( '' );
 
 		$this->assertFalse( GULOLI_Settings::get_defaults()['seo_noindex'] );
+	}
+
+	/**
+	 * Tests that clean_mode defaults to false.
+	 */
+	public function test_get_defaults_clean_mode_is_false(): void {
+		Functions\when( 'get_bloginfo' )->justReturn( '' );
+
+		$this->assertFalse( GULOLI_Settings::get_defaults()['clean_mode'] );
+	}
+
+	/**
+	 * Tests that clean_mode is true for a checked checkbox and false when absent or empty.
+	 */
+	public function test_sanitize_settings_clean_mode(): void {
+		$this->assertTrue( GULOLI_Settings::sanitize_settings( array( 'clean_mode' => '1' ) )['clean_mode'] );
+		$this->assertFalse( GULOLI_Settings::sanitize_settings( array() )['clean_mode'] );
+		$this->assertFalse( GULOLI_Settings::sanitize_settings( array( 'clean_mode' => '' ) )['clean_mode'] );
 	}
 
 	/**
