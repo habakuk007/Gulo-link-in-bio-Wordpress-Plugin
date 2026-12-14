@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T01:52:17+00:00\n"
+"POT-Creation-Date: 2026-12-14T11:23:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gulo-link-in-bio\n"
@@ -168,7 +168,7 @@ msgid "The selected page will display the Gulo Link-in-Bio profile layout, bypas
 msgstr ""
 
 #: includes/class-guloli-admin.php:239
-#: templates/display.php:35
+#: templates/display.php:38
 msgid "Profile"
 msgstr ""
 
@@ -437,84 +437,104 @@ msgstr ""
 msgid "Publish the selected page to view it."
 msgstr ""
 
-#: includes/class-guloli-frontend.php:306
+#: includes/class-guloli-frontend.php:267
 msgid "Edit Gulo Link-in-Bio"
 msgstr ""
 
-#: includes/class-guloli-social.php:46
+#: includes/class-guloli-social.php:39
 msgid "Mainstream social"
 msgstr ""
 
-#: includes/class-guloli-social.php:47
+#: includes/class-guloli-social.php:40
 msgid "Video & streaming"
 msgstr ""
 
-#: includes/class-guloli-social.php:48
+#: includes/class-guloli-social.php:41
 msgid "Fediverse"
 msgstr ""
 
-#: includes/class-guloli-social.php:49
+#: includes/class-guloli-social.php:42
 msgid "Messaging & community"
 msgstr ""
 
-#: includes/class-guloli-social.php:50
+#: includes/class-guloli-social.php:43
 msgid "Creator & monetization"
 msgstr ""
 
-#: includes/class-guloli-social.php:51
+#: includes/class-guloli-social.php:44
 msgid "Developer"
 msgstr ""
 
-#: includes/class-guloli-social.php:52
+#: includes/class-guloli-social.php:45
 msgid "Music, podcast & audio"
 msgstr ""
 
-#: includes/class-guloli-social.php:53
+#: includes/class-guloli-social.php:46
 msgid "Writing & newsletters"
 msgstr ""
 
-#: includes/class-guloli-social.php:54
+#: includes/class-guloli-social.php:47
 msgid "Visual & portfolio"
 msgstr ""
 
-#: includes/class-guloli-social.php:55
+#: includes/class-guloli-social.php:48
 msgid "Shopping"
 msgstr ""
 
-#: includes/class-guloli-social.php:56
+#: includes/class-guloli-social.php:49
 msgid "Universal"
 msgstr ""
 
-#: includes/class-guloli-social.php:57
+#: includes/class-guloli-social.php:50
 msgid "Other"
+msgstr ""
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:534
+msgid "Amazon storefront"
+msgstr ""
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:543
+msgid "E-mail"
+msgstr ""
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:552
+msgid "RSS / Atom feed"
+msgstr ""
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:561
+msgid "Website"
 msgstr ""
 
 #: templates/display.php:30
 msgid "Skip to links"
 msgstr ""
 
-#: templates/display.php:94
+#: templates/display.php:120
 msgid "Profile links"
 msgstr ""
 
 #. translators: %s: link title
 #. translators: %s: social network name
-#: templates/display.php:129
+#: templates/display.php:155
 #: templates/social-links.php:27
 #, php-format
 msgid "%s (opens in new tab)"
 msgstr ""
 
-#: templates/display.php:175
+#: templates/display.php:203
 msgid "Imprint"
 msgstr ""
 
-#: templates/display.php:184
+#: templates/display.php:212
 msgid "Privacy Policy"
 msgstr ""
 
 #. translators: %s: site name as a link
-#: templates/display.php:193
+#: templates/display.php:221
 #, php-format
 msgid "Powered by %s"
 msgstr ""

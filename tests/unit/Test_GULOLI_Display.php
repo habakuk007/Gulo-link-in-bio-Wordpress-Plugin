@@ -1,6 +1,7 @@
 <?php
 /**
- * Unit tests for the profile image block in templates/display.php.
+ * Unit tests for templates/display.php (profile image, landmarks) and
+ * templates/social-links.php (rel attributes).
  *
  * @package GuloLinkInBio
  */
@@ -56,18 +57,27 @@ final class Test_GULOLI_Display extends TestCase {
 	}
 
 	/**
+	 * Stubs wp_get_attachment_image() with the markup WordPress would build.
+	 *
+	 * @param string $html Markup to return ('' = not an image attachment).
+	 */
+	private function stub_attachment_image( string $html ): void {
+		Functions\when( 'wp_get_attachment_image' )->justReturn( $html );
+	}
+
+	/**
 	 * Renders the partial with a profile image and returns the HTML.
 	 *
+	 * @param array<int, array<string, mixed>> $guloli_links Link items.
 	 * @return string
 	 */
-	private function render(): string {
+	private function render( array $guloli_links = array() ): string {
 		$guloli_settings = array(
 			'profile_image' => 'https://example.com/a.jpg',
 			'profile_name'  => 'Jane <Doe>',
 			'profile_bio'   => '',
 			'button_style'  => 'solid',
 		);
-		$guloli_links    = array();
 
 		ob_start();
 		require dirname( __DIR__, 2 ) . '/templates/display.php';
@@ -75,15 +85,45 @@ final class Test_GULOLI_Display extends TestCase {
 	}
 
 	/**
-	 * Without an AMP plugin the standard <img> is used.
+	 * A Media Library image is rendered by wp_get_attachment_image() at ~192 px,
+	 * eager and with high fetch priority.
 	 */
-	public function test_renders_img_when_amp_is_not_available(): void {
+	public function test_renders_attachment_image_when_amp_is_not_available(): void {
 		$this->stub_media( 42, 'Jane Doe portrait' );
+		Functions\expect( 'wp_get_attachment_image' )
+			->once()
+			->with(
+				42,
+				array( 192, 192 ),
+				false,
+				Mockery::on(
+					static function ( $attr ) {
+						return is_array( $attr )
+							&& 'eager' === $attr['loading']
+							&& 'high' === $attr['fetchpriority']
+							&& false !== strpos( $attr['sizes'], '96px' );
+					}
+				)
+			)
+			->andReturn( '<img src="https://example.com/a-300x300.jpg" srcset="https://example.com/a-150x150.jpg 150w" alt="Jane Doe portrait" />' );
+
 		$html = $this->render();
 
-		$this->assertStringContainsString( '<img', $html );
-		$this->assertStringContainsString( 'loading="eager"', $html );
+		$this->assertStringContainsString( 'a-300x300.jpg', $html );
+		$this->assertStringContainsString( 'srcset=', $html );
+		$this->assertStringNotContainsString( 'src="https://example.com/a.jpg"', $html );
 		$this->assertStringNotContainsString( '<amp-img', $html );
+	}
+
+	/**
+	 * An attachment that is not an image (empty markup) falls back to the plain <img>.
+	 */
+	public function test_falls_back_to_img_when_attachment_markup_is_empty(): void {
+		$this->stub_media( 42, 'Jane Doe portrait' );
+		$this->stub_attachment_image( '' );
+		$html = $this->render();
+
+		$this->assertStringContainsString( 'src="https://example.com/a.jpg"', $html );
 		$this->assertStringContainsString( 'alt="Jane Doe portrait"', $html );
 	}
 
@@ -95,6 +135,7 @@ final class Test_GULOLI_Display extends TestCase {
 	 */
 	public function test_renders_amp_img_on_amp_request(): void {
 		Functions\when( 'amp_is_request' )->justReturn( true );
+		Functions\expect( 'wp_get_attachment_image' )->never();
 
 		$this->stub_media( 42, 'Jane Doe portrait' );
 		$html = $this->render();
@@ -117,6 +158,7 @@ final class Test_GULOLI_Display extends TestCase {
 		Functions\when( 'amp_is_request' )->justReturn( false );
 
 		$this->stub_media( 42, 'Jane Doe portrait' );
+		$this->stub_attachment_image( '<img src="https://example.com/a-300x300.jpg" alt="" />' );
 		$html = $this->render();
 
 		$this->assertStringContainsString( '<img', $html );
@@ -141,7 +183,92 @@ final class Test_GULOLI_Display extends TestCase {
 	 */
 	public function test_alt_is_empty_without_attachment(): void {
 		$this->stub_media( 0, '' );
+		Functions\expect( 'wp_get_attachment_image' )->never();
 
-		$this->assertStringContainsString( 'alt=""', $this->render() );
+		$html = $this->render();
+		$this->assertStringContainsString( 'alt=""', $html );
+		$this->assertStringContainsString( 'src="https://example.com/a.jpg"', $html );
+		$this->assertStringContainsString( 'fetchpriority="high"', $html );
+		$this->assertStringContainsString( 'loading="eager"', $html );
+	}
+
+	/**
+	 * Profile and links sit in one <main>; the skip link comes before it and the
+	 * footer after it.
+	 */
+	public function test_main_landmark_wraps_content_but_not_footer(): void {
+		$this->stub_media( 0, '' );
+		$html = $this->render(
+			array(
+				array(
+					'type'   => 'link',
+					'title'  => 'Shop',
+					'url'    => 'https://example.com/shop',
+					'active' => true,
+				),
+			)
+		);
+
+		$this->assertSame( 1, substr_count( $html, '<main' ) );
+		$skip    = strpos( $html, 'class="lib-skip-link"' );
+		$main    = strpos( $html, '<main' );
+		$profile = strpos( $html, 'class="lib-profile"' );
+		$nav     = strpos( $html, 'id="lib-links"' );
+		$end     = strpos( $html, '</main>' );
+		$footer  = strpos( $html, '<footer' );
+
+		$this->assertNotFalse( $skip );
+		$this->assertNotFalse( $nav );
+		$this->assertLessThan( $main, $skip );
+		$this->assertLessThan( $profile, $main );
+		$this->assertLessThan( $end, $nav );
+		$this->assertLessThan( $footer, $end );
+		$this->assertStringContainsString( 'href="#lib-links"', $html );
+	}
+
+	/**
+	 * Renders templates/social-links.php with one Mastodon link.
+	 *
+	 * @param bool $new_tab Value of the social_open_new_tab setting.
+	 * @return string
+	 */
+	private function render_social( bool $new_tab ): string {
+		$guloli_settings     = array(
+			'social_icon_size'    => 'md',
+			'social_icon_style'   => 'brand',
+			'social_open_new_tab' => $new_tab,
+		);
+		$guloli_social_links = array(
+			array(
+				'platform' => 'mastodon',
+				'url'      => 'https://mastodon.social/@jane',
+				'name'     => 'Mastodon',
+				'color'    => '6364ff',
+			),
+		);
+
+		ob_start();
+		require dirname( __DIR__, 2 ) . '/templates/social-links.php';
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Social links keep rel="me" (fediverse verification) in the same tab.
+	 */
+	public function test_social_link_has_rel_me_in_same_tab(): void {
+		$html = $this->render_social( false );
+
+		$this->assertStringContainsString( 'rel="me noopener"', $html );
+		$this->assertStringNotContainsString( 'target="_blank"', $html );
+	}
+
+	/**
+	 * Social links keep rel="me" when they open in a new tab.
+	 */
+	public function test_social_link_has_rel_me_in_new_tab(): void {
+		$html = $this->render_social( true );
+
+		$this->assertStringContainsString( 'target="_blank"', $html );
+		$this->assertStringContainsString( 'rel="me noopener noreferrer"', $html );
 	}
 }

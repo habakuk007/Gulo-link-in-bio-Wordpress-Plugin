@@ -31,6 +31,9 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 		</a>
 	<?php endif; ?>
 
+	<?php // Main landmark: profile, social row and links (inner markup not re-indented); the footer stays outside. ?>
+	<main class="lib-main">
+
 	<!-- ── Profile ────────────────────────────────────────────── -->
 	<section class="lib-profile" aria-label="<?php esc_attr_e( 'Profile', 'gulo-link-in-bio' ); ?>">
 
@@ -44,6 +47,26 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 			$guloli_is_amp = function_exists( 'amp_is_request' )
 				? amp_is_request()
 				: ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() );
+
+			/*
+			 * Media Library image: let WordPress pick a ~192 px size (2x of the 96 px
+			 * slot) with srcset/sizes and the attachment alt. Empty for external URLs
+			 * or non-image attachments, which keep the plain <img> below.
+			 */
+			$guloli_avatar_html = '';
+			if ( ! $guloli_is_amp && $guloli_avatar_id ) {
+				$guloli_avatar_html = wp_get_attachment_image(
+					$guloli_avatar_id,
+					array( 192, 192 ),
+					false,
+					array(
+						'sizes'         => '(min-width: 640px) 120px, 96px',
+						'loading'       => 'eager',
+						'fetchpriority' => 'high',
+						'decoding'      => 'async',
+					)
+				);
+			}
 			?>
 			<div class="lib-avatar">
 				<?php if ( $guloli_is_amp ) : ?>
@@ -55,6 +78,8 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						layout="fixed"
 						object-fit="cover"
 					></amp-img>
+				<?php elseif ( $guloli_avatar_html ) : ?>
+					<?php echo $guloli_avatar_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup built and escaped by wp_get_attachment_image(). ?>
 				<?php else : ?>
 					<img
 						src="<?php echo esc_url( $guloli_settings['profile_image'] ); ?>"
@@ -63,6 +88,7 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						height="96"
 						loading="eager"
 						decoding="async"
+						fetchpriority="high"
 					/>
 				<?php endif; ?>
 			</div>
@@ -162,6 +188,8 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 	<?php if ( ! empty( $guloli_social_links ) && 'below-links' === $guloli_social_position ) : ?>
 		<?php require __DIR__ . '/social-links.php'; ?>
 	<?php endif; ?>
+
+	</main>
 
 	<!-- ── Footer ─────────────────────────────────────────────── -->
 	<footer class="lib-footer">

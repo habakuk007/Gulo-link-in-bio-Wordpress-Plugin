@@ -276,6 +276,33 @@ final class Test_GULOLI_Social extends TestCase {
 	}
 
 	/**
+	 * Generic platform names are translated on each call (current locale);
+	 * brand names are not passed through __().
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_generic_platform_names_are_translated_at_runtime(): void {
+		$prefix = 'DE:';
+		Functions\when( '__' )->alias(
+			static function ( $text, $domain = 'default' ) use ( &$prefix ) {
+				return 'gulo-link-in-bio' === $domain ? $prefix . $text : $text;
+			}
+		);
+
+		$platforms = GULOLI_Social::get_platforms();
+		$this->assertSame( 'DE:Website', $platforms['website']['name'] );
+		$this->assertSame( 'DE:RSS / Atom feed', $platforms['rss']['name'] );
+		$this->assertSame( 'DE:E-mail', $platforms['email']['name'] );
+		$this->assertSame( 'Instagram', $platforms['instagram']['name'] );
+		$this->assertSame( 'Mastodon', $platforms['mastodon']['name'] );
+
+		// A later call (e.g. after switch_to_locale()) is not served from a stale cache.
+		$prefix = 'FR:';
+		$this->assertSame( 'FR:Website', GULOLI_Social::get_platforms()['website']['name'] );
+	}
+
+	/**
 	 * The sprite only contains the requested icons and no scripts or external references.
 	 */
 	public function test_build_sprite_contains_only_used_icons(): void {

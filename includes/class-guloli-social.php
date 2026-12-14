@@ -30,13 +30,6 @@ class GULOLI_Social {
 	public const MAX_LINKS = 100;
 
 	/**
-	 * Cached default catalogue (before the filter runs).
-	 *
-	 * @var array<string, array<string, mixed>>|null
-	 */
-	private static $defaults = null;
-
-	/**
 	 * Returns the platform groups as key => label, in display order.
 	 *
 	 * @return array<string, string>
@@ -66,14 +59,14 @@ class GULOLI_Social {
 	 * @return array<string, array{name: string, group: string, color: string, icon: string, protocols: string[], placeholder: string, icon_file: string}>
 	 */
 	public static function get_platforms(): array {
-		if ( null === self::$defaults ) {
-			$loaded         = require dirname( __DIR__ ) . '/includes/social-platforms.php';
-			self::$defaults = is_array( $loaded ) ? $loaded : array();
-		}
+		// Loaded on every call (not cached) so the generic names in the file are
+		// translated with __() in the locale active now, not the one of the first call.
+		$loaded   = require dirname( __DIR__ ) . '/includes/social-platforms.php';
+		$defaults = is_array( $loaded ) ? $loaded : array();
 
-		$platforms = apply_filters( 'guloli_social_platforms', self::$defaults );
+		$platforms = apply_filters( 'guloli_social_platforms', $defaults );
 		if ( ! is_array( $platforms ) ) {
-			$platforms = self::$defaults;
+			$platforms = $defaults;
 		}
 
 		$groups     = self::get_groups();

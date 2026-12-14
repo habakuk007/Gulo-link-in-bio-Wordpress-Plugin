@@ -138,6 +138,16 @@ body.lib-page {
 	}
 }
 
+/* ── Main landmark ──────────────────────────────────────────────── */
+
+/* Wraps profile, social row and links; lays them out like the container did. */
+.lib-main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+}
+
 /* ── Profile ────────────────────────────────────────────────────── */
 
 .lib-profile {
@@ -181,7 +191,7 @@ body.lib-page {
 
 .lib-bio {
 	margin: 0;
-	font-size: 0.95rem;
+	font-size: 1rem;
 	color: var(--lib-text-color);
 	opacity: 0.88;
 	line-height: 1.6;
@@ -227,7 +237,7 @@ body.lib-page {
 .lib-heading {
 	margin: 0;
 	padding: 0 0.25rem;
-	font-size: 0.8125rem;
+	font-size: 0.875rem;
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -408,7 +418,7 @@ body.lib-page {
 
 .lib-footer-text {
 	margin: 0;
-	font-size: 0.75rem;
+	font-size: 0.875rem;
 	color: var(--lib-text-color);
 	opacity: 0.4;
 }
