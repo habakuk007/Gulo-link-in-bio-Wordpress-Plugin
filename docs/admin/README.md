@@ -35,13 +35,13 @@ To give the access to another role, add the capability to it, for example in a s
 
 ```php
 add_action(
-	'init',
-	function () {
-		$role = get_role( 'author' );
-		if ( $role && ! $role->has_cap( 'guloli_manage_settings' ) ) {
-			$role->add_cap( 'guloli_manage_settings' ); // Stored in the database.
-		}
-	}
+    'init',
+    function () {
+        $role = get_role( 'author' );
+        if ( $role && ! $role->has_cap( 'guloli_manage_settings' ) ) {
+            $role->add_cap( 'guloli_manage_settings' ); // Stored in the database.
+        }
+    }
 );
 ```
 
@@ -141,26 +141,26 @@ Examples:
 ```php
 // Add a platform with your own icon.
 add_filter(
-	'guloli_social_platforms',
-	function ( $platforms ) {
-		$platforms['myforum'] = array(
-			'name'        => 'My Forum',
-			'group'       => 'messaging',
-			'color'       => '0b7285',
-			'icon_file'   => plugin_dir_path( __FILE__ ) . 'icons/myforum.svg',
-			'placeholder' => 'https://forum.example.com/u/',
-		);
-		return $platforms;
-	}
+    'guloli_social_platforms',
+    function ( $platforms ) {
+        $platforms['myforum'] = array(
+            'name'        => 'My Forum',
+            'group'       => 'messaging',
+            'color'       => '0b7285',
+            'icon_file'   => plugin_dir_path( __FILE__ ) . 'icons/myforum.svg',
+            'placeholder' => 'https://forum.example.com/u/',
+        );
+        return $platforms;
+    }
 );
 
 // Remove platforms.
 add_filter(
-	'guloli_social_platforms',
-	function ( $platforms ) {
-		unset( $platforms['twitter'], $platforms['facebook'] );
-		return $platforms;
-	}
+    'guloli_social_platforms',
+    function ( $platforms ) {
+        unset( $platforms['twitter'], $platforms['facebook'] );
+        return $platforms;
+    }
 );
 ```
 
