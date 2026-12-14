@@ -36,7 +36,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
 | `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; purges page caches when the settings change |
-| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; also renders the robots/description meta and the JSON-LD Person block; detects Yoast and other SEO plugins so no duplicate tags are printed (with another SEO plugin, robots, description and JSON-LD are skipped too; with Yoast, only `og:image:alt` and the JSON-LD are printed, see [Yoast SEO](#yoast-seo)); `twitter:card` is `summary`, as the only image is the square profile image; the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
+| `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; also renders the robots/description meta and the JSON-LD block (`Person` with `image`, or `Organization` with `logo`, by the `profile_type` setting; both list the visible http(s) social links as `sameAs`); `og:type` is `profile` for a person and `website` for an organization; detects Yoast and other SEO plugins so no duplicate tags are printed (with another SEO plugin, robots, description and JSON-LD are skipped too; with Yoast, only `og:image:alt` and the JSON-LD are printed, see [Yoast SEO](#yoast-seo)); `twitter:card` is `summary`, as the only image is the square profile image; the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
 | `GULOLI_Frontend` | Replaces the template of the selected page (and unhooks core's block-theme viewport tag, as the template prints its own), enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, sets the document title (profile name; the site name is dropped when it equals the profile name), integrates with Yoast SEO |
 
 ### Social meta filter
@@ -55,13 +55,13 @@ With Yoast SEO active the plugin prints no description or social tags of its own
 |------------|-----------------|
 | `wpseo_title` | Profile name plus ` - ` and the site name (site name dropped when equal); left alone when the page has a Yoast SEO title (`_yoast_wpseo_title`) |
 | `wpseo_opengraph_title` | Profile name; left alone when the page has a Yoast social title |
-| `wpseo_opengraph_type` | `profile` |
+| `wpseo_opengraph_type` | `profile` for a person, `website` for an organization (`profile_type` setting) |
 | `wpseo_robots` | `noindex` when the "noindex" setting is on |
 | `wpseo_metadesc`, `wpseo_opengraph_desc` | Profile bio, only when Yoast's value is empty |
 | `wpseo_add_opengraph_additional_images` | Adds the profile image only when Yoast found no image for the page (social image, featured image, content image); it then beats Yoast's site-wide default image |
 | `wpseo_twitter_card_type` | `summary` when the profile image was added above |
 
-Yoast prints no `og:image:alt`, so the plugin prints it itself, only when Yoast's `og:image` is the profile image. The JSON-LD Person block is printed as before.
+Yoast prints no `og:image:alt`, so the plugin prints it itself, only when Yoast's `og:image` is the profile image. The JSON-LD Person or Organization block is printed as before.
 
 ## Data flow
 
@@ -82,7 +82,7 @@ Yoast prints no `og:image:alt`, so the plugin prints it itself, only when Yoast'
 
 | Option key | Type | Content |
 |------------|------|---------|
-| `guloli_settings` | array | `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex`, `social_enabled`, `social_position` (`below-profile`/`below-links`), `social_icon_size` (`sm`/`md`/`lg`), `social_icon_style` (`mono`/`brand`/`custom`), `social_icon_color`, `social_open_new_tab`, `social_links` (ordered list of `{platform, url, enabled}`; no extra option key) |
+| `guloli_settings` | array | `profile_type` (`person`/`organization`, default `person`), `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `links_open_new_tab` (link buttons get `target="_blank"` and the "(opens in new tab)" label; default on), `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex`, `social_enabled`, `social_position` (`below-profile`/`below-links`), `social_icon_size` (`sm`/`md`/`lg`), `social_icon_style` (`mono`/`brand`/`custom`), `social_icon_color`, `social_open_new_tab`, `social_links` (ordered list of `{platform, url, enabled}`; no extra option key) |
 | `guloli_links` | string (JSON) | list of `{type, title, url, active}`; `type` is `link` (default when absent) or `heading` (title only, `url` is always empty) |
 
 ## Constants

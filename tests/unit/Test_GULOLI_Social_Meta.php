@@ -346,4 +346,129 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	public function test_json_ld_skipped_for_other_seo_plugin(): void {
 		$this->assertSame( '', GULOLI_Social_Meta::render_json_ld( $this->settings(), 'https://example.com/bio/', GULOLI_Social_Meta::SEO_OTHER ) );
 	}
+
+	/**
+	 * Stubs what GULOLI_Social::get_visible_links() needs for the sameAs list.
+	 */
+	private function stub_social(): void {
+		Functions\when( '__' )->returnArg( 1 );
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+		Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
+	}
+
+	/**
+	 * Settings with three enabled social links (one email) and one hidden.
+	 *
+	 * @param string $profile_type Value of the profile_type setting ('' = not set).
+	 * @return array<string, mixed>
+	 */
+	private function social_settings( string $profile_type = '' ): array {
+		$settings                   = $this->settings();
+		$settings['social_enabled'] = true;
+		$settings['social_links']   = array(
+			array(
+				'platform' => 'github',
+				'url'      => 'https://github.com/jane',
+				'enabled'  => true,
+			),
+			array(
+				'platform' => 'email',
+				'url'      => 'mailto:jane@example.com',
+				'enabled'  => true,
+			),
+			array(
+				'platform' => 'mastodon',
+				'url'      => 'https://mastodon.social/@jane',
+				'enabled'  => true,
+			),
+			array(
+				'platform' => 'twitter',
+				'url'      => 'https://x.com/jane',
+				'enabled'  => false,
+			),
+		);
+		if ( '' !== $profile_type ) {
+			$settings['profile_type'] = $profile_type;
+		}
+		return $settings;
+	}
+
+	/**
+	 * Decodes the JSON-LD script block.
+	 *
+	 * @param string $html Output of render_json_ld().
+	 * @return array<string, mixed>
+	 */
+	private function decode_json_ld( string $html ): array {
+		$json = preg_replace( '#^<script type="application/ld\+json">(.*)</script>\s*$#s', '$1', $html );
+		return (array) json_decode( (string) $json, true );
+	}
+
+	/**
+	 * Person (default and explicit) gets image and sameAs from the visible http(s) social links.
+	 */
+	public function test_json_ld_person_has_same_as(): void {
+		$this->stub_social();
+
+		foreach ( array( '', 'person', 'bogus' ) as $type ) {
+			$ld = $this->decode_json_ld( GULOLI_Social_Meta::render_json_ld( $this->social_settings( $type ), 'https://example.com/bio/' ) );
+
+			$this->assertSame( 'Person', $ld['@type'], "profile_type '$type'" );
+			$this->assertSame( 'https://example.com/jane.jpg', $ld['image'] );
+			$this->assertArrayNotHasKey( 'logo', $ld );
+			$this->assertSame( array( 'https://github.com/jane', 'https://mastodon.social/@jane' ), $ld['sameAs'] );
+		}
+	}
+
+	/**
+	 * Organization gets name, url, logo, description and sameAs, and no image.
+	 */
+	public function test_json_ld_organization(): void {
+		$this->stub_social();
+
+		$ld = $this->decode_json_ld( GULOLI_Social_Meta::render_json_ld( $this->social_settings( 'organization' ), 'https://example.com/bio/', GULOLI_Social_Meta::SEO_YOAST ) );
+
+		$this->assertSame( 'https://schema.org', $ld['@context'] );
+		$this->assertSame( 'Organization', $ld['@type'] );
+		$this->assertSame( 'Jane Doe', $ld['name'] );
+		$this->assertSame( 'https://example.com/bio/', $ld['url'] );
+		$this->assertSame( 'https://example.com/jane.jpg', $ld['logo'] );
+		$this->assertSame( 'Designer & maker', $ld['description'] );
+		$this->assertSame( array( 'https://github.com/jane', 'https://mastodon.social/@jane' ), $ld['sameAs'] );
+		$this->assertArrayNotHasKey( 'image', $ld );
+	}
+
+	/**
+	 * No sameAs key when the social row is off or has no web link; duplicates are listed once.
+	 */
+	public function test_same_as_empty_and_deduplicated(): void {
+		$this->stub_social();
+
+		$settings                   = $this->social_settings();
+		$settings['social_enabled'] = false;
+		$this->assertStringNotContainsString( 'sameAs', GULOLI_Social_Meta::render_json_ld( $settings, '' ) );
+
+		$settings                   = $this->social_settings();
+		$settings['social_links'][] = array(
+			'platform' => 'website',
+			'url'      => 'https://github.com/jane',
+			'enabled'  => true,
+		);
+		$this->assertSame( array( 'https://github.com/jane', 'https://mastodon.social/@jane' ), GULOLI_Social_Meta::same_as( $settings ) );
+	}
+
+	/**
+	 * The og:type is "profile" for a person (also unknown values) and "website" for an organization.
+	 */
+	public function test_og_type_follows_profile_type(): void {
+		$this->assertSame( 'profile', GULOLI_Social_Meta::og_type( array() ) );
+		$this->assertSame( 'profile', GULOLI_Social_Meta::og_type( array( 'profile_type' => 'person' ) ) );
+		$this->assertSame( 'profile', GULOLI_Social_Meta::og_type( array( 'profile_type' => 'Organization' ) ) );
+		$this->assertSame( 'website', GULOLI_Social_Meta::og_type( array( 'profile_type' => 'organization' ) ) );
+
+		$settings                 = $this->settings();
+		$settings['profile_type'] = 'organization';
+		$map                      = $this->keys( GULOLI_Social_Meta::build_tags( $settings, 'https://example.com/bio/' ) );
+		$this->assertSame( 'website', $map['og:type'] );
+	}
 }

@@ -77,9 +77,10 @@ Developer documentation lives in `docs/` (index: `docs/README.md`). Keep `docs/d
 | `guloli_links`    | `string` JSON | Array of `{title, url, active}` objects  |
 
 Settings keys in `guloli_settings`:
-`profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`,
-`gradient_start`, `gradient_end`, `button_style`, `button_bg_color`, `button_text_color`,
-`profile_text_color`, `page_id`, `seo_noindex`
+`profile_type` (`person`/`organization`), `profile_name`, `profile_bio`, `profile_image`,
+`background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`,
+`links_open_new_tab`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`,
+`seo_noindex`, `imprint_url`, `privacy_url`, `social_*` (see `docs/dev/architecture.md`)
 
 ## Translation Conventions
 

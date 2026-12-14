@@ -19,6 +19,9 @@ $guloli_active_links = array_filter( $guloli_items, static fn( array $guloli_lin
 $guloli_social_links    = GULOLI_Social::get_visible_links( $guloli_settings );
 $guloli_social_position = 'below-links' === ( $guloli_settings['social_position'] ?? '' ) ? 'below-links' : 'below-profile';
 
+// Link buttons open in a new tab unless the setting is switched off (default on).
+$guloli_links_new_tab = ! empty( $guloli_settings['links_open_new_tab'] ?? true );
+
 // CSS class added to container when glass button style is selected.
 $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-btn-glass' : '';
 ?>
@@ -146,17 +149,19 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						<a
 							href="<?php echo esc_url( $guloli_link['url'] ); ?>"
 							class="lib-link-btn"
+							<?php if ( $guloli_links_new_tab ) : ?>
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label="
-							<?php
-							printf(
-								/* translators: %s: link title */
-								esc_attr__( '%s (opens in new tab)', 'gulo-link-in-bio' ),
-								esc_attr( $guloli_link['title'] )
-							);
-							?>
+								<?php
+								printf(
+									/* translators: %s: link title */
+									esc_attr__( '%s (opens in new tab)', 'gulo-link-in-bio' ),
+									esc_attr( $guloli_link['title'] )
+								);
+								?>
 							"
+							<?php endif; ?>
 						>
 							<span class="lib-link-title"><?php echo esc_html( $guloli_link['title'] ); ?></span>
 							<span class="lib-link-arrow" aria-hidden="true">

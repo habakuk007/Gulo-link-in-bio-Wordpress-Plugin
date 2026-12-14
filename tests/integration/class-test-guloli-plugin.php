@@ -37,6 +37,8 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertFalse( $defaults['seo_noindex'] );
 		$this->assertSame( 'gradient', $defaults['background_type'] );
 		$this->assertSame( 'filled', $defaults['button_style'] );
+		$this->assertSame( 'person', $defaults['profile_type'] );
+		$this->assertTrue( $defaults['links_open_new_tab'] );
 	}
 
 	/**
@@ -56,6 +58,18 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertSame( 'Test Name', $result['profile_name'] );
 		$this->assertTrue( $result['seo_noindex'] );
 		$this->assertSame( '#ff0000', $result['button_bg_color'] );
+		$this->assertFalse( $result['links_open_new_tab'] );
+		$this->assertArrayNotHasKey( 'profile_type', $result );
+
+		$result = GULOLI_Settings::sanitize_settings(
+			array(
+				'profile_type'       => 'Organization',
+				'links_open_new_tab' => '1',
+			)
+		);
+		$this->assertSame( 'organization', $result['profile_type'] );
+		$this->assertTrue( $result['links_open_new_tab'] );
+		$this->assertArrayNotHasKey( 'profile_type', GULOLI_Settings::sanitize_settings( array( 'profile_type' => 'company' ) ) );
 	}
 
 	/**
@@ -256,6 +270,57 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<meta name="robots" content="noindex,follow">', $head );
 		$this->assertStringContainsString( '<meta name="description" content="Designer">', $head );
 		$this->assertStringContainsString( 'application/ld+json', $head );
+	}
+
+	/**
+	 * Tests the Person JSON-LD (default) with sameAs and og:type profile.
+	 */
+	public function test_person_json_ld_has_same_as_and_og_type_profile(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_name'   => 'Jane',
+				'social_enabled' => true,
+				'social_links'   => array(
+					array(
+						'platform' => 'github',
+						'url'      => 'https://github.com/jane',
+						'enabled'  => true,
+					),
+				),
+			)
+		);
+
+		$this->assertStringContainsString( '"@type":"Person"', $head );
+		$this->assertStringContainsString( '"sameAs":["https:\/\/github.com\/jane"]', $head );
+		$this->assertStringContainsString( '<meta property="og:type" content="profile">', $head );
+	}
+
+	/**
+	 * Tests the Organization JSON-LD with logo and sameAs, and og:type website.
+	 */
+	public function test_organization_json_ld_and_og_type_website(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_type'   => 'organization',
+				'profile_name'   => 'Community',
+				'profile_bio'    => 'Our church',
+				'profile_image'  => 'https://example.com/logo.png',
+				'social_enabled' => true,
+				'social_links'   => array(
+					array(
+						'platform' => 'mastodon',
+						'url'      => 'https://mastodon.social/@community',
+						'enabled'  => true,
+					),
+				),
+			)
+		);
+
+		$this->assertStringContainsString( '"@type":"Organization"', $head );
+		$this->assertStringContainsString( '"logo":"https:\/\/example.com\/logo.png"', $head );
+		$this->assertStringContainsString( '"sameAs":["https:\/\/mastodon.social\/@community"]', $head );
+		$this->assertStringNotContainsString( '"@type":"Person"', $head );
+		$this->assertStringContainsString( '<meta property="og:type" content="website">', $head );
 	}
 
 	/**

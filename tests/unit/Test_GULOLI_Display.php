@@ -69,10 +69,11 @@ final class Test_GULOLI_Display extends TestCase {
 	 * Renders the partial with a profile image and returns the HTML.
 	 *
 	 * @param array<int, array<string, mixed>> $guloli_links Link items.
+	 * @param array<string, mixed>             $extra        Further settings.
 	 * @return string
 	 */
-	private function render( array $guloli_links = array() ): string {
-		$guloli_settings = array(
+	private function render( array $guloli_links = array(), array $extra = array() ): string {
+		$guloli_settings = $extra + array(
 			'profile_image' => 'https://example.com/a.jpg',
 			'profile_name'  => 'Jane <Doe>',
 			'profile_bio'   => '',
@@ -224,6 +225,53 @@ final class Test_GULOLI_Display extends TestCase {
 		$this->assertLessThan( $end, $nav );
 		$this->assertLessThan( $footer, $end );
 		$this->assertStringContainsString( 'href="#lib-links"', $html );
+	}
+
+	/**
+	 * Renders the partial with one link button.
+	 *
+	 * @param array<string, mixed> $extra Further settings.
+	 * @return string
+	 */
+	private function render_link( array $extra = array() ): string {
+		$this->stub_media( 0, '' );
+		return $this->render(
+			array(
+				array(
+					'type'   => 'link',
+					'title'  => 'Shop',
+					'url'    => 'https://example.com/shop',
+					'active' => true,
+				),
+			),
+			$extra
+		);
+	}
+
+	/**
+	 * Link buttons open in a new tab by default (setting missing or on) and say so.
+	 */
+	public function test_link_button_opens_in_new_tab_by_default(): void {
+		foreach ( array( array(), array( 'links_open_new_tab' => true ) ) as $extra ) {
+			$html = $this->render_link( $extra );
+
+			$this->assertStringContainsString( 'target="_blank"', $html );
+			$this->assertStringContainsString( 'rel="noopener noreferrer"', $html );
+			$this->assertStringContainsString( 'Shop (opens in new tab)', $html );
+		}
+	}
+
+	/**
+	 * With the setting off, link buttons have no target and no new-tab aria-label.
+	 */
+	public function test_link_button_in_same_tab_when_setting_is_off(): void {
+		$html = $this->render_link( array( 'links_open_new_tab' => false ) );
+
+		$this->assertStringContainsString( 'href="https://example.com/shop"', $html );
+		$this->assertStringNotContainsString( 'target=', $html );
+		$this->assertStringNotContainsString( 'opens in new tab', $html );
+		$this->assertStringNotContainsString( 'aria-label="Shop', $html );
+		$this->assertStringContainsString( '<span class="lib-link-title">Shop</span>', $html );
 	}
 
 	/**
