@@ -66,3 +66,5 @@ When the settings schema changes (new, renamed or removed keys in `GULOLI_Settin
 ## Documentation
 
 `docs/` is not part of the release. The documentation is read on GitHub, on the default branch; it reaches readers with the release merge. CI checks the Markdown (markdownlint) and the relative links in `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` and `.agents/`.
+
+Before a release, check that the user guides in `docs/user/` (English first, then the other languages) still match the settings page: new, renamed or removed settings and sections must be reflected. Translations that lag behind are noted in the release PR.

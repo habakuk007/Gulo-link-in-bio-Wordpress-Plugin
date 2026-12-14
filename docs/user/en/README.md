@@ -1,0 +1,100 @@
+# Gulo Link-in-Bio: user guide
+
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+
+Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a short text, a list of buttons and a row of social icons. It is free, has no tracking and loads nothing from external hosts.
+
+## Contents
+
+- [Getting started](#getting-started)
+- [Profile](#profile)
+- [Appearance](#appearance)
+- [Links and headings](#links-and-headings)
+- [Social links](#social-links)
+- [Legal links](#legal-links)
+- [SEO](#seo)
+- [Caching, SEO plugins and translations](#caching-seo-plugins-and-translations)
+- [FAQ and support](#faq-and-support)
+
+## Getting started
+
+1. Install the plugin: in WordPress go to **Plugins → Add New**, search for "Gulo Link-in-Bio", then click **Install Now** and **Activate**. For a manual install, upload the ZIP under **Plugins → Add New → Upload Plugin**.
+2. Create a page: **Pages → Add New**, give it a title (for example "Links") and publish it. The page content is ignored; the plugin shows its own layout.
+3. Open **Gulo Link-in-Bio** in the admin menu. Administrators and Editors can use it.
+4. In the section **Gulo Link-in-Bio Page**, choose your page under **Page**.
+5. Fill in the other sections (see below) and click **Save Settings**.
+6. Click **View page** to see the result. The page must be published.
+
+The selected page replaces the theme layout. Only one page can be a link-in-bio page at a time.
+
+## Profile
+
+| Setting | What it does |
+|---------|--------------|
+| Profile Type | **Person** or **Organization** (club, church, company, band …). Search engines and social networks use this to describe the page. |
+| Name | Shown as the main heading. |
+| Bio / Tagline | A short text below the name. |
+| Profile Image URL | Click **Select Image** to pick a picture from the Media Library, or **Remove** to clear it. Set the alt text in the Media Library; the page uses it as the image description. |
+
+## Appearance
+
+| Setting | What it does |
+|---------|--------------|
+| Background | **Gradient** (two colors, set under Gradient Start and Gradient End) or **Solid color** (Background Color). |
+| Profile Text Color | Color of the name and bio. Choose one that has enough contrast with the background. |
+| Button Style | **Solid** or **Glass (frosted)**. |
+| Button Colors | Button Background and Button Text. |
+
+Tip: keep a text contrast of at least 4.5:1 so everyone can read the page. For more design changes see the [Styling API](../../dev/styling.md).
+
+## Links and headings
+
+The **Links** section holds the buttons of your page.
+
+- **Add Link** adds a row with a title and a URL.
+- **Add Heading** adds a text divider that groups links. A heading is only shown when a visible link follows it.
+- Drag a row (or use the drag handle) to reorder it.
+- Uncheck **Active** to hide a link or heading without deleting it.
+- **Remove** deletes a row after a confirmation.
+- **Open links in a new tab** controls how the buttons open. Links that open in a new tab are announced as such to screen readers.
+
+## Social links
+
+The **Social Links** section shows your profiles as a compact row of icons. Only platforms with a URL are shown.
+
+| Setting | What it does |
+|---------|--------------|
+| Social icons | Turn the icon row on or off. |
+| Position | **Below profile photo** or **Below main links**. |
+| Icon size | Small, Medium or Large. |
+| Icon color | **Monochrome** (matches the button color), **Brand colors** or **Custom color**. |
+| Links | Open the icons in a new tab or in the same tab. |
+
+Under **Add a platform** pick a platform, then enter its profile URL in the list **Your social links**. Drag rows or use the move buttons to set the order. Uncheck **Show** to hide an icon without deleting it. Rows without a URL are not saved. All icons are bundled with the plugin; see [Social icons](../../dev/social-icons.md) for the sources.
+
+## Legal links
+
+Under **Legal** you can enter the URL of your imprint (Impressum) and of your privacy policy. They appear in the page footer above "Powered by". Leave a field empty to hide the link. In some countries, for example Germany, an imprint is required by law; ask a legal professional what applies to you.
+
+## SEO
+
+By default the page can appear in search results, and the plugin adds title, description and social preview tags (Open Graph and Twitter Card). To keep the page out of Google and Bing, check **Exclude this page from search engines (noindex)** under **SEO**.
+
+## Caching, SEO plugins and translations
+
+- **Caching plugins:** when you save, the plugin clears the page from WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache and Cache Enabler. With another caching plugin, clear the cache for the page by hand after saving.
+- **Yoast SEO:** the plugin uses Yoast's own filters, so there are no duplicate tags. A title, description or social image set in Yoast for the page wins.
+- **Other SEO plugins** (Rank Math, AIOSEO, SEOPress, The SEO Framework): the plugin does not print its own robots, description and structured data then. Set "noindex" in that plugin instead.
+- **Translations:** the plugin is available in English, German (informal and formal), French, Spanish and Ukrainian. It follows the site language under **Settings → General**. Help with translating at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+
+## FAQ and support
+
+**Does it replace my theme?** Only on the one selected page. All other pages keep your theme.
+
+**Does it use cookies?** No. It sets no cookies and loads no fonts, scripts or images from other hosts.
+
+**Is it free?** Yes, with no paid version. You can support the development with the donation link in the settings.
+
+**What happens when I uninstall it?** Deactivating keeps your settings. Deleting the plugin removes the saved settings and the Editor permission. Your pages and uploaded images stay.
+
+**Where do I get help?** Ask in the [support forum](https://wordpress.org/support/plugin/gulo-link-in-bio/). Report bugs and wishes as [issues on GitHub](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues). Report security problems privately as described in [SECURITY.md](../../../SECURITY.md).

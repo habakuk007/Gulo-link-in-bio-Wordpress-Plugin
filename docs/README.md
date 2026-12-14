@@ -4,6 +4,12 @@ This documentation belongs to the WordPress plugin "Gulo Link-in-Bio". It descri
 
 A short description is also in the [README](../README.md) and in `readme.txt` (the plugin page on WordPress.org).
 
+## For users
+
+| Page | Content |
+|------|---------|
+| [User guide](user/README.md) | End-user guide in English, German, French, Spanish and Ukrainian, and how to add a language |
+
 ## For developers
 
 | Page | Content |

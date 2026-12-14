@@ -1,0 +1,100 @@
+# Gulo Link-in-Bio: guía del usuario
+
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+
+Gulo Link-in-Bio convierte una página de WordPress en una página «link in bio»: tu foto, un texto breve, una lista de botones y una fila de iconos de redes sociales. El plugin es gratuito, no usa rastreo y no carga nada de servidores externos.
+
+## Contenido
+
+- [Primeros pasos](#primeros-pasos)
+- [Perfil](#perfil)
+- [Apariencia](#apariencia)
+- [Enlaces y encabezados](#enlaces-y-encabezados)
+- [Enlaces a redes sociales](#enlaces-a-redes-sociales)
+- [Aviso legal](#aviso-legal)
+- [SEO](#seo)
+- [Caché, plugins SEO y traducciones](#caché-plugins-seo-y-traducciones)
+- [Preguntas frecuentes y ayuda](#preguntas-frecuentes-y-ayuda)
+
+## Primeros pasos
+
+1. Instala el plugin: en WordPress ve a **Plugins → Añadir nuevo**, busca «Gulo Link-in-Bio» y pulsa **Instalar ahora** y **Activar**. Para una instalación manual, sube el ZIP en **Plugins → Añadir nuevo → Subir plugin**.
+2. Crea una página: **Páginas → Añadir nueva**, ponle un título (por ejemplo «Enlaces») y publícala. El contenido de la página se ignora; el plugin muestra su propio diseño.
+3. Abre **Gulo Link-in-Bio** en el menú de administración. Pueden usarlo administradores y editores.
+4. En la sección **Página de Gulo Link-in-Bio**, elige tu página en **Página**.
+5. Rellena las demás secciones (ver abajo) y pulsa **Guardar ajustes**.
+6. Pulsa **Ver página** para ver el resultado. La página debe estar publicada.
+
+La página elegida sustituye el diseño del tema. Solo una página a la vez puede ser una página link in bio.
+
+## Perfil
+
+| Ajuste | Qué hace |
+|--------|----------|
+| Tipo de perfil | **Persona** u **Organización** (club, iglesia, empresa, banda …). Los buscadores y las redes sociales lo usan para describir la página. |
+| Nombre | Se muestra como encabezado principal. |
+| Bio / Descripción corta | Un texto breve bajo el nombre. |
+| URL de la imagen de perfil | **Seleccionar imagen** elige una imagen de la biblioteca de medios; **Quitar** la borra. Define el texto alternativo en la biblioteca de medios; la página lo usa como descripción de la imagen. |
+
+## Apariencia
+
+| Ajuste | Qué hace |
+|--------|----------|
+| Fondo | **Degradado** (dos colores: inicio y fin del degradado) o **Color sólido** (color de fondo). |
+| Color del texto del perfil | Color del nombre y de la bio. Elige uno con suficiente contraste con el fondo. |
+| Estilo de botón | **Sólido** o **Vidrio (esmerilado)**. |
+| Colores de botón | Fondo y texto del botón. |
+
+Consejo: mantén un contraste de texto de al menos 4,5:1 para que todos puedan leer la página. Para más cambios de diseño, consulta la [API de estilos](../../dev/styling.md) (en inglés).
+
+## Enlaces y encabezados
+
+La sección **Enlaces** contiene los botones de tu página.
+
+- **Añadir enlace** añade una fila con título y URL.
+- **Añadir encabezado** añade un título que agrupa enlaces. Un encabezado solo se muestra si le sigue un enlace visible.
+- Arrastra una fila (por el asa) para cambiar el orden.
+- Desmarca **Activo** para ocultar un enlace o encabezado sin borrarlo.
+- **Quitar** elimina una fila tras una confirmación.
+- **Abrir enlaces en una pestaña nueva** define cómo se abren los botones. Los lectores de pantalla lo anuncian para esos enlaces.
+
+## Enlaces a redes sociales
+
+La sección de redes sociales muestra tus perfiles como una fila compacta de iconos. Solo aparecen las plataformas con URL.
+
+| Ajuste | Qué hace |
+|--------|----------|
+| Iconos sociales | Activa o desactiva la fila de iconos. |
+| Posición | **Debajo de la foto de perfil** o **Debajo de los enlaces principales**. |
+| Tamaño de los iconos | Pequeño, mediano o grande. |
+| Color de los iconos | **Monocromo** (como los botones), **Colores de marca** o **Color personalizado**. |
+| Enlaces | Abrir los iconos en una pestaña nueva o en la misma. |
+
+En **Añadir una plataforma** elige una plataforma e introduce la URL de su perfil en la lista de tus enlaces sociales. Arrastra las filas o usa los botones de mover para el orden. Desmarca **Mostrar** para ocultar un icono sin borrarlo. Las filas sin URL no se guardan. Todos los iconos vienen incluidos en el plugin; las fuentes están en [Social icons](../../dev/social-icons.md) (en inglés).
+
+## Aviso legal
+
+En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de privacidad. Aparecen en el pie de página, encima de «Powered by». Deja un campo vacío para ocultar el enlace. En algunos países, como Alemania, el aviso legal es obligatorio; consulta a un profesional del derecho.
+
+## SEO
+
+Por defecto la página puede aparecer en los resultados de búsqueda y el plugin añade título, descripción y etiquetas de vista previa social (Open Graph y Twitter Card). Para excluir la página de Google y Bing, marca **Excluir esta página de los motores de búsqueda (noindex)** en **SEO**.
+
+## Caché, plugins SEO y traducciones
+
+- **Plugins de caché:** al guardar, el plugin vacía la página en WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache y Cache Enabler. Con otro plugin de caché, vacía tú mismo la caché de la página tras guardar.
+- **Yoast SEO:** el plugin usa los filtros de Yoast, así que no hay etiquetas duplicadas. Un título, descripción o imagen social definidos en Yoast para la página tienen prioridad.
+- **Otros plugins SEO** (Rank Math, AIOSEO, SEOPress, The SEO Framework): el plugin no imprime entonces sus propias etiquetas robots, descripción ni datos estructurados. Define «noindex» en ese plugin.
+- **Traducciones:** el plugin está disponible en inglés, alemán (informal y formal), francés, español y ucraniano. Sigue el idioma del sitio en **Ajustes → Generales**. Ayuda a traducir en [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+
+## Preguntas frecuentes y ayuda
+
+**¿Sustituye mi tema?** Solo en la página elegida. Las demás páginas conservan tu tema.
+
+**¿Usa cookies?** No. No establece cookies y no carga fuentes, scripts ni imágenes de otros servidores.
+
+**¿Es gratuito?** Sí, no hay versión de pago. Puedes apoyar el desarrollo con el enlace de donación de los ajustes.
+
+**¿Qué pasa al desinstalarlo?** Al desactivarlo se conservan tus ajustes. Al eliminar el plugin se borran los ajustes guardados y el permiso de los editores. Tus páginas e imágenes subidas se conservan.
+
+**¿Dónde obtengo ayuda?** Pregunta en el [foro de soporte](https://wordpress.org/support/plugin/gulo-link-in-bio/). Informa de errores y deseos como [incidencias en GitHub](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues). Los problemas de seguridad se comunican en privado, como se describe en [SECURITY.md](../../../SECURITY.md).
