@@ -238,6 +238,37 @@ class GULOLI_Admin {
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Profile', 'gulo-link-in-bio' ); ?></h2>
 					<table class="form-table" role="presentation">
+						<?php $profile_type = GULOLI_Social_Meta::profile_type( $s ); ?>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Profile Type', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<fieldset aria-describedby="lib-profile-type-desc">
+									<legend class="screen-reader-text"><?php esc_html_e( 'Profile type', 'gulo-link-in-bio' ); ?></legend>
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_type]"
+											value="<?php echo esc_attr( GULOLI_Settings::PROFILE_PERSON ); ?>"
+											<?php checked( $profile_type, GULOLI_Settings::PROFILE_PERSON ); ?>
+										/>
+										<?php esc_html_e( 'Person', 'gulo-link-in-bio' ); ?>
+									</label>
+									&nbsp;&nbsp;
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_type]"
+											value="<?php echo esc_attr( GULOLI_Settings::PROFILE_ORGANIZATION ); ?>"
+											<?php checked( $profile_type, GULOLI_Settings::PROFILE_ORGANIZATION ); ?>
+										/>
+										<?php esc_html_e( 'Organization (club, church, company, band …)', 'gulo-link-in-bio' ); ?>
+									</label>
+								</fieldset>
+								<p class="description" id="lib-profile-type-desc">
+									<?php esc_html_e( 'Tells search engines and social networks whether this page is about a person or an organization.', 'gulo-link-in-bio' ); ?>
+								</p>
+							</td>
+						</tr>
 						<tr>
 							<th scope="row">
 								<label for="lib-profile-name"><?php esc_html_e( 'Name', 'gulo-link-in-bio' ); ?></label>
@@ -469,6 +500,18 @@ class GULOLI_Admin {
 						<span aria-hidden="true">+</span>
 						<?php esc_html_e( 'Add Heading', 'gulo-link-in-bio' ); ?>
 					</button>
+
+					<p class="lib-links-option">
+						<label>
+							<input
+								type="checkbox"
+								name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[links_open_new_tab]"
+								value="1"
+								<?php checked( ! empty( $s['links_open_new_tab'] ) ); ?>
+							/>
+							<?php esc_html_e( 'Open links in a new tab', 'gulo-link-in-bio' ); ?>
+						</label>
+					</p>
 
 					<!-- Hidden input: JS serializes link rows to JSON here before submit -->
 					<input

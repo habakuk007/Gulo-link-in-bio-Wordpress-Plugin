@@ -332,6 +332,20 @@ final class Test_GULOLI_Frontend extends TestCase {
 	}
 
 	/**
+	 * Yoast's og:type is "profile" for a person and "website" for an organization on the lib page only.
+	 */
+	public function test_yoast_og_type_follows_profile_type(): void {
+		$this->stub_page( 7, true );
+		$this->assertSame( 'profile', ( new GULOLI_Frontend() )->filter_yoast_og_type( 'article' ) );
+
+		$this->stub_page( 7, true, array( 'profile_type' => 'organization' ) );
+		$this->assertSame( 'website', ( new GULOLI_Frontend() )->filter_yoast_og_type( 'article' ) );
+
+		$this->stub_page( 7, false, array( 'profile_type' => 'organization' ) );
+		$this->assertSame( 'article', ( new GULOLI_Frontend() )->filter_yoast_og_type( 'article' ) );
+	}
+
+	/**
 	 * Yoast filters are no-ops on other pages.
 	 */
 	public function test_yoast_filters_untouched_elsewhere(): void {

@@ -92,7 +92,7 @@ class GULOLI_Social_Meta {
 		}
 
 		$tags = array(
-			self::tag( 'property', 'og:type', 'profile' ),
+			self::tag( 'property', 'og:type', self::og_type( $settings ) ),
 			self::tag( 'property', 'og:title', $name ),
 			self::tag( 'property', 'og:url', $page_url, true ),
 			self::tag( 'property', 'og:description', $bio ),
@@ -147,10 +147,57 @@ class GULOLI_Social_Meta {
 	}
 
 	/**
-	 * Renders the Schema.org Person JSON-LD block.
+	 * Returns the profile type: GULOLI_Settings::PROFILE_PERSON (default) or PROFILE_ORGANIZATION.
 	 *
-	 * Skipped when another SEO plugin (not Yoast) is active, as it emits its
-	 * own schema graph. The image is made absolute like the og:image.
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return string
+	 */
+	public static function profile_type( array $settings ): string {
+		return isset( $settings['profile_type'] ) && GULOLI_Settings::PROFILE_ORGANIZATION === $settings['profile_type']
+			? GULOLI_Settings::PROFILE_ORGANIZATION
+			: GULOLI_Settings::PROFILE_PERSON;
+	}
+
+	/**
+	 * Returns the Open Graph type for the profile type.
+	 *
+	 * "profile" describes a person; an organization page is a "website".
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return string
+	 */
+	public static function og_type( array $settings ): string {
+		return GULOLI_Settings::PROFILE_ORGANIZATION === self::profile_type( $settings ) ? 'website' : 'profile';
+	}
+
+	/**
+	 * Returns the http(s) URLs of the visible social links, for schema.org sameAs.
+	 *
+	 * Email and other non-web links are not profiles of the entity and are left out.
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return array<int, string>
+	 */
+	public static function same_as( array $settings ): array {
+		$urls = array();
+
+		foreach ( GULOLI_Social::get_visible_links( $settings ) as $link ) {
+			$url = trim( (string) $link['url'] );
+			if ( preg_match( '#^https?://#i', $url ) && ! in_array( $url, $urls, true ) ) {
+				$urls[] = $url;
+			}
+		}
+
+		return $urls;
+	}
+
+	/**
+	 * Renders the Schema.org JSON-LD block: Person or Organization.
+	 *
+	 * Person carries the profile image as `image`, Organization as `logo`.
+	 * Both list the visible social links as `sameAs`. Skipped when another
+	 * SEO plugin (not Yoast) is active, as it emits its own schema graph.
+	 * The image is made absolute like the og:image.
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @param string               $page_url Permalink of the link-in-bio page ('' if unknown).
@@ -162,9 +209,11 @@ class GULOLI_Social_Meta {
 			return '';
 		}
 
+		$is_org = GULOLI_Settings::PROFILE_ORGANIZATION === self::profile_type( $settings );
+
 		$ld = array(
 			'@context' => 'https://schema.org',
-			'@type'    => 'Person',
+			'@type'    => $is_org ? 'Organization' : 'Person',
 		);
 
 		if ( ! empty( $settings['profile_name'] ) ) {
@@ -173,7 +222,7 @@ class GULOLI_Social_Meta {
 
 		$image = self::profile_image_url( $settings );
 		if ( '' !== $image ) {
-			$ld['image'] = $image;
+			$ld[ $is_org ? 'logo' : 'image' ] = $image;
 		}
 
 		if ( '' !== $page_url ) {
@@ -182,6 +231,11 @@ class GULOLI_Social_Meta {
 
 		if ( ! empty( $settings['profile_bio'] ) ) {
 			$ld['description'] = $settings['profile_bio'];
+		}
+
+		$same_as = self::same_as( $settings );
+		if ( ! empty( $same_as ) ) {
+			$ld['sameAs'] = $same_as;
 		}
 
 		return '<script type="application/ld+json">' . wp_json_encode( $ld ) . '</script>' . "\n";

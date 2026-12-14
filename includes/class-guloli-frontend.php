@@ -127,7 +127,7 @@ class GULOLI_Frontend {
 	 * Open Graph and Twitter tags; the profile values reach it through the
 	 * wpseo_* filters above (description and image only as a fallback). We add
 	 * only what Yoast omits: og:image:alt when its og:image is the profile image,
-	 * and the JSON-LD Person schema. With other SEO plugins (Rank Math, AIOSEO,
+	 * and the JSON-LD Person or Organization schema. With other SEO plugins (Rank Math, AIOSEO,
 	 * SEOPress, TSF) no social tags, robots, description or JSON-LD are added.
 	 *
 	 * @return void
@@ -163,7 +163,7 @@ class GULOLI_Frontend {
 			echo '<link rel="canonical" href="' . esc_url( $page_url ) . '">' . "\n";
 		}
 
-		// JSON-LD Person schema — skipped when another SEO plugin manages the schema.
+		// JSON-LD Person / Organization schema — skipped when another SEO plugin manages the schema.
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped/encoded in GULOLI_Social_Meta::render_json_ld().
 		echo GULOLI_Social_Meta::render_json_ld( $s, $page_url ? $page_url : '', $seo );
 	}
@@ -207,13 +207,14 @@ class GULOLI_Frontend {
 	}
 
 	/**
-	 * Overrides Yoast's og:type to "profile" on the lib page.
+	 * Overrides Yoast's og:type on the lib page: "profile" for a person,
+	 * "website" for an organization.
 	 *
 	 * @param string $type Open Graph type value.
 	 * @return string
 	 */
 	public function filter_yoast_og_type( string $type ): string {
-		return $this->is_lib_page() ? 'profile' : $type;
+		return $this->is_lib_page() ? GULOLI_Social_Meta::og_type( GULOLI_Settings::get() ) : $type;
 	}
 
 	/**

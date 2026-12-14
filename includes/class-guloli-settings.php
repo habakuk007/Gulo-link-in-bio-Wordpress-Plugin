@@ -27,6 +27,15 @@ class GULOLI_Settings {
 	/** Item type: a sub-heading that structures the links (title only, no URL). */
 	public const TYPE_HEADING = 'heading';
 
+	/** Profile type: a single person (schema.org Person, og:type profile). Default. */
+	public const PROFILE_PERSON = 'person';
+
+	/** Profile type: a club, church, company, band etc. (schema.org Organization, og:type website). */
+	public const PROFILE_ORGANIZATION = 'organization';
+
+	/** Allowed values of the `profile_type` setting. */
+	public const PROFILE_TYPES = array( self::PROFILE_PERSON, self::PROFILE_ORGANIZATION );
+
 	/**
 	 * Returns default settings values.
 	 *
@@ -35,6 +44,7 @@ class GULOLI_Settings {
 	public static function get_defaults(): array {
 		return array(
 			'page_id'             => 0,
+			'profile_type'        => self::PROFILE_PERSON,
 			'profile_name'        => get_bloginfo( 'name' ),
 			'profile_bio'         => get_bloginfo( 'description' ),
 			'profile_image'       => '',
@@ -43,6 +53,7 @@ class GULOLI_Settings {
 			'gradient_start'      => '#1a1a2e',
 			'gradient_end'        => '#16213e',
 			'button_style'        => 'filled',
+			'links_open_new_tab'  => true,
 			'button_bg_color'     => '#ffffff',
 			'button_text_color'   => '#1a1a1a',
 			'profile_text_color'  => '#ffffff',
@@ -164,6 +175,9 @@ class GULOLI_Settings {
 		// Checkbox — absent when unchecked, so default is false.
 		$output['seo_noindex'] = ! empty( $input['seo_noindex'] );
 
+		// Link buttons — checkbox is absent when unchecked.
+		$output['links_open_new_tab'] = ! empty( $input['links_open_new_tab'] );
+
 		// Social links — checkboxes are absent when unchecked.
 		$output['social_enabled']      = ! empty( $input['social_enabled'] );
 		$output['social_open_new_tab'] = ! empty( $input['social_open_new_tab'] );
@@ -205,6 +219,15 @@ class GULOLI_Settings {
 			$val = sanitize_key( $input['background_type'] );
 			if ( in_array( $val, array( 'gradient', 'solid' ), true ) ) {
 				$output['background_type'] = $val;
+			}
+		}
+
+		// Profile type — allowlist. An invalid value is dropped, not replaced:
+		// get() merges the defaults on read, so the default (person) applies.
+		if ( isset( $input['profile_type'] ) && is_string( $input['profile_type'] ) ) {
+			$val = sanitize_key( $input['profile_type'] );
+			if ( in_array( $val, self::PROFILE_TYPES, true ) ) {
+				$output['profile_type'] = $val;
 			}
 		}
 

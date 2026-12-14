@@ -89,6 +89,8 @@ final class Test_GULOLI_Settings extends TestCase {
 			'seo_noindex',
 			'imprint_url',
 			'privacy_url',
+			'profile_type',
+			'links_open_new_tab',
 		);
 
 		foreach ( $expected as $key ) {
@@ -687,5 +689,64 @@ public function test_get_visible_items_drops_inactive_and_orphan_headings(): voi
 	$visible = GULOLI_Settings::get_visible_items( $items );
 
 	$this->assertSame( array( 'Social', 'A' ), array_column( $visible, 'title' ) );
+}
+
+	// ── profile_type / links_open_new_tab (#98, #99) ─────────────────────
+
+	/**
+	 * Stubs sanitize_key() like WordPress (lowercase, a-z0-9_- only).
+	 */
+private function stub_sanitize_key(): void {
+	Functions\when( 'sanitize_key' )->alias(
+		static function ( $key ) {
+			return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+		}
+	);
+}
+
+	/**
+	 * New settings default to the previous behaviour: person, links in a new tab.
+	 */
+public function test_get_defaults_profile_type_person_and_links_new_tab(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+
+	$defaults = GULOLI_Settings::get_defaults();
+
+	$this->assertSame( 'person', $defaults['profile_type'] );
+	$this->assertTrue( $defaults['links_open_new_tab'] );
+}
+
+	/**
+	 * Allowed profile types are kept (case-normalized by sanitize_key()).
+	 */
+public function test_sanitize_settings_accepts_valid_profile_type(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+
+	$this->assertSame( 'organization', GULOLI_Settings::sanitize_settings( array( 'profile_type' => 'organization' ) )['profile_type'] );
+	$this->assertSame( 'person', GULOLI_Settings::sanitize_settings( array( 'profile_type' => 'Person' ) )['profile_type'] );
+}
+
+	/**
+	 * Unknown or non-string profile types are dropped, so the default (person) applies.
+	 */
+public function test_sanitize_settings_rejects_invalid_profile_type(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+
+	foreach ( array( 'company', '<script>', '', array( 'organization' ) ) as $value ) {
+		$this->assertArrayNotHasKey( 'profile_type', GULOLI_Settings::sanitize_settings( array( 'profile_type' => $value ) ) );
+	}
+}
+
+	/**
+	 * The new-tab checkbox is true when checked and false when absent or empty.
+	 */
+public function test_sanitize_settings_links_open_new_tab_checkbox(): void {
+	$this->stub_sanitizers();
+
+	$this->assertTrue( GULOLI_Settings::sanitize_settings( array( 'links_open_new_tab' => '1' ) )['links_open_new_tab'] );
+	$this->assertFalse( GULOLI_Settings::sanitize_settings( array() )['links_open_new_tab'] );
+	$this->assertFalse( GULOLI_Settings::sanitize_settings( array( 'links_open_new_tab' => '' ) )['links_open_new_tab'] );
 }
 }

@@ -530,3 +530,27 @@ msgstr "RSS-/Atom-Feed"
 #: includes/social-platforms.php
 msgid "Website"
 msgstr "Website"
+
+#: includes/class-guloli-admin.php:242
+msgid "Profile Type"
+msgstr "Profiltyp"
+
+#: includes/class-guloli-admin.php:245
+msgid "Profile type"
+msgstr "Profiltyp"
+
+#: includes/class-guloli-admin.php:253
+msgid "Person"
+msgstr "Person"
+
+#: includes/class-guloli-admin.php:263
+msgid "Organization (club, church, company, band …)"
+msgstr "Organisation (Verein, Kirchengemeinde, Unternehmen, Band …)"
+
+#: includes/class-guloli-admin.php:267
+msgid "Tells search engines and social networks whether this page is about a person or an organization."
+msgstr "Gibt Suchmaschinen und sozialen Netzwerken an, ob es auf dieser Seite um eine Person oder um eine Organisation geht."
+
+#: includes/class-guloli-admin.php:511
+msgid "Open links in a new tab"
+msgstr "Links in einem neuen Tab öffnen"
