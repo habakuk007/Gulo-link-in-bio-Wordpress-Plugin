@@ -231,6 +231,94 @@ final class Test_GULOLI_Frontend extends TestCase {
 	}
 
 	/**
+	 * The card filter makes Yoast collect its images first, so the result does not depend on presenter order.
+	 */
+	public function test_yoast_card_type_triggers_image_collection(): void {
+		$this->stub_page( 7, true, array( 'profile_image' => 'https://example.com/me.jpg' ) );
+		$frontend     = new GULOLI_Frontend();
+		$container    = $this->image_container( false );
+		$presentation = new class( $frontend, $container ) {
+			/**
+			 * Frontend under test.
+			 *
+			 * @var GULOLI_Frontend
+			 */
+			private $frontend;
+
+			/**
+			 * Fake image container.
+			 *
+			 * @var object
+			 */
+			private $container;
+
+			/**
+			 * Constructor.
+			 *
+			 * @param GULOLI_Frontend $frontend  Frontend under test.
+			 * @param object          $container Fake image container.
+			 */
+			public function __construct( GULOLI_Frontend $frontend, $container ) {
+				$this->frontend  = $frontend;
+				$this->container = $container;
+			}
+
+			/**
+			 * Like Yoast: the property exists through a generator.
+			 *
+			 * @param string $name Property name.
+			 * @return bool
+			 */
+			public function __isset( $name ) {
+				return 'open_graph_images' === $name;
+			}
+
+			/**
+			 * Like Yoast: generating the images runs the additional-images filter.
+			 *
+			 * @param string $name Property name.
+			 * @return array
+			 */
+			public function __get( $name ) {
+				$this->frontend->filter_yoast_og_images( $this->container );
+				return array();
+			}
+		};
+
+		$this->assertSame( 'summary', $frontend->filter_yoast_twitter_card_type( 'summary_large_image', $presentation ) );
+	}
+
+	/**
+	 * A presentation that throws keeps Yoast's card type.
+	 */
+	public function test_yoast_card_type_survives_throwing_presentation(): void {
+		$this->stub_page( 7, true, array( 'profile_image' => 'https://example.com/me.jpg' ) );
+		$presentation = new class() {
+			/**
+			 * Property exists.
+			 *
+			 * @param string $name Property name.
+			 * @return bool
+			 */
+			public function __isset( $name ) {
+				return true;
+			}
+
+			/**
+			 * Throws an Error, not an Exception.
+			 *
+			 * @param string $name Property name.
+			 * @throws Error Always.
+			 */
+			public function __get( $name ) {
+				throw new Error( 'broken' );
+			}
+		};
+
+		$this->assertSame( 'summary_large_image', ( new GULOLI_Frontend() )->filter_yoast_twitter_card_type( 'summary_large_image', $presentation ) );
+	}
+
+	/**
 	 * Without a profile image Yoast's images and card stay untouched.
 	 */
 	public function test_yoast_without_profile_image(): void {

@@ -385,6 +385,9 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		);
 		update_option( GULOLI_Settings::OPTION_SETTINGS, array_merge( GULOLI_Settings::get_defaults(), array( 'page_id' => $lib_page ) ) );
 
+		// Fails if core renames the function, so the unhook would silently miss.
+		$this->assertTrue( function_exists( '_block_template_viewport_meta_tag' ) );
+
 		$this->go_to( get_permalink( $lib_page ) );
 		add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
 		apply_filters( 'template_include', 'theme-template.php' );
