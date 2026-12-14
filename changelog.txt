@@ -1,3 +1,6 @@
+= 0.3.2 =
+* Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries.
+
 = 0.3.1 =
 * Added WordPress.org packaging assets and compliance documentation for submission readiness.
 * Committed `package-lock.json` and `composer.lock`, and pinned PHPUnit for reproducible installs and stable CI.

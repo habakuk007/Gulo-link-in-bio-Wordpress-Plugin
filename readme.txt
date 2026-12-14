@@ -165,9 +165,6 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Fixed: Editors can now save the settings page. Before, they could open it but saving failed with a permission error.
 * Fixed: The links list in the settings page no longer triggers a jQuery Migrate deprecation warning (prepares for jQuery 4).
 
-= 0.3.2 =
-* Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries.
-
 See `changelog.txt` for older entries.
 
 == Upgrade Notice ==
