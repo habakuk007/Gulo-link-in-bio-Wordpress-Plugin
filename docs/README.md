@@ -10,6 +10,12 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 |------|---------|
 | [User guide](user/README.md) | End-user guide in English, German, French, Spanish and Ukrainian, and how to add a language |
 
+## For administrators
+
+| Page | Content |
+|------|---------|
+| [Administrator guide](admin/README.md) | Capability and roles, stored data, backup, caching, SEO plugins, filters and hooks |
+
 ## For developers
 
 | Page | Content |

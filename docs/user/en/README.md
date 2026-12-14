@@ -14,6 +14,7 @@ Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a
 - [Legal links](#legal-links)
 - [SEO](#seo)
 - [Caching, SEO plugins and translations](#caching-seo-plugins-and-translations)
+- [For administrators](#for-administrators)
 - [FAQ and support](#faq-and-support)
 
 ## Getting started
@@ -70,6 +71,8 @@ The **Social Links** section shows your profiles as a compact row of icons. Only
 | Icon color | **Monochrome** (matches the button color), **Brand colors** or **Custom color**. |
 | Links | Open the icons in a new tab or in the same tab. |
 
+![Social Links settings: icon row options and the list of social links](../images/settings-social.png)
+
 Under **Add a platform** pick a platform, then enter its profile URL in the list **Your social links**. Drag rows or use the move buttons to set the order. Uncheck **Show** to hide an icon without deleting it. Rows without a URL are not saved. All icons are bundled with the plugin; see [Social icons](../../dev/social-icons.md) for the sources.
 
 ## Legal links
@@ -77,6 +80,8 @@ Under **Add a platform** pick a platform, then enter its profile URL in the list
 Under **Legal** you can enter the URL of your imprint (Impressum) and of your privacy policy. They appear in the page footer above "Powered by". Leave a field empty to hide the link. In some countries, for example Germany, an imprint is required by law; ask a legal professional what applies to you.
 
 ## SEO
+
+![Legal and SEO settings with the Save Settings and View page buttons](../images/settings-legal-seo.png)
 
 By default the page can appear in search results, and the plugin adds title, description and social preview tags (Open Graph and Twitter Card). To keep the page out of Google and Bing, check **Exclude this page from search engines (noindex)** under **SEO**.
 
@@ -86,6 +91,10 @@ By default the page can appear in search results, and the plugin adds title, des
 - **Yoast SEO:** the plugin uses Yoast's own filters, so there are no duplicate tags. A title, description or social image set in Yoast for the page wins.
 - **Other SEO plugins** (Rank Math, AIOSEO, SEOPress, The SEO Framework): the plugin does not print its own robots, description and structured data then. Set "noindex" in that plugin instead.
 - **Translations:** the plugin is available in English, German (informal and formal), French, Spanish and Ukrainian. It follows the site language under **Settings → General**. Help with translating at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+
+## For administrators
+
+Roles and capability, stored data, backup, caching, SEO plugin handling and the two filters (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) are in the [administrator guide](../../admin/README.md).
 
 ## FAQ and support
 
