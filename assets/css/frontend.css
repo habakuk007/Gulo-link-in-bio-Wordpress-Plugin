@@ -55,6 +55,23 @@ body.lib-page {
 	--lib-btn-color: #1a1a1a;
 	--lib-text-color: #ffffff;
 
+	/*
+	 * Public styling API — override these (and the lib-* classes) from
+	 * Appearance > Additional CSS. Defaults equal the built-in design.
+	 */
+	--lib-font: -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto",
+		"Oxygen", "Ubuntu", "Cantarell", sans-serif;
+	--lib-content-width: 480px;
+	--lib-gap: 0.75rem;
+	--lib-avatar-size: 96px;
+	--lib-name-size: clamp(1.25rem, 4vw, 1.75rem);
+	--lib-btn-radius: 1rem;
+	--lib-btn-padding: 1rem 1.25rem;
+	--lib-btn-font-size: 1rem;
+	--lib-btn-font-weight: 600;
+	--lib-btn-shadow: 0 2px 12px rgba(0 0 0 / 0.15);
+	--lib-btn-shadow-hover: 0 8px 24px rgba(0 0 0 / 0.25);
+
 	/* Layout */
 	position: relative;
 	min-height: 100vh;
@@ -64,8 +81,7 @@ body.lib-page {
 	align-items: center;
 	background: var(--lib-bg);
 	color: var(--lib-text-color);
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-		Ubuntu, Cantarell, sans-serif;
+	font-family: var(--lib-font);
 	box-sizing: border-box;
 	isolation: isolate;
 }
@@ -130,7 +146,7 @@ body.lib-page {
 	align-items: center;
 	text-align: center;
 	width: 100%;
-	max-width: 480px;
+	max-width: var(--lib-content-width);
 	margin-bottom: 2rem;
 	animation: lib-fade-up 0.55s ease both;
 }
@@ -142,8 +158,8 @@ body.lib-page {
 .lib-avatar img,
 .lib-avatar amp-img {
 	display: block;
-	width: 96px;
-	height: 96px;
+	width: var(--lib-avatar-size);
+	height: var(--lib-avatar-size);
 	border-radius: 50%;
 	object-fit: cover;
 	box-shadow:
@@ -155,7 +171,7 @@ body.lib-page {
 
 .lib-name {
 	margin: 0 0 0.5rem;
-	font-size: clamp(1.25rem, 4vw, 1.75rem);
+	font-size: var(--lib-name-size);
 	font-weight: 700;
 	letter-spacing: -0.01em;
 	color: var(--lib-text-color);
@@ -176,14 +192,14 @@ body.lib-page {
 
 .lib-links {
 	width: 100%;
-	max-width: 480px;
+	max-width: var(--lib-content-width);
 	outline: none; /* receives programmatic focus via tabindex=-1 */
 }
 
 .lib-links-list {
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
+	gap: var(--lib-gap);
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -229,17 +245,17 @@ body.lib-page {
 	justify-content: space-between;
 	gap: 0.5rem;
 	width: 100%;
-	padding: 1rem 1.25rem;
+	padding: var(--lib-btn-padding);
 	background: var(--lib-btn-bg);
 	color: var(--lib-btn-color);
-	border-radius: 1rem;
+	border-radius: var(--lib-btn-radius);
 	text-decoration: none;
-	font-size: 1rem;
-	font-weight: 600;
+	font-size: var(--lib-btn-font-size);
+	font-weight: var(--lib-btn-font-weight);
 	line-height: 1.3;
 	border: none;
 	cursor: pointer;
-	box-shadow: 0 2px 12px rgba(0 0 0 / 0.15);
+	box-shadow: var(--lib-btn-shadow);
 	transition:
 		opacity 0.2s ease,
 		transform 0.2s ease,
@@ -249,7 +265,7 @@ body.lib-page {
 .lib-link-btn:hover {
 	opacity: 0.92;
 	transform: translateY(-3px);
-	box-shadow: 0 8px 24px rgba(0 0 0 / 0.25);
+	box-shadow: var(--lib-btn-shadow-hover);
 }
 
 /* WCAG 2.2 — 2.4.7 Focus Visible */
@@ -263,7 +279,7 @@ body.lib-page {
 
 .lib-link-btn:active {
 	transform: translateY(0);
-	box-shadow: 0 2px 12px rgba(0 0 0 / 0.15);
+	box-shadow: var(--lib-btn-shadow);
 }
 
 .lib-link-title {
@@ -310,6 +326,78 @@ body.lib-page {
 		0 2px 12px rgba(0 0 0 / 0.15);
 }
 
+/* ── Social icon row ────────────────────────────────────────────── */
+
+.lib-social-sprite {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+.lib-social {
+	width: 100%;
+	max-width: var(--lib-content-width);
+
+	--lib-social-size: 28px;
+}
+
+.lib-social-sm {
+	--lib-social-size: 20px;
+}
+
+.lib-social-lg {
+	--lib-social-size: 36px;
+}
+
+.lib-social-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 0.75rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lib-social-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.5rem;
+	border-radius: 50%;
+	color: var(--lib-btn-bg);
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.lib-social-custom .lib-social-link {
+	color: var(--lib-social-color, var(--lib-btn-bg));
+}
+
+/* Brand colors sit on a fixed chip (white, or dark for light brand colors) so the 3:1 contrast holds on any theme. */
+.lib-social-brand .lib-social-link {
+	background: var(--lib-social-chip, #ffffff);
+	color: var(--lib-social-brand, #1a1a1a);
+}
+
+.lib-social-icon-svg {
+	width: var(--lib-social-size);
+	height: var(--lib-social-size);
+	fill: currentcolor;
+}
+
+.lib-social-link:hover {
+	transform: translateY(-2px);
+	opacity: 0.85;
+}
+
+/* WCAG 2.2 — 2.4.7 Focus Visible */
+.lib-social-link:focus-visible {
+	outline: 3px solid var(--lib-btn-bg);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 6px rgba(255 255 255 / 0.5);
+}
+
 /* ── Footer ─────────────────────────────────────────────────────── */
 
 .lib-footer {
@@ -344,13 +432,9 @@ body.lib-page {
 
 @media (min-width: 640px) {
 	.lib-container {
-		padding-block: 4rem 5rem;
-	}
+		--lib-avatar-size: 120px;
 
-	.lib-avatar img,
-	.lib-avatar amp-img {
-		width: 120px;
-		height: 120px;
+		padding-block: 4rem 5rem;
 	}
 }
 
@@ -374,6 +458,14 @@ body.lib-page {
 	}
 
 	.lib-link-btn:hover {
+		transform: none;
+	}
+
+	.lib-social-link {
+		transition: opacity 0.2s ease;
+	}
+
+	.lib-social-link:hover {
 		transform: none;
 	}
 

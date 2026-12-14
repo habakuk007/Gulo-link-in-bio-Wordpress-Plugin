@@ -3,7 +3,7 @@
  * Plugin Name:       Gulo Link-in-Bio
  * Plugin URI:        https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin
  * Description:       Create a dedicated social landing page inside WordPress without changing your theme. Fully free and GPL licensed, with no Pro version or upsells.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Stefan Wagner
@@ -18,13 +18,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GULOLI_VERSION', '0.4.0' );
+define( 'GULOLI_VERSION', '0.5.0' );
 define( 'GULOLI_PLUGIN_FILE', __FILE__ );
 define( 'GULOLI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GULOLI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GULOLI_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-settings.php';
+require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-social.php';
+require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-social-meta.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-frontend.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-admin.php';
 require_once GULOLI_PLUGIN_DIR . 'includes/class-guloli-plugin.php';

@@ -21,7 +21,12 @@ class GULOLI_Frontend {
 		add_filter( 'template_include', array( $this, 'load_template' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_assets' ) );
 		add_action( 'wp_head', array( $this, 'output_seo_meta' ), 5 );
+		add_action( 'wp_footer', array( $this, 'output_social_sprite' ) );
 		add_filter( 'document_title_parts', array( $this, 'filter_document_title' ) );
+
+		// Jetpack / Jetpack Social print their own og:* and twitter:* tags (page title,
+		// excerpt, featured image) on every singular page. Switch that off on the lib page.
+		add_filter( 'jetpack_enable_open_graph', array( $this, 'filter_jetpack_open_graph' ) );
 
 		// Admin bar shortcut to settings — shown to admins and editors on the lib page.
 		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_node' ), 100 );
@@ -68,10 +73,35 @@ class GULOLI_Frontend {
 			GULOLI_VERSION
 		);
 
+		$settings = GULOLI_Settings::get();
+
 		wp_add_inline_style(
 			'guloli-frontend',
-			wp_strip_all_tags( $this->build_custom_css( GULOLI_Settings::get() ) )
+			wp_strip_all_tags(
+				$this->build_custom_css( $settings )
+				. GULOLI_Social::build_css( $settings, GULOLI_Social::get_visible_links( $settings ) )
+			)
 		);
+	}
+
+	/**
+	 * Prints the inline SVG sprite for the social icons in the footer.
+	 *
+	 * Only icons of enabled platforms are included; nothing is loaded from an
+	 * external host. The markup is assembled from escaped path data.
+	 *
+	 * @return void
+	 */
+	public function output_social_sprite(): void {
+		if ( ! $this->is_lib_page() ) {
+			return;
+		}
+
+		$sprite = GULOLI_Social::build_sprite( GULOLI_Social::get_visible_links( GULOLI_Settings::get() ) );
+		if ( '' !== $sprite ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by GULOLI_Social::build_sprite() from escaped path data.
+			echo $sprite;
+		}
 	}
 
 	/**
@@ -80,7 +110,9 @@ class GULOLI_Frontend {
 	 * When Yoast SEO is active it already emits canonical, og:type, og:title,
 	 * og:url, and Twitter card tags (all corrected via the wpseo_* filters above).
 	 * We skip those to avoid duplicate tags and only add what Yoast omits:
-	 * og:description, og:image, and the JSON-LD Person schema.
+	 * og:description, og:image (+ og:image:alt), the description meta and the JSON-LD Person
+	 * schema. With other SEO plugins (Rank Math, AIOSEO, SEOPress, TSF) no social tags, robots,
+	 * description or JSON-LD are added.
 	 *
 	 * @return void
 	 */
@@ -89,91 +121,46 @@ class GULOLI_Frontend {
 			return;
 		}
 
-		$s            = GULOLI_Settings::get();
-		$page_url     = get_permalink( (int) $s['page_id'] );
-		$yoast_active = defined( 'WPSEO_VERSION' );
+		$s        = GULOLI_Settings::get();
+		$page_url = get_permalink( (int) $s['page_id'] );
+		$seo      = GULOLI_Social_Meta::detect_seo_plugin();
 
-		// Robots — noindex when opted in. Yoast handles this via filter_yoast_robots()
-		// when active, so only emit the tag when Yoast is absent.
-		if ( ! $yoast_active && ! empty( $s['seo_noindex'] ) ) {
-			echo '<meta name="robots" content="noindex,follow">' . "\n";
+		// Robots (noindex) and description. Yoast handles robots via filter_yoast_robots();
+		// other SEO plugins print their own robots and description.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render_basic_meta().
+		echo GULOLI_Social_Meta::render_basic_meta( $s, $seo );
+
+		// Open Graph + Twitter Card tags. Yoast prints og:type/title/url and the
+		// Twitter tags itself (corrected via the filters above); other SEO plugins
+		// print everything. The builder returns only what is still missing.
+		$image_alt = GULOLI_Social_Meta::SEO_OTHER !== $seo && ! empty( $s['profile_image'] )
+			? GULOLI_Social_Meta::get_image_alt( (string) $s['profile_image'] )
+			: '';
+		$tags      = GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, $image_alt );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render().
+		echo GULOLI_Social_Meta::render( $tags );
+
+		// canonical — only when no SEO plugin manages it.
+		if ( GULOLI_Social_Meta::SEO_NONE === $seo && $page_url ) {
+			echo '<link rel="canonical" href="' . esc_url( $page_url ) . '">' . "\n";
 		}
 
-		// Description — Yoast only outputs this when a per-post Yoast meta desc is
-		// saved, which won't be set for the lib page. Safe to always emit.
-		if ( ! empty( $s['profile_bio'] ) ) {
-			echo '<meta name="description" content="' . esc_attr( $s['profile_bio'] ) . '">' . "\n";
-		}
+		// JSON-LD Person schema — skipped when another SEO plugin manages the schema.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped/encoded in GULOLI_Social_Meta::render_json_ld().
+		echo GULOLI_Social_Meta::render_json_ld( $s, $page_url ? $page_url : '', $seo );
+	}
 
-		// Open Graph core tags — emitted by Yoast and corrected via its filters;
-		// skip them here to prevent duplicates.
-		if ( ! $yoast_active ) {
-			echo '<meta property="og:type" content="profile">' . "\n";
-
-			if ( ! empty( $s['profile_name'] ) ) {
-				echo '<meta property="og:title" content="' . esc_attr( $s['profile_name'] ) . '">' . "\n";
-			}
-
-			if ( $page_url ) {
-				echo '<meta property="og:url" content="' . esc_url( $page_url ) . '">' . "\n";
-				echo '<link rel="canonical" href="' . esc_url( $page_url ) . '">' . "\n";
-			}
-		}
-
-		// og:description — Yoast does not output this for pages without a Yoast
-		// meta desc entry, so always emit it.
-		if ( ! empty( $s['profile_bio'] ) ) {
-			echo '<meta property="og:description" content="' . esc_attr( $s['profile_bio'] ) . '">' . "\n";
-		}
-
-		// og:image — Yoast only outputs this when the page has a featured image.
-		// The profile image comes from plugin settings, not the post thumbnail.
-		if ( ! empty( $s['profile_image'] ) ) {
-			echo '<meta property="og:image" content="' . esc_url( $s['profile_image'] ) . '">' . "\n";
-		}
-
-		// Twitter / X card — emitted and corrected by Yoast; skip when active.
-		if ( ! $yoast_active ) {
-			$twitter_card = ! empty( $s['profile_image'] ) ? 'summary_large_image' : 'summary';
-			echo '<meta name="twitter:card" content="' . esc_attr( $twitter_card ) . '">' . "\n";
-
-			if ( ! empty( $s['profile_name'] ) ) {
-				echo '<meta name="twitter:title" content="' . esc_attr( $s['profile_name'] ) . '">' . "\n";
-			}
-
-			if ( ! empty( $s['profile_bio'] ) ) {
-				echo '<meta name="twitter:description" content="' . esc_attr( $s['profile_bio'] ) . '">' . "\n";
-			}
-
-			if ( ! empty( $s['profile_image'] ) ) {
-				echo '<meta name="twitter:image" content="' . esc_url( $s['profile_image'] ) . '">' . "\n";
-			}
-		}
-
-		// JSON-LD — Schema.org Person. Yoast's own schema does not include a
-		// Person type with profile image, so always emit this block.
-		$ld = array(
-			'@context' => 'https://schema.org',
-			'@type'    => 'Person',
-		);
-
-		if ( ! empty( $s['profile_name'] ) ) {
-			$ld['name'] = $s['profile_name'];
-		}
-
-		if ( ! empty( $s['profile_image'] ) ) {
-			$ld['image'] = $s['profile_image'];
-		}
-
-		if ( $page_url ) {
-			$ld['url'] = $page_url;
-		}
-
-		if ( ! empty( $s['profile_bio'] ) ) {
-			$ld['description'] = $s['profile_bio'];
-		}
-
-		echo '<script type="application/ld+json">' . wp_json_encode( $ld ) . '</script>' . "\n";
+	/**
+	 * Disables Jetpack's (and Jetpack Social's) Open Graph output on the lib page.
+	 *
+	 * Both would print duplicate, conflicting tags describing the WordPress page
+	 * instead of the profile; Jetpack Social does not skip for Yoast SEO.
+	 *
+	 * @param bool|mixed $enabled Whether Jetpack should print its Open Graph tags (third-party filter value).
+	 * @return bool
+	 */
+	public function filter_jetpack_open_graph( $enabled ): bool {
+		return $this->is_lib_page() ? false : (bool) $enabled;
 	}
 
 	/**
