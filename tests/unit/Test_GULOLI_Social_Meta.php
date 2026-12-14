@@ -74,7 +74,7 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 		$this->assertSame( 'Designer & maker', $map['og:description'] );
 		$this->assertSame( 'https://example.com/jane.jpg', $map['og:image'] );
 		$this->assertSame( 'https://example.com/links/', $map['og:url'] );
-		$this->assertSame( 'summary_large_image', $map['twitter:card'] );
+		$this->assertSame( 'summary', $map['twitter:card'] );
 		$this->assertSame( 'profile', $map['og:type'] );
 	}
 
@@ -124,12 +124,20 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	}
 
 	/**
-	 * Yoast prints title/url/type/twitter itself; only description and image remain.
+	 * The square profile image never gets the large Twitter card.
 	 */
-	public function test_yoast_only_adds_description_and_image(): void {
-		$map = $this->keys( GULOLI_Social_Meta::build_tags( $this->settings(), 'https://example.com/', GULOLI_Social_Meta::SEO_YOAST ) );
+	public function test_profile_image_uses_summary_card(): void {
+		$map = $this->keys( GULOLI_Social_Meta::build_tags( $this->settings(), 'https://example.com/', GULOLI_Social_Meta::SEO_NONE, 'Alt' ) );
 
-		$this->assertSame( array( 'og:description', 'og:image' ), array_keys( $map ) );
+		$this->assertSame( 'summary', $map['twitter:card'] );
+		$this->assertSame( 'https://example.com/jane.jpg', $map['twitter:image'] );
+	}
+
+	/**
+	 * Yoast prints every tag itself (profile values come through its filters): nothing without alt text.
+	 */
+	public function test_yoast_adds_no_tags_without_alt(): void {
+		$this->assertSame( array(), GULOLI_Social_Meta::build_tags( $this->settings(), 'https://example.com/', GULOLI_Social_Meta::SEO_YOAST ) );
 	}
 
 	/**
@@ -213,12 +221,24 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	}
 
 	/**
-	 * With Yoast only og:image:alt is added next to og:image.
+	 * With Yoast only og:image:alt is added (Yoast has no alt tag), and only with an image.
 	 */
 	public function test_yoast_adds_og_image_alt_only(): void {
 		$map = $this->keys( GULOLI_Social_Meta::build_tags( $this->settings(), 'https://example.com/', GULOLI_Social_Meta::SEO_YOAST, 'Alt' ) );
+		$this->assertSame( array( 'og:image:alt' => 'Alt' ), $map );
 
-		$this->assertSame( array( 'og:description', 'og:image', 'og:image:alt' ), array_keys( $map ) );
+		$s                  = $this->settings();
+		$s['profile_image'] = '';
+		$this->assertSame( array(), GULOLI_Social_Meta::build_tags( $s, 'https://example.com/', GULOLI_Social_Meta::SEO_YOAST, 'Alt' ) );
+	}
+
+	/**
+	 * The profile image URL helper returns an absolute URL or ''.
+	 */
+	public function test_profile_image_url(): void {
+		$this->assertSame( 'https://example.com/jane.jpg', GULOLI_Social_Meta::profile_image_url( $this->settings() ) );
+		$this->assertSame( '', GULOLI_Social_Meta::profile_image_url( array() ) );
+		$this->assertSame( '', GULOLI_Social_Meta::profile_image_url( array( 'profile_image' => 'javascript:alert(1)' ) ) );
 	}
 
 	/**
@@ -270,13 +290,10 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	}
 
 	/**
-	 * Tests that with Yoast the robots tag is left to its filter, the description stays.
+	 * Tests that with Yoast neither robots nor description is printed (both go through its filters).
 	 */
-	public function test_basic_meta_with_yoast_keeps_description_only(): void {
-		$html = GULOLI_Social_Meta::render_basic_meta( $this->settings() + array( 'seo_noindex' => true ), GULOLI_Social_Meta::SEO_YOAST );
-
-		$this->assertStringNotContainsString( 'robots', $html );
-		$this->assertStringContainsString( 'name="description"', $html );
+	public function test_basic_meta_skipped_for_yoast(): void {
+		$this->assertSame( '', GULOLI_Social_Meta::render_basic_meta( $this->settings() + array( 'seo_noindex' => true ), GULOLI_Social_Meta::SEO_YOAST ) );
 	}
 
 	/**
