@@ -56,6 +56,7 @@ docs/                             Developer docs (README.md index, dev/architect
 .github/scripts/                  build-release.sh (release file set + ZIP), check-doc-links.mjs (relative links), check-blueprints.mjs (Playground blueprint seed check)
 .github/workflows/plugin-check.yml  WordPress.org Plugin Check on the release file set
 .github/workflows/release-zip.yml   Builds the release ZIP and attaches it to the GitHub release on a tag
+.github/workflows/docs-pages.yml     Builds docs/ into a static site (build-docs-site.mjs) and deploys it to GitHub Pages
 .agents/                          SINGLE SOURCE OF TRUTH for AI config (see ai-tool-sync.instructions.md)
 .agents/instructions/             Instruction files (WP, WPCS, CSS, a11y, readme.txt, translations, AI sync)
 .agents/agents/                   Agent definitions (code-review, wp-security-review, refine-issue)

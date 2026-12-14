@@ -14,6 +14,7 @@ Gulo Link-in-Bio convierte una página de WordPress en una página «link in bio
 - [Aviso legal](#aviso-legal)
 - [SEO](#seo)
 - [Caché, plugins SEO y traducciones](#caché-plugins-seo-y-traducciones)
+- [Para administradores](#para-administradores)
 - [Preguntas frecuentes y ayuda](#preguntas-frecuentes-y-ayuda)
 
 ## Primeros pasos
@@ -70,6 +71,8 @@ La sección de redes sociales muestra tus perfiles como una fila compacta de ico
 | Color de los iconos | **Monocromo** (como los botones), **Colores de marca** o **Color personalizado**. |
 | Enlaces | Abrir los iconos en una pestaña nueva o en la misma. |
 
+![Captura de pantalla: ajustes de enlaces sociales con las opciones de la fila de iconos y la lista (interfaz en inglés)](../images/settings-social.png)
+
 En **Añadir una plataforma** elige una plataforma e introduce la URL de su perfil en la lista de tus enlaces sociales. Arrastra las filas o usa los botones de mover para el orden. Desmarca **Mostrar** para ocultar un icono sin borrarlo. Las filas sin URL no se guardan. Todos los iconos vienen incluidos en el plugin; las fuentes están en [Social icons](../../dev/social-icons.md) (en inglés).
 
 ## Aviso legal
@@ -77,6 +80,8 @@ En **Añadir una plataforma** elige una plataforma e introduce la URL de su perf
 En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de privacidad. Aparecen en el pie de página, encima de «Powered by». Deja un campo vacío para ocultar el enlace. En algunos países, como Alemania, el aviso legal es obligatorio; consulta a un profesional del derecho.
 
 ## SEO
+
+![Captura de pantalla: aviso legal, SEO y los botones «Save Settings» y «View page» (interfaz en inglés)](../images/settings-legal-seo.png)
 
 Por defecto la página puede aparecer en los resultados de búsqueda y el plugin añade título, descripción y etiquetas de vista previa social (Open Graph y Twitter Card). Para excluir la página de Google y Bing, marca **Excluir esta página de los motores de búsqueda (noindex)** en **SEO**.
 
@@ -86,6 +91,10 @@ Por defecto la página puede aparecer en los resultados de búsqueda y el plugin
 - **Yoast SEO:** el plugin usa los filtros de Yoast, así que no hay etiquetas duplicadas. Un título, descripción o imagen social definidos en Yoast para la página tienen prioridad.
 - **Otros plugins SEO** (Rank Math, AIOSEO, SEOPress, The SEO Framework): el plugin no imprime entonces sus propias etiquetas robots, descripción ni datos estructurados. Define «noindex» en ese plugin.
 - **Traducciones:** el plugin está disponible en inglés, alemán (informal y formal), francés, español y ucraniano. Sigue el idioma del sitio en **Ajustes → Generales**. Ayuda a traducir en [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+
+## Para administradores
+
+Roles y capacidad, datos guardados, copia de seguridad, caché, gestión de plugins SEO y los dos filtros (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) están en la [guía del administrador](../../admin/es/README.md).
 
 ## Preguntas frecuentes y ayuda
 

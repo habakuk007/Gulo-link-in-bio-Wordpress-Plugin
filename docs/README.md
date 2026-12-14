@@ -14,7 +14,7 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 
 | Page | Content |
 |------|---------|
-| [Administrator guide](admin/README.md) | Capability and roles, stored data, backup, caching, SEO plugins, filters and hooks |
+| [Administrator guide](admin/en/README.md) | Capability and roles, stored data, backup, caching, SEO plugins, filters and hooks. Also in [Deutsch](admin/de/README.md), [Français](admin/fr/README.md), [Español](admin/es/README.md) and [Українська](admin/uk/README.md) |
 
 ## For developers
 

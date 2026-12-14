@@ -14,6 +14,7 @@ Gulo Link-in-Bio macht aus einer WordPress-Seite eine Link-in-Bio-Seite: dein Fo
 - [Rechtliches](#rechtliches)
 - [SEO](#seo)
 - [Caching, SEO-Plugins und Übersetzungen](#caching-seo-plugins-und-übersetzungen)
+- [Für Administratoren](#für-administratoren)
 - [FAQ und Support](#faq-und-support)
 
 ## Erste Schritte
@@ -70,6 +71,8 @@ Der Abschnitt **Social-Media-Links** zeigt deine Profile als kompakte Icon-Reihe
 | Icon-Farbe | **Einfarbig** (passt zur Button-Farbe), **Markenfarben** oder **Eigene Farbe**. |
 | Links | Die Icons in einem neuen oder im selben Tab öffnen. |
 
+![Screenshot: Einstellungen für Social-Media-Links mit Optionen der Symbolleiste und Liste (Oberfläche auf Englisch)](../images/settings-social.png)
+
 Wähle unter **Plattform hinzufügen** eine Plattform und trage ihre Profil-URL in die Liste **Deine Social-Media-Links** ein. Ziehe Zeilen oder nutze die Verschieben-Buttons für die Reihenfolge. Entferne das Häkchen bei **Anzeigen**, um ein Icon auszublenden, ohne es zu löschen. Zeilen ohne URL werden nicht gespeichert. Alle Icons sind im Plugin enthalten; die Quellen stehen unter [Social icons](../../dev/social-icons.md) (auf Englisch).
 
 ## Rechtliches
@@ -77,6 +80,8 @@ Wähle unter **Plattform hinzufügen** eine Plattform und trage ihre Profil-URL 
 Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschutzerklärung ein. Sie erscheinen im Footer über „Powered by“. Lass ein Feld leer, um den Link auszublenden. In manchen Ländern, zum Beispiel in Deutschland, ist ein Impressum gesetzlich vorgeschrieben; lass dich bei Bedarf rechtlich beraten.
 
 ## SEO
+
+![Screenshot: Rechtliches, SEO sowie die Schaltflächen „Save Settings“ und „View page“ (Oberfläche auf Englisch)](../images/settings-legal-seo.png)
 
 Standardmäßig kann die Seite in Suchergebnissen erscheinen, und das Plugin ergänzt Titel, Beschreibung und Vorschau-Tags für soziale Netzwerke (Open Graph und Twitter Card). Damit die Seite nicht bei Google und Bing erscheint, aktiviere unter **SEO** die Option **Diese Seite von Suchmaschinen ausschließen (noindex)**.
 
@@ -86,6 +91,10 @@ Standardmäßig kann die Seite in Suchergebnissen erscheinen, und das Plugin erg
 - **Yoast SEO:** Das Plugin nutzt die eigenen Filter von Yoast, es entstehen keine doppelten Tags. Ein in Yoast für die Seite gesetzter Titel, eine Beschreibung oder ein Social-Bild haben Vorrang.
 - **Andere SEO-Plugins** (Rank Math, AIOSEO, SEOPress, The SEO Framework): Das Plugin gibt dann keine eigenen Robots-, Beschreibungs- und Structured-Data-Tags aus. Setze „noindex“ stattdessen in diesem Plugin.
 - **Übersetzungen:** Das Plugin gibt es auf Englisch, Deutsch (du und Sie), Französisch, Spanisch und Ukrainisch. Es folgt der Website-Sprache unter **Einstellungen → Allgemein**. Hilf bei der Übersetzung auf [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+
+## Für Administratoren
+
+Rollen und Berechtigung, gespeicherte Daten, Backup, Caching, Umgang mit SEO-Plugins und die beiden Filter (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) stehen im [Administrator-Handbuch](../../admin/de/README.md).
 
 ## FAQ und Support
 

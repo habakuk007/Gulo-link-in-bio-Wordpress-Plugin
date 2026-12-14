@@ -94,7 +94,7 @@ By default the page can appear in search results, and the plugin adds title, des
 
 ## For administrators
 
-Roles and capability, stored data, backup, caching, SEO plugin handling and the two filters (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) are in the [administrator guide](../../admin/README.md).
+Roles and capability, stored data, backup, caching, SEO plugin handling and the two filters (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) are in the [administrator guide](../../admin/en/README.md).
 
 ## FAQ and support
 

@@ -14,6 +14,7 @@ Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre
 - [Mentions légales](#mentions-légales)
 - [SEO](#seo)
 - [Cache, extensions SEO et traductions](#cache-extensions-seo-et-traductions)
+- [Pour les administrateurs](#pour-les-administrateurs)
 - [FAQ et assistance](#faq-et-assistance)
 
 ## Premiers pas
@@ -70,6 +71,8 @@ La section des réseaux sociaux affiche vos profils sous forme de rangée d’ic
 | Couleur des icônes | **Monochrome** (comme les boutons), **Couleurs de marque** ou **Couleur personnalisée**. |
 | Liens | Ouvrir les icônes dans un nouvel onglet ou dans le même. |
 
+![Capture d’écran : réglages des liens sociaux, options de la rangée d’icônes et liste (interface en anglais)](../images/settings-social.png)
+
 Sous **Ajouter une plateforme**, choisissez une plateforme et saisissez l’URL de son profil dans la liste de vos liens sociaux. Faites glisser les lignes ou utilisez les boutons de déplacement pour l’ordre. Décochez **Afficher** pour masquer une icône sans la supprimer. Les lignes sans URL ne sont pas enregistrées. Toutes les icônes sont incluses dans l’extension ; les sources sont indiquées dans [Social icons](../../dev/social-icons.md) (en anglais).
 
 ## Mentions légales
@@ -77,6 +80,8 @@ Sous **Ajouter une plateforme**, choisissez une plateforme et saisissez l’URL 
 Dans la section **Mentions légales**, saisissez l’URL de vos mentions légales (Impressum) et de votre politique de confidentialité. Elles apparaissent dans le pied de page, au-dessus de « Powered by ». Laissez un champ vide pour masquer le lien. Certains pays, comme l’Allemagne, imposent des mentions légales ; renseignez-vous auprès d’un professionnel du droit.
 
 ## SEO
+
+![Capture d’écran : mentions légales, SEO et boutons « Save Settings » et « View page » (interface en anglais)](../images/settings-legal-seo.png)
 
 Par défaut, la page peut apparaître dans les résultats de recherche, et l’extension ajoute titre, description et balises d’aperçu social (Open Graph et Twitter Card). Pour exclure la page de Google et de Bing, cochez **Exclure cette page des moteurs de recherche (noindex)** sous **SEO**.
 
@@ -86,6 +91,10 @@ Par défaut, la page peut apparaître dans les résultats de recherche, et l’e
 - **Yoast SEO :** l’extension utilise les filtres de Yoast ; il n’y a donc pas de balises en double. Un titre, une description ou une image sociale définis dans Yoast pour la page ont la priorité.
 - **Autres extensions SEO** (Rank Math, AIOSEO, SEOPress, The SEO Framework) : l’extension n’affiche alors ni ses balises robots et description, ni ses données structurées. Définissez « noindex » dans cette extension.
 - **Traductions :** l’extension existe en anglais, allemand (tutoiement et vouvoiement), français, espagnol et ukrainien. Elle suit la langue du site sous **Réglages → Général**. Aidez à traduire sur [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+
+## Pour les administrateurs
+
+Rôles et capacité, données enregistrées, sauvegarde, cache, gestion des extensions SEO et les deux filtres (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) sont décrits dans le [guide de l’administrateur](../../admin/fr/README.md).
 
 ## FAQ et assistance
 

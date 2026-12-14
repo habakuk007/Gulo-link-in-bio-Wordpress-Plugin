@@ -14,7 +14,9 @@ The guides are plain Markdown, one folder per language, and are not shipped in t
 
 ## Publishing on GitHub Pages
 
-The guides are meant to be published at `habakuk007.github.io`. This needs a site repository (`habakuk007.github.io`) with GitHub Pages enabled and a GitHub Actions workflow that builds the Markdown from this folder into static pages (language switcher, no tracking, no external fonts or CDNs). That repository does not exist yet; see the pull request for issue 77 for the open steps.
+The guides are published as a static site at `https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/`. No separate site repository is needed: the workflow `.github/workflows/docs-pages.yml` builds `docs/` with `.github/scripts/build-docs-site.mjs` on every push to `develop` that changes `docs/` and deploys it with GitHub Pages. The site has a language switcher, no tracking, no cookies and no external fonts or CDNs.
+
+One-time setup by the maintainer: **Settings → Pages → Build and deployment → Source: GitHub Actions**. To build locally: `npm install --no-save marked` and `node .github/scripts/build-docs-site.mjs _site` (`_site` is generated; do not commit it).
 
 ## Contributing a language or a fix
 

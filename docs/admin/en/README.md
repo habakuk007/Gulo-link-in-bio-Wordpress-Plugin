@@ -1,6 +1,8 @@
 # Administrator guide
 
-For site administrators who install, secure and extend Gulo Link-in-Bio. Everyday settings are in the [user guide](../user/en/README.md); CSS changes are in the [Styling API](../dev/styling.md).
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+
+For site administrators who install, secure and extend Gulo Link-in-Bio. Everyday settings are in the [user guide](../../user/en/README.md); CSS changes are in the [Styling API](../../dev/styling.md).
 
 ## Contents
 
@@ -168,7 +170,7 @@ Notes:
 
 - The filter runs on every call, so it must be fast and must not call `__()` before the `init` hook (WordPress 6.7 and later warn about translations loaded too early). Add your filter early, for example on `plugins_loaded`, but build translated names only inside the callback.
 - A saved link whose platform you later remove is no longer shown and is dropped the next time the settings are saved.
-- Icons are inlined into the page as an SVG sprite from the allowed `<path>` data. Strokes, gradients and other shapes in your file are ignored, so convert them to filled paths first. See [Social icons](../dev/social-icons.md).
+- Icons are inlined into the page as an SVG sprite from the allowed `<path>` data. Strokes, gradients and other shapes in your file are ignored, so convert them to filled paths first. See [Social icons](../../dev/social-icons.md).
 
 ### `guloli_social_meta_seo_plugin`
 
@@ -213,7 +215,7 @@ You can react to a settings change with the standard WordPress hooks, for exampl
 
 ## Customizing the look
 
-- Use **Additional CSS** with the documented custom properties and `lib-*` classes: [Styling API](../dev/styling.md). The properties and class names are stable.
+- Use **Additional CSS** with the documented custom properties and `lib-*` classes: [Styling API](../../dev/styling.md). The properties and class names are stable.
 - The plugin has no custom CSS field and no template override. Colors, background and button style are settings.
 - The page template ignores the page content and the theme's header, footer and sidebars. Page builders and block content on that page are not shown.
 
@@ -222,7 +224,7 @@ You can react to a settings change with the standard WordPress hooks, for exampl
 - No cookies, no tracking, no analytics.
 - No request to an external host: no fonts, scripts, icons or images from a CDN. The social icons are bundled with the plugin.
 - Links point to the URLs you enter. The profile image comes from your Media Library or the URL you enter; an image on another host is loaded by the visitor's browser from that host.
-- Security reports: [SECURITY.md](../../SECURITY.md). The protection measures are described in the [security model](../dev/security-model.md).
+- Security reports: [SECURITY.md](../../../SECURITY.md). The protection measures are described in the [security model](../../dev/security-model.md).
 
 ## Troubleshooting
 
