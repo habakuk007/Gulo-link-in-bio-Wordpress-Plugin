@@ -228,9 +228,9 @@ class GULOLI_Frontend {
 			return $title;
 		}
 
-		$name = GULOLI_Settings::get( 'profile_name' );
+		$name = trim( (string) GULOLI_Settings::get( 'profile_name' ) );
 
-		return $name ? $name : $title;
+		return '' !== $name ? $name : $title;
 	}
 
 	/**
@@ -288,6 +288,11 @@ class GULOLI_Frontend {
 	 * Switches Yoast's Twitter card to "summary" on the lib page when the
 	 * shared image is the square profile image (the large card would crop it).
 	 *
+	 * Yoast's presentation builds its Open Graph images lazily on first read of
+	 * the open_graph_images property and keeps the result. Reading it here makes
+	 * Yoast run filter_yoast_og_images() now, so the result does not depend on
+	 * the order of Yoast's presenters.
+	 *
 	 * @param string|mixed $type         Twitter card type (third-party filter value).
 	 * @param object|null  $presentation Yoast indexable presentation.
 	 * @return string|mixed
@@ -297,11 +302,11 @@ class GULOLI_Frontend {
 			return $type;
 		}
 
-		// Make sure Yoast has collected its images (memoized), so the flag is set.
+		// Force Yoast to collect its images first (see the method description).
 		if ( is_object( $presentation ) && isset( $presentation->open_graph_images ) ) {
 			try {
 				$presentation->open_graph_images;
-			} catch ( Exception $e ) {
+			} catch ( Throwable $e ) {
 				return $type;
 			}
 		}
