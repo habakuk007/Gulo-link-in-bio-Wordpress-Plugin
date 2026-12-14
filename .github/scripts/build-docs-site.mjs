@@ -16,10 +16,16 @@ const docsDir = resolve( 'docs' );
 const repoUrl = 'https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/blob/develop/';
 const langs = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', uk: 'Українська' };
 
-// Same anchors as GitHub (and .github/scripts/check-doc-links.mjs).
-function slug( text ) {
-	return text.replace( /<[^>]*>/g, '' ).replace( /&amp;/g, '&' ).replace( /[`*_]/g, '' ).trim().toLowerCase()
-		.replace( /[^\p{L}\p{N}\s_-]/gu, '' ).replace( /\s/g, '-' );
+// Same anchors as GitHub (and .github/scripts/check-doc-links.mjs). Works on the Markdown source of
+// the heading, not on rendered HTML, so no tags have to be stripped.
+function slug( heading ) {
+	return heading
+		.replace( /\[([^\]]*)\]\([^)]*\)/g, '$1' )
+		.replace( /[`*_]/g, '' )
+		.trim()
+		.toLowerCase()
+		.replace( /[^\p{L}\p{N}\s_-]/gu, '' )
+		.replace( /\s/g, '-' );
 }
 
 function walk( dir, files = [] ) {
@@ -80,9 +86,8 @@ for ( const file of walk( docsDir ) ) {
 	const marked = new Marked( {
 		gfm: true,
 		renderer: {
-			heading( { tokens, depth } ) {
-				const html = this.parser.parseInline( tokens );
-				return `<h${ depth } id="${ slug( html ) }">${ html }</h${ depth }>\n`;
+			heading( { tokens, depth, text } ) {
+				return `<h${ depth } id="${ esc( slug( text ) ) }">${ this.parser.parseInline( tokens ) }</h${ depth }>\n`;
 			},
 			link( { href, title, tokens } ) {
 				return `<a href="${ esc( rewriteHref( href, rel ) ) }"${ title ? ` title="${ esc( title ) }"` : '' }>${ this.parser.parseInline( tokens ) }</a>`;
