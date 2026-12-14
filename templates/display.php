@@ -20,7 +20,7 @@ $guloli_social_links    = GULOLI_Social::get_visible_links( $guloli_settings );
 $guloli_social_position = 'below-links' === ( $guloli_settings['social_position'] ?? '' ) ? 'below-links' : 'below-profile';
 
 // Link buttons open in a new tab unless the setting is switched off (default on).
-$guloli_links_new_tab = ! empty( $guloli_settings['links_open_new_tab'] ?? true );
+$guloli_links_new_tab = (bool) ( $guloli_settings['links_open_new_tab'] ?? true );
 
 // CSS class added to container when glass button style is selected.
 $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-btn-glass' : '';

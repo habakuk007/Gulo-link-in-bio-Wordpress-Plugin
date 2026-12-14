@@ -238,6 +238,7 @@ class GULOLI_Admin {
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Profile', 'gulo-link-in-bio' ); ?></h2>
 					<table class="form-table" role="presentation">
+						<?php $profile_type = GULOLI_Social_Meta::profile_type( $s ); ?>
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Profile Type', 'gulo-link-in-bio' ); ?></th>
 							<td>
@@ -248,7 +249,7 @@ class GULOLI_Admin {
 											type="radio"
 											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_type]"
 											value="<?php echo esc_attr( GULOLI_Settings::PROFILE_PERSON ); ?>"
-											<?php checked( $s['profile_type'], GULOLI_Settings::PROFILE_PERSON ); ?>
+											<?php checked( $profile_type, GULOLI_Settings::PROFILE_PERSON ); ?>
 										/>
 										<?php esc_html_e( 'Person', 'gulo-link-in-bio' ); ?>
 									</label>
@@ -258,7 +259,7 @@ class GULOLI_Admin {
 											type="radio"
 											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_type]"
 											value="<?php echo esc_attr( GULOLI_Settings::PROFILE_ORGANIZATION ); ?>"
-											<?php checked( $s['profile_type'], GULOLI_Settings::PROFILE_ORGANIZATION ); ?>
+											<?php checked( $profile_type, GULOLI_Settings::PROFILE_ORGANIZATION ); ?>
 										/>
 										<?php esc_html_e( 'Organization (club, church, company, band …)', 'gulo-link-in-bio' ); ?>
 									</label>

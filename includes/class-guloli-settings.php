@@ -222,6 +222,8 @@ class GULOLI_Settings {
 			}
 		}
 
+		// Profile type — allowlist. An invalid value is dropped, not replaced:
+		// get() merges the defaults on read, so the default (person) applies.
 		if ( isset( $input['profile_type'] ) && is_string( $input['profile_type'] ) ) {
 			$val = sanitize_key( $input['profile_type'] );
 			if ( in_array( $val, self::PROFILE_TYPES, true ) ) {
