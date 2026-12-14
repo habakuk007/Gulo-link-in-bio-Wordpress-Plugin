@@ -16,6 +16,13 @@ defined( 'ABSPATH' ) || exit;
  */
 class GULOLI_Frontend {
 
+	/**
+	 * Whether the profile image was handed to Yoast SEO as the og:image of the lib page.
+	 *
+	 * @var bool
+	 */
+	private $yoast_uses_profile_image = false;
+
 	/** Constructor — registers hooks. */
 	public function __construct() {
 		add_filter( 'template_include', array( $this, 'load_template' ) );
@@ -31,25 +38,34 @@ class GULOLI_Frontend {
 		// Admin bar shortcut to settings — shown to admins and editors on the lib page.
 		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_node' ), 100 );
 
-		// Yoast SEO — override its output on the lib page instead of emitting
-		// duplicate tags. Hooks are registered unconditionally; each callback
-		// is a no-op when not on the lib page.
+		// Yoast SEO — feed the profile values into its output on the lib page
+		// instead of emitting duplicate tags. Values the user set for the page
+		// in Yoast win. Each callback is a no-op when not on the lib page.
 		if ( defined( 'WPSEO_VERSION' ) ) {
 			add_filter( 'wpseo_title', array( $this, 'filter_yoast_title' ) );
 			add_filter( 'wpseo_opengraph_type', array( $this, 'filter_yoast_og_type' ) );
 			add_filter( 'wpseo_opengraph_title', array( $this, 'filter_yoast_og_title' ) );
 			add_filter( 'wpseo_robots', array( $this, 'filter_yoast_robots' ) );
+			add_filter( 'wpseo_metadesc', array( $this, 'filter_yoast_description' ) );
+			add_filter( 'wpseo_opengraph_desc', array( $this, 'filter_yoast_description' ) );
+			add_filter( 'wpseo_add_opengraph_additional_images', array( $this, 'filter_yoast_og_images' ) );
+			add_filter( 'wpseo_twitter_card_type', array( $this, 'filter_yoast_twitter_card_type' ), 10, 2 );
 		}
 	}
 
 	/**
 	 * Serves the plugin template file when the designated page is viewed.
 	 *
+	 * With a block theme, core's locate_block_template() has already hooked
+	 * _block_template_viewport_meta_tag() into wp_head; our template prints its
+	 * own viewport tag, so the core one is removed to avoid a duplicate.
+	 *
 	 * @param string $template Resolved template path.
 	 * @return string
 	 */
 	public function load_template( string $template ): string {
 		if ( $this->is_lib_page() ) {
+			remove_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
 			return GULOLI_PLUGIN_DIR . 'templates/page-simple-bio-links.php';
 		}
 		return $template;
@@ -107,12 +123,12 @@ class GULOLI_Frontend {
 	/**
 	 * Outputs SEO and Open Graph meta tags in wp_head, only on the Gulo Link-in-Bio page.
 	 *
-	 * When Yoast SEO is active it already emits canonical, og:type, og:title,
-	 * og:url, and Twitter card tags (all corrected via the wpseo_* filters above).
-	 * We skip those to avoid duplicate tags and only add what Yoast omits:
-	 * og:description, og:image (+ og:image:alt), the description meta and the JSON-LD Person
-	 * schema. With other SEO plugins (Rank Math, AIOSEO, SEOPress, TSF) no social tags, robots,
-	 * description or JSON-LD are added.
+	 * When Yoast SEO is active it emits the description, canonical and all
+	 * Open Graph and Twitter tags; the profile values reach it through the
+	 * wpseo_* filters above (description and image only as a fallback). We add
+	 * only what Yoast omits: og:image:alt when its og:image is the profile image,
+	 * and the JSON-LD Person schema. With other SEO plugins (Rank Math, AIOSEO,
+	 * SEOPress, TSF) no social tags, robots, description or JSON-LD are added.
 	 *
 	 * @return void
 	 */
@@ -130,10 +146,12 @@ class GULOLI_Frontend {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in GULOLI_Social_Meta::render_basic_meta().
 		echo GULOLI_Social_Meta::render_basic_meta( $s, $seo );
 
-		// Open Graph + Twitter Card tags. Yoast prints og:type/title/url and the
-		// Twitter tags itself (corrected via the filters above); other SEO plugins
-		// print everything. The builder returns only what is still missing.
-		$image_alt = GULOLI_Social_Meta::SEO_OTHER !== $seo && ! empty( $s['profile_image'] )
+		// Open Graph + Twitter Card tags. Yoast and other SEO plugins print them
+		// themselves; the builder returns only what is still missing. With Yoast
+		// the alt text is only wanted when its og:image is the profile image.
+		$wants_alt = GULOLI_Social_Meta::SEO_NONE === $seo
+			|| ( GULOLI_Social_Meta::SEO_YOAST === $seo && $this->yoast_uses_profile_image );
+		$image_alt = $wants_alt && ! empty( $s['profile_image'] )
 			? GULOLI_Social_Meta::get_image_alt( (string) $s['profile_image'] )
 			: '';
 		$tags      = GULOLI_Social_Meta::build_tags( $s, $page_url ? $page_url : '', $seo, $image_alt );
@@ -166,21 +184,26 @@ class GULOLI_Frontend {
 	/**
 	 * Overrides the Yoast SEO <title> with the profile name on the lib page.
 	 *
+	 * An SEO title set for the page in Yoast wins. The site name is not
+	 * appended when it equals the profile name.
+	 *
 	 * @param string $title Yoast-formatted title string.
 	 * @return string
 	 */
 	public function filter_yoast_title( string $title ): string {
-		if ( ! $this->is_lib_page() ) {
+		if ( ! $this->is_lib_page() || $this->has_yoast_meta( '_yoast_wpseo_title' ) ) {
 			return $title;
 		}
 
-		$name = GULOLI_Settings::get( 'profile_name' );
+		$name = trim( (string) GULOLI_Settings::get( 'profile_name' ) );
 
-		if ( ! $name ) {
+		if ( '' === $name ) {
 			return $title;
 		}
 
-		return $name . ' - ' . get_bloginfo( 'name' );
+		$site = trim( (string) get_bloginfo( 'name' ) );
+
+		return '' === $site || self::is_same_name( $name, $site ) ? $name : $name . ' - ' . $site;
 	}
 
 	/**
@@ -194,19 +217,101 @@ class GULOLI_Frontend {
 	}
 
 	/**
-	 * Overrides Yoast's og:title with the profile name on the lib page.
+	 * Overrides Yoast's og:title with the profile name on the lib page,
+	 * unless a social title is set for the page in Yoast.
 	 *
 	 * @param string $title Open Graph title value.
 	 * @return string
 	 */
 	public function filter_yoast_og_title( string $title ): string {
-		if ( ! $this->is_lib_page() ) {
+		if ( ! $this->is_lib_page() || $this->has_yoast_meta( '_yoast_wpseo_opengraph-title' ) ) {
 			return $title;
 		}
 
-		$name = GULOLI_Settings::get( 'profile_name' );
+		$name = trim( (string) GULOLI_Settings::get( 'profile_name' ) );
 
-		return $name ? $name : $title;
+		return '' !== $name ? $name : $title;
+	}
+
+	/**
+	 * Uses the profile bio as Yoast's meta and og:description on the lib page,
+	 * only when Yoast has no description of its own.
+	 *
+	 * Hooked to wpseo_metadesc and wpseo_opengraph_desc.
+	 *
+	 * @param string|mixed $description Yoast's description (third-party filter value).
+	 * @return string|mixed
+	 */
+	public function filter_yoast_description( $description ) {
+		if ( ! $this->is_lib_page() || ( is_string( $description ) && '' !== trim( $description ) ) ) {
+			return $description;
+		}
+
+		$bio = trim( (string) GULOLI_Settings::get( 'profile_bio' ) );
+
+		return '' !== $bio ? $bio : $description;
+	}
+
+	/**
+	 * Adds the profile image as Yoast's og:image on the lib page when Yoast
+	 * found no image for the page (no social image, featured image or content image).
+	 *
+	 * Hooked to wpseo_add_opengraph_additional_images, which runs after Yoast
+	 * collected the page's own images and before its site-wide default image.
+	 *
+	 * @param object|mixed $image_container Yoast\WP\SEO\Values\Open_Graph\Images instance.
+	 * @return object|mixed
+	 */
+	public function filter_yoast_og_images( $image_container ) {
+		if ( ! $this->is_lib_page()
+			|| ! is_object( $image_container )
+			|| ! method_exists( $image_container, 'has_images' )
+			|| ! method_exists( $image_container, 'add_image_by_url' ) ) {
+			return $image_container;
+		}
+
+		$this->yoast_uses_profile_image = false;
+		if ( $image_container->has_images() ) {
+			return $image_container;
+		}
+
+		$url = GULOLI_Social_Meta::profile_image_url( GULOLI_Settings::get() );
+		if ( '' !== $url ) {
+			$image_container->add_image_by_url( $url );
+			$this->yoast_uses_profile_image = true;
+		}
+
+		return $image_container;
+	}
+
+	/**
+	 * Switches Yoast's Twitter card to "summary" on the lib page when the
+	 * shared image is the square profile image (the large card would crop it).
+	 *
+	 * Yoast's presentation builds its Open Graph images lazily on first read of
+	 * the open_graph_images property and keeps the result. Reading it here makes
+	 * Yoast run filter_yoast_og_images() now, so the result does not depend on
+	 * the order of Yoast's presenters.
+	 *
+	 * @param string|mixed $type         Twitter card type (third-party filter value).
+	 * @param object|null  $presentation Yoast indexable presentation.
+	 * @return string|mixed
+	 */
+	public function filter_yoast_twitter_card_type( $type, $presentation = null ) {
+		if ( ! $this->is_lib_page() ) {
+			return $type;
+		}
+
+		// Force Yoast to collect its images first (see the method description).
+		if ( is_object( $presentation ) && isset( $presentation->open_graph_images ) ) {
+			try {
+				$presentation->open_graph_images;
+			} catch ( Throwable $e ) {
+				return $type;
+			}
+		}
+
+		return $this->yoast_uses_profile_image ? 'summary' : $type;
 	}
 
 	/**
@@ -231,6 +336,8 @@ class GULOLI_Frontend {
 	/**
 	 * Sets the browser <title> to the profile name on the Gulo Link-in-Bio page.
 	 *
+	 * The site name is dropped when it equals the profile name.
+	 *
 	 * @param array<string, string> $parts Title parts.
 	 * @return array<string, string>
 	 */
@@ -239,9 +346,13 @@ class GULOLI_Frontend {
 			return $parts;
 		}
 
-		$name = GULOLI_Settings::get( 'profile_name' );
-		if ( $name ) {
+		$name = trim( (string) GULOLI_Settings::get( 'profile_name' ) );
+		if ( '' !== $name ) {
 			$parts['title'] = $name;
+
+			if ( isset( $parts['site'] ) && self::is_same_name( $name, (string) $parts['site'] ) ) {
+				unset( $parts['site'] );
+			}
 		}
 
 		return $parts;
@@ -278,6 +389,34 @@ class GULOLI_Frontend {
 	private function is_lib_page(): bool {
 		$page_id = (int) GULOLI_Settings::get( 'page_id' );
 		return $page_id > 0 && is_page( $page_id );
+	}
+
+	/**
+	 * Checks whether the lib page has a non-empty Yoast SEO post meta value.
+	 *
+	 * @param string $key Yoast post meta key, e.g. _yoast_wpseo_title.
+	 * @return bool
+	 */
+	private function has_yoast_meta( string $key ): bool {
+		return '' !== trim( (string) get_post_meta( (int) GULOLI_Settings::get( 'page_id' ), $key, true ) );
+	}
+
+	/**
+	 * Compares two names case-insensitively, ignoring surrounding whitespace.
+	 *
+	 * @param string $a First name.
+	 * @param string $b Second name.
+	 * @return bool
+	 */
+	private static function is_same_name( string $a, string $b ): bool {
+		$a = trim( wp_specialchars_decode( $a, ENT_QUOTES ) );
+		$b = trim( wp_specialchars_decode( $b, ENT_QUOTES ) );
+
+		if ( function_exists( 'mb_strtolower' ) ) {
+			return mb_strtolower( $a, 'UTF-8' ) === mb_strtolower( $b, 'UTF-8' );
+		}
+
+		return 0 === strcasecmp( $a, $b );
 	}
 
 	/**

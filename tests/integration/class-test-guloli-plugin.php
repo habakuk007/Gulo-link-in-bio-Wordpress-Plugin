@@ -181,7 +181,7 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<meta property="og:description" content="Designer &amp; maker">', $head );
 		$this->assertStringContainsString( '<meta property="og:image" content="https://example.com/jane.jpg?a=1&#038;b=2">', $head );
 		$this->assertStringContainsString( 'property="og:url"', $head );
-		$this->assertStringContainsString( '<meta name="twitter:card" content="summary_large_image">', $head );
+		$this->assertStringContainsString( '<meta name="twitter:card" content="summary">', $head );
 	}
 
 	/**
@@ -283,9 +283,10 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Tests that Yoast keeps description and JSON-LD but gets no robots tag from this plugin.
+	 * Tests that with Yoast only JSON-LD is printed: robots, description and the
+	 * social tags reach Yoast through its filters instead (no duplicates).
 	 */
-	public function test_yoast_keeps_description_and_json_ld_without_own_robots_tag(): void {
+	public function test_yoast_keeps_json_ld_without_own_robots_or_description(): void {
 		add_filter(
 			'guloli_social_meta_seo_plugin',
 			static function () {
@@ -302,8 +303,31 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		);
 
 		$this->assertStringNotContainsString( 'name="robots"', $head );
-		$this->assertStringContainsString( 'name="description"', $head );
+		$this->assertStringNotContainsString( 'name="description"', $head );
+		$this->assertStringNotContainsString( 'og:description', $head );
 		$this->assertStringContainsString( 'application/ld+json', $head );
+	}
+
+	/**
+	 * Tests that the core block-theme viewport tag is unhooked on the lib page only.
+	 */
+	public function test_block_template_viewport_tag_removed_on_lib_page(): void {
+		$lib_page = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+		update_option( GULOLI_Settings::OPTION_SETTINGS, array_merge( GULOLI_Settings::get_defaults(), array( 'page_id' => $lib_page ) ) );
+
+		// Fails if core renames the function, so the unhook would silently miss.
+		$this->assertTrue( function_exists( '_block_template_viewport_meta_tag' ) );
+
+		$this->go_to( get_permalink( $lib_page ) );
+		add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
+		apply_filters( 'template_include', 'theme-template.php' );
+
+		$this->assertFalse( has_action( 'wp_head', '_block_template_viewport_meta_tag' ) );
 	}
 
 	/**

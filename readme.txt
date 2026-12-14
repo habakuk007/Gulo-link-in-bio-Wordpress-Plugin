@@ -90,7 +90,7 @@ Administrators and Editors. The plugin grants both roles the `guloli_manage_sett
 
 = Does it work with Yoast SEO? =
 
-Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (`wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`) instead of emitting competing HTML tags. There are no duplicate meta tags.
+Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (title, description, Open Graph and Twitter tags, robots) instead of emitting competing HTML tags. There are no duplicate meta tags, and an SEO title, description or social image you set for the page in Yoast wins. Without a social or featured image on the page, the profile image is used instead of Yoast's site-wide default image.
 
 = Does it work with other SEO plugins (Rank Math, AIOSEO, SEOPress, Slim SEO ...)? =
 

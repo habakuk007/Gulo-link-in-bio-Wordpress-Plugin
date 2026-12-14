@@ -1,11 +1,12 @@
 <?php
 /**
- * Unit tests for GULOLI_Frontend::filter_jetpack_open_graph().
+ * Unit tests for GULOLI_Frontend: template loading, title and SEO plugin filters.
  *
  * @package GuloLinkInBio
  */
 
 use Brain\Monkey;
+use Brain\Monkey\Actions;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase;
 
@@ -34,6 +35,15 @@ final class Test_GULOLI_Frontend extends TestCase {
 				return array_merge( $defaults, $args );
 			}
 		);
+		Functions\when( 'wp_specialchars_decode' )->alias(
+			static function ( $text ) {
+				return htmlspecialchars_decode( (string) $text, ENT_QUOTES );
+			}
+		);
+		Functions\when( 'get_post_meta' )->justReturn( '' );
+		if ( ! defined( 'GULOLI_PLUGIN_DIR' ) ) {
+			define( 'GULOLI_PLUGIN_DIR', '/plugin/' );
+		}
 	}
 
 	/**
@@ -47,12 +57,292 @@ final class Test_GULOLI_Frontend extends TestCase {
 	/**
 	 * Stubs the saved page ID and the current page check.
 	 *
-	 * @param int  $page_id Designated page ID.
-	 * @param bool $is_page Whether is_page() matches.
+	 * @param int   $page_id  Designated page ID.
+	 * @param bool  $is_page  Whether is_page() matches.
+	 * @param array $settings Further saved settings.
 	 */
-	private function stub_page( int $page_id, bool $is_page ): void {
-		Functions\when( 'get_option' )->justReturn( array( 'page_id' => $page_id ) );
+	private function stub_page( int $page_id, bool $is_page, array $settings = array() ): void {
+		Functions\when( 'get_option' )->justReturn( array( 'page_id' => $page_id ) + $settings );
 		Functions\when( 'is_page' )->justReturn( $is_page );
+	}
+
+	/**
+	 * Returns a fake Yoast Open Graph image container.
+	 *
+	 * @param bool $has_images Whether Yoast already found an image.
+	 * @return object
+	 */
+	private function image_container( bool $has_images ) {
+		return new class( $has_images ) {
+			/**
+			 * Added URLs.
+			 *
+			 * @var string[]
+			 */
+			public $added = array();
+
+			/**
+			 * Whether images exist.
+			 *
+			 * @var bool
+			 */
+			private $has;
+
+			/**
+			 * Constructor.
+			 *
+			 * @param bool $has Whether images exist.
+			 */
+			public function __construct( bool $has ) {
+				$this->has = $has;
+			}
+
+			/**
+			 * Whether images exist.
+			 *
+			 * @return bool
+			 */
+			public function has_images() {
+				return $this->has || array() !== $this->added;
+			}
+
+			/**
+			 * Adds an image.
+			 *
+			 * @param string $url Image URL.
+			 */
+			public function add_image_by_url( $url ) {
+				$this->added[] = $url;
+			}
+		};
+	}
+
+	/**
+	 * The core block-theme viewport tag is removed when our template is served.
+	 */
+	public function test_load_template_removes_block_viewport_tag(): void {
+		$this->stub_page( 7, true );
+		Actions\expectRemoved( 'wp_head' )->once()->with( '_block_template_viewport_meta_tag', 0 );
+
+		$this->assertSame( '/plugin/templates/page-simple-bio-links.php', ( new GULOLI_Frontend() )->load_template( 'theme.php' ) );
+	}
+
+	/**
+	 * Other pages keep their template and the core viewport tag.
+	 */
+	public function test_load_template_untouched_elsewhere(): void {
+		$this->stub_page( 7, false );
+		Actions\expectRemoved( 'wp_head' )->never();
+
+		$this->assertSame( 'theme.php', ( new GULOLI_Frontend() )->load_template( 'theme.php' ) );
+	}
+
+	/**
+	 * The document title drops the site name when it equals the profile name.
+	 */
+	public function test_document_title_without_duplicate_site_name(): void {
+		$this->stub_page( 7, true, array( 'profile_name' => 'Lichtzeit' ) );
+		$frontend = new GULOLI_Frontend();
+
+		$this->assertSame(
+			array( 'title' => 'Lichtzeit' ),
+			$frontend->filter_document_title(
+				array(
+					'title' => 'Links',
+					'site'  => ' lichtzeit ',
+				)
+			)
+		);
+		$this->assertSame(
+			array(
+				'title' => 'Lichtzeit',
+				'site'  => 'Example Blog',
+			),
+			$frontend->filter_document_title(
+				array(
+					'title' => 'Links',
+					'site'  => 'Example Blog',
+				)
+			)
+		);
+	}
+
+	/**
+	 * The Yoast title appends the site name only when it differs from the profile name.
+	 */
+	public function test_yoast_title_without_duplicate_site_name(): void {
+		$this->stub_page( 7, true, array( 'profile_name' => 'Lichtzeit' ) );
+
+		Functions\when( 'get_bloginfo' )->justReturn( 'LICHTZEIT' );
+		$this->assertSame( 'Lichtzeit', ( new GULOLI_Frontend() )->filter_yoast_title( 'Links - Lichtzeit' ) );
+
+		Functions\when( 'get_bloginfo' )->justReturn( 'Example Blog' );
+		$this->assertSame( 'Lichtzeit - Example Blog', ( new GULOLI_Frontend() )->filter_yoast_title( 'Links - Example Blog' ) );
+	}
+
+	/**
+	 * A custom Yoast SEO title on the page wins.
+	 */
+	public function test_yoast_custom_title_wins(): void {
+		$this->stub_page( 7, true, array( 'profile_name' => 'Lichtzeit' ) );
+		Functions\when( 'get_bloginfo' )->justReturn( 'Example Blog' );
+		Functions\when( 'get_post_meta' )->alias(
+			static function ( $id, $key ) {
+				return 7 === $id && '_yoast_wpseo_title' === $key ? 'My custom title' : '';
+			}
+		);
+
+		$frontend = new GULOLI_Frontend();
+		$this->assertSame( 'My custom title', $frontend->filter_yoast_title( 'My custom title' ) );
+		$this->assertSame( 'Lichtzeit', $frontend->filter_yoast_og_title( 'Links' ) );
+	}
+
+	/**
+	 * The bio is only a fallback for Yoast's descriptions.
+	 */
+	public function test_yoast_description_is_fallback_only(): void {
+		$this->stub_page( 7, true, array( 'profile_bio' => 'Light and time' ) );
+		$frontend = new GULOLI_Frontend();
+
+		$this->assertSame( 'Light and time', $frontend->filter_yoast_description( '' ) );
+		$this->assertSame( 'Light and time', $frontend->filter_yoast_description( '  ' ) );
+		$this->assertSame( 'Set in Yoast', $frontend->filter_yoast_description( 'Set in Yoast' ) );
+
+		$this->stub_page( 7, false, array( 'profile_bio' => 'Light and time' ) );
+		$this->assertSame( '', $frontend->filter_yoast_description( '' ) );
+	}
+
+	/**
+	 * The profile image is only added when Yoast has no image, and then gets the summary card.
+	 */
+	public function test_yoast_profile_image_is_fallback_and_uses_summary_card(): void {
+		$this->stub_page( 7, true, array( 'profile_image' => 'https://example.com/me.jpg' ) );
+		$frontend = new GULOLI_Frontend();
+
+		$own = $this->image_container( true );
+		$frontend->filter_yoast_og_images( $own );
+		$this->assertSame( array(), $own->added );
+		$this->assertSame( 'summary_large_image', $frontend->filter_yoast_twitter_card_type( 'summary_large_image' ) );
+
+		$empty = $this->image_container( false );
+		$this->assertSame( $empty, $frontend->filter_yoast_og_images( $empty ) );
+		$this->assertSame( array( 'https://example.com/me.jpg' ), $empty->added );
+		$this->assertSame( 'summary', $frontend->filter_yoast_twitter_card_type( 'summary_large_image' ) );
+	}
+
+	/**
+	 * The card filter makes Yoast collect its images first, so the result does not depend on presenter order.
+	 */
+	public function test_yoast_card_type_triggers_image_collection(): void {
+		$this->stub_page( 7, true, array( 'profile_image' => 'https://example.com/me.jpg' ) );
+		$frontend     = new GULOLI_Frontend();
+		$container    = $this->image_container( false );
+		$presentation = new class( $frontend, $container ) {
+			/**
+			 * Frontend under test.
+			 *
+			 * @var GULOLI_Frontend
+			 */
+			private $frontend;
+
+			/**
+			 * Fake image container.
+			 *
+			 * @var object
+			 */
+			private $container;
+
+			/**
+			 * Constructor.
+			 *
+			 * @param GULOLI_Frontend $frontend  Frontend under test.
+			 * @param object          $container Fake image container.
+			 */
+			public function __construct( GULOLI_Frontend $frontend, $container ) {
+				$this->frontend  = $frontend;
+				$this->container = $container;
+			}
+
+			/**
+			 * Like Yoast: the property exists through a generator.
+			 *
+			 * @param string $name Property name.
+			 * @return bool
+			 */
+			public function __isset( $name ) {
+				return 'open_graph_images' === $name;
+			}
+
+			/**
+			 * Like Yoast: generating the images runs the additional-images filter.
+			 *
+			 * @param string $name Property name.
+			 * @return array
+			 */
+			public function __get( $name ) {
+				$this->frontend->filter_yoast_og_images( $this->container );
+				return array();
+			}
+		};
+
+		$this->assertSame( 'summary', $frontend->filter_yoast_twitter_card_type( 'summary_large_image', $presentation ) );
+	}
+
+	/**
+	 * A presentation that throws keeps Yoast's card type.
+	 */
+	public function test_yoast_card_type_survives_throwing_presentation(): void {
+		$this->stub_page( 7, true, array( 'profile_image' => 'https://example.com/me.jpg' ) );
+		$presentation = new class() {
+			/**
+			 * Property exists.
+			 *
+			 * @param string $name Property name.
+			 * @return bool
+			 */
+			public function __isset( $name ) {
+				return true;
+			}
+
+			/**
+			 * Throws an Error, not an Exception.
+			 *
+			 * @param string $name Property name.
+			 * @throws Error Always.
+			 */
+			public function __get( $name ) {
+				throw new Error( 'broken' );
+			}
+		};
+
+		$this->assertSame( 'summary_large_image', ( new GULOLI_Frontend() )->filter_yoast_twitter_card_type( 'summary_large_image', $presentation ) );
+	}
+
+	/**
+	 * Without a profile image Yoast's images and card stay untouched.
+	 */
+	public function test_yoast_without_profile_image(): void {
+		$this->stub_page( 7, true );
+		$frontend = new GULOLI_Frontend();
+
+		$empty = $this->image_container( false );
+		$frontend->filter_yoast_og_images( $empty );
+		$this->assertSame( array(), $empty->added );
+		$this->assertSame( 'summary_large_image', $frontend->filter_yoast_twitter_card_type( 'summary_large_image' ) );
+	}
+
+	/**
+	 * Yoast filters are no-ops on other pages.
+	 */
+	public function test_yoast_filters_untouched_elsewhere(): void {
+		$this->stub_page( 7, false, array( 'profile_image' => 'https://example.com/me.jpg' ) );
+		$frontend = new GULOLI_Frontend();
+
+		$empty = $this->image_container( false );
+		$frontend->filter_yoast_og_images( $empty );
+		$this->assertSame( array(), $empty->added );
+		$this->assertSame( 'summary_large_image', $frontend->filter_yoast_twitter_card_type( 'summary_large_image' ) );
+		$this->assertSame( 'Yoast', $frontend->filter_yoast_title( 'Yoast' ) );
 	}
 
 	/**
