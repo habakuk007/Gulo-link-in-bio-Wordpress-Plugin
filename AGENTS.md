@@ -91,7 +91,7 @@ Administrators and Editors (capability `guloli_manage_settings`) configure profi
 | Class prefix | `GULOLI_` |
 | Function / hook / global / option prefix | `guloli_` |
 | Text domain | `gulo-link-in-bio` |
-| Capability | `guloli_manage_settings` (never `manage_options`) |
+| Capability | `guloli_manage_settings` (content: Administrators + Editors), `guloli_manage_design` (design/technical options: Administrators only); never `manage_options` |
 | Options | `guloli_settings`, `guloli_links` |
 | PHP | 7.4+ (no 8.x-only features) |
 | Escaping / sanitizing | `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()` / `sanitize_text_field()`, `sanitize_hex_color()`, `esc_url_raw()` |
@@ -106,7 +106,7 @@ Accessibility (WCAG 2.2 AA): skip link `#lib-links` stays the first focusable el
 - `templates/page-simple-bio-links.php` — the path is hardcoded in `GULOLI_Frontend::load_template()`
 - Prefixes `GULOLI_` / `guloli_` — collision-avoidance contract
 - The `sanitize_*` callbacks in `GULOLI_Settings` — they protect data integrity
-- Capability slug `guloli_manage_settings` — stored in the roles table; renaming silently locks out Editors
+- Capability slugs `guloli_manage_settings` / `guloli_manage_design` — stored in the roles table; renaming silently locks users out
 
 ## Available Agents
 

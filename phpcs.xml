@@ -35,6 +35,7 @@
 		<properties>
 			<property name="custom_capabilities" type="array">
 				<element value="guloli_manage_settings"/>
+				<element value="guloli_manage_design"/>
 			</property>
 		</properties>
 	</rule>

@@ -63,7 +63,7 @@ beside each violation — required when writing inline suppressions.
 | Rulesets | `WordPress`, `WordPress-Docs`, `WordPress-Extra` |
 | PHP compatibility | `PHPCompatibility` — `testVersion 7.4-` (PHP 7.4 and above) |
 | Text domain | `gulo-link-in-bio` — any other value in `__()` / `_e()` etc. is an error |
-| Custom capability | `guloli_manage_settings` — registered so `WordPress.WP.Capabilities` does not flag it |
+| Custom capabilities | `guloli_manage_settings`, `guloli_manage_design` — registered so `WordPress.WP.Capabilities` does not flag it |
 | Global prefix | `guloli_` (functions, hooks, global vars, constants) / `GULOLI_` (class names) — both accepted by `PrefixAllGlobals` via case-insensitive matching |
 | Line length | 200 characters (hard limit; `Generic.Files.LineLength`) |
 | **Excluded paths** | `vendor/*`, `node_modules/*`, `tests/bootstrap.php`, `bin/*`, `assets/js/*`, `assets/css/*` |

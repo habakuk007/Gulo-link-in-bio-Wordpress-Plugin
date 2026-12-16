@@ -147,6 +147,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
+= 1.0.0 =
+* Changed: Editors now manage only the content (profile name, bio and image, links, social links). Design and technical settings (page, colors, button style, profile type, social icon style, legal URLs, noindex) need the new `guloli_manage_design` capability, granted to Administrators only; Editors see them as a read-only summary. To let Editors keep design access, grant `guloli_manage_design` with a role-editor plugin.
+
 = 0.5.0 =
 * Added: Optional "Clean mode" (Settings > SEO > Performance). It stops other plugins' and the theme's styles and scripts from loading on the link-in-bio page. Off by default; the admin bar stays, and developers can keep more handles with the `guloli_clean_mode_keep_handles` filter.
 * Added: Move up / move down buttons for links and headings in the settings page, as a keyboard- and screen-reader-friendly alternative to drag and drop (WCAG 2.5.7). The new position is announced to screen readers.
@@ -171,6 +174,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 See `changelog.txt` for older entries.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+Editors can no longer change design and technical settings; only Administrators hold the new `guloli_manage_design` capability. Grant it to other roles with a role-editor plugin if needed.
 
 = 0.5.0 =
 Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, the noindex setting is passed to that SEO plugin.

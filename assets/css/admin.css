@@ -315,6 +315,41 @@
 	gap: 4px;
 }
 
+/* ── Read-only summary of admin-only settings (editors) ───────────── */
+.lib-readonly-summary > summary {
+	cursor: pointer;
+}
+
+.lib-summary-list {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 20px;
+	margin: 12px 0 0;
+}
+
+.lib-summary-list dt {
+	font-weight: 600;
+}
+
+.lib-summary-list dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.lib-color-swatch {
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 6px;
+	border: 1px solid #8c8f94;
+}
+
+.lib-summary-title {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
 .lib-move .button[aria-disabled="true"] {
 	cursor: default;
 	opacity: 0.5;

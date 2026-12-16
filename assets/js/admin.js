@@ -33,7 +33,10 @@
 
 	// ── Color pickers ───────────────────────────────────────────────
 
-	$( '.lib-color-picker' ).wpColorPicker();
+	// Design fields are only rendered for users with the design capability.
+	if ( guloAdmin.canDesign ) {
+		$( '.lib-color-picker' ).wpColorPicker();
+	}
 
 	// ── Background type toggle ──────────────────────────────────────
 
