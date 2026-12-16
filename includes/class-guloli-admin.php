@@ -591,6 +591,23 @@ class GULOLI_Admin {
 								</p>
 							</td>
 						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Performance', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<label>
+									<input
+										type="checkbox"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[clean_mode]"
+										value="1"
+										<?php checked( $s['clean_mode'] ); ?>
+									/>
+									<?php esc_html_e( 'Clean mode: do not load other plugins\' and the theme\'s styles and scripts on this page', 'gulo-link-in-bio' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'Only this plugin\'s files and the admin bar stay. Turn this off if analytics or a consent tool stops working.', 'gulo-link-in-bio' ); ?>
+								</p>
+							</td>
+						</tr>
 					</table>
 				</div>
 

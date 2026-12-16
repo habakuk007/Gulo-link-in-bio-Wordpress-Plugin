@@ -387,4 +387,117 @@ final class Test_GULOLI_Frontend extends TestCase {
 
 		$this->assertTrue( ( new GULOLI_Frontend() )->filter_jetpack_open_graph( true ) );
 	}
+
+	/**
+	 * Returns a fake WP_Dependencies that records dequeued handles.
+	 *
+	 * @param string[] $queue Queued handles.
+	 * @return object
+	 */
+	private function make_assets( array $queue ) {
+		return new class( $queue ) {
+			/**
+			 * Queue.
+			 *
+			 * @var string[]
+			 */
+			public $queue;
+
+			/**
+			 * Dequeued handles.
+			 *
+			 * @var string[]
+			 */
+			public $dequeued = array();
+
+			/**
+			 * Constructor.
+			 *
+			 * @param string[] $queue Queue.
+			 */
+			public function __construct( array $queue ) {
+				$this->queue = $queue;
+			}
+
+			/**
+			 * Records a dequeue.
+			 *
+			 * @param string $handle Handle.
+			 */
+			public function dequeue( $handle ) {
+				$this->dequeued[] = $handle;
+			}
+		};
+	}
+
+	/**
+	 * Tests that clean mode removes foreign handles and keeps own, allowlisted and non-string ones.
+	 */
+	public function test_get_handles_to_remove_keeps_own_and_allowlisted(): void {
+		$queue = array( 'theme-style', 'guloli-frontend', 'guloli-extra', 'admin-bar', 'yoast-css', 42 );
+
+		$this->assertSame(
+			array( 'theme-style', 'yoast-css' ),
+			GULOLI_Frontend::get_handles_to_remove( $queue, array( 'admin-bar' ) )
+		);
+	}
+
+	/**
+	 * Tests that the keep list is filterable and falls back on an invalid filter result.
+	 */
+	public function test_get_kept_handles_is_filterable(): void {
+		Functions\when( 'apply_filters' )->alias(
+			static function ( $tag, $value ) {
+				return array_merge( $value, array( 'analytics', 7 ) );
+			}
+		);
+		$kept = GULOLI_Frontend::get_kept_handles();
+		$this->assertContains( 'guloli-frontend', $kept );
+		$this->assertContains( 'analytics', $kept );
+		$this->assertNotContains( 7, $kept );
+
+		Functions\when( 'apply_filters' )->justReturn( 'nope' );
+		$this->assertContains( 'admin-bar', GULOLI_Frontend::get_kept_handles() );
+	}
+
+	/**
+	 * Tests that clean mode does nothing when the setting is off, even on the lib page.
+	 */
+	public function test_maybe_clean_assets_noop_when_setting_off(): void {
+		$this->stub_page( 5, true, array( 'clean_mode' => false ) );
+		Functions\expect( 'wp_styles' )->never();
+		Functions\expect( 'wp_scripts' )->never();
+
+		( new GULOLI_Frontend() )->maybe_clean_assets();
+		$this->addToAssertionCount( 1 );
+	}
+
+	/**
+	 * Tests that clean mode does nothing on other pages.
+	 */
+	public function test_maybe_clean_assets_noop_on_other_pages(): void {
+		$this->stub_page( 5, false, array( 'clean_mode' => true ) );
+		Functions\expect( 'wp_styles' )->never();
+
+		( new GULOLI_Frontend() )->maybe_clean_assets();
+		$this->addToAssertionCount( 1 );
+	}
+
+	/**
+	 * Tests that clean mode dequeues foreign styles and scripts on the lib page.
+	 */
+	public function test_maybe_clean_assets_dequeues_foreign_handles(): void {
+		$this->stub_page( 5, true, array( 'clean_mode' => true ) );
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+
+		$styles  = $this->make_assets( array( 'guloli-frontend', 'theme', 'admin-bar' ) );
+		$scripts = $this->make_assets( array( 'jquery', 'admin-bar' ) );
+		Functions\when( 'wp_styles' )->justReturn( $styles );
+		Functions\when( 'wp_scripts' )->justReturn( $scripts );
+
+		( new GULOLI_Frontend() )->maybe_clean_assets();
+
+		$this->assertSame( array( 'theme' ), $styles->dequeued );
+		$this->assertSame( array( 'jquery' ), $scripts->dequeued );
+	}
 }

@@ -346,6 +346,18 @@ msgstr ""
 msgid "Adds a noindex tag to the page. Use this if you prefer the page not to appear in Google or Bing results."
 msgstr ""
 
+#: includes/class-guloli-admin.php:591
+msgid "Performance"
+msgstr ""
+
+#: includes/class-guloli-admin.php:600
+msgid "Clean mode: do not load other plugins' and the theme's styles and scripts on this page"
+msgstr ""
+
+#: includes/class-guloli-admin.php:603
+msgid "Only this plugin's files and the admin bar stay. Turn this off if analytics or a consent tool stops working."
+msgstr ""
+
 #: includes/class-guloli-admin.php:595
 msgid "Save Settings"
 msgstr ""
