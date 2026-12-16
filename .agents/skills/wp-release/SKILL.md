@@ -87,7 +87,7 @@ git push -u origin release/X.Y.Z
 bash .agents/skills/gh-bot/gh-bot.sh pr release/X.Y.Z "Release X.Y.Z" --body-file <path>
 ```
 
-`gh-bot.sh pr` opens PRs against `main` for `release/*` and `hotfix/*`, and against `develop` for every other branch. The user reviews and merges; never merge as the bot. Validate `readme.txt` (Step 9) before merging.
+`gh-bot.sh pr` opens PRs against `main` for `release/*` and `hotfix/*`, and against `develop` for every other branch. The user reviews and merges; never merge as the bot. Validate `readme.txt` (Step 10) before merging.
 
 ### Step 7: Tag on `main`
 
@@ -117,7 +117,11 @@ bash .agents/skills/gh-bot/gh-bot.sh pr main "Merge main back into develop (X.Y.
 
 It needs no content review (it only syncs). Merge it with a merge commit, not squash or rebase, so `main` stays an ancestor of `develop`. Open it right after the tag, with no other commits on `main` in between (otherwise they ride along unnoticed), and before the next release branch is cut. If it conflicts, resolve the version and changelog files in favour of `main`; for any other file keep the `develop` side if the change landed on `develop` after the release branch was cut, and ask the user when unsure.
 
-### Step 9: Validate readme.txt (recommended before merging the release PR)
+### Step 9: Refresh the readme translations (after the tag)
+
+The readme strings change with every release. Once the new `Stable tag` is live on WordPress.org, follow the workflow in `languages/readme-translations/README.md`: export the strings per locale, translate new or changed ones (`/translate-de` for `de_DE` informal and `de_DE_formal`), save as `readme-<locale>.po` and import them on the GlotPress locale pages. Not part of the release ZIP.
+
+### Step 10: Validate readme.txt (recommended before merging the release PR)
 
 Open <https://wordpress.org/plugins/developers/readme-validator/> and paste the contents of `readme.txt`.
 
