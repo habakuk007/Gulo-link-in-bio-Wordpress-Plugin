@@ -17,6 +17,7 @@ includes/class-guloli-plugin.php     Singleton boot class; activate/deactivate s
 includes/class-guloli-settings.php   Settings helper: get(), get_links(), sanitize callbacks
 includes/class-guloli-admin.php      Admin menu, Settings API registration, page render
 includes/class-guloli-social-meta.php OG / Twitter Card tag builder + renderer (unit-testable)
+includes/class-guloli-seo-compat.php   Hands profile values to Rank Math, AIOSEO, SEOPress and TSF via their filters
 includes/class-guloli-frontend.php   Page template registration + lazy asset enqueueing
 templates/page-simple-bio-links.php         Full HTML page (DOCTYPE → wp_footer); sets $guloli_settings/$guloli_links
 templates/display.php             Accessible link-in-bio HTML partial (profile + nav + footer)

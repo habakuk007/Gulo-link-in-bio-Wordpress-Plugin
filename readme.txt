@@ -151,7 +151,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host.
 * Added: A "View page" button next to "Save Settings" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead.
 * Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
-* Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the link-in-bio page no longer prints its own robots, description and JSON-LD tags (no duplicates),; the JSON-LD image URL is now absolute.
+* Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the link-in-bio page no longer prints its own robots, description and JSON-LD tags (no duplicates); the JSON-LD image URL is now absolute.
 * Added: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the profile name, bio and image (and the noindex setting) are passed to the SEO plugin's own filters for title, description and social tags.
 * Added: Filter `guloli_social_meta_seo_plugin` to override the detected SEO plugin for the social meta tags.
 * Added: Link previews now include the profile image alt text (`og:image:alt`), and relative image URLs are made absolute.
