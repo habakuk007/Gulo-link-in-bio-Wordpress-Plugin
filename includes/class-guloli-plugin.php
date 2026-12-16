@@ -62,6 +62,7 @@ class GULOLI_Plugin {
 		}
 
 		new GULOLI_Frontend();
+		new GULOLI_SEO_Compat();
 
 		if ( is_admin() ) {
 			new GULOLI_Admin();

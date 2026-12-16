@@ -62,6 +62,7 @@ includes/
   class-guloli-settings.php       <- get(), get_links(), sanitize callbacks
   class-guloli-admin.php          <- Admin menu, Settings API, page render, cache purge
   class-guloli-social-meta.php    <- OG / Twitter Card tag builder + renderer
+  class-guloli-seo-compat.php    <- Profile values into Rank Math, AIOSEO, SEOPress, TSF filters
   class-guloli-frontend.php       <- Page template registration, lazy asset enqueueing
 templates/
   page-simple-bio-links.php       <- Full HTML page (DOCTYPE -> wp_footer)
