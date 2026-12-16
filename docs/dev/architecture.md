@@ -14,6 +14,7 @@ includes/
   social-platforms.php         default platform catalogue (returned array)
   class-guloli-admin.php       menu, Settings API registration, settings page, page cache purge
   class-guloli-social-meta.php Open Graph / Twitter Card tag builder + renderer
+  class-guloli-seo-compat.php  Profile values into Rank Math, AIOSEO, SEOPress, TSF filters
   class-guloli-frontend.php    template registration, lazy assets, SEO meta, admin bar
 templates/
   page-simple-bio-links.php    full HTML page (DOCTYPE to wp_footer)
@@ -36,6 +37,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
 | `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; purges page caches when the settings change |
+| `GULOLI_SEO_Compat` | Feeds the profile title, description, image, type and noindex into Rank Math, AIOSEO, SEOPress and The SEO Framework through their filters (see below); pure value builders are static and unit-tested |
 | `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; also renders the robots/description meta and the JSON-LD block (`Person` with `image`, or `Organization` with `logo`, by the `profile_type` setting; both list the visible http(s) social links as `sameAs`); `og:type` is `profile` for a person and `website` for an organization; detects Yoast and other SEO plugins so no duplicate tags are printed (with another SEO plugin, robots, description and JSON-LD are skipped too; with Yoast, only `og:image:alt` and the JSON-LD are printed, see [Yoast SEO](#yoast-seo)); `twitter:card` is `summary`, as the only image is the square profile image; the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
 | `GULOLI_Frontend` | Replaces the template of the selected page (and unhooks core's block-theme viewport tag, as the template prints its own), enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, sets the document title (profile name; the site name is dropped when it equals the profile name), integrates with Yoast SEO |
 
@@ -62,6 +64,23 @@ With Yoast SEO active the plugin prints no description or social tags of its own
 | `wpseo_twitter_card_type` | `summary` when the profile image was added above |
 
 Yoast prints no `og:image:alt`, so the plugin prints it itself, only when Yoast's `og:image` is the profile image. The JSON-LD Person or Organization block is printed as before.
+
+### Rank Math, AIOSEO, SEOPress, The SEO Framework
+
+`GULOLI_SEO_Compat` hands the profile values to these plugins through their own filters, so each tag appears once and describes the profile. Every callback does nothing outside the link-in-bio page, or when `guloli_social_meta_seo_plugin` does not report `'other'` (so returning `''` is the opt-out). Unlike Yoast, the profile values always win over the page's own values (except the TSF title and description, which only replace TSF's generated values). With an empty profile value the SEO plugin's value is kept. The plugin prints no social tags, robots, description or JSON-LD itself here.
+
+| Plugin | Filters used | Notes |
+|--------|--------------|-------|
+| Rank Math | `rank_math/frontend/title`, `.../description`, `.../robots`, `rank_math/opengraph/{facebook/og_title,facebook/og_description,facebook/og_type,twitter/twitter_title,twitter/twitter_description,facebook/image,twitter/image,twitter/card_type}`, `rank_math/opengraph/type` | Robots is an array; `index` becomes `noindex` |
+| All in One SEO | `aioseo_title`, `aioseo_description`, `aioseo_robots_meta`, `aioseo_facebook_tags`, `aioseo_twitter_tags` | The tag filters get a map (`og:title`, `og:image`, `twitter:card`, ...); a replaced image drops `og:image:width/height/secure_url`. Key names read from the plugin source |
+| SEOPress | `seopress_titles_title`, `seopress_titles_desc`, `seopress_titles_robots`, `seopress_social_og_title`, `..._og_desc`, `..._og_type`, `..._og_thumb`, `..._twitter_card_summary`, `..._twitter_card_title`, `..._twitter_card_desc`, `..._twitter_card_thumb` | The social and robots filters receive the whole `<meta>` tag, so replacements are built and escaped here |
+| The SEO Framework 5.x | `the_seo_framework_title_from_generation`, `the_seo_framework_generated_description`, `the_seo_framework_robots_meta_array`, `the_seo_framework_meta_render_data` | TSF has no filter for og:type, og:title, twitter:card or the image URL; those are rewritten in the render data (entries with `attributes` `property`/`name` and `content`) |
+
+No `og:image:alt` is added for these plugins. Not verified against a running install: the filters were read from the plugins' documentation and source, and the unit tests use the documented shapes.
+
+### Other social-sharing plugins and themes
+
+Plugins and themes that print their own `og:*` / `twitter:*` tags on every singular page are not switched off: no clash with a named plugin or theme has been reproduced, and no documented filter was found. Jetpack and Jetpack Social are handled in `GULOLI_Frontend`. Add a switch-off only after reproducing a clash and finding the filter in the plugin's source.
 
 ## Data flow
 

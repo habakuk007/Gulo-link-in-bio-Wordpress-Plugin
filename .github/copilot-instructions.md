@@ -44,6 +44,7 @@ includes/
   class-guloli-settings.php       ← Static helper: get(), get_links(), sanitize callbacks
   class-guloli-admin.php          ← Top-level admin menu, Settings API, settings page HTML, cache purge
   class-guloli-social-meta.php    ← OG / Twitter Card tag builder + renderer
+  class-guloli-seo-compat.php    ← Profile values into Rank Math, AIOSEO, SEOPress, TSF filters
   class-guloli-frontend.php       ← Page template registration, lazy asset enqueue, SEO meta, admin bar
 templates/
   page-simple-bio-links.php       ← Full standalone HTML page (DOCTYPE → wp_footer)
