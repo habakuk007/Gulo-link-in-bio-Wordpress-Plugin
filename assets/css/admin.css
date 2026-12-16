@@ -310,7 +310,12 @@
 	gap: 6px;
 }
 
-.lib-social-move {
+.lib-move {
 	display: inline-flex;
 	gap: 4px;
+}
+
+.lib-move .button[aria-disabled="true"] {
+	cursor: default;
+	opacity: 0.5;
 }
