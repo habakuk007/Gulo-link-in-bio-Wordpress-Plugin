@@ -42,7 +42,7 @@ class GULOLI_Plugin {
 	/**
 	 * Fires on WordPress 'init' — boots sub-systems.
 	 *
-	 * Also ensures the guloli_manage_settings capability is present on existing
+	 * Also ensures the guloli_manage_settings and guloli_manage_design capabilities are present on existing
 	 * installations that pre-date this feature (upgrade compatibility).
 	 *
 	 * @return void
@@ -50,14 +50,18 @@ class GULOLI_Plugin {
 	public function init(): void {
 		// Grant the capability if it is missing (handles plugin upgrades).
 		$role = get_role( 'administrator' );
-		if ( $role instanceof WP_Role && ! $role->has_cap( 'guloli_manage_settings' ) ) {
+		if (
+			$role instanceof WP_Role
+			&& ( ! $role->has_cap( 'guloli_manage_settings' ) || ! $role->has_cap( 'guloli_manage_design' ) )
+		) {
 			self::grant_settings_capability();
 
 			// Also update the current user's in-memory capability object so that
-			// this same request benefits from the newly granted cap without a reload.
+			// this same request benefits from the newly granted caps without a reload.
 			$current_user = wp_get_current_user();
-			if ( $current_user instanceof WP_User && $current_user->exists() ) {
+			if ( $current_user instanceof WP_User && $current_user->exists() && in_array( 'administrator', (array) $current_user->roles, true ) ) {
 				$current_user->add_cap( 'guloli_manage_settings' );
+				$current_user->add_cap( 'guloli_manage_design' );
 			}
 		}
 
@@ -102,12 +106,14 @@ class GULOLI_Plugin {
 			$role = get_role( $role_name );
 			if ( $role instanceof WP_Role ) {
 				$role->remove_cap( 'guloli_manage_settings' );
+				$role->remove_cap( 'guloli_manage_design' );
 			}
 		}
 	}
 
 	/**
-	 * Grants the guloli_manage_settings capability to administrators and editors.
+	 * Grants guloli_manage_settings to administrators and editors, and
+	 * guloli_manage_design (design and technical options) to administrators only.
 	 *
 	 * @return void
 	 */
@@ -117,6 +123,11 @@ class GULOLI_Plugin {
 			if ( $role instanceof WP_Role ) {
 				$role->add_cap( 'guloli_manage_settings' );
 			}
+		}
+
+		$admin_role = get_role( 'administrator' );
+		if ( $admin_role instanceof WP_Role ) {
+			$admin_role->add_cap( 'guloli_manage_design' );
 		}
 	}
 }

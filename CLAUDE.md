@@ -98,7 +98,7 @@ When writing or reviewing German translations, use **du/dein** for the `de` file
 
 - **Prefix**: classes `GULOLI_`, functions/hooks/globals/options `guloli_`; JS is wrapped in an IIFE — no globals exposed
 - **Text domain**: `gulo-link-in-bio` in every i18n call
-- **Capability**: `guloli_manage_settings` for all permission checks in this plugin — never `manage_options`
+- **Capability**: `guloli_manage_settings` (content: editors + admins) and `guloli_manage_design` (design/technical options: admins only) for all permission checks in this plugin — never `manage_options`. `GULOLI_Settings::sanitize_settings` enforces the split server-side
 - **Escape outputs**: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`
 - **Sanitize inputs**: `sanitize_text_field()`, `sanitize_hex_color()`, `esc_url_raw()`
 - **No inline JS/CSS** — CSS custom properties are injected via `wp_add_inline_style()` in `GULOLI_Frontend`
@@ -193,7 +193,7 @@ PRs are opened with `bash .agents/skills/gh-bot/gh-bot.sh pr <branch> "<title>" 
 - `templates/page-simple-bio-links.php` — the path is hardcoded in `GULOLI_Frontend::load_template()`; renaming the file breaks the template lookup
 - The prefixes `GULOLI_` (classes) / `guloli_` (functions, hooks, globals, options) — collision-avoidance contract
 - The `sanitize_*` callbacks in `GULOLI_Settings` — they protect data integrity
-- The capability slug `guloli_manage_settings` — it is stored in the WordPress roles table; renaming it silently locks out Editors
+- The capability slugs `guloli_manage_settings` / `guloli_manage_design` — they are stored in the WordPress roles table; renaming them silently locks users out
 
 ## Instruction Files Referenced
 

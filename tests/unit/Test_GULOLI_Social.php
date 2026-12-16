@@ -206,6 +206,7 @@ final class Test_GULOLI_Social extends TestCase {
 	 */
 	public function test_settings_sanitize_validates_social_keys(): void {
 		Functions\when( 'absint' )->alias( 'abs' );
+		Functions\when( 'current_user_can' )->justReturn( true );
 		Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
 
 		$out = GULOLI_Settings::sanitize_settings(

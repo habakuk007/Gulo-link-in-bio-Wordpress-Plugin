@@ -13,6 +13,60 @@
 final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 
 	/**
+	 * Logs in a user holding the plugin capabilities of the given role.
+	 *
+	 * @param string $role administrator (content + design) or editor (content only).
+	 */
+	private function act_as( string $role ): void {
+		$user = self::factory()->user->create_and_get( array( 'role' => $role ) );
+		$user->add_cap( GULOLI_Settings::CAP_CONTENT );
+		if ( 'administrator' === $role ) {
+			$user->add_cap( GULOLI_Settings::CAP_DESIGN );
+		}
+		wp_set_current_user( $user->ID );
+	}
+
+	/**
+	 * An editor save leaves admin-only keys as stored, even for a forged POST.
+	 */
+	public function test_editor_cannot_change_admin_only_settings(): void {
+		update_option(
+			GULOLI_Settings::OPTION_SETTINGS,
+			array(
+				'page_id'     => 5,
+				'seo_noindex' => true,
+				'imprint_url' => 'https://example.com/imprint',
+			)
+		);
+		$this->act_as( 'editor' );
+
+		$result = GULOLI_Settings::sanitize_settings(
+			array(
+				'page_id'      => '99',
+				'seo_noindex'  => '',
+				'imprint_url'  => 'https://evil.example/',
+				'profile_name' => 'Editor name',
+			)
+		);
+
+		$this->assertSame( 5, $result['page_id'] );
+		$this->assertTrue( $result['seo_noindex'] );
+		$this->assertSame( 'https://example.com/imprint', $result['imprint_url'] );
+		$this->assertSame( 'Editor name', $result['profile_name'] );
+	}
+
+	/**
+	 * Activation grants the design capability to administrators only.
+	 */
+	public function test_activation_grants_design_capability_to_administrators_only(): void {
+		GULOLI_Plugin::activate();
+
+		$this->assertTrue( get_role( 'administrator' )->has_cap( 'guloli_manage_design' ) );
+		$this->assertFalse( get_role( 'editor' )->has_cap( 'guloli_manage_design' ) );
+		$this->assertTrue( get_role( 'editor' )->has_cap( 'guloli_manage_settings' ) );
+	}
+
+	/**
 	 * Tests that GULOLI_Settings class is loaded.
 	 */
 	public function test_guloli_settings_class_is_loaded(): void {
@@ -45,6 +99,7 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	 * Tests sanitize_settings with real WP functions.
 	 */
 	public function test_sanitize_settings_with_real_wp_functions(): void {
+		$this->act_as( 'administrator' );
 		$input = array(
 			'page_id'         => '10',
 			'profile_name'    => '<b>Test Name</b>',
@@ -76,6 +131,7 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	 * Tests that sanitize_settings rejects an invalid hex color.
 	 */
 	public function test_sanitize_settings_rejects_invalid_hex_color(): void {
+		$this->act_as( 'administrator' );
 		$result = GULOLI_Settings::sanitize_settings( array( 'button_bg_color' => 'not-a-color' ) );
 
 		$this->assertArrayNotHasKey( 'button_bg_color', $result );
@@ -85,6 +141,7 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	 * Tests that seo_noindex is false when absent from input.
 	 */
 	public function test_sanitize_settings_seo_noindex_false_when_absent(): void {
+		$this->act_as( 'administrator' );
 		$result = GULOLI_Settings::sanitize_settings( array( 'profile_name' => 'Test' ) );
 
 		$this->assertFalse( $result['seo_noindex'] );

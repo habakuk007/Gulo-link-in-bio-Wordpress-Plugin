@@ -22,5 +22,6 @@ foreach ( array( 'administrator', 'editor' ) as $guloli_role_name ) {
 	$guloli_role = get_role( $guloli_role_name );
 	if ( $guloli_role instanceof WP_Role ) {
 		$guloli_role->remove_cap( 'guloli_manage_settings' );
+		$guloli_role->remove_cap( 'guloli_manage_design' );
 	}
 }

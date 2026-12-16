@@ -21,6 +21,18 @@ class GULOLI_Settings {
 	/** WordPress option key for the links JSON array. */
 	const OPTION_LINKS = 'guloli_links';
 
+	/** Capability that lets a user edit the content: profile text/image, links, social links. */
+	public const CAP_CONTENT = 'guloli_manage_settings';
+
+	/** Capability that lets a user edit design and technical options (administrators only). */
+	public const CAP_DESIGN = 'guloli_manage_design';
+
+	/**
+	 * Setting keys that need only CAP_CONTENT. Every other key is design or technical
+	 * and needs CAP_DESIGN.
+	 */
+	public const CONTENT_KEYS = array( 'profile_name', 'profile_bio', 'profile_image', 'social_enabled', 'social_links' );
+
 	/** Item type: a regular link button (default when `type` is absent). */
 	public const TYPE_LINK = 'link';
 
@@ -158,28 +170,81 @@ class GULOLI_Settings {
 	/**
 	 * Sanitize callback for the settings option.
 	 *
+	 * This is the trust boundary of the capability split. Users with only
+	 * guloli_manage_settings (Editors) start from the stored value and replace the
+	 * content keys; every design and technical key is kept as stored, whatever the
+	 * request contains. Users with guloli_manage_design (Administrators) also save
+	 * the design and technical keys.
+	 *
 	 * @param array<string, mixed> $input Raw input from the form.
-	 * @return array<string, string>
+	 * @return array<string, mixed>
 	 */
 	public static function sanitize_settings( $input ): array {
 		if ( ! is_array( $input ) ) {
 			return self::get_defaults();
 		}
 
+		$content = self::sanitize_content_fields( $input );
+
+		if ( current_user_can( self::CAP_DESIGN ) ) {
+			return array_merge( $content, self::sanitize_design_fields( $input ) );
+		}
+
+		$stored = get_option( self::OPTION_SETTINGS, array() );
+		$stored = is_array( $stored ) ? $stored : array();
+
+		// Stored values win for every non-content key; only content keys are replaced.
+		return array_merge( $stored, $content );
+	}
+
+	/**
+	 * Sanitizes the content keys (CONTENT_KEYS): profile text and image, social links.
+	 *
+	 * @param array<string, mixed> $input Raw input from the form.
+	 * @return array<string, mixed>
+	 */
+	private static function sanitize_content_fields( array $input ): array {
+		$output = array();
+
+		// Checkbox — absent when unchecked, so default is false.
+		$output['social_enabled'] = ! empty( $input['social_enabled'] );
+
+		if ( isset( $input['social_links'] ) ) {
+			$output['social_links'] = GULOLI_Social::sanitize_links( $input['social_links'] );
+		}
+
+		$text_fields = array( 'profile_name', 'profile_bio' );
+		foreach ( $text_fields as $field ) {
+			if ( isset( $input[ $field ] ) ) {
+				$output[ $field ] = sanitize_text_field( $input[ $field ] );
+			}
+		}
+
+		if ( isset( $input['profile_image'] ) ) {
+			$output['profile_image'] = esc_url_raw( trim( $input['profile_image'] ) );
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Sanitizes the design and technical keys (everything except CONTENT_KEYS).
+	 *
+	 * Only called for users with CAP_DESIGN.
+	 *
+	 * @param array<string, mixed> $input Raw input from the form.
+	 * @return array<string, mixed>
+	 */
+	private static function sanitize_design_fields( array $input ): array {
 		$output = array();
 
 		if ( isset( $input['page_id'] ) ) {
 			$output['page_id'] = absint( $input['page_id'] );
 		}
 
-		// Checkbox — absent when unchecked, so default is false.
-		$output['seo_noindex'] = ! empty( $input['seo_noindex'] );
-
-		// Link buttons — checkbox is absent when unchecked.
-		$output['links_open_new_tab'] = ! empty( $input['links_open_new_tab'] );
-
-		// Social links — checkboxes are absent when unchecked.
-		$output['social_enabled']      = ! empty( $input['social_enabled'] );
+		// Checkboxes — absent when unchecked, so default is false.
+		$output['seo_noindex']         = ! empty( $input['seo_noindex'] );
+		$output['links_open_new_tab']  = ! empty( $input['links_open_new_tab'] );
 		$output['social_open_new_tab'] = ! empty( $input['social_open_new_tab'] );
 
 		$social_enums = array(
@@ -200,17 +265,6 @@ class GULOLI_Settings {
 			$sanitized = sanitize_hex_color( $input['social_icon_color'] );
 			if ( $sanitized ) {
 				$output['social_icon_color'] = $sanitized;
-			}
-		}
-
-		if ( isset( $input['social_links'] ) ) {
-			$output['social_links'] = GULOLI_Social::sanitize_links( $input['social_links'] );
-		}
-
-		$text_fields = array( 'profile_name', 'profile_bio' );
-		foreach ( $text_fields as $field ) {
-			if ( isset( $input[ $field ] ) ) {
-				$output[ $field ] = sanitize_text_field( $input[ $field ] );
 			}
 		}
 
@@ -236,10 +290,6 @@ class GULOLI_Settings {
 			if ( in_array( $val, array( 'filled', 'glass' ), true ) ) {
 				$output['button_style'] = $val;
 			}
-		}
-
-		if ( isset( $input['profile_image'] ) ) {
-			$output['profile_image'] = esc_url_raw( trim( $input['profile_image'] ) );
 		}
 
 		$url_fields = array( 'imprint_url', 'privacy_url' );

@@ -6,13 +6,15 @@ This page states what the plugin guarantees and what it trusts. It contains no e
 
 | Source | Trusted? | Handling |
 |--------|----------|----------|
-| Administrator or editor (settings page) | Yes, but input is validated | Settings API with nonce, capability check `guloli_manage_settings`, a `sanitize_*` callback per field |
+| Administrator (settings page) | Yes, but input is validated | Settings API with nonce, capability checks `guloli_manage_settings` and `guloli_manage_design`, a `sanitize_*` callback per field |
+| Editor (settings page) | Partly: content only | Same, but `guloli_manage_design` is missing, so design and technical options are kept as stored |
 | Visitor (URL and form values) | **No** | The plugin reads no visitor input; the page shows stored settings only |
 | Other plugins and the theme | Not controlled | Output is escaped at the point of printing |
 
 ## Guarantees
 
 - **Capability.** Every write goes through the Settings API and requires `guloli_manage_settings`, which only administrators and editors hold. `manage_options` is never used: the filter `option_page_capability_guloli_settings_group` replaces the `manage_options` default that `wp-admin/options.php` checks when saving, so editors can save as well as open the page.
+- **Content/design split.** `guloli_manage_design` (administrators only) guards the design and technical options: page assignment, appearance, profile type, social styling, legal URLs and noindex. The boundary is `GULOLI_Settings::sanitize_settings()`, not the hidden form fields: without the capability it starts from the stored value and replaces only the content keys (`profile_name`, `profile_bio`, `profile_image`, `social_enabled`, `social_links`), so a hand-crafted POST cannot change an admin-only key. The decision depends on the capability, not on which keys were posted, because an unchecked checkbox is not posted at all. The links list (`guloli_links`) is content and stays editable for editors.
 - **Sanitizing.** Text uses `sanitize_text_field()`, URLs `esc_url_raw()`, colors `sanitize_hex_color()`, the background and button style an allowlist. Links are validated one by one and stored as JSON with `wp_json_encode()`. Social links are validated against the platform allowlist (unknown IDs are dropped), each URL against the schemes its platform allows (`http`/`https`, `mailto` for e-mail only; `javascript:` and similar are rejected), duplicates and empty URLs are dropped, and the list is capped at 100 entries. The enum settings of the icon row use allowlists and the custom color `sanitize_hex_color()`.
 - **Escaping.** Every value is escaped late: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`. The inline CSS custom properties are built from escaped values and passed through `wp_strip_all_tags()`.
 - **Icon sprite.** Icons are read from bundled files (or a file path added through the `guloli_social_platforms` filter, `.svg` only) and reduced to their `<path>` data, which is re-printed through `esc_attr()`; no markup from the file is printed verbatim. Brand colors are validated 6-digit hex values from the catalogue.
@@ -20,7 +22,7 @@ This page states what the plugin guarantees and what it trusts. It contains no e
 - **External links.** Links that open in a new tab announce "(opens in new tab)".
 - **No remote assets.** All CSS and JavaScript are bundled; nothing is loaded from a CDN. The plugin sends no data to external servers and stores no data about visitors.
 - **Assets only where needed.** The frontend stylesheet loads on the selected page only.
-- **Uninstall.** `uninstall.php` removes both options and the capability.
+- **Uninstall.** `uninstall.php` removes both options and both capabilities.
 
 ## What the visitor's browser contacts
 

@@ -33,10 +33,10 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 
 | Class | Role |
 |-------|------|
-| `GULOLI_Plugin` | Singleton. Loads the other classes, grants the capability `guloli_manage_settings` to administrators and editors on activation, removes it on deactivation |
-| `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity |
+| `GULOLI_Plugin` | Singleton. Loads the other classes, grants `guloli_manage_settings` to administrators and editors and `guloli_manage_design` to administrators only on activation (and on upgrade, when an administrator lacks one of them), removes both on deactivation |
+| `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity; `sanitize_settings` enforces the capability split (see below) |
 | `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
-| `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; purges page caches when the settings change |
+| `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; purges page caches when the settings change; renders the design and technical sections only for `guloli_manage_design` and a read-only summary for everyone else |
 | `GULOLI_SEO_Compat` | Feeds the profile title, description, image, type and noindex into Rank Math, AIOSEO, SEOPress and The SEO Framework through their filters (see below); pure value builders are static and unit-tested |
 | `GULOLI_Social_Meta` | Builds and escapes the Open Graph / Twitter Card tags; also renders the robots/description meta and the JSON-LD block (`Person` with `image`, or `Organization` with `logo`, by the `profile_type` setting; both list the visible http(s) social links as `sameAs`); `og:type` is `profile` for a person and `website` for an organization; detects Yoast and other SEO plugins so no duplicate tags are printed (with another SEO plugin, robots, description and JSON-LD are skipped too; with Yoast, only `og:image:alt` and the JSON-LD are printed, see [Yoast SEO](#yoast-seo)); `twitter:card` is `summary`, as the only image is the square profile image; the detection can be overridden with the `guloli_social_meta_seo_plugin` filter |
 | `GULOLI_Frontend` | Replaces the template of the selected page (and unhooks core's block-theme viewport tag, as the template prints its own), enqueues the stylesheet and the inline custom properties, prints SEO and Open Graph meta, sets the document title (profile name; the site name is dropped when it equals the profile name), integrates with Yoast SEO |
@@ -104,6 +104,17 @@ Plugins and themes that print their own `og:*` / `twitter:*` tags on every singu
 | `guloli_settings` | array | `profile_type` (`person`/`organization`, default `person`), `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `links_open_new_tab` (link buttons get `target="_blank"` and the "(opens in new tab)" label; default on), `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex`, `social_enabled`, `social_position` (`below-profile`/`below-links`), `social_icon_size` (`sm`/`md`/`lg`), `social_icon_style` (`mono`/`brand`/`custom`), `social_icon_color`, `social_open_new_tab`, `social_links` (ordered list of `{platform, url, enabled}`; no extra option key) |
 | `guloli_links` | string (JSON) | list of `{type, title, url, active}`; `type` is `link` (default when absent) or `heading` (title only, `url` is always empty) |
 
+## Capabilities and the settings split
+
+One settings page, two capabilities:
+
+| Capability | Held by | Keys in `guloli_settings` (and `guloli_links`) |
+|------------|---------|-----------------------------------------------|
+| `guloli_manage_settings` | Administrators, editors | Content: `profile_name`, `profile_bio`, `profile_image`, `social_enabled`, `social_links`, and the links list (`guloli_links`). Also required to open the page |
+| `guloli_manage_design` | Administrators | Design and technical: `page_id`, `profile_type`, `links_open_new_tab`, all appearance keys (`background_type`, `background_color`, `gradient_*`, `button_*`, `profile_text_color`), `social_position`, `social_icon_*`, `social_open_new_tab`, `imprint_url`, `privacy_url`, `seo_noindex` |
+
+The key lists live in `GULOLI_Settings` (`CONTENT_KEYS`, `CAP_CONTENT`, `CAP_DESIGN`). A user without `guloli_manage_design` sees an editable content form plus a closed `<details>` with a read-only text summary of the design values (no disabled inputs). `assets/js/admin.js` initializes the color pickers only when `guloAdmin.canDesign` is true. Sites that want editors to keep design access can grant `guloli_manage_design` with a role-editor plugin.
+
 ## Constants
 
 `GULOLI_VERSION`, `GULOLI_PLUGIN_FILE`, `GULOLI_PLUGIN_DIR`, `GULOLI_PLUGIN_URL`, `GULOLI_PLUGIN_BASENAME`, all defined in `gulo-link-in-bio.php`.
@@ -113,7 +124,7 @@ Plugins and themes that print their own `og:*` / `twitter:*` tags on every singu
 - The option names `guloli_settings` and `guloli_links`: renaming loses saved data.
 - The template path `templates/page-simple-bio-links.php`: it is hardcoded in `GULOLI_Frontend::load_template()`.
 - The prefixes `GULOLI_` (classes) and `guloli_` (functions, hooks, globals, options).
-- The capability slug `guloli_manage_settings`: it is stored in the roles table, renaming it silently locks out editors.
+- The capability slugs `guloli_manage_settings` and `guloli_manage_design`: they are stored in the roles table, renaming them silently locks users out.
 
 ## Tests and tooling
 

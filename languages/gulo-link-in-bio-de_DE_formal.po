@@ -554,3 +554,31 @@ msgstr "Gibt Suchmaschinen und sozialen Netzwerken an, ob es auf dieser Seite um
 #: includes/class-guloli-admin.php:511
 msgid "Open links in a new tab"
 msgstr "Links in einem neuen Tab öffnen"
+
+#: includes/class-guloli-admin.php
+msgid "Design & technical settings (managed by administrators)"
+msgstr "Design- und technische Einstellungen (von Administratoren verwaltet)"
+
+#: includes/class-guloli-admin.php
+msgid "Edit your profile, links and social links here. Design and technical settings are managed by administrators."
+msgstr "Bearbeiten Sie hier Ihr Profil, Ihre Links und Ihre Social-Links. Design- und technische Einstellungen werden von Administratoren verwaltet."
+
+#: includes/class-guloli-admin.php
+msgid "No"
+msgstr "Nein"
+
+#: includes/class-guloli-admin.php
+msgid "Not set"
+msgstr "Nicht festgelegt"
+
+#: includes/class-guloli-admin.php
+msgid "Open social links in a new tab"
+msgstr "Social-Links in einem neuen Tab öffnen"
+
+#: includes/class-guloli-admin.php
+msgid "These settings can only be changed by administrators. You see the current values here for reference."
+msgstr "Diese Einstellungen können nur von Administratoren geändert werden. Sie sehen hier die aktuellen Werte zur Information."
+
+#: includes/class-guloli-admin.php
+msgid "Yes"
+msgstr "Ja"

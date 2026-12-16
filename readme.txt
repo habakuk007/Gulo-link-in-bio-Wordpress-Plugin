@@ -147,6 +147,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
+= 1.0.0 =
+* Changed: Editors now manage only the content (profile name, bio and image, links, social links). Design and technical settings (page, colors, button style, profile type, social icon style, legal URLs, noindex) need the new `guloli_manage_design` capability, granted to Administrators only; Editors see them as a read-only summary. To let Editors keep design access, grant `guloli_manage_design` with a role-editor plugin.
+
 = 0.5.0 =
 * Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host.
 * Added: A "View page" button next to "Save Settings" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead.

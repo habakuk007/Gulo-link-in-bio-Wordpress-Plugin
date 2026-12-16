@@ -17,11 +17,23 @@ use PHPUnit\Framework\TestCase;
 final class Test_GULOLI_Settings extends TestCase {
 
 	/**
+	 * Whether the simulated user holds guloli_manage_design (administrator).
+	 *
+	 * @var bool
+	 */
+	private bool $can_design = true;
+
+	/**
 	 * Sets up Brain\Monkey before each test.
 	 */
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		Functions\when( 'current_user_can' )->alias(
+			function ( $cap ) {
+				return GULOLI_Settings::CAP_DESIGN === $cap ? $this->can_design : true;
+			}
+		);
 	}
 
 	/**
@@ -748,5 +760,185 @@ public function test_sanitize_settings_links_open_new_tab_checkbox(): void {
 	$this->assertTrue( GULOLI_Settings::sanitize_settings( array( 'links_open_new_tab' => '1' ) )['links_open_new_tab'] );
 	$this->assertFalse( GULOLI_Settings::sanitize_settings( array() )['links_open_new_tab'] );
 	$this->assertFalse( GULOLI_Settings::sanitize_settings( array( 'links_open_new_tab' => '' ) )['links_open_new_tab'] );
+}
+
+	// ── Capability split (#109) ──────────────────────────────────────────
+
+	/**
+	 * Stored settings with non-default values in every admin-only key.
+	 *
+	 * @return array<string, mixed>
+	 */
+private function stored_admin_settings(): array {
+	return array(
+		'page_id'             => 42,
+		'profile_type'        => 'organization',
+		'profile_name'        => 'Old name',
+		'profile_bio'         => 'Old bio',
+		'profile_image'       => 'https://example.com/old.jpg',
+		'background_type'     => 'solid',
+		'background_color'    => '#111111',
+		'gradient_start'      => '#222222',
+		'gradient_end'        => '#333333',
+		'button_style'        => 'glass',
+		'links_open_new_tab'  => true,
+		'button_bg_color'     => '#444444',
+		'button_text_color'   => '#555555',
+		'profile_text_color'  => '#666666',
+		'seo_noindex'         => true,
+		'imprint_url'         => 'https://example.com/imprint',
+		'privacy_url'         => 'https://example.com/privacy',
+		'social_enabled'      => true,
+		'social_position'     => 'below-links',
+		'social_icon_size'    => 'lg',
+		'social_icon_style'   => 'custom',
+		'social_icon_color'   => '#777777',
+		'social_open_new_tab' => true,
+		'social_links'        => array(),
+	);
+}
+
+	/**
+	 * A forged POST with every admin-only key, plus new content values.
+	 *
+	 * @return array<string, mixed>
+	 */
+private function forged_input(): array {
+	return array(
+		'page_id'             => '99',
+		'profile_type'        => 'person',
+		'profile_name'        => 'New name',
+		'profile_bio'         => 'New bio',
+		'profile_image'       => 'https://example.com/new.jpg',
+		'background_type'     => 'gradient',
+		'background_color'    => '#aaaaaa',
+		'gradient_start'      => '#bbbbbb',
+		'gradient_end'        => '#cccccc',
+		'button_style'        => 'filled',
+		'links_open_new_tab'  => '',
+		'button_bg_color'     => '#dddddd',
+		'button_text_color'   => '#eeeeee',
+		'profile_text_color'  => '#ffffff',
+		'seo_noindex'         => '',
+		'imprint_url'         => 'https://evil.example/',
+		'privacy_url'         => 'https://evil.example/',
+		'social_position'     => 'below-profile',
+		'social_icon_size'    => 'sm',
+		'social_icon_style'   => 'mono',
+		'social_icon_color'   => '#000000',
+		'social_open_new_tab' => '',
+	);
+}
+
+	/**
+	 * Editors save content keys, but a forged POST cannot change any admin-only key,
+	 * including checkboxes that are absent from the request.
+	 */
+public function test_editor_save_keeps_every_admin_only_key_as_stored(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	$this->can_design = false;
+	$stored           = $this->stored_admin_settings();
+	Functions\when( 'get_option' )->justReturn( $stored );
+
+	$out = GULOLI_Settings::sanitize_settings( $this->forged_input() );
+
+	foreach ( $stored as $key => $value ) {
+		if ( in_array( $key, GULOLI_Settings::CONTENT_KEYS, true ) ) {
+			continue;
+		}
+		$this->assertSame( $value, $out[ $key ], "Admin-only key changed by an editor: {$key}" );
+	}
+	$this->assertSame( 'New name', $out['profile_name'] );
+	$this->assertSame( 'New bio', $out['profile_bio'] );
+	$this->assertSame( 'https://example.com/new.jpg', $out['profile_image'] );
+}
+
+	/**
+	 * An editor request without any checkbox keys leaves the stored checkboxes alone.
+	 */
+public function test_editor_save_without_checkbox_keys_keeps_stored_checkboxes(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( $this->stored_admin_settings() );
+
+	$out = GULOLI_Settings::sanitize_settings( array( 'profile_name' => 'Name' ) );
+
+	$this->assertTrue( $out['seo_noindex'] );
+	$this->assertTrue( $out['links_open_new_tab'] );
+	$this->assertTrue( $out['social_open_new_tab'] );
+}
+
+	/**
+	 * The editor-owned social_enabled checkbox follows the request (unchecked = not posted).
+	 */
+public function test_editor_save_updates_social_enabled_checkbox(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( $this->stored_admin_settings() );
+
+	$this->assertFalse( GULOLI_Settings::sanitize_settings( array() )['social_enabled'] );
+	$this->assertTrue( GULOLI_Settings::sanitize_settings( array( 'social_enabled' => '1' ) )['social_enabled'] );
+}
+
+	/**
+	 * Editors still sanitize their content fields.
+	 */
+public function test_editor_save_sanitizes_content_fields(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( array() );
+
+	$out = GULOLI_Settings::sanitize_settings( array( 'profile_name' => '<b>Bold</b>' ) );
+
+	$this->assertSame( 'Bold', $out['profile_name'] );
+}
+
+	/**
+	 * Without a stored value an editor save writes no admin-only keys at all (defaults apply on read).
+	 */
+public function test_editor_save_with_empty_store_writes_no_admin_keys(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( false );
+
+	$out = GULOLI_Settings::sanitize_settings( $this->forged_input() );
+
+	foreach ( array( 'page_id', 'seo_noindex', 'imprint_url', 'background_color', 'links_open_new_tab', 'profile_type' ) as $key ) {
+		$this->assertArrayNotHasKey( $key, $out, $key );
+	}
+}
+
+	/**
+	 * Administrators keep today's behavior: every key is saved from the request.
+	 */
+public function test_administrator_save_applies_all_keys(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	$this->can_design = true;
+	Functions\expect( 'get_option' )->never();
+
+	$out = GULOLI_Settings::sanitize_settings( $this->forged_input() );
+
+	$this->assertSame( 99, $out['page_id'] );
+	$this->assertSame( 'person', $out['profile_type'] );
+	$this->assertSame( '#aaaaaa', $out['background_color'] );
+	$this->assertSame( 'https://evil.example/', $out['imprint_url'] );
+	$this->assertFalse( $out['seo_noindex'] );
+	$this->assertFalse( $out['links_open_new_tab'] );
+	$this->assertSame( 'New name', $out['profile_name'] );
+}
+
+	/**
+	 * Content and design keys are disjoint and cover every default key.
+	 */
+public function test_content_keys_are_a_subset_of_the_defaults(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+
+	foreach ( GULOLI_Settings::CONTENT_KEYS as $key ) {
+		$this->assertArrayHasKey( $key, GULOLI_Settings::get_defaults(), $key );
+	}
+	$this->assertSame( 'guloli_manage_design', GULOLI_Settings::CAP_DESIGN );
+	$this->assertSame( 'guloli_manage_settings', GULOLI_Settings::CAP_CONTENT );
 }
 }
