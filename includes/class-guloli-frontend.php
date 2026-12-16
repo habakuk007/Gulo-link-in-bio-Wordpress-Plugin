@@ -148,6 +148,8 @@ class GULOLI_Frontend {
 		 *
 		 * Handles starting with "guloli-" are always kept. Add the handles of an
 		 * analytics or consent script that has to run on the link-in-bio page.
+		 * Dependencies of a kept handle (for example jQuery) still load, because
+		 * clean mode only dequeues handles and does not touch the dependency lists.
 		 *
 		 * @param string[] $keep Handles to keep.
 		 */
