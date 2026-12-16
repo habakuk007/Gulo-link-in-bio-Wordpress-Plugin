@@ -173,5 +173,8 @@ See `changelog.txt` for older entries.
 
 == Upgrade Notice ==
 
+= 1.0.0 =
+Editors can no longer change design and technical settings; only Administrators hold the new `guloli_manage_design` capability. Grant it to other roles with a role-editor plugin if needed.
+
 = 0.5.0 =
 Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, the noindex setting is passed to that SEO plugin.

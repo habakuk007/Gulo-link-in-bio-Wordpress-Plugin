@@ -930,7 +930,7 @@ public function test_administrator_save_applies_all_keys(): void {
 }
 
 	/**
-	 * Content and design keys are disjoint and cover every default key.
+	 * Every content key is a known setting, and the capability slugs are unchanged.
 	 */
 public function test_content_keys_are_a_subset_of_the_defaults(): void {
 	Functions\when( 'get_bloginfo' )->justReturn( '' );

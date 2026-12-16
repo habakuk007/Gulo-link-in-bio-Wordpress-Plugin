@@ -342,3 +342,10 @@
 	margin-right: 6px;
 	border: 1px solid #8c8f94;
 }
+
+.lib-summary-title {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}

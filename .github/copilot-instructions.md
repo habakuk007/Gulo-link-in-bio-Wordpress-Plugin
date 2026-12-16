@@ -66,7 +66,7 @@ tests/
 - **Prefix**: classes `GULOLI_`; functions, hooks, globals and options `guloli_`.
 - **Text domain**: `gulo-link-in-bio` — always use this in i18n functions.
 - **Options**: `guloli_settings` (array) and `guloli_links` (JSON string).
-- **Capability**: `guloli_manage_settings` — custom cap granted to Administrators and Editors on activation. Use this (not `manage_options`) for all capability checks in this plugin.
+- **Capability**: `guloli_manage_settings` (content) is granted to Administrators and Editors, `guloli_manage_design` (design/technical options) to Administrators only, on activation. Use this (not `manage_options`) for all capability checks in this plugin.
 - **Escape on output**: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`.
 - **Sanitize on input**: `sanitize_text_field()`, `sanitize_hex_color()`, `esc_url_raw()`.
 - **No inline scripts/styles** except the CSS custom property block injected via `wp_add_inline_style()` in `GULOLI_Frontend`.
@@ -81,7 +81,7 @@ tests/
 - `templates/page-simple-bio-links.php` (path hardcoded in `GULOLI_Frontend::load_template()`)
 - Prefixes `GULOLI_` / `guloli_`
 - The `sanitize_*` callbacks in `GULOLI_Settings`
-- The capability slug `guloli_manage_settings`
+- The capability slugs `guloli_manage_settings` and `guloli_manage_design`
 
 ## Development Commands
 

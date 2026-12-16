@@ -906,7 +906,7 @@ class GULOLI_Admin {
 		);
 		?>
 		<details class="lib-section lib-readonly-summary">
-			<summary class="lib-section-title"><?php esc_html_e( 'Design & technical settings (managed by administrators)', 'gulo-link-in-bio' ); ?></summary>
+			<summary><h2 class="lib-section-title lib-summary-title"><?php esc_html_e( 'Design & technical settings (managed by administrators)', 'gulo-link-in-bio' ); ?></h2></summary>
 			<p class="description">
 				<?php esc_html_e( 'These settings can only be changed by administrators. You see the current values here for reference.', 'gulo-link-in-bio' ); ?>
 			</p>
