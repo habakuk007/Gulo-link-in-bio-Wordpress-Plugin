@@ -156,6 +156,8 @@ class GULOLI_Admin {
 					'socialMoved'        => __( '%1$s moved to position %2$d.', 'gulo-link-in-bio' ),
 					/* translators: %s: social network name */
 					'socialRemoved'      => __( '%s removed.', 'gulo-link-in-bio' ),
+					'untitledLink'       => __( 'Untitled link', 'gulo-link-in-bio' ),
+					'untitledHeading'    => __( 'Untitled heading', 'gulo-link-in-bio' ),
 				),
 				'social'        => array(
 					'platforms' => $this->get_social_platforms_for_js(),
@@ -505,6 +507,7 @@ class GULOLI_Admin {
 					>
 						<!-- Populated by admin.js from libAdmin.links -->
 					</div>
+					<p id="lib-links-status" class="screen-reader-text" role="status" aria-live="polite"></p>
 
 					<button type="button" id="lib-add-link" class="button button-secondary lib-add-link-btn">
 						<span aria-hidden="true">+</span>
@@ -603,6 +606,23 @@ class GULOLI_Admin {
 								</label>
 								<p class="description">
 									<?php esc_html_e( 'Adds a noindex tag to the page. Use this if you prefer the page not to appear in Google or Bing results.', 'gulo-link-in-bio' ); ?>
+								</p>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Performance', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<label>
+									<input
+										type="checkbox"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[clean_mode]"
+										value="1"
+										<?php checked( $s['clean_mode'] ); ?>
+									/>
+									<?php esc_html_e( 'Clean mode: do not load other plugins\' and the theme\'s styles and scripts on this page', 'gulo-link-in-bio' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'Only this plugin\'s files and the admin bar stay. Turn this off if analytics or a consent tool stops working.', 'gulo-link-in-bio' ); ?>
 								</p>
 							</td>
 						</tr>
@@ -893,6 +913,7 @@ class GULOLI_Admin {
 			__( 'Imprint URL (Impressum)', 'gulo-link-in-bio' ) => '' !== $s['imprint_url'] ? $s['imprint_url'] : $none,
 			__( 'Privacy Policy URL (Datenschutzerklärung)', 'gulo-link-in-bio' ) => '' !== $s['privacy_url'] ? $s['privacy_url'] : $none,
 			__( 'Exclude this page from search engines (noindex)', 'gulo-link-in-bio' ) => ! empty( $s['seo_noindex'] ) ? $yes : $no,
+			__( 'Clean mode', 'gulo-link-in-bio' )   => ! empty( $s['clean_mode'] ) ? $yes : $no,
 		);
 
 		$colors = array(

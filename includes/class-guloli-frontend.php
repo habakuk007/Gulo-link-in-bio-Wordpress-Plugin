@@ -27,6 +27,12 @@ class GULOLI_Frontend {
 	public function __construct() {
 		add_filter( 'template_include', array( $this, 'load_template' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_assets' ) );
+
+		// Clean mode: run after everything else had its chance to enqueue.
+		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_clean_assets' ), PHP_INT_MAX );
+		add_action( 'wp_print_styles', array( $this, 'maybe_clean_assets' ), PHP_INT_MAX );
+		add_action( 'wp_print_scripts', array( $this, 'maybe_clean_assets' ), PHP_INT_MAX );
+		add_action( 'wp_print_footer_scripts', array( $this, 'maybe_clean_assets' ), 0 );
 		add_action( 'wp_head', array( $this, 'output_seo_meta' ), 5 );
 		add_action( 'wp_footer', array( $this, 'output_social_sprite' ) );
 		add_filter( 'document_title_parts', array( $this, 'filter_document_title' ) );
@@ -98,6 +104,76 @@ class GULOLI_Frontend {
 				. GULOLI_Social::build_css( $settings, GULOLI_Social::get_visible_links( $settings ) )
 			)
 		);
+	}
+
+	/**
+	 * Clean mode: removes every other style and script from the queue on the lib page.
+	 *
+	 * Runs late on wp_enqueue_scripts, wp_print_styles, wp_print_scripts and
+	 * wp_print_footer_scripts so that assets enqueued after the first pass are
+	 * caught as well. Does nothing unless the "clean_mode" setting is on and the
+	 * designated page is viewed.
+	 *
+	 * @return void
+	 */
+	public function maybe_clean_assets(): void {
+		if ( ! $this->is_lib_page() || empty( GULOLI_Settings::get( 'clean_mode' ) ) ) {
+			return;
+		}
+
+		$keep = self::get_kept_handles();
+
+		foreach ( array( wp_styles(), wp_scripts() ) as $assets ) {
+			foreach ( self::get_handles_to_remove( (array) $assets->queue, $keep ) as $handle ) {
+				$assets->dequeue( $handle );
+			}
+		}
+	}
+
+	/**
+	 * Returns the handles clean mode keeps: this plugin's own, the admin bar's and the filtered additions.
+	 *
+	 * @return string[]
+	 */
+	public static function get_kept_handles(): array {
+		$keep = array(
+			'guloli-frontend',
+			'admin-bar',
+			'hoverintent-js',
+			'dashicons',
+		);
+
+		/**
+		 * Filters the style and script handles that stay loaded in clean mode.
+		 *
+		 * Handles starting with "guloli-" are always kept. Add the handles of an
+		 * analytics or consent script that has to run on the link-in-bio page.
+		 * Dependencies of a kept handle (for example jQuery) still load, because
+		 * clean mode only dequeues handles and does not touch the dependency lists.
+		 *
+		 * @param string[] $keep Handles to keep.
+		 */
+		$filtered = apply_filters( 'guloli_clean_mode_keep_handles', $keep );
+
+		return is_array( $filtered ) ? array_values( array_filter( $filtered, 'is_string' ) ) : $keep;
+	}
+
+	/**
+	 * Picks the queued handles clean mode removes.
+	 *
+	 * @param array<int|string, mixed> $queue Queued handles of a WP_Dependencies instance.
+	 * @param string[]                 $keep  Handles to keep.
+	 * @return string[]
+	 */
+	public static function get_handles_to_remove( array $queue, array $keep ): array {
+		$remove = array();
+		foreach ( $queue as $handle ) {
+			if ( ! is_string( $handle ) || 0 === strpos( $handle, 'guloli-' ) || in_array( $handle, $keep, true ) ) {
+				continue;
+			}
+			$remove[] = $handle;
+		}
+		return $remove;
 	}
 
 	/**

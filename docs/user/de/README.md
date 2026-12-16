@@ -1,0 +1,109 @@
+# Gulo Link-in-Bio: Benutzerhandbuch
+
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+
+Gulo Link-in-Bio macht aus einer WordPress-Seite eine Link-in-Bio-Seite: dein Foto, ein kurzer Text, eine Liste von Buttons und eine Reihe mit Social-Media-Icons. Das Plugin ist kostenlos, nutzt kein Tracking und lädt nichts von externen Servern.
+
+## Inhalt
+
+- [Erste Schritte](#erste-schritte)
+- [Profil](#profil)
+- [Erscheinungsbild](#erscheinungsbild)
+- [Links und Überschriften](#links-und-überschriften)
+- [Social-Media-Links](#social-media-links)
+- [Rechtliches](#rechtliches)
+- [SEO](#seo)
+- [Caching, SEO-Plugins und Übersetzungen](#caching-seo-plugins-und-übersetzungen)
+- [Für Administratoren](#für-administratoren)
+- [FAQ und Support](#faq-und-support)
+
+## Erste Schritte
+
+1. Installiere das Plugin: Gehe in WordPress zu **Plugins → Installieren**, suche nach „Gulo Link-in-Bio“ und klicke auf **Jetzt installieren** und **Aktivieren**. Für eine manuelle Installation lädst du die ZIP-Datei unter **Plugins → Installieren → Plugin hochladen** hoch.
+2. Lege eine Seite an: **Seiten → Erstellen**, vergib einen Titel (zum Beispiel „Links“) und veröffentliche sie. Der Inhalt der Seite wird ignoriert; das Plugin zeigt sein eigenes Layout.
+3. Öffne **Gulo Link-in-Bio** im Admin-Menü. Administratoren und Redakteure können die Einstellungen nutzen.
+4. Wähle im Abschnitt **Seite für Gulo Link-in-Bio** unter **Seite** deine Seite aus.
+5. Fülle die übrigen Abschnitte aus (siehe unten) und klicke auf **Einstellungen speichern**.
+6. Klicke auf **Seite ansehen**, um das Ergebnis zu sehen. Die Seite muss veröffentlicht sein.
+
+Die gewählte Seite ersetzt das Theme-Layout. Es kann immer nur eine Seite eine Link-in-Bio-Seite sein.
+
+## Profil
+
+| Einstellung | Wirkung |
+|-------------|---------|
+| Profiltyp | **Person** oder **Organisation** (Verein, Kirche, Firma, Band …). Suchmaschinen und soziale Netzwerke nutzen das, um die Seite zu beschreiben. |
+| Name | Wird als Hauptüberschrift angezeigt. |
+| Bio / Untertitel | Ein kurzer Text unter dem Namen. |
+| Profilbild-URL | Mit **Bild auswählen** wählst du ein Bild aus der Mediathek, mit **Entfernen** löschst du es. Den Alternativtext pflegst du in der Mediathek; die Seite verwendet ihn als Bildbeschreibung. |
+
+## Erscheinungsbild
+
+| Einstellung | Wirkung |
+|-------------|---------|
+| Hintergrund | **Verlauf** (zwei Farben unter Verlaufsstart und Verlaufsende) oder **Einfarbig** (Hintergrundfarbe). |
+| Profil-Textfarbe | Farbe von Name und Bio. Wähle eine Farbe mit genug Kontrast zum Hintergrund. |
+| Button-Stil | **Ausgefüllt** oder **Glas (milchig)**. |
+| Button-Farben | Button-Hintergrund und Button-Text. |
+
+Tipp: Halte einen Textkontrast von mindestens 4,5:1 ein, damit alle die Seite lesen können. Weitere Anpassungen findest du in der [Styling-API](../../dev/styling.md) (auf Englisch).
+
+## Links und Überschriften
+
+Der Abschnitt **Links** enthält die Buttons deiner Seite.
+
+- **Link hinzufügen** fügt eine Zeile mit Titel und URL hinzu.
+- **Überschrift hinzufügen** fügt eine Textüberschrift hinzu, die Links gruppiert. Eine Überschrift wird nur angezeigt, wenn danach ein sichtbarer Link folgt.
+- Ziehe eine Zeile (am Ziehgriff), um die Reihenfolge zu ändern.
+- Entferne das Häkchen bei **Aktiv**, um einen Link oder eine Überschrift auszublenden, ohne sie zu löschen.
+- **Entfernen** löscht eine Zeile nach einer Rückfrage.
+- **Links in einem neuen Tab öffnen** legt fest, wie sich die Buttons öffnen. Links, die in einem neuen Tab öffnen, werden Screenreadern so angesagt.
+
+## Social-Media-Links
+
+Der Abschnitt **Social-Media-Links** zeigt deine Profile als kompakte Icon-Reihe. Es erscheinen nur Plattformen mit einer URL.
+
+| Einstellung | Wirkung |
+|-------------|---------|
+| Social-Icons | Schaltet die Icon-Reihe ein oder aus. |
+| Position | **Unter dem Profilfoto** oder **Unter den Hauptlinks**. |
+| Icon-Größe | Klein, Mittel oder Groß. |
+| Icon-Farbe | **Einfarbig** (passt zur Button-Farbe), **Markenfarben** oder **Eigene Farbe**. |
+| Links | Die Icons in einem neuen oder im selben Tab öffnen. |
+
+![Screenshot: Einstellungen für Social-Media-Links mit Optionen der Symbolleiste und Liste (Oberfläche auf Englisch)](../images/settings-social.png)
+
+Wähle unter **Plattform hinzufügen** eine Plattform und trage ihre Profil-URL in die Liste **Deine Social-Media-Links** ein. Ziehe Zeilen oder nutze die Verschieben-Buttons für die Reihenfolge. Entferne das Häkchen bei **Anzeigen**, um ein Icon auszublenden, ohne es zu löschen. Zeilen ohne URL werden nicht gespeichert. Alle Icons sind im Plugin enthalten; die Quellen stehen unter [Social icons](../../dev/social-icons.md) (auf Englisch).
+
+## Rechtliches
+
+Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschutzerklärung ein. Sie erscheinen im Footer über „Powered by“. Lass ein Feld leer, um den Link auszublenden. In manchen Ländern, zum Beispiel in Deutschland, ist ein Impressum gesetzlich vorgeschrieben; lass dich bei Bedarf rechtlich beraten.
+
+## SEO
+
+![Screenshot: Rechtliches, SEO sowie die Schaltflächen „Save Settings“ und „View page“ (Oberfläche auf Englisch)](../images/settings-legal-seo.png)
+
+Standardmäßig kann die Seite in Suchergebnissen erscheinen, und das Plugin ergänzt Titel, Beschreibung und Vorschau-Tags für soziale Netzwerke (Open Graph und Twitter Card). Damit die Seite nicht bei Google und Bing erscheint, aktiviere unter **SEO** die Option **Diese Seite von Suchmaschinen ausschließen (noindex)**.
+
+## Caching, SEO-Plugins und Übersetzungen
+
+- **Caching-Plugins:** Beim Speichern leert das Plugin die Seite in WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache und Cache Enabler. Bei einem anderen Caching-Plugin leerst du den Cache der Seite nach dem Speichern selbst.
+- **Yoast SEO:** Das Plugin nutzt die eigenen Filter von Yoast, es entstehen keine doppelten Tags. Ein in Yoast für die Seite gesetzter Titel, eine Beschreibung oder ein Social-Bild haben Vorrang.
+- **Andere SEO-Plugins** (Rank Math, AIOSEO, SEOPress, The SEO Framework): Das Plugin gibt dann keine eigenen Robots-, Beschreibungs- und Structured-Data-Tags aus. Setze „noindex“ stattdessen in diesem Plugin.
+- **Übersetzungen:** Das Plugin gibt es auf Englisch, Deutsch (du und Sie), Französisch, Spanisch und Ukrainisch. Es folgt der Website-Sprache unter **Einstellungen → Allgemein**. Hilf bei der Übersetzung auf [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+
+## Für Administratoren
+
+Rollen und Berechtigung, gespeicherte Daten, Backup, Caching, Umgang mit SEO-Plugins und die beiden Filter (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) stehen im [Administrator-Handbuch](../../admin/de/README.md).
+
+## FAQ und Support
+
+**Ersetzt es mein Theme?** Nur auf der einen gewählten Seite. Alle anderen Seiten behalten dein Theme.
+
+**Setzt es Cookies?** Nein. Es setzt keine Cookies und lädt keine Schriften, Skripte oder Bilder von fremden Servern.
+
+**Ist es kostenlos?** Ja, es gibt keine Bezahlversion. Du kannst die Entwicklung mit dem Spenden-Link in den Einstellungen unterstützen.
+
+**Was passiert bei der Deinstallation?** Beim Deaktivieren bleiben deine Einstellungen erhalten. Beim Löschen des Plugins werden die gespeicherten Einstellungen und die Redakteur-Berechtigung entfernt. Deine Seiten und hochgeladenen Bilder bleiben.
+
+**Wo bekomme ich Hilfe?** Frage im [Support-Forum](https://wordpress.org/support/plugin/gulo-link-in-bio/). Melde Fehler und Wünsche als [Issues auf GitHub](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues). Sicherheitsprobleme meldest du privat, wie in [SECURITY.md](../../../SECURITY.md) beschrieben.

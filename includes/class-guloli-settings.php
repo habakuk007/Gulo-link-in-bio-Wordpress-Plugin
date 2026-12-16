@@ -70,6 +70,7 @@ class GULOLI_Settings {
 			'button_text_color'   => '#1a1a1a',
 			'profile_text_color'  => '#ffffff',
 			'seo_noindex'         => false,
+			'clean_mode'          => false,
 			'imprint_url'         => '',
 			'privacy_url'         => '',
 			'social_enabled'      => false,
@@ -244,6 +245,7 @@ class GULOLI_Settings {
 
 		// Checkboxes — absent when unchecked, so default is false.
 		$output['seo_noindex']         = ! empty( $input['seo_noindex'] );
+		$output['clean_mode']          = ! empty( $input['clean_mode'] );
 		$output['links_open_new_tab']  = ! empty( $input['links_open_new_tab'] );
 		$output['social_open_new_tab'] = ! empty( $input['social_open_new_tab'] );
 
