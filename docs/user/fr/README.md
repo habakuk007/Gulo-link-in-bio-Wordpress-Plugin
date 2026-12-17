@@ -7,6 +7,7 @@ Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre
 ## Sommaire
 
 - [Premiers pas](#premiers-pas)
+- [Qui peut modifier quoi](#qui-peut-modifier-quoi)
 - [Profil](#profil)
 - [Apparence](#apparence)
 - [Liens et titres](#liens-et-titres)
@@ -21,14 +22,29 @@ Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre
 
 1. Installez l’extension : dans WordPress, allez dans **Extensions → Ajouter**, recherchez « Gulo Link-in-Bio », puis cliquez sur **Installer** et **Activer**. Pour une installation manuelle, envoyez le ZIP via **Extensions → Ajouter → Téléverser une extension**.
 2. Créez une page : **Pages → Ajouter**, donnez-lui un titre (par exemple « Liens ») et publiez-la. Le contenu de la page est ignoré ; l’extension affiche sa propre mise en page.
-3. Ouvrez **Gulo Link-in-Bio** dans le menu d’administration. Les administrateurs et les éditeurs y ont accès.
-4. Dans la section **Page Gulo Link-in-Bio**, choisissez votre page sous **Page**.
+3. Ouvrez **Gulo Link-in-Bio** dans le menu d’administration. Les administrateurs et les éditeurs peuvent l’ouvrir ; ce que chaque rôle peut modifier est décrit sous [Qui peut modifier quoi](#qui-peut-modifier-quoi).
+4. Dans la section **Page Gulo Link-in-Bio**, choisissez votre page sous **Page**. Seuls les administrateurs peuvent modifier ce champ ; les éditeurs voient la page choisie dans un récapitulatif en lecture seule.
 5. Remplissez les autres sections (voir ci-dessous) et cliquez sur **Enregistrer les réglages**.
 6. Cliquez sur **Voir la page** pour voir le résultat. La page doit être publiée.
 
 La page choisie remplace la mise en page du thème. Une seule page à la fois peut être une page link in bio.
 
+## Qui peut modifier quoi
+
+La page de réglages a deux niveaux d’accès :
+
+| Rôle | Ce que le rôle peut faire |
+|------|---------------------------|
+| Administrateur | Tout : toutes les sections de ce guide. |
+| Éditeur | Modifier le contenu : **Nom**, **Bio / Slogan**, **URL de l’image de profil**, la liste des **Liens** et les icônes de réseaux sociaux (activer ou désactiver la rangée et gérer la liste de vos liens sociaux). Sous le contenu, les éditeurs voient une section fermée « Design & technical settings (managed by administrators) » (« Réglages de design et techniques (gérés par les administrateurs) »). Son ouverture affiche les valeurs actuelles sous forme de texte ; il n’y a rien à modifier. Les éditeurs peuvent enregistrer et utiliser **Voir la page** comme d’habitude. |
+
+Seuls les administrateurs peuvent modifier les réglages de design et techniques : le choix de la **Page**, le **Type de profil**, tout ce qui se trouve sous **Apparence**, **Ouvrir les liens dans un nouvel onglet**, la position, la taille, le style, la couleur et l’option de nouvel onglet des icônes sociales, les URL de **Mentions légales**, **noindex** et le **Clean mode**. Les sections réservées aux administrateurs sont signalées plus bas. Quand un éditeur enregistre, ces valeurs restent exactement telles qu’un administrateur les a définies.
+
+Si un éditeur doit modifier un réglage de design, demandez à un administrateur ou consultez le [guide de l’administrateur](../../admin/fr/README.md#qui-peut-modifier-les-réglages) pour donner à ce rôle l’accès au design.
+
 ## Profil
+
+*Les éditeurs peuvent modifier le nom, la bio et l’image. Le **Type de profil** est réservé aux administrateurs.*
 
 | Réglage | Effet |
 |---------|-------|
@@ -38,6 +54,8 @@ La page choisie remplace la mise en page du thème. Une seule page à la fois pe
 | URL de l’image de profil | **Sélectionner une image** permet de choisir une image de la médiathèque, **Supprimer** l’efface. Renseignez le texte alternatif dans la médiathèque ; la page l’utilise comme description de l’image. |
 
 ## Apparence
+
+*Réservé aux administrateurs.*
 
 | Réglage | Effet |
 |---------|-------|
@@ -50,6 +68,8 @@ Astuce : gardez un contraste du texte d’au moins 4,5:1 pour que tout le monde 
 
 ## Liens et titres
 
+*Pour les éditeurs et les administrateurs. **Ouvrir les liens dans un nouvel onglet** est réservé aux administrateurs.*
+
 La section **Liens** contient les boutons de votre page.
 
 - **Ajouter un lien** ajoute une ligne avec un titre et une URL.
@@ -60,6 +80,8 @@ La section **Liens** contient les boutons de votre page.
 - **Ouvrir les liens dans un nouvel onglet** détermine l’ouverture des boutons. Les lecteurs d’écran l’annoncent pour ces liens.
 
 ## Liens de réseaux sociaux
+
+*Les éditeurs peuvent activer ou désactiver la rangée d’icônes et gérer la liste des liens. La position, la taille, le style et la couleur des icônes ainsi que l’option de nouvel onglet sont réservées aux administrateurs.*
 
 La section des réseaux sociaux affiche vos profils sous forme de rangée d’icônes compacte. Seules les plateformes avec une URL apparaissent.
 
@@ -77,9 +99,13 @@ Sous **Ajouter une plateforme**, choisissez une plateforme et saisissez l’URL 
 
 ## Mentions légales
 
+*Réservé aux administrateurs.*
+
 Dans la section **Mentions légales**, saisissez l’URL de vos mentions légales (Impressum) et de votre politique de confidentialité. Elles apparaissent dans le pied de page, au-dessus de « Powered by ». Laissez un champ vide pour masquer le lien. Certains pays, comme l’Allemagne, imposent des mentions légales ; renseignez-vous auprès d’un professionnel du droit.
 
 ## SEO
+
+*Réservé aux administrateurs.*
 
 ![Capture d’écran : mentions légales, SEO et boutons « Save Settings » et « View page » (interface en anglais)](../images/settings-legal-seo.png)
 
@@ -104,6 +130,6 @@ Rôles et capacité, données enregistrées, sauvegarde, cache, gestion des exte
 
 **Est-elle gratuite ?** Oui, il n’existe pas de version payante. Vous pouvez soutenir le développement via le lien de don dans les réglages.
 
-**Que se passe-t-il à la désinstallation ?** La désactivation conserve vos réglages. La suppression de l’extension efface les réglages enregistrés et l’autorisation des éditeurs. Vos pages et images téléversées restent.
+**Que se passe-t-il à la désinstallation ?** La désactivation conserve vos réglages. La suppression de l’extension efface les réglages enregistrés et les autorisations que l’extension avait accordées aux administrateurs et aux éditeurs. Vos pages et images téléversées restent.
 
 **Où obtenir de l’aide ?** Posez votre question dans le [forum d’assistance](https://wordpress.org/support/plugin/gulo-link-in-bio/). Signalez bogues et souhaits comme [tickets sur GitHub](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues). Signalez les failles de sécurité en privé, comme décrit dans [SECURITY.md](../../../SECURITY.md).

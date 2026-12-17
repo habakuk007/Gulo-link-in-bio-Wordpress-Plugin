@@ -7,6 +7,7 @@ Gulo Link-in-Bio macht aus einer WordPress-Seite eine Link-in-Bio-Seite: dein Fo
 ## Inhalt
 
 - [Erste Schritte](#erste-schritte)
+- [Wer was ändern darf](#wer-was-ändern-darf)
 - [Profil](#profil)
 - [Erscheinungsbild](#erscheinungsbild)
 - [Links und Überschriften](#links-und-überschriften)
@@ -21,14 +22,29 @@ Gulo Link-in-Bio macht aus einer WordPress-Seite eine Link-in-Bio-Seite: dein Fo
 
 1. Installiere das Plugin: Gehe in WordPress zu **Plugins → Installieren**, suche nach „Gulo Link-in-Bio“ und klicke auf **Jetzt installieren** und **Aktivieren**. Für eine manuelle Installation lädst du die ZIP-Datei unter **Plugins → Installieren → Plugin hochladen** hoch.
 2. Lege eine Seite an: **Seiten → Erstellen**, vergib einen Titel (zum Beispiel „Links“) und veröffentliche sie. Der Inhalt der Seite wird ignoriert; das Plugin zeigt sein eigenes Layout.
-3. Öffne **Gulo Link-in-Bio** im Admin-Menü. Administratoren und Redakteure können die Einstellungen nutzen.
-4. Wähle im Abschnitt **Seite für Gulo Link-in-Bio** unter **Seite** deine Seite aus.
+3. Öffne **Gulo Link-in-Bio** im Admin-Menü. Administratoren und Redakteure können sie öffnen; was jede Rolle ändern darf, steht unter [Wer was ändern darf](#wer-was-ändern-darf).
+4. Wähle im Abschnitt **Seite für Gulo Link-in-Bio** unter **Seite** deine Seite aus. Dieses Feld können nur Administratoren ändern; Redakteure sehen die gewählte Seite in einer schreibgeschützten Übersicht.
 5. Fülle die übrigen Abschnitte aus (siehe unten) und klicke auf **Einstellungen speichern**.
 6. Klicke auf **Seite ansehen**, um das Ergebnis zu sehen. Die Seite muss veröffentlicht sein.
 
 Die gewählte Seite ersetzt das Theme-Layout. Es kann immer nur eine Seite eine Link-in-Bio-Seite sein.
 
+## Wer was ändern darf
+
+Die Einstellungsseite kennt zwei Zugriffsstufen:
+
+| Rolle | Was die Rolle tun kann |
+|-------|------------------------|
+| Administrator | Alles: alle Abschnitte dieser Anleitung. |
+| Redakteur | Den Inhalt bearbeiten: **Name**, **Bio / Untertitel**, **Profilbild-URL**, die Liste der **Links** und die Social-Media-Icons (Zeile ein- oder ausschalten und die Liste deiner Social-Media-Links verwalten). Unter dem Inhalt sehen Redakteure einen geschlossenen Abschnitt **Design- und technische Einstellungen (von Administratoren verwaltet)**. Wenn du ihn öffnest, siehst du die aktuellen Werte als Text; es gibt nichts zu bearbeiten. Redakteure können wie gewohnt speichern und **Seite ansehen** nutzen. |
+
+Nur Administratoren können die Design- und technischen Einstellungen ändern: die Auswahl der **Seite**, den **Profiltyp**, alles unter **Erscheinungsbild**, **Links in einem neuen Tab öffnen**, Position, Größe, Stil, Farbe und Neuer-Tab-Option der Social-Media-Icons, die **Rechtliches**-URLs, **noindex** und den **Clean-Modus**. Die Abschnitte nur für Administratoren sind unten gekennzeichnet. Wenn ein Redakteur speichert, bleiben diese Werte genau so, wie ein Administrator sie gesetzt hat.
+
+Wenn ein Redakteur eine Design-Einstellung ändern soll, bitte einen Administrator darum, oder lies in der [Administrator-Anleitung](../../admin/de/README.md#wer-die-einstellungen-ändern-darf), wie du der Rolle Design-Zugriff gibst.
+
 ## Profil
+
+*Redakteure können Name, Bio und Bild ändern. Der **Profiltyp** ist nur für Administratoren.*
 
 | Einstellung | Wirkung |
 |-------------|---------|
@@ -38,6 +54,8 @@ Die gewählte Seite ersetzt das Theme-Layout. Es kann immer nur eine Seite eine 
 | Profilbild-URL | Mit **Bild auswählen** wählst du ein Bild aus der Mediathek, mit **Entfernen** löschst du es. Den Alternativtext pflegst du in der Mediathek; die Seite verwendet ihn als Bildbeschreibung. |
 
 ## Erscheinungsbild
+
+*Nur für Administratoren.*
 
 | Einstellung | Wirkung |
 |-------------|---------|
@@ -50,6 +68,8 @@ Tipp: Halte einen Textkontrast von mindestens 4,5:1 ein, damit alle die Seite le
 
 ## Links und Überschriften
 
+*Für Redakteure und Administratoren. **Links in einem neuen Tab öffnen** ist nur für Administratoren.*
+
 Der Abschnitt **Links** enthält die Buttons deiner Seite.
 
 - **Link hinzufügen** fügt eine Zeile mit Titel und URL hinzu.
@@ -60,6 +80,8 @@ Der Abschnitt **Links** enthält die Buttons deiner Seite.
 - **Links in einem neuen Tab öffnen** legt fest, wie sich die Buttons öffnen. Links, die in einem neuen Tab öffnen, werden Screenreadern so angesagt.
 
 ## Social-Media-Links
+
+*Redakteure können die Icon-Zeile ein- oder ausschalten und die Liste der Social-Media-Links verwalten. Position, Icon-Größe, Icon-Stil, Icon-Farbe und die Neuer-Tab-Option sind nur für Administratoren.*
 
 Der Abschnitt **Social-Media-Links** zeigt deine Profile als kompakte Icon-Reihe. Es erscheinen nur Plattformen mit einer URL.
 
@@ -77,9 +99,13 @@ Wähle unter **Plattform hinzufügen** eine Plattform und trage ihre Profil-URL 
 
 ## Rechtliches
 
+*Nur für Administratoren.*
+
 Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschutzerklärung ein. Sie erscheinen im Footer über „Powered by“. Lass ein Feld leer, um den Link auszublenden. In manchen Ländern, zum Beispiel in Deutschland, ist ein Impressum gesetzlich vorgeschrieben; lass dich bei Bedarf rechtlich beraten.
 
 ## SEO
+
+*Nur für Administratoren.*
 
 ![Screenshot: Rechtliches, SEO sowie die Schaltflächen „Save Settings“ und „View page“ (Oberfläche auf Englisch)](../images/settings-legal-seo.png)
 
@@ -104,6 +130,6 @@ Rollen und Berechtigung, gespeicherte Daten, Backup, Caching, Umgang mit SEO-Plu
 
 **Ist es kostenlos?** Ja, es gibt keine Bezahlversion. Du kannst die Entwicklung mit dem Spenden-Link in den Einstellungen unterstützen.
 
-**Was passiert bei der Deinstallation?** Beim Deaktivieren bleiben deine Einstellungen erhalten. Beim Löschen des Plugins werden die gespeicherten Einstellungen und die Redakteur-Berechtigung entfernt. Deine Seiten und hochgeladenen Bilder bleiben.
+**Was passiert bei der Deinstallation?** Beim Deaktivieren bleiben deine Einstellungen erhalten. Beim Löschen des Plugins werden die gespeicherten Einstellungen und die Berechtigungen entfernt, die das Plugin Administratoren und Redakteuren gegeben hat. Deine Seiten und hochgeladenen Bilder bleiben.
 
 **Wo bekomme ich Hilfe?** Frage im [Support-Forum](https://wordpress.org/support/plugin/gulo-link-in-bio/). Melde Fehler und Wünsche als [Issues auf GitHub](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues). Sicherheitsprobleme meldest du privat, wie in [SECURITY.md](../../../SECURITY.md) beschrieben.
