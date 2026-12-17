@@ -24,14 +24,23 @@ Consulta `readme.txt` para ver las versiones compatibles de WordPress y PHP. El 
 
 ## Quién puede cambiar los ajustes
 
-La página de ajustes (**Gulo Link-in-Bio** en el menú de administración) y su guardado están protegidos por la capacidad `guloli_manage_settings`, no por `manage_options`.
+La página de ajustes (**Gulo Link-in-Bio** en el menú de administración) y su guardado están protegidos por dos capacidades, no por `manage_options`:
+
+| Capacidad | Se concede a | Qué permite |
+|-----------|--------------|-------------|
+| `guloli_manage_settings` | Administrador, Editor | Abrir la página de ajustes, guardarla y editar el **contenido**: nombre del perfil, bio, imagen de perfil, la lista de enlaces y la fila de iconos sociales (activada o no) con los enlaces sociales. |
+| `guloli_manage_design` | Administrador | Las opciones de **diseño y técnicas**: la página elegida, el tipo de perfil, la apariencia (fondo, degradado, estilo y colores de los botones, color del texto del perfil), «abrir enlaces en una pestaña nueva», la posición, el tamaño, el estilo, el color y la opción de pestaña nueva de los iconos sociales, las URL del aviso legal, `noindex` y el clean mode. |
+
+Un usuario con `guloli_manage_settings` pero sin `guloli_manage_design` (por defecto un editor) ve el formulario de contenido y, debajo, una sección cerrada **Design & technical settings (managed by administrators)** con los valores actuales como texto de solo lectura. La separación se aplica en el servidor al guardar: los valores de diseño y técnicos se quedan como están guardados aunque una petición contenga otros. La lista de enlaces es contenido y los editores pueden seguir editándola.
+
+Qué ocurre con las capacidades:
 
 | Evento | Qué ocurre con la capacidad |
 |--------|-----------------------------|
-| Activación | Se concede a los roles **Administrador** y **Editor**. |
-| Cualquier carga de página (`init`) | Se concede de nuevo a los administradores si falta, por ejemplo tras actualizar desde una versión anterior. |
-| Desactivación | Se quita a Administrador y Editor. Los editores pierden el acceso hasta que se vuelva a activar el plugin. |
-| Eliminación (desinstalación) | Se quita a Administrador y Editor. |
+| Activación | `guloli_manage_settings` se concede a los roles **Administrador** y **Editor**, `guloli_manage_design` solo a **Administrador**. |
+| Cualquier carga de página (`init`) | Ambas se conceden de nuevo a los administradores si falta alguna, por ejemplo tras actualizar desde una versión anterior. |
+| Desactivación | Ambas se quitan a Administrador y Editor. Los editores pierden el acceso hasta que se vuelva a activar el plugin. |
+| Eliminación (desinstalación) | Ambas se quitan a Administrador y Editor. |
 
 Para dar el acceso a otro rol, añádele la capacidad, por ejemplo en un pequeño plugin o en el `functions.php` de un tema hijo:
 
@@ -51,7 +60,25 @@ Nota: al desactivar el plugin la capacidad solo se quita a Administrador y Edito
 
 Para quitar el acceso a los editores, quita la capacidad al rol `editor`. El plugin la concede de nuevo en la próxima activación, no en cada carga de página (solo se vuelve a comprobar el rol Administrador).
 
-Los editores pueden editar el contenido de la página link in bio (perfil, enlaces, colores), pero la página en sí (estado de publicación, plantilla, eliminación) es una página normal de WordPress y sigue los permisos habituales de las páginas.
+Los editores pueden editar el contenido de la página link in bio (nombre del perfil, bio, imagen, enlaces e iconos sociales), pero no su diseño. La página en sí (estado de publicación, plantilla, eliminación) es una página normal de WordPress y sigue los permisos habituales de las páginas.
+
+### Dar acceso al diseño a un rol
+
+Para que un rol también pueda cambiar los ajustes de diseño y técnicos, dale `guloli_manage_design` además de `guloli_manage_settings`. Con un plugin de edición de roles (por ejemplo Members o User Role Editor), marca ambas capacidades para el rol. En código, por ejemplo en un pequeño plugin o en el `functions.php` de un tema hijo:
+
+```php
+add_action(
+    'init',
+    function () {
+        $role = get_role( 'editor' );
+        if ( $role && ! $role->has_cap( 'guloli_manage_design' ) ) {
+            $role->add_cap( 'guloli_manage_design' ); // Se guarda en la base de datos.
+        }
+    }
+);
+```
+
+`guloli_manage_design` por sí sola no abre la página de ajustes; el rol necesita también `guloli_manage_settings`. Al desactivar el plugin ambas capacidades solo se quitan a Administrador y Editor; quita una capacidad que hayas añadido a otro rol con `$role->remove_cap( 'guloli_manage_design' )` cuando ya no la necesites.
 
 ## Datos almacenados
 
@@ -232,6 +259,7 @@ Puedes reaccionar a un cambio de ajustes con los hooks estándar de WordPress, p
 |----------|---------------|
 | La página sigue mostrando el diseño del tema | En **Página de Gulo Link-in-Bio** elige la página y guarda. La página debe estar publicada. Vacía las cachés del servidor y de la CDN. |
 | «No tienes permiso para acceder a esta página» para un editor | Falta la capacidad `guloli_manage_settings`: activa el plugin de nuevo o añade la capacidad al rol (ver arriba). |
+| Un editor no puede cambiar la página, los colores, los enlaces legales o el SEO | Son opciones de diseño y técnicas. Requieren `guloli_manage_design`, que por defecto solo tienen los administradores. Da la capacidad al rol (ver [Dar acceso al diseño a un rol](#dar-acceso-al-diseño-a-un-rol)). |
 | Los cambios no aparecen para los visitantes | Una caché externa a WordPress sirve la página antigua; consulta [Caché](#caché). |
 | Etiquetas duplicadas en el código fuente de la página | Otro plugin imprime etiquetas Open Graph. Usa el filtro `guloli_social_meta_seo_plugin` para devolver `other` o desactiva las etiquetas en el otro plugin. |
 | Falta una plataforma social | La plataforma no está en el catálogo. Elige **Sitio web** o añádela con el filtro `guloli_social_platforms`. |

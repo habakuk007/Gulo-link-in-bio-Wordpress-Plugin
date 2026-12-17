@@ -24,14 +24,23 @@ Die unterstützten WordPress- und PHP-Versionen stehen in der `readme.txt`. Das 
 
 ## Wer die Einstellungen ändern darf
 
-Die Einstellungsseite (**Gulo Link-in-Bio** im Admin-Menü) und das Speichern der Einstellungen sind durch die Berechtigung `guloli_manage_settings` geschützt, nicht durch `manage_options`.
+Die Einstellungsseite (**Gulo Link-in-Bio** im Admin-Menü) und das Speichern sind durch zwei Berechtigungen geschützt, nicht durch `manage_options`:
+
+| Berechtigung | Zugewiesen an | Was sie erlaubt |
+|--------------|---------------|-----------------|
+| `guloli_manage_settings` | Administrator, Redakteur | Die Einstellungsseite öffnen, speichern und den **Inhalt** bearbeiten: Profilname, Bio, Profilbild, die Liste der Links sowie die Social-Media-Icon-Zeile (ein oder aus) mit den Social-Media-Links. |
+| `guloli_manage_design` | Administrator | Die **Design- und technischen** Optionen: die ausgewählte Seite, Profiltyp, Erscheinungsbild (Hintergrund, Verlauf, Button-Stil und -Farben, Profil-Textfarbe), „Links in einem neuen Tab öffnen“, Position, Größe, Stil, Farbe und Neuer-Tab-Option der Social-Media-Icons, Impressums- und Datenschutz-URL, `noindex` und Clean-Modus. |
+
+Wer `guloli_manage_settings` hat, aber nicht `guloli_manage_design` (standardmäßig ein Redakteur), sieht das Inhaltsformular und darunter einen geschlossenen Abschnitt **Design- und technische Einstellungen (von Administratoren verwaltet)** mit den aktuellen Werten als schreibgeschütztem Text. Die Trennung wird beim Speichern auf dem Server durchgesetzt: Die Design- und technischen Werte bleiben wie gespeichert, auch wenn eine Anfrage andere enthält. Die Link-Liste gehört zum Inhalt und bleibt für Redakteure bearbeitbar.
+
+Was mit den Berechtigungen passiert:
 
 | Ereignis | Was mit der Berechtigung passiert |
 |----------|-----------------------------------|
-| Aktivierung | Wird den Rollen **Administrator** und **Redakteur** zugewiesen. |
-| Jeder Seitenaufruf (`init`) | Wird Administratoren erneut zugewiesen, falls sie fehlt, zum Beispiel nach einem Upgrade von einer älteren Version. |
-| Deaktivierung | Wird Administratoren und Redakteuren entzogen. Redakteure verlieren den Zugriff, bis das Plugin wieder aktiviert wird. |
-| Löschen (Deinstallation) | Wird Administratoren und Redakteuren entzogen. |
+| Aktivierung | `guloli_manage_settings` wird den Rollen **Administrator** und **Redakteur** zugewiesen, `guloli_manage_design` nur dem **Administrator**. |
+| Jeder Seitenaufruf (`init`) | Beide werden Administratoren erneut zugewiesen, falls eine fehlt, zum Beispiel nach einem Upgrade von einer älteren Version. |
+| Deaktivierung | Beide werden Administratoren und Redakteuren entzogen. Redakteure verlieren den Zugriff, bis das Plugin wieder aktiviert wird. |
+| Löschen (Deinstallation) | Beide werden Administratoren und Redakteuren entzogen. |
 
 Um den Zugriff einer weiteren Rolle zu geben, füge ihr die Berechtigung hinzu, zum Beispiel in einem kleinen Plugin oder in der `functions.php` eines Child-Themes:
 
@@ -51,7 +60,25 @@ Hinweis: Beim Deaktivieren des Plugins wird die Berechtigung nur Administratoren
 
 Um Redakteuren den Zugriff zu entziehen, entferne die Berechtigung von der Rolle `editor`. Das Plugin weist sie bei der nächsten Aktivierung wieder zu, nicht bei jedem Seitenaufruf (nur die Administratorrolle wird erneut geprüft).
 
-Redakteure können den Inhalt der Link-in-Bio-Seite bearbeiten (Profil, Links, Farben). Die Seite selbst (Veröffentlichungsstatus, Vorlage, Löschen) ist eine normale WordPress-Seite und unterliegt den üblichen Seitenberechtigungen.
+Redakteure können den Inhalt der Link-in-Bio-Seite bearbeiten (Profilname, Bio, Bild, Links und Social-Media-Icons), aber nicht ihr Design. Die Seite selbst (Veröffentlichungsstatus, Vorlage, Löschen) ist eine normale WordPress-Seite und unterliegt den üblichen Seitenberechtigungen.
+
+### Einer Rolle Design-Zugriff geben
+
+Damit eine Rolle auch die Design- und technischen Einstellungen ändern kann, gib ihr zusätzlich zu `guloli_manage_settings` die Berechtigung `guloli_manage_design`. Mit einem Rollen-Editor-Plugin (zum Beispiel Members oder User Role Editor) hakst du beide Berechtigungen für die Rolle an. Im Code, zum Beispiel in einem kleinen Plugin oder in der `functions.php` eines Child-Themes:
+
+```php
+add_action(
+    'init',
+    function () {
+        $role = get_role( 'editor' );
+        if ( $role && ! $role->has_cap( 'guloli_manage_design' ) ) {
+            $role->add_cap( 'guloli_manage_design' ); // In der Datenbank gespeichert.
+        }
+    }
+);
+```
+
+`guloli_manage_design` allein öffnet die Einstellungsseite nicht; die Rolle braucht auch `guloli_manage_settings`. Beim Deaktivieren des Plugins werden beide Berechtigungen nur Administratoren und Redakteuren entzogen. Entferne eine Berechtigung, die du einer anderen Rolle hinzugefügt hast, mit `$role->remove_cap( 'guloli_manage_design' )`, wenn du sie nicht mehr brauchst.
 
 ## Gespeicherte Daten
 
@@ -232,6 +259,7 @@ Auf eine Änderung der Einstellungen kannst du mit den Standard-Hooks von WordPr
 |---------|----------------------|
 | Die Seite zeigt weiterhin das Layout des Themes | Wähle unter **Seite für Gulo Link-in-Bio** die Seite aus und speichere. Die Seite muss veröffentlicht sein. Leere Server- und CDN-Caches. |
 | „Du hast keine Berechtigung, auf diese Seite zuzugreifen.“ bei einem Redakteur | Die Berechtigung `guloli_manage_settings` fehlt: Aktiviere das Plugin erneut oder füge der Rolle die Berechtigung hinzu (siehe oben). |
+| Ein Redakteur kann Seite, Farben, rechtliche Links oder SEO-Einstellungen nicht ändern | Das sind Design- und technische Optionen. Sie brauchen `guloli_manage_design`, das standardmäßig nur Administratoren haben. Gib der Rolle die Berechtigung (siehe [Einer Rolle Design-Zugriff geben](#einer-rolle-design-zugriff-geben)). |
 | Änderungen erscheinen nicht für Besucher | Ein Cache außerhalb von WordPress liefert die alte Seite aus; siehe [Caching](#caching). |
 | Doppelte Tags im Seitenquelltext | Ein anderes Plugin gibt Open-Graph-Tags aus. Nutze den Filter `guloli_social_meta_seo_plugin` mit dem Rückgabewert `other` oder schalte die Tags im anderen Plugin ab. |
 | Eine Social-Media-Plattform fehlt | Die Plattform ist nicht im Katalog. Wähle **Website** oder füge sie mit dem Filter `guloli_social_platforms` hinzu. |

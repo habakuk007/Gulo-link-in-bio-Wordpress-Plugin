@@ -24,14 +24,23 @@ See `readme.txt` for the supported WordPress and PHP versions. The plugin needs 
 
 ## Who can change the settings
 
-The settings page (**Gulo Link-in-Bio** in the admin menu) and saving it are protected by the capability `guloli_manage_settings`, not by `manage_options`.
+The settings page (**Gulo Link-in-Bio** in the admin menu) and saving it are protected by two capabilities, not by `manage_options`:
+
+| Capability | Granted to | What it allows |
+|------------|------------|----------------|
+| `guloli_manage_settings` | Administrator, Editor | Open the settings page, save it, and edit the **content**: profile name, bio, profile image, the list of links, and the social icon row on or off together with the social links. |
+| `guloli_manage_design` | Administrator | The **design and technical** options: the selected page, profile type, appearance (background, gradient, button style and colors, profile text color), "open links in a new tab", social icon position, size, style, color and new-tab option, imprint and privacy URLs, `noindex` and clean mode. |
+
+A user with `guloli_manage_settings` but without `guloli_manage_design` (an Editor by default) sees the content form and, below it, a closed section **Design & technical settings (managed by administrators)** with the current values as read-only text. The split is enforced on the server when the settings are saved: the design and technical values stay as stored even if a request contains different ones. The links list is content and stays editable for Editors.
+
+What happens to the capabilities:
 
 | Event | What happens to the capability |
 |-------|--------------------------------|
-| Activation | Granted to the roles **Administrator** and **Editor**. |
-| Any page load (`init`) | Granted again to Administrators if it is missing, for example after an upgrade from an older version. |
-| Deactivation | Removed from Administrator and Editor. Editors lose access until the plugin is activated again. |
-| Deletion (uninstall) | Removed from Administrator and Editor. |
+| Activation | `guloli_manage_settings` is granted to the roles **Administrator** and **Editor**, `guloli_manage_design` to **Administrator** only. |
+| Any page load (`init`) | Both are granted again to Administrators if one is missing, for example after an upgrade from an older version. |
+| Deactivation | Both are removed from Administrator and Editor. Editors lose access until the plugin is activated again. |
+| Deletion (uninstall) | Both are removed from Administrator and Editor. |
 
 To give the access to another role, add the capability to it, for example in a small plugin or `functions.php` of a child theme:
 
@@ -51,7 +60,25 @@ Note: deactivating the plugin removes the capability only from Administrator and
 
 To take the access away from Editors, remove the capability from the role `editor`. The plugin grants it again on the next activation, not on every page load (only the Administrator role is re-checked).
 
-Editors can edit the content of the link-in-bio page (profile, links, colors), but the page itself (publish state, template, delete) is a normal WordPress page and follows the usual page permissions.
+Editors can edit the content of the link-in-bio page (profile name, bio, image, links and social icons) but not its design. The page itself (publish state, template, delete) is a normal WordPress page and follows the usual page permissions.
+
+### Give a role design access
+
+To let a role change the design and technical settings as well, give it `guloli_manage_design` in addition to `guloli_manage_settings`. With a role-editor plugin (for example Members or User Role Editor), tick both capabilities for the role. In code, for example in a small plugin or `functions.php` of a child theme:
+
+```php
+add_action(
+    'init',
+    function () {
+        $role = get_role( 'editor' );
+        if ( $role && ! $role->has_cap( 'guloli_manage_design' ) ) {
+            $role->add_cap( 'guloli_manage_design' ); // Stored in the database.
+        }
+    }
+);
+```
+
+`guloli_manage_design` alone does not open the settings page; the role needs `guloli_manage_settings` too. Deactivating the plugin removes both capabilities from Administrator and Editor only, so remove a capability you added to another role with `$role->remove_cap( 'guloli_manage_design' )` when you no longer need it.
 
 ## Stored data
 
@@ -232,6 +259,7 @@ You can react to a settings change with the standard WordPress hooks, for exampl
 |---------|---------------|
 | The page still shows the theme layout | Under **Gulo Link-in-Bio Page** select the page and save. The page must be published. Clear server and CDN caches. |
 | "You do not have permission to access this page" for an Editor | The capability `guloli_manage_settings` is missing: activate the plugin again, or add the capability to the role (see above). |
+| An Editor cannot change the page, colors, legal links or SEO settings | These are design and technical options. They need `guloli_manage_design`, which only Administrators have by default. Give the role the capability (see [Give a role design access](#give-a-role-design-access)). |
 | Changes do not appear for visitors | A cache outside WordPress serves the old page; see [Caching](#caching). |
 | Double tags in the page source | Another plugin prints Open Graph tags. Use the filter `guloli_social_meta_seo_plugin` to return `other`, or switch the tags off in the other plugin. |
 | A social platform is missing | The platform is not in the catalogue. Pick **Website** or add it with the filter `guloli_social_platforms`. |

@@ -7,6 +7,7 @@ Gulo Link-in-Bio convierte una página de WordPress en una página «link in bio
 ## Contenido
 
 - [Primeros pasos](#primeros-pasos)
+- [Quién puede cambiar qué](#quién-puede-cambiar-qué)
 - [Perfil](#perfil)
 - [Apariencia](#apariencia)
 - [Enlaces y encabezados](#enlaces-y-encabezados)
@@ -21,14 +22,29 @@ Gulo Link-in-Bio convierte una página de WordPress en una página «link in bio
 
 1. Instala el plugin: en WordPress ve a **Plugins → Añadir nuevo**, busca «Gulo Link-in-Bio» y pulsa **Instalar ahora** y **Activar**. Para una instalación manual, sube el ZIP en **Plugins → Añadir nuevo → Subir plugin**.
 2. Crea una página: **Páginas → Añadir nueva**, ponle un título (por ejemplo «Enlaces») y publícala. El contenido de la página se ignora; el plugin muestra su propio diseño.
-3. Abre **Gulo Link-in-Bio** en el menú de administración. Pueden usarlo administradores y editores.
-4. En la sección **Página de Gulo Link-in-Bio**, elige tu página en **Página**.
+3. Abre **Gulo Link-in-Bio** en el menú de administración. Pueden abrirlo administradores y editores; lo que puede cambiar cada rol se describe en [Quién puede cambiar qué](#quién-puede-cambiar-qué).
+4. En la sección **Página de Gulo Link-in-Bio**, elige tu página en **Página**. Solo los administradores pueden cambiar este campo; los editores ven la página elegida en un resumen de solo lectura.
 5. Rellena las demás secciones (ver abajo) y pulsa **Guardar ajustes**.
 6. Pulsa **Ver página** para ver el resultado. La página debe estar publicada.
 
 La página elegida sustituye el diseño del tema. Solo una página a la vez puede ser una página link in bio.
 
+## Quién puede cambiar qué
+
+La página de ajustes tiene dos niveles de acceso:
+
+| Rol | Qué puede hacer el rol |
+|-----|------------------------|
+| Administrador | Todo: todas las secciones de esta guía. |
+| Editor | Editar el contenido: **Nombre**, **Bio / Descripción corta**, **URL de la imagen de perfil**, la lista de **Enlaces** y los iconos de redes sociales (activar o desactivar la fila y gestionar la lista de tus enlaces sociales). Debajo del contenido, los editores ven una sección cerrada «Design & technical settings (managed by administrators)» («Ajustes de diseño y técnicos (gestionados por los administradores)»). Al abrirla se muestran los valores actuales como texto; no hay nada que editar. Los editores pueden guardar y usar **Ver página** como siempre. |
+
+Solo los administradores pueden cambiar los ajustes de diseño y técnicos: la selección de la **Página**, el **Tipo de perfil**, todo lo de **Apariencia**, **Abrir enlaces en una pestaña nueva**, la posición, el tamaño, el color y la opción de pestaña nueva de los iconos sociales, las URL de **Aviso legal**, **noindex** y el **Clean mode**. Cada una de estas secciones está marcada más abajo. Cuando un editor guarda, estos valores se quedan exactamente como los definió un administrador.
+
+Si un editor necesita cambiar un ajuste de diseño, pídeselo a un administrador o consulta la [guía del administrador](../../admin/es/README.md#quién-puede-cambiar-los-ajustes) para dar al rol acceso al diseño.
+
 ## Perfil
+
+*Los editores pueden cambiar el nombre, la bio y la imagen. El **Tipo de perfil** es solo para administradores.*
 
 | Ajuste | Qué hace |
 |--------|----------|
@@ -38,6 +54,8 @@ La página elegida sustituye el diseño del tema. Solo una página a la vez pued
 | URL de la imagen de perfil | **Seleccionar imagen** elige una imagen de la biblioteca de medios; **Quitar** la borra. Define el texto alternativo en la biblioteca de medios; la página lo usa como descripción de la imagen. |
 
 ## Apariencia
+
+*Solo para administradores.*
 
 | Ajuste | Qué hace |
 |--------|----------|
@@ -50,6 +68,8 @@ Consejo: mantén un contraste de texto de al menos 4,5:1 para que todos puedan l
 
 ## Enlaces y encabezados
 
+*Para editores y administradores. **Abrir enlaces en una pestaña nueva** es solo para administradores.*
+
 La sección **Enlaces** contiene los botones de tu página.
 
 - **Añadir enlace** añade una fila con título y URL.
@@ -60,6 +80,8 @@ La sección **Enlaces** contiene los botones de tu página.
 - **Abrir enlaces en una pestaña nueva** define cómo se abren los botones. Los lectores de pantalla lo anuncian para esos enlaces.
 
 ## Enlaces a redes sociales
+
+*Los editores pueden activar o desactivar la fila de iconos y gestionar la lista de enlaces. La posición, el tamaño y el color de los iconos y la opción de pestaña nueva son solo para administradores.*
 
 La sección de redes sociales muestra tus perfiles como una fila compacta de iconos. Solo aparecen las plataformas con URL.
 
@@ -77,9 +99,13 @@ En **Añadir una plataforma** elige una plataforma e introduce la URL de su perf
 
 ## Aviso legal
 
+*Solo para administradores.*
+
 En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de privacidad. Aparecen en el pie de página, encima de «Powered by». Deja un campo vacío para ocultar el enlace. En algunos países, como Alemania, el aviso legal es obligatorio; consulta a un profesional del derecho.
 
 ## SEO
+
+*Solo para administradores.*
 
 ![Captura de pantalla: aviso legal, SEO y los botones «Save Settings» y «View page» (interfaz en inglés)](../images/settings-legal-seo.png)
 
@@ -104,6 +130,6 @@ Roles y capacidad, datos guardados, copia de seguridad, caché, gestión de plug
 
 **¿Es gratuito?** Sí, no hay versión de pago. Puedes apoyar el desarrollo con el enlace de donación de los ajustes.
 
-**¿Qué pasa al desinstalarlo?** Al desactivarlo se conservan tus ajustes. Al eliminar el plugin se borran los ajustes guardados y el permiso de los editores. Tus páginas e imágenes subidas se conservan.
+**¿Qué pasa al desinstalarlo?** Al desactivarlo se conservan tus ajustes. Al eliminar el plugin se borran los ajustes guardados y los permisos que el plugin concedió a administradores y editores. Tus páginas e imágenes subidas se conservan.
 
 **¿Dónde obtengo ayuda?** Pregunta en el [foro de soporte](https://wordpress.org/support/plugin/gulo-link-in-bio/). Informa de errores y deseos como [incidencias en GitHub](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues). Los problemas de seguridad se comunican en privado, como se describe en [SECURITY.md](../../../SECURITY.md).

@@ -24,14 +24,23 @@ Consultez `readme.txt` pour les versions de WordPress et de PHP prises en charge
 
 ## Qui peut modifier les réglages
 
-La page de réglages (**Gulo Link-in-Bio** dans le menu d’administration) et son enregistrement sont protégés par la capacité `guloli_manage_settings`, et non par `manage_options`.
+La page de réglages (**Gulo Link-in-Bio** dans le menu d’administration) et son enregistrement sont protégés par deux capacités, et non par `manage_options` :
+
+| Capacité | Accordée à | Ce qu’elle permet |
+|----------|------------|-------------------|
+| `guloli_manage_settings` | Administrateur, Éditeur | Ouvrir la page de réglages, l’enregistrer et modifier le **contenu** : nom du profil, bio, image de profil, liste des liens, ainsi que la rangée d’icônes sociales (activée ou non) avec les liens sociaux. |
+| `guloli_manage_design` | Administrateur | Les options de **design et techniques** : la page choisie, le type de profil, l’apparence (arrière-plan, dégradé, style et couleurs des boutons, couleur du texte du profil), « ouvrir les liens dans un nouvel onglet », la position, la taille, le style, la couleur et l’option de nouvel onglet des icônes sociales, les URL des mentions légales, `noindex` et le mode clean. |
+
+Un utilisateur qui a `guloli_manage_settings` sans `guloli_manage_design` (par défaut un éditeur) voit le formulaire de contenu et, en dessous, une section fermée **Design & technical settings (managed by administrators)** avec les valeurs actuelles en texte, en lecture seule. La séparation est appliquée côté serveur à l’enregistrement : les valeurs de design et techniques restent celles qui sont enregistrées, même si une requête en contient d’autres. La liste des liens fait partie du contenu et reste modifiable par les éditeurs.
+
+Ce qui arrive aux capacités :
 
 | Événement | Ce qui arrive à la capacité |
 |-----------|-----------------------------|
-| Activation | Accordée aux rôles **Administrateur** et **Éditeur**. |
-| Chaque chargement de page (`init`) | Accordée de nouveau aux administrateurs si elle manque, par exemple après une mise à jour depuis une ancienne version. |
-| Désactivation | Retirée aux administrateurs et aux éditeurs. Les éditeurs perdent l’accès jusqu’à la prochaine activation de l’extension. |
-| Suppression (désinstallation) | Retirée aux administrateurs et aux éditeurs. |
+| Activation | `guloli_manage_settings` est accordée aux rôles **Administrateur** et **Éditeur**, `guloli_manage_design` uniquement à **Administrateur**. |
+| Chaque chargement de page (`init`) | Les deux sont accordées de nouveau aux administrateurs si l’une manque, par exemple après une mise à jour depuis une ancienne version. |
+| Désactivation | Les deux sont retirées aux administrateurs et aux éditeurs. Les éditeurs perdent l’accès jusqu’à la prochaine activation de l’extension. |
+| Suppression (désinstallation) | Les deux sont retirées aux administrateurs et aux éditeurs. |
 
 Pour donner l’accès à un autre rôle, ajoutez-lui la capacité, par exemple dans une petite extension ou dans le `functions.php` d’un thème enfant :
 
@@ -51,7 +60,25 @@ Remarque : la désactivation de l’extension ne retire la capacité qu’aux ad
 
 Pour retirer l’accès aux éditeurs, supprimez la capacité du rôle `editor`. L’extension la rétablit à la prochaine activation, et non à chaque chargement de page (seul le rôle Administrateur est revérifié).
 
-Les éditeurs peuvent modifier le contenu de la page link in bio (profil, liens, couleurs), mais la page elle-même (état de publication, modèle, suppression) est une page WordPress ordinaire et suit les autorisations habituelles des pages.
+Les éditeurs peuvent modifier le contenu de la page link in bio (nom du profil, bio, image, liens et icônes sociales), mais pas son design. La page elle-même (état de publication, modèle, suppression) est une page WordPress ordinaire et suit les autorisations habituelles des pages.
+
+### Donner à un rôle l’accès au design
+
+Pour qu’un rôle puisse aussi modifier les réglages de design et techniques, donnez-lui `guloli_manage_design` en plus de `guloli_manage_settings`. Avec une extension d’édition des rôles (par exemple Members ou User Role Editor), cochez les deux capacités pour le rôle. Dans le code, par exemple dans une petite extension ou dans le `functions.php` d’un thème enfant :
+
+```php
+add_action(
+    'init',
+    function () {
+        $role = get_role( 'editor' );
+        if ( $role && ! $role->has_cap( 'guloli_manage_design' ) ) {
+            $role->add_cap( 'guloli_manage_design' ); // Enregistrée dans la base de données.
+        }
+    }
+);
+```
+
+`guloli_manage_design` seule n’ouvre pas la page de réglages ; le rôle a aussi besoin de `guloli_manage_settings`. La désactivation de l’extension ne retire les deux capacités qu’aux administrateurs et aux éditeurs : supprimez une capacité ajoutée à un autre rôle avec `$role->remove_cap( 'guloli_manage_design' )` quand vous n’en avez plus besoin.
 
 ## Données stockées
 
@@ -232,6 +259,7 @@ Vous pouvez réagir à une modification des réglages avec les hooks WordPress s
 |----------|-------------------|
 | La page affiche toujours la mise en page du thème | Sous **Page Gulo Link-in-Bio**, sélectionnez la page et enregistrez. La page doit être publiée. Videz les caches du serveur et du CDN. |
 | « Vous n’avez pas l’autorisation d’accéder à cette page » pour un éditeur | La capacité `guloli_manage_settings` manque : réactivez l’extension ou ajoutez la capacité au rôle (voir ci-dessus). |
+| Un éditeur ne peut pas modifier la page, les couleurs, les mentions légales ou le SEO | Ce sont des options de design et techniques. Elles demandent `guloli_manage_design`, que seuls les administrateurs ont par défaut. Donnez la capacité au rôle (voir [Donner à un rôle l’accès au design](#donner-à-un-rôle-laccès-au-design)). |
 | Les modifications n’apparaissent pas pour les visiteurs | Un cache extérieur à WordPress sert l’ancienne page ; voir [Cache](#cache). |
 | Balises en double dans le code source de la page | Une autre extension affiche des balises Open Graph. Utilisez le filtre `guloli_social_meta_seo_plugin` pour renvoyer `other`, ou désactivez les balises dans l’autre extension. |
 | Une plateforme sociale est absente | La plateforme ne figure pas dans le catalogue. Choisissez **Site web** ou ajoutez-la avec le filtre `guloli_social_platforms`. |

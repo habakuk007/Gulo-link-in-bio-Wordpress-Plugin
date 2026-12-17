@@ -7,6 +7,7 @@ Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a
 ## Contents
 
 - [Getting started](#getting-started)
+- [Who can change what](#who-can-change-what)
 - [Profile](#profile)
 - [Appearance](#appearance)
 - [Links and headings](#links-and-headings)
@@ -21,14 +22,29 @@ Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a
 
 1. Install the plugin: in WordPress go to **Plugins → Add New**, search for "Gulo Link-in-Bio", then click **Install Now** and **Activate**. For a manual install, upload the ZIP under **Plugins → Add New → Upload Plugin**.
 2. Create a page: **Pages → Add New**, give it a title (for example "Links") and publish it. The page content is ignored; the plugin shows its own layout.
-3. Open **Gulo Link-in-Bio** in the admin menu. Administrators and Editors can use it.
-4. In the section **Gulo Link-in-Bio Page**, choose your page under **Page**.
+3. Open **Gulo Link-in-Bio** in the admin menu. Administrators and Editors can open it; what each role can change is described in [Who can change what](#who-can-change-what).
+4. In the section **Gulo Link-in-Bio Page**, choose your page under **Page**. Only Administrators see this field as an input; Editors see the selected page in a read-only summary.
 5. Fill in the other sections (see below) and click **Save Settings**.
 6. Click **View page** to see the result. The page must be published.
 
 The selected page replaces the theme layout. Only one page can be a link-in-bio page at a time.
 
+## Who can change what
+
+The settings page has two levels of access:
+
+| Role | What the role can do |
+|------|----------------------|
+| Administrator | Everything: all sections described in this guide. |
+| Editor | Edit the content: **Name**, **Bio / Tagline**, **Profile Image URL**, the list of **Links**, and the social icons (switch the row on or off and manage **Your social links**). Below the content, Editors see a closed section **Design & technical settings (managed by administrators)**. Opening it shows the current values as plain text; there is nothing to edit. Editors can save and use **View page** as usual. |
+
+Only Administrators can change the design and technical settings: the **Page** selection, **Profile Type**, everything under **Appearance**, **Open links in a new tab**, the social icon position, size, color and new-tab option, the **Legal** URLs, **noindex**, and **Clean mode**. Each of these sections is marked below. When an Editor saves, these values stay exactly as an Administrator set them.
+
+If an Editor needs to change a design setting, ask an Administrator, or see the [administrator guide](../../admin/en/README.md#who-can-change-the-settings) to give the role design access.
+
 ## Profile
+
+*Editors can change the name, bio and image. **Profile Type** is for Administrators only.*
 
 | Setting | What it does |
 |---------|--------------|
@@ -38,6 +54,8 @@ The selected page replaces the theme layout. Only one page can be a link-in-bio 
 | Profile Image URL | Click **Select Image** to pick a picture from the Media Library, or **Remove** to clear it. Set the alt text in the Media Library; the page uses it as the image description. |
 
 ## Appearance
+
+*Administrators only.*
 
 | Setting | What it does |
 |---------|--------------|
@@ -50,6 +68,8 @@ Tip: keep a text contrast of at least 4.5:1 so everyone can read the page. For m
 
 ## Links and headings
 
+*Editors and Administrators. **Open links in a new tab** is for Administrators only.*
+
 The **Links** section holds the buttons of your page.
 
 - **Add Link** adds a row with a title and a URL.
@@ -60,6 +80,8 @@ The **Links** section holds the buttons of your page.
 - **Open links in a new tab** controls how the buttons open. Links that open in a new tab are announced as such to screen readers.
 
 ## Social links
+
+*Editors can turn the icon row on or off and manage the list of social links. Position, icon size, icon color and the new-tab option are for Administrators only.*
 
 The **Social Links** section shows your profiles as a compact row of icons. Only platforms with a URL are shown.
 
@@ -77,9 +99,13 @@ Under **Add a platform** pick a platform, then enter its profile URL in the list
 
 ## Legal links
 
+*Administrators only.*
+
 Under **Legal** you can enter the URL of your imprint (Impressum) and of your privacy policy. They appear in the page footer above "Powered by". Leave a field empty to hide the link. In some countries, for example Germany, an imprint is required by law; ask a legal professional what applies to you.
 
 ## SEO
+
+*Administrators only.*
 
 ![Legal and SEO settings with the Save Settings and View page buttons](../images/settings-legal-seo.png)
 
@@ -104,6 +130,6 @@ Roles and capability, stored data, backup, caching, SEO plugin handling and the 
 
 **Is it free?** Yes, with no paid version. You can support the development with the donation link in the settings.
 
-**What happens when I uninstall it?** Deactivating keeps your settings. Deleting the plugin removes the saved settings and the Editor permission. Your pages and uploaded images stay.
+**What happens when I uninstall it?** Deactivating keeps your settings. Deleting the plugin removes the saved settings and the permissions that the plugin granted to Administrators and Editors. Your pages and uploaded images stay.
 
 **Where do I get help?** Ask in the [support forum](https://wordpress.org/support/plugin/gulo-link-in-bio/). Report bugs and wishes as [issues on GitHub](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues). Report security problems privately as described in [SECURITY.md](../../../SECURITY.md).
