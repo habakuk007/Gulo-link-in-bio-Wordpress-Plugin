@@ -964,7 +964,7 @@ public function test_content_keys_are_a_subset_of_the_defaults(): void {
 	// ── Blog section ──────────────────────────────────────────────────────
 
 	/**
-	 * Defaults: off, five posts, "Blog" heading, same tab.
+	 * Defaults: off, five posts, empty heading (the template shows a translated "Blog"), same tab.
 	 */
 public function test_blog_defaults(): void {
 	Functions\when( 'get_bloginfo' )->justReturn( '' );
@@ -972,7 +972,7 @@ public function test_blog_defaults(): void {
 
 	$this->assertFalse( $d['blog_enabled'] );
 	$this->assertSame( 5, $d['blog_count'] );
-	$this->assertSame( 'Blog', $d['blog_section_label'] );
+	$this->assertSame( '', $d['blog_section_label'] );
 	$this->assertFalse( $d['blog_open_in_new_tab'] );
 }
 

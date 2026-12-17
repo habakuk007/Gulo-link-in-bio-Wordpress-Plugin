@@ -557,6 +557,7 @@ class GULOLI_Admin {
 									<input
 										type="checkbox"
 										id="lib-blog-enabled"
+										aria-controls="lib-blog-options"
 										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_enabled]"
 										value="1"
 										<?php checked( ! empty( $s['blog_enabled'] ) ); ?>
@@ -595,6 +596,7 @@ class GULOLI_Admin {
 										type="text"
 										id="lib-blog-label"
 										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_section_label]"
+										placeholder="<?php echo esc_attr_x( 'Blog', 'default heading of the blog section', 'gulo-link-in-bio' ); ?>"
 										value="<?php echo esc_attr( $s['blog_section_label'] ); ?>"
 										class="regular-text"
 									/>

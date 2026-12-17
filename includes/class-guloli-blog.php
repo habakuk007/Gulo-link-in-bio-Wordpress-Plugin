@@ -30,10 +30,26 @@ class GULOLI_Blog {
 
 	/** Registers the hooks that drop the cache when posts change. */
 	public static function register(): void {
-		add_action( 'save_post', array( __CLASS__, 'flush_cache' ) );
-		add_action( 'delete_post', array( __CLASS__, 'flush_cache' ) );
-		add_action( 'trashed_post', array( __CLASS__, 'flush_cache' ) );
-		add_action( 'untrashed_post', array( __CLASS__, 'flush_cache' ) );
+		add_action( 'save_post', array( __CLASS__, 'maybe_flush_cache' ) );
+		add_action( 'delete_post', array( __CLASS__, 'maybe_flush_cache' ) );
+		add_action( 'trashed_post', array( __CLASS__, 'maybe_flush_cache' ) );
+		add_action( 'untrashed_post', array( __CLASS__, 'maybe_flush_cache' ) );
+	}
+
+	/**
+	 * Drops the cache when a regular post changes (not pages, revisions or autosaves).
+	 *
+	 * @param int $post_id Post ID passed by the post hooks.
+	 * @return void
+	 */
+	public static function maybe_flush_cache( $post_id ): void {
+		$post_id = (int) $post_id;
+
+		if ( 'post' !== get_post_type( $post_id ) || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+			return;
+		}
+
+		self::flush_cache();
 	}
 
 	/**
@@ -68,7 +84,7 @@ class GULOLI_Blog {
 	}
 
 	/**
-	 * Drops the cached posts.
+	 * Drops the cached posts unconditionally.
 	 *
 	 * @return void
 	 */

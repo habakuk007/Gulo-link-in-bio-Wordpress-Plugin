@@ -82,7 +82,7 @@ class GULOLI_Settings {
 			'social_links'         => array(),
 			'blog_enabled'         => false,
 			'blog_count'           => 5,
-			'blog_section_label'   => 'Blog',
+			'blog_section_label'   => '',
 			'blog_open_in_new_tab' => false,
 		);
 	}

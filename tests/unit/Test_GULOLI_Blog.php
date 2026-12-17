@@ -70,13 +70,40 @@ final class Test_GULOLI_Blog extends TestCase {
 	}
 
 	/**
+	 * A regular post flushes the cache; pages, revisions and autosaves do not.
+	 */
+	public function test_maybe_flush_cache_only_for_regular_posts(): void {
+		Functions\when( 'get_post_type' )->alias(
+			static function ( $id ) {
+				return 2 === $id ? 'page' : 'post';
+			}
+		);
+		Functions\when( 'wp_is_post_revision' )->alias(
+			static function ( $id ) {
+				return 3 === $id;
+			}
+		);
+		Functions\when( 'wp_is_post_autosave' )->alias(
+			static function ( $id ) {
+				return 4 === $id;
+			}
+		);
+		Functions\expect( 'delete_transient' )->once()->with( 'guloli_blog_posts' );
+
+		GULOLI_Blog::maybe_flush_cache( 1 );
+		GULOLI_Blog::maybe_flush_cache( 2 );
+		GULOLI_Blog::maybe_flush_cache( 3 );
+		GULOLI_Blog::maybe_flush_cache( 4 );
+	}
+
+	/**
 	 * The cache is dropped on save, delete, trash and untrash.
 	 */
 	public function test_register_hooks_flush_on_post_changes(): void {
 		GULOLI_Blog::register();
 
 		foreach ( array( 'save_post', 'delete_post', 'trashed_post', 'untrashed_post' ) as $hook ) {
-			$this->assertNotFalse( has_action( $hook, array( 'GULOLI_Blog', 'flush_cache' ) ), $hook );
+			$this->assertNotFalse( has_action( $hook, array( 'GULOLI_Blog', 'maybe_flush_cache' ) ), $hook );
 		}
 	}
 }
