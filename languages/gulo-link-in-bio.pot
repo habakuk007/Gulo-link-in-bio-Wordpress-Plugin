@@ -650,3 +650,47 @@ msgstr ""
 #: templates/social-links.php:20
 msgid "Social media profiles"
 msgstr ""
+
+#: templates/display.php
+msgid "Blog"
+msgstr ""
+
+#: templates/display.php
+msgid "Blog posts"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Blog Posts"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Show your latest blog posts as link buttons below the links. New posts appear automatically."
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Blog section"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Show the latest blog posts"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Number of posts"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Between 1 and 20. The newest posts come first."
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Section heading"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Post links"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Open blog post links in a new tab"
+msgstr ""

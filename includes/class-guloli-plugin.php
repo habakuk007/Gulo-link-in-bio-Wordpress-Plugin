@@ -65,6 +65,7 @@ class GULOLI_Plugin {
 			}
 		}
 
+		GULOLI_Blog::register();
 		new GULOLI_Frontend();
 		new GULOLI_SEO_Compat();
 

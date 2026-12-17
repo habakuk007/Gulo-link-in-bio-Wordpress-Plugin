@@ -542,6 +542,84 @@ class GULOLI_Admin {
 					/>
 				</div>
 
+				<!-- ── Blog posts ───────────────────────────────────── -->
+				<div class="lib-section" id="lib-blog-section">
+					<h2 class="lib-section-title"><?php esc_html_e( 'Blog Posts', 'gulo-link-in-bio' ); ?></h2>
+					<p class="description">
+						<?php esc_html_e( 'Show your latest blog posts as link buttons below the links. New posts appear automatically.', 'gulo-link-in-bio' ); ?>
+					</p>
+
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Blog section', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<label>
+									<input
+										type="checkbox"
+										id="lib-blog-enabled"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_enabled]"
+										value="1"
+										<?php checked( ! empty( $s['blog_enabled'] ) ); ?>
+									/>
+									<?php esc_html_e( 'Show the latest blog posts', 'gulo-link-in-bio' ); ?>
+								</label>
+							</td>
+						</tr>
+					</table>
+
+					<div id="lib-blog-options">
+						<table class="form-table" role="presentation">
+							<tr>
+								<th scope="row">
+									<label for="lib-blog-count"><?php esc_html_e( 'Number of posts', 'gulo-link-in-bio' ); ?></label>
+								</th>
+								<td>
+									<input
+										type="number"
+										id="lib-blog-count"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_count]"
+										value="<?php echo esc_attr( (string) GULOLI_Blog::clamp_count( $s['blog_count'] ) ); ?>"
+										min="<?php echo esc_attr( (string) GULOLI_Blog::MIN_COUNT ); ?>"
+										max="<?php echo esc_attr( (string) GULOLI_Blog::MAX_COUNT ); ?>"
+										class="small-text"
+									/>
+									<p class="description"><?php esc_html_e( 'Between 1 and 20. The newest posts come first.', 'gulo-link-in-bio' ); ?></p>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
+									<label for="lib-blog-label"><?php esc_html_e( 'Section heading', 'gulo-link-in-bio' ); ?></label>
+								</th>
+								<td>
+									<input
+										type="text"
+										id="lib-blog-label"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_section_label]"
+										value="<?php echo esc_attr( $s['blog_section_label'] ); ?>"
+										class="regular-text"
+									/>
+								</td>
+							</tr>
+							<?php if ( $can_design ) : ?>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Post links', 'gulo-link-in-bio' ); ?></th>
+								<td>
+									<label>
+										<input
+											type="checkbox"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_open_in_new_tab]"
+											value="1"
+											<?php checked( ! empty( $s['blog_open_in_new_tab'] ) ); ?>
+										/>
+										<?php esc_html_e( 'Open blog post links in a new tab', 'gulo-link-in-bio' ); ?>
+									</label>
+								</td>
+							</tr>
+							<?php endif; ?>
+						</table>
+					</div>
+				</div>
+
 				<!-- ── Social links ─────────────────────────────────── -->
 				<?php $this->render_social_section( $s, $can_design ); ?>
 
@@ -906,6 +984,7 @@ class GULOLI_Admin {
 			__( 'Background', 'gulo-link-in-bio' )   => 'solid' === $s['background_type'] ? __( 'Solid color', 'gulo-link-in-bio' ) : __( 'Gradient', 'gulo-link-in-bio' ),
 			__( 'Button Style', 'gulo-link-in-bio' ) => 'glass' === $s['button_style'] ? __( 'Glass (frosted)', 'gulo-link-in-bio' ) : __( 'Solid', 'gulo-link-in-bio' ),
 			__( 'Open links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['links_open_new_tab'] ) ? $yes : $no,
+			__( 'Open blog post links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['blog_open_in_new_tab'] ) ? $yes : $no,
 			__( 'Position', 'gulo-link-in-bio' )     => $positions[ $s['social_position'] ] ?? $s['social_position'],
 			__( 'Icon size', 'gulo-link-in-bio' )    => $sizes[ $s['social_icon_size'] ] ?? $s['social_icon_size'],
 			__( 'Icon color', 'gulo-link-in-bio' )   => $styles[ $s['social_icon_style'] ] ?? $s['social_icon_style'],

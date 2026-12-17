@@ -16,6 +16,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 // Delete stored options.
 delete_option( 'guloli_settings' );
 delete_option( 'guloli_links' );
+delete_transient( 'guloli_blog_posts' );
 
 // Remove custom capability from all roles that might have it.
 foreach ( array( 'administrator', 'editor' ) as $guloli_role_name ) {

@@ -22,6 +22,16 @@ $guloli_social_position = 'below-links' === ( $guloli_settings['social_position'
 // Link buttons open in a new tab unless the setting is switched off (default on).
 $guloli_links_new_tab = (bool) ( $guloli_settings['links_open_new_tab'] ?? true );
 
+// Blog section: the newest posts, only when enabled; nothing is rendered when there are none.
+$guloli_blog_posts = ! empty( $guloli_settings['blog_enabled'] )
+	? GULOLI_Blog::get_posts( (int) ( $guloli_settings['blog_count'] ?? 5 ) )
+	: array();
+$guloli_blog_label = trim( (string) ( $guloli_settings['blog_section_label'] ?? '' ) );
+if ( '' === $guloli_blog_label ) {
+	$guloli_blog_label = __( 'Blog', 'gulo-link-in-bio' );
+}
+$guloli_blog_new_tab = ! empty( $guloli_settings['blog_open_in_new_tab'] );
+
 // CSS class added to container when glass button style is selected.
 $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-btn-glass' : '';
 ?>
@@ -188,6 +198,52 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 				?>
 			</ul>
 		</nav>
+	<?php endif; ?>
+
+	<!-- ── Blog ───────────────────────────────────────────────── -->
+	<?php if ( ! empty( $guloli_blog_posts ) ) : ?>
+		<section class="lib-blog" aria-labelledby="lib-blog-heading">
+			<h2 class="lib-blog-heading" id="lib-blog-heading"><?php echo esc_html( $guloli_blog_label ); ?></h2>
+			<nav aria-label="<?php esc_attr_e( 'Blog posts', 'gulo-link-in-bio' ); ?>">
+				<ul class="lib-links-list" role="list">
+					<?php foreach ( $guloli_blog_posts as $guloli_blog_index => $guloli_blog_post ) : ?>
+						<li
+							class="lib-link-item"
+							role="listitem"
+							style="--lib-item-index:<?php echo esc_attr( (string) ( count( $guloli_items ) + $guloli_blog_index ) ); ?>"
+						>
+							<a
+								href="<?php echo esc_url( $guloli_blog_post['url'] ); ?>"
+								class="lib-link-btn"
+								<?php if ( $guloli_blog_new_tab ) : ?>
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: blog post title */ __( '%s (opens in new tab)', 'gulo-link-in-bio' ), $guloli_blog_post['title'] ) ); ?>"
+								<?php endif; ?>
+							>
+								<span class="lib-link-title"><?php echo esc_html( $guloli_blog_post['title'] ); ?></span>
+								<span class="lib-link-arrow" aria-hidden="true">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										width="14"
+										height="14"
+										focusable="false"
+									>
+										<path d="M7 17L17 7M17 7H7M17 7v10"/>
+									</svg>
+								</span>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</nav>
+		</section>
 	<?php endif; ?>
 
 	<?php if ( ! empty( $guloli_social_links ) && 'below-links' === $guloli_social_position ) : ?>

@@ -10,6 +10,7 @@ uninstall.php                  removes the options and the capability
 includes/
   class-guloli-plugin.php      singleton boot class; activate and deactivate
   class-guloli-settings.php    GULOLI_Settings: get(), get_links(), sanitize callbacks
+  class-guloli-blog.php        GULOLI_Blog: newest posts for the Blog section, 5-minute transient, flush hooks
   class-guloli-social.php      GULOLI_Social: platform catalogue, social link sanitizing, SVG sprite
   social-platforms.php         default platform catalogue (returned array)
   class-guloli-admin.php       menu, Settings API registration, settings page, page cache purge
@@ -91,6 +92,12 @@ Plugins and themes that print their own `og:*` / `twitter:*` tags on every singu
    With the opt-in `clean_mode` setting, `maybe_clean_assets()` additionally dequeues every other style and script on that page. It runs at the latest priority on `wp_enqueue_scripts`, `wp_print_styles` and `wp_print_scripts`, and early on `wp_print_footer_scripts`, so late enqueues are caught too. Kept: handles starting with `guloli-`, the admin bar (`admin-bar`, `hoverintent-js`, `dashicons`) and anything added through the `guloli_clean_mode_keep_handles` filter (array of handles, e.g. an analytics or consent script). Assets printed without the queue (inline scripts from `wp_head` actions, the emoji and global-styles output) are not touched.
 5. The template reads the settings and the links, and `display.php` prints the profile, the navigation and the footer, escaping every value late. `GULOLI_Settings::get_visible_items()` removes inactive items and headings that have no visible link below them; headings render as `<li><h2 class="lib-heading">` inside the links list, so the skip link and the list structure stay intact. Profile, social row and links sit in one `<main class="lib-main">` landmark; the skip link comes before it and the `<footer>` after it. A profile image from the Media Library is printed with `wp_get_attachment_image()` at about 192 px (2x the slot) with `srcset`/`sizes`, the attachment alt text, `loading="eager"` and `fetchpriority="high"`; an external image URL keeps a plain `<img>`, and AMP requests get `<amp-img>`.
 
+### Blog section
+
+- `GULOLI_Blog::get_posts( $count )` returns `{title, url}` for the newest published posts (post type `post`, no password-protected posts, sticky posts not pinned). The query runs with `no_found_rows` and without meta/term cache priming. The 20 newest posts are cached in the transient `guloli_blog_posts` for 5 minutes and sliced to `blog_count`, so one transient serves every count. Titles are stripped of tags and URLs come from `get_permalink()` (the `guid` is not reliable). The hooks `save_post`, `delete_post`, `trashed_post` and `untrashed_post` delete the transient; `uninstall.php` removes it too.
+- `display.php` renders `<section class="lib-blog" aria-labelledby>` with an `<h2 class="lib-blog-heading">` and a `<nav aria-label="Blog posts">` after the links list and before a social row placed below the links. Posts use the same `lib-link-btn` markup as manual links. With `blog_open_in_new_tab` they get `target="_blank"`, `rel="noopener noreferrer"` and the "(opens in new tab)" label. Nothing is rendered when the section is off or there are no posts; an empty heading falls back to the translated "Blog".
+- Capability split: `blog_enabled`, `blog_count` and `blog_section_label` are content (which posts the page shows and under which heading; editors); `blog_open_in_new_tab` is a link-behavior option like `links_open_new_tab` and needs `guloli_manage_design`.
+
 ### Social icon row
 
 - The catalogue (`includes/social-platforms.php`) maps a platform ID to name, group, brand color, icon file, allowed URL schemes and a placeholder. `GULOLI_Social::get_platforms()` passes it through the `guloli_social_platforms` filter and normalizes the result; an added platform may set `icon` (a file name in `assets/images/si/`) or `icon_file` (absolute path to an `.svg`). The generic names "Website", "E-mail", "RSS / Atom feed" and "Amazon storefront" go through `__()`; brand names do not. The file is loaded on every `get_platforms()` call, not cached, so the names follow the locale active at that moment; do not call it before `init`.
@@ -102,7 +109,7 @@ Plugins and themes that print their own `og:*` / `twitter:*` tags on every singu
 
 | Option key | Type | Content |
 |------------|------|---------|
-| `guloli_settings` | array | `profile_type` (`person`/`organization`, default `person`), `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `links_open_new_tab` (link buttons get `target="_blank"` and the "(opens in new tab)" label; default on), `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex`, `clean_mode` (default off), `social_enabled`, `social_position` (`below-profile`/`below-links`), `social_icon_size` (`sm`/`md`/`lg`), `social_icon_style` (`mono`/`brand`/`custom`), `social_icon_color`, `social_open_new_tab`, `social_links` (ordered list of `{platform, url, enabled}`; no extra option key) |
+| `guloli_settings` | array | `profile_type` (`person`/`organization`, default `person`), `profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`, `gradient_start`, `gradient_end`, `button_style`, `links_open_new_tab` (link buttons get `target="_blank"` and the "(opens in new tab)" label; default on), `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`, `seo_noindex`, `clean_mode` (default off), `social_enabled`, `social_position` (`below-profile`/`below-links`), `social_icon_size` (`sm`/`md`/`lg`), `social_icon_style` (`mono`/`brand`/`custom`), `social_icon_color`, `social_open_new_tab`, `social_links` (ordered list of `{platform, url, enabled}`; no extra option key), `blog_enabled` (default off), `blog_count` (1-20, default 5), `blog_section_label` (default "Blog"), `blog_open_in_new_tab` (default off) |
 | `guloli_links` | string (JSON) | list of `{type, title, url, active}`; `type` is `link` (default when absent) or `heading` (title only, `url` is always empty) |
 
 ## Capabilities and the settings split
@@ -111,8 +118,8 @@ One settings page, two capabilities:
 
 | Capability | Held by | Keys in `guloli_settings` (and `guloli_links`) |
 |------------|---------|-----------------------------------------------|
-| `guloli_manage_settings` | Administrators, editors | Content: `profile_name`, `profile_bio`, `profile_image`, `social_enabled`, `social_links`, and the links list (`guloli_links`). Also required to open the page |
-| `guloli_manage_design` | Administrators | Design and technical: `page_id`, `profile_type`, `links_open_new_tab`, all appearance keys (`background_type`, `background_color`, `gradient_*`, `button_*`, `profile_text_color`), `social_position`, `social_icon_*`, `social_open_new_tab`, `imprint_url`, `privacy_url`, `seo_noindex`, `clean_mode` |
+| `guloli_manage_settings` | Administrators, editors | Content: `profile_name`, `profile_bio`, `profile_image`, `social_enabled`, `social_links`, `blog_enabled`, `blog_count`, `blog_section_label`, and the links list (`guloli_links`). Also required to open the page |
+| `guloli_manage_design` | Administrators | Design and technical: `page_id`, `profile_type`, `links_open_new_tab`, all appearance keys (`background_type`, `background_color`, `gradient_*`, `button_*`, `profile_text_color`), `social_position`, `social_icon_*`, `social_open_new_tab`, `blog_open_in_new_tab`, `imprint_url`, `privacy_url`, `seo_noindex`, `clean_mode` |
 
 The key lists live in `GULOLI_Settings` (`CONTENT_KEYS`, `CAP_CONTENT`, `CAP_DESIGN`). A user without `guloli_manage_design` sees an editable content form plus a closed `<details>` with a read-only text summary of the design values (no disabled inputs). `assets/js/admin.js` initializes the color pickers only when `guloAdmin.canDesign` is true. Sites that want editors to keep design access can grant `guloli_manage_design` with a role-editor plugin.
 
