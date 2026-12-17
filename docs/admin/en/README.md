@@ -56,7 +56,7 @@ add_action(
 );
 ```
 
-Note: deactivating the plugin removes the capability only from Administrator and Editor, so a capability you added to another role stays in the database. Remove it with `$role->remove_cap( 'guloli_manage_settings' )` when you no longer need it.
+Note: deactivating the plugin removes both capabilities only from Administrator and Editor, so a capability you added to another role stays in the database. Remove it with `$role->remove_cap( 'guloli_manage_settings' )` when you no longer need it.
 
 To take the access away from Editors, remove the capability from the role `editor`. The plugin grants it again on the next activation, not on every page load (only the Administrator role is re-checked).
 

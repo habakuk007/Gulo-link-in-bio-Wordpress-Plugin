@@ -56,7 +56,7 @@ add_action(
 );
 ```
 
-Nota: al desactivar el plugin la capacidad solo se quita a Administrador y Editor, así que una capacidad que hayas añadido a otro rol permanece en la base de datos. Quítala con `$role->remove_cap( 'guloli_manage_settings' )` cuando ya no la necesites.
+Nota: al desactivar el plugin las capacidades solo se quitan a Administrador y Editor, así que una capacidad que hayas añadido a otro rol permanece en la base de datos. Quítala con `$role->remove_cap( 'guloli_manage_settings' )` cuando ya no la necesites.
 
 Para quitar el acceso a los editores, quita la capacidad al rol `editor`. El plugin la concede de nuevo en la próxima activación, no en cada carga de página (solo se vuelve a comprobar el rol Administrador).
 

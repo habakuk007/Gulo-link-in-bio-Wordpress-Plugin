@@ -56,7 +56,7 @@ add_action(
 );
 ```
 
-Remarque : la désactivation de l’extension ne retire la capacité qu’aux administrateurs et aux éditeurs ; une capacité que vous avez ajoutée à un autre rôle reste donc dans la base de données. Supprimez-la avec `$role->remove_cap( 'guloli_manage_settings' )` quand vous n’en avez plus besoin.
+Remarque : la désactivation de l’extension ne retire les deux capacités qu’aux administrateurs et aux éditeurs ; une capacité que vous avez ajoutée à un autre rôle reste donc dans la base de données. Supprimez-la avec `$role->remove_cap( 'guloli_manage_settings' )` quand vous n’en avez plus besoin.
 
 Pour retirer l’accès aux éditeurs, supprimez la capacité du rôle `editor`. L’extension la rétablit à la prochaine activation, et non à chaque chargement de page (seul le rôle Administrateur est revérifié).
 

@@ -56,7 +56,7 @@ add_action(
 );
 ```
 
-Hinweis: Beim Deaktivieren des Plugins wird die Berechtigung nur Administratoren und Redakteuren entzogen. Eine Berechtigung, die du einer anderen Rolle hinzugefügt hast, bleibt in der Datenbank. Entferne sie mit `$role->remove_cap( 'guloli_manage_settings' )`, wenn du sie nicht mehr brauchst.
+Hinweis: Beim Deaktivieren des Plugins werden beide Berechtigungen nur Administratoren und Redakteuren entzogen. Eine Berechtigung, die du einer anderen Rolle hinzugefügt hast, bleibt in der Datenbank. Entferne sie mit `$role->remove_cap( 'guloli_manage_settings' )`, wenn du sie nicht mehr brauchst.
 
 Um Redakteuren den Zugriff zu entziehen, entferne die Berechtigung von der Rolle `editor`. Das Plugin weist sie bei der nächsten Aktivierung wieder zu, nicht bei jedem Seitenaufruf (nur die Administratorrolle wird erneut geprüft).
 

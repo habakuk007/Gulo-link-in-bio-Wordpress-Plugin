@@ -38,7 +38,7 @@ La página de ajustes tiene dos niveles de acceso:
 | Administrador | Todo: todas las secciones de esta guía. |
 | Editor | Editar el contenido: **Nombre**, **Bio / Descripción corta**, **URL de la imagen de perfil**, la lista de **Enlaces** y los iconos de redes sociales (activar o desactivar la fila y gestionar la lista de tus enlaces sociales). Debajo del contenido, los editores ven una sección cerrada «Design & technical settings (managed by administrators)» («Ajustes de diseño y técnicos (gestionados por los administradores)»). Al abrirla se muestran los valores actuales como texto; no hay nada que editar. Los editores pueden guardar y usar **Ver página** como siempre. |
 
-Solo los administradores pueden cambiar los ajustes de diseño y técnicos: la selección de la **Página**, el **Tipo de perfil**, todo lo de **Apariencia**, **Abrir enlaces en una pestaña nueva**, la posición, el tamaño, el color y la opción de pestaña nueva de los iconos sociales, las URL de **Aviso legal**, **noindex** y el **Clean mode**. Cada una de estas secciones está marcada más abajo. Cuando un editor guarda, estos valores se quedan exactamente como los definió un administrador.
+Solo los administradores pueden cambiar los ajustes de diseño y técnicos: la selección de la **Página**, el **Tipo de perfil**, todo lo de **Apariencia**, **Abrir enlaces en una pestaña nueva**, la posición, el tamaño, el estilo, el color y la opción de pestaña nueva de los iconos sociales, las URL de **Aviso legal**, **noindex** y el **Clean mode**. Las secciones solo para administradores están marcadas más abajo. Cuando un editor guarda, estos valores se quedan exactamente como los definió un administrador.
 
 Si un editor necesita cambiar un ajuste de diseño, pídeselo a un administrador o consulta la [guía del administrador](../../admin/es/README.md#quién-puede-cambiar-los-ajustes) para dar al rol acceso al diseño.
 
@@ -81,7 +81,7 @@ La sección **Enlaces** contiene los botones de tu página.
 
 ## Enlaces a redes sociales
 
-*Los editores pueden activar o desactivar la fila de iconos y gestionar la lista de enlaces. La posición, el tamaño y el color de los iconos y la opción de pestaña nueva son solo para administradores.*
+*Los editores pueden activar o desactivar la fila de iconos y gestionar la lista de enlaces. La posición, el tamaño, el estilo y el color de los iconos y la opción de pestaña nueva son solo para administradores.*
 
 La sección de redes sociales muestra tus perfiles como una fila compacta de iconos. Solo aparecen las plataformas con URL.
 

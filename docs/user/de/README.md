@@ -38,7 +38,7 @@ Die Einstellungsseite kennt zwei Zugriffsstufen:
 | Administrator | Alles: alle Abschnitte dieser Anleitung. |
 | Redakteur | Den Inhalt bearbeiten: **Name**, **Bio / Untertitel**, **Profilbild-URL**, die Liste der **Links** und die Social-Media-Icons (Zeile ein- oder ausschalten und die Liste deiner Social-Media-Links verwalten). Unter dem Inhalt sehen Redakteure einen geschlossenen Abschnitt **Design- und technische Einstellungen (von Administratoren verwaltet)**. Wenn du ihn öffnest, siehst du die aktuellen Werte als Text; es gibt nichts zu bearbeiten. Redakteure können wie gewohnt speichern und **Seite ansehen** nutzen. |
 
-Nur Administratoren können die Design- und technischen Einstellungen ändern: die Auswahl der **Seite**, den **Profiltyp**, alles unter **Erscheinungsbild**, **Links in einem neuen Tab öffnen**, Position, Größe, Farbe und Neuer-Tab-Option der Social-Media-Icons, die **Rechtliches**-URLs, **noindex** und den **Clean-Modus**. Diese Abschnitte sind unten jeweils gekennzeichnet. Wenn ein Redakteur speichert, bleiben diese Werte genau so, wie ein Administrator sie gesetzt hat.
+Nur Administratoren können die Design- und technischen Einstellungen ändern: die Auswahl der **Seite**, den **Profiltyp**, alles unter **Erscheinungsbild**, **Links in einem neuen Tab öffnen**, Position, Größe, Stil, Farbe und Neuer-Tab-Option der Social-Media-Icons, die **Rechtliches**-URLs, **noindex** und den **Clean-Modus**. Die Abschnitte nur für Administratoren sind unten gekennzeichnet. Wenn ein Redakteur speichert, bleiben diese Werte genau so, wie ein Administrator sie gesetzt hat.
 
 Wenn ein Redakteur eine Design-Einstellung ändern soll, bitte einen Administrator darum, oder lies in der [Administrator-Anleitung](../../admin/de/README.md#wer-die-einstellungen-ändern-darf), wie du der Rolle Design-Zugriff gibst.
 
@@ -81,7 +81,7 @@ Der Abschnitt **Links** enthält die Buttons deiner Seite.
 
 ## Social-Media-Links
 
-*Redakteure können die Icon-Zeile ein- oder ausschalten und die Liste der Social-Media-Links verwalten. Position, Icon-Größe, Icon-Farbe und die Neuer-Tab-Option sind nur für Administratoren.*
+*Redakteure können die Icon-Zeile ein- oder ausschalten und die Liste der Social-Media-Links verwalten. Position, Icon-Größe, Icon-Stil, Icon-Farbe und die Neuer-Tab-Option sind nur für Administratoren.*
 
 Der Abschnitt **Social-Media-Links** zeigt deine Profile als kompakte Icon-Reihe. Es erscheinen nur Plattformen mit einer URL.
 

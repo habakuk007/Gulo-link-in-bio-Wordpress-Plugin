@@ -38,7 +38,7 @@ The settings page has two levels of access:
 | Administrator | Everything: all sections described in this guide. |
 | Editor | Edit the content: **Name**, **Bio / Tagline**, **Profile Image URL**, the list of **Links**, and the social icons (switch the row on or off and manage **Your social links**). Below the content, Editors see a closed section **Design & technical settings (managed by administrators)**. Opening it shows the current values as plain text; there is nothing to edit. Editors can save and use **View page** as usual. |
 
-Only Administrators can change the design and technical settings: the **Page** selection, **Profile Type**, everything under **Appearance**, **Open links in a new tab**, the social icon position, size, color and new-tab option, the **Legal** URLs, **noindex**, and **Clean mode**. Each of these sections is marked below. When an Editor saves, these values stay exactly as an Administrator set them.
+Only Administrators can change the design and technical settings: the **Page** selection, **Profile Type**, everything under **Appearance**, **Open links in a new tab**, the social icon position, size, style, color and new-tab option, the **Legal** URLs, **noindex**, and **Clean mode**. The sections for Administrators only are marked below. When an Editor saves, these values stay exactly as an Administrator set them.
 
 If an Editor needs to change a design setting, ask an Administrator, or see the [administrator guide](../../admin/en/README.md#who-can-change-the-settings) to give the role design access.
 
@@ -81,7 +81,7 @@ The **Links** section holds the buttons of your page.
 
 ## Social links
 
-*Editors can turn the icon row on or off and manage the list of social links. Position, icon size, icon color and the new-tab option are for Administrators only.*
+*Editors can turn the icon row on or off and manage the list of social links. Position, icon size, icon style, icon color and the new-tab option are for Administrators only.*
 
 The **Social Links** section shows your profiles as a compact row of icons. Only platforms with a URL are shown.
 

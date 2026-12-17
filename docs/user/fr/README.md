@@ -38,7 +38,7 @@ La page de réglages a deux niveaux d’accès :
 | Administrateur | Tout : toutes les sections de ce guide. |
 | Éditeur | Modifier le contenu : **Nom**, **Bio / Slogan**, **URL de l’image de profil**, la liste des **Liens** et les icônes de réseaux sociaux (activer ou désactiver la rangée et gérer la liste de vos liens sociaux). Sous le contenu, les éditeurs voient une section fermée « Design & technical settings (managed by administrators) » (« Réglages de design et techniques (gérés par les administrateurs) »). Son ouverture affiche les valeurs actuelles sous forme de texte ; il n’y a rien à modifier. Les éditeurs peuvent enregistrer et utiliser **Voir la page** comme d’habitude. |
 
-Seuls les administrateurs peuvent modifier les réglages de design et techniques : le choix de la **Page**, le **Type de profil**, tout ce qui se trouve sous **Apparence**, **Ouvrir les liens dans un nouvel onglet**, la position, la taille, la couleur et l’option de nouvel onglet des icônes sociales, les URL de **Mentions légales**, **noindex** et le **Clean mode**. Chacune de ces sections est signalée plus bas. Quand un éditeur enregistre, ces valeurs restent exactement telles qu’un administrateur les a définies.
+Seuls les administrateurs peuvent modifier les réglages de design et techniques : le choix de la **Page**, le **Type de profil**, tout ce qui se trouve sous **Apparence**, **Ouvrir les liens dans un nouvel onglet**, la position, la taille, le style, la couleur et l’option de nouvel onglet des icônes sociales, les URL de **Mentions légales**, **noindex** et le **Clean mode**. Les sections réservées aux administrateurs sont signalées plus bas. Quand un éditeur enregistre, ces valeurs restent exactement telles qu’un administrateur les a définies.
 
 Si un éditeur doit modifier un réglage de design, demandez à un administrateur ou consultez le [guide de l’administrateur](../../admin/fr/README.md#qui-peut-modifier-les-réglages) pour donner à ce rôle l’accès au design.
 
@@ -81,7 +81,7 @@ La section **Liens** contient les boutons de votre page.
 
 ## Liens de réseaux sociaux
 
-*Les éditeurs peuvent activer ou désactiver la rangée d’icônes et gérer la liste des liens. La position, la taille et la couleur des icônes ainsi que l’option de nouvel onglet sont réservées aux administrateurs.*
+*Les éditeurs peuvent activer ou désactiver la rangée d’icônes et gérer la liste des liens. La position, la taille, le style et la couleur des icônes ainsi que l’option de nouvel onglet sont réservées aux administrateurs.*
 
 La section des réseaux sociaux affiche vos profils sous forme de rangée d’icônes compacte. Seules les plateformes avec une URL apparaissent.
 
