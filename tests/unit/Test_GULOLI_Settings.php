@@ -960,4 +960,87 @@ public function test_content_keys_are_a_subset_of_the_defaults(): void {
 	$this->assertSame( 'guloli_manage_design', GULOLI_Settings::CAP_DESIGN );
 	$this->assertSame( 'guloli_manage_settings', GULOLI_Settings::CAP_CONTENT );
 }
+
+	// ── Blog section ──────────────────────────────────────────────────────
+
+	/**
+	 * Defaults: off, five posts, empty heading (the template shows a translated "Blog"), same tab.
+	 */
+public function test_blog_defaults(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+	$d = GULOLI_Settings::get_defaults();
+
+	$this->assertFalse( $d['blog_enabled'] );
+	$this->assertSame( 5, $d['blog_count'] );
+	$this->assertSame( '', $d['blog_section_label'] );
+	$this->assertFalse( $d['blog_open_in_new_tab'] );
+}
+
+	/**
+	 * The blog count is clamped to 1–20, junk becomes the minimum.
+	 */
+public function test_blog_count_is_clamped(): void {
+	$this->stub_sanitizers();
+	$this->assertSame( 1, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '0' ) )['blog_count'] );
+	$this->assertSame( 1, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '-4' ) )['blog_count'] );
+	$this->assertSame( 20, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '99' ) )['blog_count'] );
+	$this->assertSame( 7, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '7' ) )['blog_count'] );
+	$this->assertSame( 1, GULOLI_Settings::sanitize_settings( array( 'blog_count' => 'abc' ) )['blog_count'] );
+	$this->assertArrayNotHasKey( 'blog_count', GULOLI_Settings::sanitize_settings( array( 'blog_count' => array( 5 ) ) ) );
+}
+
+	/**
+	 * The blog toggle and new-tab checkbox are false when absent; the label is stripped of markup.
+	 */
+public function test_blog_checkboxes_and_label_are_sanitized(): void {
+	$this->stub_sanitizers();
+
+	$out = GULOLI_Settings::sanitize_settings( array() );
+	$this->assertFalse( $out['blog_enabled'] );
+	$this->assertFalse( $out['blog_open_in_new_tab'] );
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'blog_enabled'         => '1',
+			'blog_open_in_new_tab' => '1',
+			'blog_section_label'   => '<b>News</b>',
+		)
+	);
+	$this->assertTrue( $out['blog_enabled'] );
+	$this->assertTrue( $out['blog_open_in_new_tab'] );
+	$this->assertSame( 'News', $out['blog_section_label'] );
+}
+
+	/**
+	 * Editors manage which posts show (toggle, count, heading) but cannot change the new-tab option.
+	 */
+public function test_editor_saves_blog_content_keys_but_not_new_tab(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( array( 'blog_open_in_new_tab' => true ) );
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'blog_enabled'         => '1',
+			'blog_count'           => '8',
+			'blog_section_label'   => 'News',
+			'blog_open_in_new_tab' => '',
+		)
+	);
+
+	$this->assertTrue( $out['blog_enabled'] );
+	$this->assertSame( 8, $out['blog_count'] );
+	$this->assertSame( 'News', $out['blog_section_label'] );
+	$this->assertTrue( $out['blog_open_in_new_tab'] );
+}
+
+	/**
+	 * The blog classification: three content keys, the new-tab option is design.
+	 */
+public function test_blog_key_classification(): void {
+	$this->assertContains( 'blog_enabled', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertContains( 'blog_count', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertContains( 'blog_section_label', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertNotContains( 'blog_open_in_new_tab', GULOLI_Settings::CONTENT_KEYS );
+}
 }

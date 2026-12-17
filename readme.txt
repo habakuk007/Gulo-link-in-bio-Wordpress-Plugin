@@ -39,6 +39,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 * **Profile section** — circular avatar, name, and bio/tagline
 * **Unlimited links** — drag to reorder, toggle active/inactive without deleting
 * **Sub-headings** — add headings between links to group them into sections
+* **Latest blog posts** — optionally list your newest posts as link buttons, updated automatically
 * **Social icon row** — 60+ platforms (including the Fediverse) as a compact row of icons, reorderable, in three sizes and color modes
 * **Theming** — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color
 * **SEO options** — optional noindex to keep the page out of search results
@@ -146,6 +147,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 10. The settings page with the "View page" button next to "Save Settings".
 
 == Changelog ==
+
+= 0.6.0 =
+* Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes and the cache is cleared when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the `guloli_manage_design` capability.
 
 = 1.0.0 =
 * Changed: Editors now manage only the content (profile name, bio and image, links, social links). Design and technical settings (page, colors, button style, profile type, social icon style, legal URLs, noindex) need the new `guloli_manage_design` capability, granted to Administrators only; Editors see them as a read-only summary. To let Editors keep design access, grant `guloli_manage_design` with a role-editor plugin.

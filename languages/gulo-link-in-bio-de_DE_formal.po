@@ -594,3 +594,52 @@ msgstr "Ja"
 #: includes/class-guloli-admin.php
 msgid "Clean mode"
 msgstr "Clean-Modus"
+
+#: templates/display.php
+msgid "Blog"
+msgstr "Blog"
+
+#: templates/display.php
+msgid "Blog posts"
+msgstr "Blog-Beiträge"
+
+#: includes/class-guloli-admin.php
+msgid "Blog Posts"
+msgstr "Blog-Beiträge"
+
+#: includes/class-guloli-admin.php
+msgid "Show your latest blog posts as link buttons below the links. New posts appear automatically."
+msgstr "Zeigen Sie Ihre neuesten Blog-Beiträge als Link-Buttons unter den Links. Neue Beiträge erscheinen automatisch."
+
+#: includes/class-guloli-admin.php
+msgid "Blog section"
+msgstr "Blog-Bereich"
+
+#: includes/class-guloli-admin.php
+msgid "Show the latest blog posts"
+msgstr "Neueste Blog-Beiträge anzeigen"
+
+#: includes/class-guloli-admin.php
+msgid "Number of posts"
+msgstr "Anzahl der Beiträge"
+
+#: includes/class-guloli-admin.php
+msgid "Between 1 and 20. The newest posts come first."
+msgstr "Zwischen 1 und 20. Die neuesten Beiträge stehen oben."
+
+#: includes/class-guloli-admin.php
+msgid "Section heading"
+msgstr "Überschrift des Bereichs"
+
+#: includes/class-guloli-admin.php
+msgid "Post links"
+msgstr "Beitragslinks"
+
+#: includes/class-guloli-admin.php
+msgid "Open blog post links in a new tab"
+msgstr "Links zu Blog-Beiträgen in einem neuen Tab öffnen"
+
+#: includes/class-guloli-admin.php
+msgctxt "default heading of the blog section"
+msgid "Blog"
+msgstr "Blog"

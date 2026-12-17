@@ -31,7 +31,7 @@ class GULOLI_Settings {
 	 * Setting keys that need only CAP_CONTENT. Every other key is design or technical
 	 * and needs CAP_DESIGN.
 	 */
-	public const CONTENT_KEYS = array( 'profile_name', 'profile_bio', 'profile_image', 'social_enabled', 'social_links' );
+	public const CONTENT_KEYS = array( 'profile_name', 'profile_bio', 'profile_image', 'social_enabled', 'social_links', 'blog_enabled', 'blog_count', 'blog_section_label' );
 
 	/** Item type: a regular link button (default when `type` is absent). */
 	public const TYPE_LINK = 'link';
@@ -55,31 +55,35 @@ class GULOLI_Settings {
 	 */
 	public static function get_defaults(): array {
 		return array(
-			'page_id'             => 0,
-			'profile_type'        => self::PROFILE_PERSON,
-			'profile_name'        => get_bloginfo( 'name' ),
-			'profile_bio'         => get_bloginfo( 'description' ),
-			'profile_image'       => '',
-			'background_type'     => 'gradient',
-			'background_color'    => '#1a1a2e',
-			'gradient_start'      => '#1a1a2e',
-			'gradient_end'        => '#16213e',
-			'button_style'        => 'filled',
-			'links_open_new_tab'  => true,
-			'button_bg_color'     => '#ffffff',
-			'button_text_color'   => '#1a1a1a',
-			'profile_text_color'  => '#ffffff',
-			'seo_noindex'         => false,
-			'clean_mode'          => false,
-			'imprint_url'         => '',
-			'privacy_url'         => '',
-			'social_enabled'      => false,
-			'social_position'     => 'below-profile',
-			'social_icon_size'    => 'md',
-			'social_icon_style'   => 'mono',
-			'social_icon_color'   => '#ffffff',
-			'social_open_new_tab' => true,
-			'social_links'        => array(),
+			'page_id'              => 0,
+			'profile_type'         => self::PROFILE_PERSON,
+			'profile_name'         => get_bloginfo( 'name' ),
+			'profile_bio'          => get_bloginfo( 'description' ),
+			'profile_image'        => '',
+			'background_type'      => 'gradient',
+			'background_color'     => '#1a1a2e',
+			'gradient_start'       => '#1a1a2e',
+			'gradient_end'         => '#16213e',
+			'button_style'         => 'filled',
+			'links_open_new_tab'   => true,
+			'button_bg_color'      => '#ffffff',
+			'button_text_color'    => '#1a1a1a',
+			'profile_text_color'   => '#ffffff',
+			'seo_noindex'          => false,
+			'clean_mode'           => false,
+			'imprint_url'          => '',
+			'privacy_url'          => '',
+			'social_enabled'       => false,
+			'social_position'      => 'below-profile',
+			'social_icon_size'     => 'md',
+			'social_icon_style'    => 'mono',
+			'social_icon_color'    => '#ffffff',
+			'social_open_new_tab'  => true,
+			'social_links'         => array(),
+			'blog_enabled'         => false,
+			'blog_count'           => 5,
+			'blog_section_label'   => '',
+			'blog_open_in_new_tab' => false,
 		);
 	}
 
@@ -199,7 +203,7 @@ class GULOLI_Settings {
 	}
 
 	/**
-	 * Sanitizes the content keys (CONTENT_KEYS): profile text and image, social links.
+	 * Sanitizes the content keys (CONTENT_KEYS): profile text and image, social links, blog section.
 	 *
 	 * @param array<string, mixed> $input Raw input from the form.
 	 * @return array<string, mixed>
@@ -212,6 +216,17 @@ class GULOLI_Settings {
 
 		if ( isset( $input['social_links'] ) ) {
 			$output['social_links'] = GULOLI_Social::sanitize_links( $input['social_links'] );
+		}
+
+		// Blog section content: the toggle (absent when unchecked), how many posts, the heading.
+		$output['blog_enabled'] = ! empty( $input['blog_enabled'] );
+
+		if ( isset( $input['blog_count'] ) && is_scalar( $input['blog_count'] ) ) {
+			$output['blog_count'] = GULOLI_Blog::clamp_count( $input['blog_count'] );
+		}
+
+		if ( isset( $input['blog_section_label'] ) && is_string( $input['blog_section_label'] ) ) {
+			$output['blog_section_label'] = sanitize_text_field( $input['blog_section_label'] );
 		}
 
 		$text_fields = array( 'profile_name', 'profile_bio' );
@@ -244,10 +259,11 @@ class GULOLI_Settings {
 		}
 
 		// Checkboxes — absent when unchecked, so default is false.
-		$output['seo_noindex']         = ! empty( $input['seo_noindex'] );
-		$output['clean_mode']          = ! empty( $input['clean_mode'] );
-		$output['links_open_new_tab']  = ! empty( $input['links_open_new_tab'] );
-		$output['social_open_new_tab'] = ! empty( $input['social_open_new_tab'] );
+		$output['seo_noindex']          = ! empty( $input['seo_noindex'] );
+		$output['clean_mode']           = ! empty( $input['clean_mode'] );
+		$output['links_open_new_tab']   = ! empty( $input['links_open_new_tab'] );
+		$output['social_open_new_tab']  = ! empty( $input['social_open_new_tab'] );
+		$output['blog_open_in_new_tab'] = ! empty( $input['blog_open_in_new_tab'] );
 
 		$social_enums = array(
 			'social_position'   => GULOLI_Social::POSITIONS,

@@ -319,4 +319,74 @@ final class Test_GULOLI_Display extends TestCase {
 		$this->assertStringContainsString( 'target="_blank"', $html );
 		$this->assertStringContainsString( 'rel="me noopener noreferrer"', $html );
 	}
+
+	/**
+	 * With the blog section off, no blog markup and no query.
+	 */
+	public function test_blog_section_hidden_when_disabled(): void {
+		Functions\expect( 'get_transient' )->never();
+		$html = $this->render( array(), array( 'profile_image' => '' ) );
+
+		$this->assertStringNotContainsString( 'lib-blog', $html );
+	}
+
+	/**
+	 * Enabled: heading, labelled nav and the same link button class; new-tab label only when set.
+	 */
+	public function test_blog_section_renders_posts(): void {
+		Functions\when( 'get_transient' )->justReturn(
+			array(
+				array(
+					'title' => 'First <post>',
+					'url'   => 'https://example.com/first/',
+				),
+				array(
+					'title' => 'Second',
+					'url'   => 'https://example.com/second/',
+				),
+			)
+		);
+		$html = $this->render(
+			array(),
+			array(
+				'profile_image'      => '',
+				'blog_enabled'       => true,
+				'blog_count'         => 1,
+				'blog_section_label' => 'News',
+			)
+		);
+
+		$this->assertStringContainsString( 'class="lib-blog"', $html );
+		$this->assertStringContainsString( '>News</h2>', $html );
+		$this->assertStringContainsString( 'class="lib-link-btn"', $html );
+		$this->assertStringContainsString( 'https://example.com/first/', $html );
+		$this->assertStringNotContainsString( 'https://example.com/second/', $html );
+		$this->assertStringNotContainsString( 'target="_blank"', $html );
+	}
+
+	/**
+	 * New-tab option adds target, rel and the "(opens in new tab)" label.
+	 */
+	public function test_blog_section_new_tab(): void {
+		Functions\when( 'get_transient' )->justReturn(
+			array(
+				array(
+					'title' => 'First',
+					'url'   => 'https://example.com/first/',
+				),
+			)
+		);
+		$html = $this->render(
+			array(),
+			array(
+				'profile_image'        => '',
+				'blog_enabled'         => true,
+				'blog_open_in_new_tab' => true,
+			)
+		);
+
+		$this->assertStringContainsString( 'target="_blank"', $html );
+		$this->assertStringContainsString( 'aria-label="First (opens in new tab)"', $html );
+		$this->assertStringContainsString( '>Blog</h2>', $html );
+	}
 }

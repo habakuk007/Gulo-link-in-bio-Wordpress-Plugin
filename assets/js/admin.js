@@ -407,6 +407,19 @@
 		$linksJson.val( JSON.stringify( links ) );
 	} );
 
+	// ── Blog posts ──────────────────────────────────────────────────
+
+	const $blogEnabled = $( '#lib-blog-enabled' );
+	const $blogOptions = $( '#lib-blog-options' );
+
+	/** Shows the blog options only while the master toggle is on. */
+	function updateBlogVisibility() {
+		$blogOptions.toggleClass( 'hidden', ! $blogEnabled.is( ':checked' ) );
+	}
+
+	$blogEnabled.on( 'change', updateBlogVisibility );
+	updateBlogVisibility();
+
 	// ── Social links ────────────────────────────────────────────────
 
 	const social = guloAdmin.social || { platforms: {}, links: [] };

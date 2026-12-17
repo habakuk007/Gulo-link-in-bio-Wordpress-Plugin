@@ -247,6 +247,27 @@ body.lib-page {
 	text-shadow: 0 1px 8px rgba(0 0 0 / 0.35);
 }
 
+/* ── Blog section ───────────────────────────────────────────────── */
+
+.lib-blog {
+	width: 100%;
+	max-width: var(--lib-content-width);
+	margin-top: 1.5rem;
+}
+
+.lib-blog-heading {
+	margin: 0 0 var(--lib-gap);
+	padding: 0 0.25rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-align: center;
+	line-height: 1.3;
+	color: var(--lib-text-color);
+	text-shadow: 0 1px 8px rgba(0 0 0 / 0.35);
+}
+
 /* ── Link Button ────────────────────────────────────────────────── */
 
 .lib-link-btn {
