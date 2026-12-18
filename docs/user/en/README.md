@@ -11,8 +11,8 @@ Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a
 - [Profile](#profile)
 - [Appearance](#appearance)
 - [Links and headings](#links-and-headings)
-- [Social links](#social-links)
 - [Blog posts](#blog-posts)
+- [Social links](#social-links)
 - [Legal links](#legal-links)
 - [SEO](#seo)
 - [Caching, SEO plugins and translations](#caching-seo-plugins-and-translations)
@@ -137,7 +137,7 @@ Under **Legal** you can enter the URL of your imprint (Impressum) and of your pr
 
 By default the page can appear in search results, and the plugin adds title, description and social preview tags (Open Graph and Twitter Card). To keep the page out of Google and Bing, check **Exclude this page from search engines (noindex)** under **SEO**.
 
-Under **Performance**, **Clean mode** stops other plugins' and the theme's styles and scripts from loading on this page; only this plugin's files and the admin bar stay. Turn it off if analytics or a consent tool stops working.
+Under **Performance**, **Clean mode** stops other plugins' and the theme's styles and scripts from loading on this page; only this plugin's files and the admin bar stay. Turn it off if analytics or a consent tool stops working. It is off by default.
 
 ## Caching, SEO plugins and translations
 

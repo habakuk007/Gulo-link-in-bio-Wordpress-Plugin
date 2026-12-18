@@ -11,8 +11,8 @@ Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre
 - [Profil](#profil)
 - [Apparence](#apparence)
 - [Liens et titres](#liens-et-titres)
-- [Liens de réseaux sociaux](#liens-de-réseaux-sociaux)
 - [Articles de blog](#articles-de-blog)
+- [Liens de réseaux sociaux](#liens-de-réseaux-sociaux)
 - [Mentions légales](#mentions-légales)
 - [SEO](#seo)
 - [Cache, extensions SEO et traductions](#cache-extensions-seo-et-traductions)
@@ -137,7 +137,7 @@ Dans la section **Mentions légales**, saisissez l’URL de vos mentions légale
 
 Par défaut, la page peut apparaître dans les résultats de recherche, et l’extension ajoute titre, description et balises d’aperçu social (Open Graph et Twitter Card). Pour exclure la page de Google et de Bing, cochez **Exclure cette page des moteurs de recherche (noindex)** sous **SEO**.
 
-Sous **Performance**, **Clean mode** empêche le chargement des styles et scripts des autres extensions et du thème sur cette page ; seuls les fichiers de cette extension et la barre d’administration restent. Désactivez-le si un outil d’analyse ou de consentement cesse de fonctionner.
+Sous **Performance**, **Clean mode** empêche le chargement des styles et scripts des autres extensions et du thème sur cette page ; seuls les fichiers de cette extension et la barre d’administration restent. Désactivez-le si un outil d’analyse ou de consentement cesse de fonctionner. Il est désactivé par défaut.
 
 ## Cache, extensions SEO et traductions
 

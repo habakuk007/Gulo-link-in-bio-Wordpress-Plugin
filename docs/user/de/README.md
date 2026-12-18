@@ -11,8 +11,8 @@ Gulo Link-in-Bio macht aus einer WordPress-Seite eine Link-in-Bio-Seite: dein Fo
 - [Profil](#profil)
 - [Erscheinungsbild](#erscheinungsbild)
 - [Links und Überschriften](#links-und-überschriften)
-- [Social-Media-Links](#social-media-links)
 - [Blogbeiträge](#blogbeiträge)
+- [Social-Media-Links](#social-media-links)
 - [Rechtliches](#rechtliches)
 - [SEO](#seo)
 - [Caching, SEO-Plugins und Übersetzungen](#caching-seo-plugins-und-übersetzungen)
@@ -137,7 +137,7 @@ Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschut
 
 Standardmäßig kann die Seite in Suchergebnissen erscheinen, und das Plugin ergänzt Titel, Beschreibung und Vorschau-Tags für soziale Netzwerke (Open Graph und Twitter Card). Damit die Seite nicht bei Google und Bing erscheint, aktiviere unter **SEO** die Option **Diese Seite von Suchmaschinen ausschließen (noindex)**.
 
-Unter **Performance** verhindert **Clean mode**, dass die Styles und Skripte anderer Plugins und des Themes auf dieser Seite geladen werden; nur die Dateien dieses Plugins und die Admin-Leiste bleiben. Schalte den Modus aus, wenn Analytics oder ein Einwilligungstool nicht mehr funktioniert.
+Unter **Performance** verhindert **Clean mode**, dass die Styles und Skripte anderer Plugins und des Themes auf dieser Seite geladen werden; nur die Dateien dieses Plugins und die Admin-Leiste bleiben. Schalte den Modus aus, wenn Analytics oder ein Einwilligungstool nicht mehr funktioniert. Er ist standardmäßig ausgeschaltet.
 
 ## Caching, SEO-Plugins und Übersetzungen
 

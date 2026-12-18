@@ -11,8 +11,8 @@ Gulo Link-in-Bio convierte una página de WordPress en una página «link in bio
 - [Perfil](#perfil)
 - [Apariencia](#apariencia)
 - [Enlaces y encabezados](#enlaces-y-encabezados)
-- [Enlaces a redes sociales](#enlaces-a-redes-sociales)
 - [Entradas del blog](#entradas-del-blog)
+- [Enlaces a redes sociales](#enlaces-a-redes-sociales)
 - [Aviso legal](#aviso-legal)
 - [SEO](#seo)
 - [Caché, plugins SEO y traducciones](#caché-plugins-seo-y-traducciones)
@@ -137,7 +137,7 @@ En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de
 
 Por defecto la página puede aparecer en los resultados de búsqueda y el plugin añade título, descripción y etiquetas de vista previa social (Open Graph y Twitter Card). Para excluir la página de Google y Bing, marca **Excluir esta página de los motores de búsqueda (noindex)** en **SEO**.
 
-En **Performance**, **Clean mode** evita que se carguen los estilos y scripts de otros plugins y del tema en esta página; solo quedan los archivos de este plugin y la barra de administración. Desactívalo si una herramienta de analítica o de consentimiento deja de funcionar.
+En **Performance**, **Clean mode** evita que se carguen los estilos y scripts de otros plugins y del tema en esta página; solo quedan los archivos de este plugin y la barra de administración. Desactívalo si una herramienta de analítica o de consentimiento deja de funcionar. Está desactivado por defecto.
 
 ## Caché, plugins SEO y traducciones
 
