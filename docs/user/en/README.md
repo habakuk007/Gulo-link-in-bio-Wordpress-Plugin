@@ -12,6 +12,7 @@ Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a
 - [Appearance](#appearance)
 - [Links and headings](#links-and-headings)
 - [Social links](#social-links)
+- [Blog posts](#blog-posts)
 - [Legal links](#legal-links)
 - [SEO](#seo)
 - [Caching, SEO plugins and translations](#caching-seo-plugins-and-translations)
@@ -57,6 +58,8 @@ Editors see the content sections and, at the bottom, the closed section **Design
 | Bio / Tagline | A short text below the name. |
 | Profile Image URL | Click **Select Image** to pick a picture from the Media Library, or **Remove** to clear it. Set the alt text in the Media Library; the page uses it as the image description. |
 
+![Profile settings: the page selection and the profile fields name, bio and image](../images/settings-profile.png)
+
 ## Appearance
 
 *Administrators only.*
@@ -67,6 +70,8 @@ Editors see the content sections and, at the bottom, the closed section **Design
 | Profile Text Color | Color of the name and bio. Choose one that has enough contrast with the background. |
 | Button Style | **Solid** or **Glass (frosted)**. |
 | Button Colors | Button Background and Button Text. |
+
+![Appearance settings: background, text color, button style and button colors](../images/settings-appearance.png)
 
 Tip: keep a text contrast of at least 4.5:1 so everyone can read the page. For more design changes see the [Styling API](../../dev/styling.md).
 
@@ -82,6 +87,23 @@ The **Links** section holds the buttons of your page.
 - Uncheck **Active** to hide a link or heading without deleting it.
 - **Remove** deletes a row after a confirmation.
 - **Open links in a new tab** controls how the buttons open. Links that open in a new tab are announced as such to screen readers.
+
+![Links settings: the list of link buttons with Add Link and Add Heading](../images/settings-links.png)
+
+## Blog posts
+
+*Editors can turn the section on or off and set the number of posts and the heading. **Open blog post links in a new tab** is for Administrators only.*
+
+The **Blog Posts** section shows your latest blog posts as link buttons below your links. New posts appear automatically.
+
+| Setting | What it does |
+|---------|--------------|
+| Blog section | Show or hide the latest blog posts. |
+| Number of posts | From 1 to 20. The newest posts come first. |
+| Section heading | The heading above the posts. Leave it empty to use "Blog". |
+| Post links | Open the post links in a new tab (Administrators only). |
+
+![Blog Posts settings: switch, number of posts, section heading and new-tab option](../images/settings-blog.png)
 
 ## Social links
 
@@ -114,6 +136,8 @@ Under **Legal** you can enter the URL of your imprint (Impressum) and of your pr
 ![Legal and SEO settings with the Save Settings and View page buttons](../images/settings-legal-seo.png)
 
 By default the page can appear in search results, and the plugin adds title, description and social preview tags (Open Graph and Twitter Card). To keep the page out of Google and Bing, check **Exclude this page from search engines (noindex)** under **SEO**.
+
+Under **Performance**, **Clean mode** stops other plugins' and the theme's styles and scripts from loading on this page; only this plugin's files and the admin bar stay. Turn it off if analytics or a consent tool stops working.
 
 ## Caching, SEO plugins and translations
 

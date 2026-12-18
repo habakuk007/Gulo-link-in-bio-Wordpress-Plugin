@@ -12,6 +12,7 @@ Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre
 - [Apparence](#apparence)
 - [Liens et titres](#liens-et-titres)
 - [Liens de réseaux sociaux](#liens-de-réseaux-sociaux)
+- [Articles de blog](#articles-de-blog)
 - [Mentions légales](#mentions-légales)
 - [SEO](#seo)
 - [Cache, extensions SEO et traductions](#cache-extensions-seo-et-traductions)
@@ -57,6 +58,8 @@ Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, 
 | Bio / Slogan | Un court texte sous le nom. |
 | URL de l’image de profil | **Sélectionner une image** permet de choisir une image de la médiathèque, **Supprimer** l’efface. Renseignez le texte alternatif dans la médiathèque ; la page l’utilise comme description de l’image. |
 
+![Capture d’écran : réglages du profil, avec le choix de la page et les champs nom, bio et image (interface en anglais)](../images/settings-profile.png)
+
 ## Apparence
 
 *Réservé aux administrateurs.*
@@ -67,6 +70,8 @@ Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, 
 | Couleur du texte du profil | Couleur du nom et de la bio. Choisissez une couleur suffisamment contrastée avec l’arrière-plan. |
 | Style des boutons | **Plein** ou **Verre (givré)**. |
 | Couleurs des boutons | Arrière-plan et texte des boutons. |
+
+![Capture d’écran : réglages d’apparence, avec l’arrière-plan, la couleur du texte, le style et les couleurs des boutons (interface en anglais)](../images/settings-appearance.png)
 
 Astuce : gardez un contraste du texte d’au moins 4,5:1 pour que tout le monde puisse lire la page. Pour d’autres personnalisations, voir l’[API de style](../../dev/styling.md) (en anglais).
 
@@ -82,6 +87,23 @@ La section **Liens** contient les boutons de votre page.
 - Décochez **Actif** pour masquer un lien ou un titre sans le supprimer.
 - **Supprimer** efface une ligne après confirmation.
 - **Ouvrir les liens dans un nouvel onglet** détermine l’ouverture des boutons. Les lecteurs d’écran l’annoncent pour ces liens.
+
+![Capture d’écran : réglages des liens, avec la liste des boutons et « Add Link » et « Add Heading » (interface en anglais)](../images/settings-links.png)
+
+## Articles de blog
+
+*Les éditeurs peuvent activer ou désactiver la section et définir le nombre d’articles et le titre. **Ouvrir les liens des articles dans un nouvel onglet** est réservé aux administrateurs.*
+
+La section **Blog Posts** affiche vos derniers articles de blog sous forme de boutons de lien, sous vos liens. Les nouveaux articles apparaissent automatiquement.
+
+| Réglage | Ce qu’il fait |
+|---------|---------------|
+| Blog section | Afficher ou masquer les derniers articles de blog. |
+| Number of posts | De 1 à 20. Les articles les plus récents viennent en premier. |
+| Section heading | Le titre au-dessus des articles. Laissez vide pour utiliser « Blog ». |
+| Post links | Ouvrir les liens des articles dans un nouvel onglet (administrateurs uniquement). |
+
+![Capture d’écran : réglages des articles de blog, avec l’interrupteur, le nombre d’articles, le titre de section et l’option nouvel onglet (interface en anglais)](../images/settings-blog.png)
 
 ## Liens de réseaux sociaux
 
@@ -114,6 +136,8 @@ Dans la section **Mentions légales**, saisissez l’URL de vos mentions légale
 ![Capture d’écran : mentions légales, SEO et boutons « Save Settings » et « View page » (interface en anglais)](../images/settings-legal-seo.png)
 
 Par défaut, la page peut apparaître dans les résultats de recherche, et l’extension ajoute titre, description et balises d’aperçu social (Open Graph et Twitter Card). Pour exclure la page de Google et de Bing, cochez **Exclure cette page des moteurs de recherche (noindex)** sous **SEO**.
+
+Sous **Performance**, **Clean mode** empêche le chargement des styles et scripts des autres extensions et du thème sur cette page ; seuls les fichiers de cette extension et la barre d’administration restent. Désactivez-le si un outil d’analyse ou de consentement cesse de fonctionner.
 
 ## Cache, extensions SEO et traductions
 
