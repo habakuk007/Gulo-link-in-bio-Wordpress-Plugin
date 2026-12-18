@@ -17,6 +17,13 @@ defined( 'ABSPATH' ) || exit;
 class GULOLI_Frontend {
 
 	/**
+	 * Opacity of the readability overlay on a background image. With white profile text on a
+	 * pure white photo this gives about 7:1 (dark text on pure black likewise). Mid-tone text
+	 * colors get less; the overlay is only chosen from whether the text color is light or dark.
+	 */
+	private const OVERLAY_OPACITY = '0.65';
+
+	/**
 	 * Whether the profile image was handed to Yoast SEO as the og:image of the lib page.
 	 *
 	 * @var bool
@@ -497,12 +504,6 @@ class GULOLI_Frontend {
 	}
 
 	/**
-	 * Opacity of the readability overlay on a background image. At 0.65 white text keeps
-	 * at least 7:1 on a pure white photo (and dark text on a pure black one), above WCAG AA.
-	 */
-	private const OVERLAY_OPACITY = '0.65';
-
-	/**
 	 * Returns a CSS-safe URL for the background image attachment, or '' when it is missing.
 	 *
 	 * @param int $attachment_id Attachment ID from the settings.
@@ -516,12 +517,13 @@ class GULOLI_Frontend {
 		if ( ! is_string( $url ) || '' === $url ) {
 			return '';
 		}
+		// esc_url_raw(), not esc_url(): the value is CSS, so "&" must stay "&" (esc_url makes it "&#038;").
 		// The URL ends up inside url("..."): drop quotes, backslashes and whitespace.
-		return str_replace( array( '"', "'", '\\', ' ', "\r", "\n" ), '', esc_url( $url ) );
+		return str_replace( array( '"', "'", '\\', ' ', "\r", "\n" ), '', esc_url_raw( $url ) );
 	}
 
 	/**
-	 * Whether a #rgb / #rrggbb colour is light (relative luminance above 0.5 in sRGB terms).
+	 * Whether a #rgb / #rrggbb colour is light (perceptual luma 0.299 R + 0.587 G + 0.114 B at or above 128, not WCAG relative luminance).
 	 *
 	 * @param string $hex Hex colour.
 	 * @return bool

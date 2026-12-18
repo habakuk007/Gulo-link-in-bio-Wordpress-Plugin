@@ -509,7 +509,8 @@ final class Test_GULOLI_Frontend extends TestCase {
 	 */
 	private function custom_css( array $settings ): string {
 		Functions\when( 'esc_attr' )->returnArg();
-		Functions\when( 'esc_url' )->returnArg();
+		Functions\when( 'esc_url_raw' )->returnArg();
+		Functions\when( 'esc_url' )->alias( 'htmlspecialchars' );
 		$method = new ReflectionMethod( GULOLI_Frontend::class, 'build_custom_css' );
 		$method->setAccessible( true );
 		return $method->invoke( new GULOLI_Frontend(), $settings + GULOLI_Settings::get_defaults() );
@@ -572,6 +573,21 @@ final class Test_GULOLI_Frontend extends TestCase {
 		);
 		$this->assertStringContainsString( '--lib-bg:#abcdef;', $css );
 		$this->assertStringNotContainsString( 'url(', $css );
+	}
+
+	/**
+	 * An ampersand in the URL stays a plain ampersand (no HTML entity in CSS).
+	 */
+	public function test_custom_css_image_url_keeps_ampersand(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://cdn.example.com/a.jpg?w=1&h=2' );
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+			)
+		);
+		$this->assertStringContainsString( 'a.jpg?w=1&h=2', $css );
+		$this->assertStringNotContainsString( '&amp;', $css );
 	}
 
 	/**

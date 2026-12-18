@@ -451,7 +451,7 @@ class GULOLI_Admin {
 										<img id="lib-bg-image-preview" src="<?php echo esc_url( (string) $bg_image_url ); ?>" alt="" width="160" />
 									</div>
 									<p class="description">
-										<?php esc_html_e( 'An overlay keeps text and buttons readable. Without a valid image, the background color is used.', 'gulo-link-in-bio' ); ?>
+										<?php esc_html_e( 'An overlay keeps the profile text readable. Without a valid image, the background color is used.', 'gulo-link-in-bio' ); ?>
 									</p>
 								</div>
 							</td>

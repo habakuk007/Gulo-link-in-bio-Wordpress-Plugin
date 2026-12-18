@@ -1087,7 +1087,7 @@ public function test_admin_background_image_must_be_an_image_attachment(): void 
 
 	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => '12' ) )['background_image'] );
 	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => 'abc' ) )['background_image'] );
-	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => array( 1 ) ) )['background_image'] ?? 0 );
+	$this->assertArrayNotHasKey( 'background_image', GULOLI_Settings::sanitize_settings( array( 'background_image' => array( 1 ) ) ) );
 }
 
 	/**

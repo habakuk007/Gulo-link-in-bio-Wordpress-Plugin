@@ -713,5 +713,5 @@ msgid "Background image"
 msgstr ""
 
 #: includes/class-guloli-admin.php
-msgid "An overlay keeps text and buttons readable. Without a valid image, the background color is used."
+msgid "An overlay keeps the profile text readable. Without a valid image, the background color is used."
 msgstr ""
