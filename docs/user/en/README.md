@@ -42,6 +42,10 @@ Only Administrators can change the design and technical settings: the **Page** s
 
 If an Editor needs to change a design setting, ask an Administrator, or see the [administrator guide](../../admin/en/README.md#who-can-change-the-settings) to give the role design access.
 
+Editors see the content fields and, at the bottom, the closed section **Design & technical settings (managed by administrators)**.
+
+![Editor view of the settings page: the content sections, the social links list and the closed Design & technical settings section above the Save Settings and View page buttons](../images/settings-editor.png)
+
 ## Profile
 
 *Editors can change the name, bio and image. **Profile Type** is for Administrators only.*

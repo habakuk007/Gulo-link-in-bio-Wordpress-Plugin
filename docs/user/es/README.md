@@ -42,6 +42,10 @@ Solo los administradores pueden cambiar los ajustes de diseño y técnicos: la s
 
 Si un editor necesita cambiar un ajuste de diseño, pídeselo a un administrador o consulta la [guía del administrador](../../admin/es/README.md#quién-puede-cambiar-los-ajustes) para dar al rol acceso al diseño.
 
+Así ve la página un editor: los campos de contenido y, al final, la sección cerrada **Ajustes de diseño y técnicos (gestionados por administradores)**.
+
+![Captura de pantalla: vista del editor en la página de ajustes, con las secciones de contenido, la lista de enlaces sociales y la sección cerrada «Design & technical settings» sobre los botones «Save Settings» y «View page» (interfaz en inglés)](../images/settings-editor.png)
+
 ## Perfil
 
 *Los editores pueden cambiar el nombre, la bio y la imagen. El **Tipo de perfil** es solo para administradores.*
