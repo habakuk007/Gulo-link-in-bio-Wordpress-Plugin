@@ -42,7 +42,7 @@ Seuls les administrateurs peuvent modifier les réglages de design et techniques
 
 Si un éditeur doit modifier un réglage de design, demandez à un administrateur ou consultez le [guide de l’administrateur](../../admin/fr/README.md#qui-peut-modifier-les-réglages) pour donner à ce rôle l’accès au design.
 
-Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, la section fermée **Réglages de design et techniques (gérés par les administrateurs)**.
+Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, la section fermée **Réglages de design et techniques (gérés par les administrateurs)** (dans l’interface en anglais : « Design & technical settings »).
 
 ![Capture d’écran : vue de l’éditeur sur la page de réglages, avec les sections de contenu, la liste des liens sociaux et la section fermée « Design & technical settings » au-dessus des boutons « Save Settings » et « View page » (interface en anglais)](../images/settings-editor.png)
 

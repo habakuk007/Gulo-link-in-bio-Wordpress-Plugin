@@ -42,7 +42,7 @@ Nur Administratoren können die Design- und technischen Einstellungen ändern: d
 
 Wenn ein Redakteur eine Design-Einstellung ändern soll, bitte einen Administrator darum, oder lies in der [Administrator-Anleitung](../../admin/de/README.md#wer-die-einstellungen-ändern-darf), wie du der Rolle Design-Zugriff gibst.
 
-So sieht ein Redakteur die Seite: die Inhaltsfelder und ganz unten den geschlossenen Abschnitt **Design- und technische Einstellungen (von Administratoren verwaltet)**.
+So sieht ein Redakteur die Seite: die Inhaltsfelder und ganz unten den geschlossenen Abschnitt **Design- und technische Einstellungen (von Administratoren verwaltet)** (in der englischen Oberfläche: „Design & technical settings“).
 
 ![Screenshot: Ansicht des Redakteurs auf der Einstellungsseite mit den Inhaltsabschnitten, der Liste der Social-Media-Links und dem geschlossenen Abschnitt „Design & technical settings“ über den Schaltflächen „Save Settings“ und „View page“ (Oberfläche auf Englisch)](../images/settings-editor.png)
 
