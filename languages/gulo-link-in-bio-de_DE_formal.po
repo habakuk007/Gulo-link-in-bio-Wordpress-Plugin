@@ -659,3 +659,7 @@ msgstr "Hintergrundbild"
 #: includes/class-guloli-admin.php
 msgid "An overlay keeps the profile text readable. Without a valid image, the background color is used."
 msgstr "Eine Überlagerung sorgt dafür, dass der Profiltext gut lesbar bleibt. Ohne gültiges Bild wird die Hintergrundfarbe verwendet."
+
+#: includes/class-guloli-admin.php
+msgid "No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color."
+msgstr "Bei einer mittleren Textfarbe kann keine Überlagerung sie auf jedem Foto lesbar halten. Wählen Sie eine hellere oder dunklere Textfarbe."

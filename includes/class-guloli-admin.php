@@ -453,6 +453,11 @@ class GULOLI_Admin {
 									<p class="description">
 										<?php esc_html_e( 'An overlay keeps the profile text readable. Without a valid image, the background color is used.', 'gulo-link-in-bio' ); ?>
 									</p>
+									<?php if ( ! GULOLI_Frontend::overlay_for( (string) $s['profile_text_color'] )['reliable'] ) : ?>
+										<p class="notice notice-warning inline">
+											<?php esc_html_e( 'No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color.', 'gulo-link-in-bio' ); ?>
+										</p>
+									<?php endif; ?>
 								</div>
 							</td>
 						</tr>

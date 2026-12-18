@@ -152,7 +152,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes and the cache is cleared when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the `guloli_manage_design` capability.
 
 = 1.0.0 =
-* Added: Background image from the Media Library (Appearance > Background > Image). A dark or light overlay, chosen from the profile text color, is added automatically so the profile text stays readable. Needs the `guloli_manage_design` capability; existing pages are unchanged.
+* Added: Background image from the Media Library (Appearance > Background > Image). An overlay is added automatically so the profile text stays readable; it is chosen from the profile text color to reach WCAG AA contrast. Small screens get the large image size, wide screens the full size. Needs the `guloli_manage_design` capability; existing pages are unchanged.
 * Changed: Editors now manage only the content (profile name, bio and image, links, social links). Design and technical settings (page, colors, button style, profile type, social icon style, legal URLs, noindex) need the new `guloli_manage_design` capability, granted to Administrators only; Editors see them as a read-only summary. To let Editors keep design access, grant `guloli_manage_design` with a role-editor plugin.
 
 = 0.5.0 =
