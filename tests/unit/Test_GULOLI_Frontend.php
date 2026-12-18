@@ -500,4 +500,92 @@ final class Test_GULOLI_Frontend extends TestCase {
 		$this->assertSame( array( 'theme' ), $styles->dequeued );
 		$this->assertSame( array( 'jquery' ), $scripts->dequeued );
 	}
+
+	/**
+	 * Builds the custom CSS through the private method.
+	 *
+	 * @param array<string, mixed> $settings Settings overrides.
+	 * @return string
+	 */
+	private function custom_css( array $settings ): string {
+		Functions\when( 'esc_attr' )->returnArg();
+		Functions\when( 'esc_url' )->returnArg();
+		$method = new ReflectionMethod( GULOLI_Frontend::class, 'build_custom_css' );
+		$method->setAccessible( true );
+		return $method->invoke( new GULOLI_Frontend(), $settings + GULOLI_Settings::get_defaults() );
+	}
+
+	/**
+	 * Existing gradient settings produce the same CSS as before.
+	 */
+	public function test_custom_css_gradient_unchanged(): void {
+		$css = $this->custom_css(
+			array(
+				'gradient_start' => '#111111',
+				'gradient_end'   => '#222222',
+			)
+		);
+		$this->assertStringContainsString( '--lib-bg:linear-gradient(160deg, #111111 0%, #222222 100%);', $css );
+	}
+
+	/**
+	 * An image background gets a dark overlay for light text.
+	 */
+	public function test_custom_css_image_dark_overlay_for_light_text(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/a.jpg' );
+		$css = $this->custom_css(
+			array(
+				'background_type'    => 'image',
+				'background_image'   => 5,
+				'profile_text_color' => '#ffffff',
+			)
+		);
+		$this->assertStringContainsString( 'linear-gradient(rgb(0 0 0 / 0.65),rgb(0 0 0 / 0.65)),url("https://example.com/a.jpg") center / cover no-repeat', $css );
+	}
+
+	/**
+	 * Dark text gets a light overlay.
+	 */
+	public function test_custom_css_image_light_overlay_for_dark_text(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/a.jpg' );
+		$css = $this->custom_css(
+			array(
+				'background_type'    => 'image',
+				'background_image'   => 5,
+				'profile_text_color' => '#111',
+			)
+		);
+		$this->assertStringContainsString( 'rgb(255 255 255 / 0.65)', $css );
+	}
+
+	/**
+	 * A missing attachment falls back to the solid background colour.
+	 */
+	public function test_custom_css_image_falls_back_to_color(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( false );
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+				'background_color' => '#abcdef',
+			)
+		);
+		$this->assertStringContainsString( '--lib-bg:#abcdef;', $css );
+		$this->assertStringNotContainsString( 'url(', $css );
+	}
+
+	/**
+	 * Quotes and backslashes cannot break out of the url() value.
+	 */
+	public function test_custom_css_image_url_is_neutralised(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/a"); } body{x:y}\\.jpg' );
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+			)
+		);
+		$this->assertStringNotContainsString( '"); }', $css );
+		$this->assertStringNotContainsString( '\\', $css );
+	}
 }

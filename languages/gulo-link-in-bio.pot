@@ -699,3 +699,19 @@ msgstr ""
 msgctxt "default heading of the blog section"
 msgid "Blog"
 msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Image"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Select Background Image"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Background image"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "An overlay keeps text and buttons readable. Without a valid image, the background color is used."
+msgstr ""

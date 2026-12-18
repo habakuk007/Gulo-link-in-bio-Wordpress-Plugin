@@ -497,19 +497,75 @@ class GULOLI_Frontend {
 	}
 
 	/**
+	 * Opacity of the readability overlay on a background image. At 0.65 white text keeps
+	 * at least 7:1 on a pure white photo (and dark text on a pure black one), above WCAG AA.
+	 */
+	private const OVERLAY_OPACITY = '0.65';
+
+	/**
+	 * Returns a CSS-safe URL for the background image attachment, or '' when it is missing.
+	 *
+	 * @param int $attachment_id Attachment ID from the settings.
+	 * @return string
+	 */
+	private function background_image_url( int $attachment_id ): string {
+		if ( $attachment_id <= 0 ) {
+			return '';
+		}
+		$url = wp_get_attachment_image_url( $attachment_id, 'full' );
+		if ( ! is_string( $url ) || '' === $url ) {
+			return '';
+		}
+		// The URL ends up inside url("..."): drop quotes, backslashes and whitespace.
+		return str_replace( array( '"', "'", '\\', ' ', "\r", "\n" ), '', esc_url( $url ) );
+	}
+
+	/**
+	 * Whether a #rgb / #rrggbb colour is light (relative luminance above 0.5 in sRGB terms).
+	 *
+	 * @param string $hex Hex colour.
+	 * @return bool
+	 */
+	private static function is_light_color( string $hex ): bool {
+		$hex = ltrim( $hex, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+			return true;
+		}
+		$lum = 0.299 * hexdec( substr( $hex, 0, 2 ) ) + 0.587 * hexdec( substr( $hex, 2, 2 ) ) + 0.114 * hexdec( substr( $hex, 4, 2 ) );
+		return $lum >= 128;
+	}
+
+	/**
 	 * Generates inline CSS custom properties from saved settings.
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @return string CSS rule block (no surrounding tags).
 	 */
 	private function build_custom_css( array $settings ): string {
-		if ( 'gradient' === $settings['background_type'] ) {
+		$image_url = 'image' === $settings['background_type'] ? $this->background_image_url( (int) $settings['background_image'] ) : '';
+
+		if ( '' !== $image_url ) {
+			// Overlay colour follows the text colour so text keeps its contrast on any photo.
+			$overlay = self::is_light_color( (string) $settings['profile_text_color'] )
+				? 'rgb(0 0 0 / ' . self::OVERLAY_OPACITY . ')'
+				: 'rgb(255 255 255 / ' . self::OVERLAY_OPACITY . ')';
+			$bg      = sprintf(
+				'linear-gradient(%1$s,%1$s),url("%2$s") center / cover no-repeat %3$s',
+				$overlay,
+				$image_url,
+				esc_attr( $settings['background_color'] )
+			);
+		} elseif ( 'gradient' === $settings['background_type'] ) {
 			$bg = sprintf(
 				'linear-gradient(160deg, %s 0%%, %s 100%%)',
 				esc_attr( $settings['gradient_start'] ),
 				esc_attr( $settings['gradient_end'] )
 			);
 		} else {
+			// Solid colour; also the fallback when the chosen image no longer exists.
 			$bg = esc_attr( $settings['background_color'] );
 		}
 

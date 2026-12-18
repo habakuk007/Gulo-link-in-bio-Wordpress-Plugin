@@ -91,6 +91,7 @@ final class Test_GULOLI_Settings extends TestCase {
 			'profile_bio',
 			'profile_image',
 			'background_type',
+			'background_image',
 			'background_color',
 			'gradient_start',
 			'gradient_end',
@@ -796,6 +797,7 @@ private function stored_admin_settings(): array {
 		'profile_bio'         => 'Old bio',
 		'profile_image'       => 'https://example.com/old.jpg',
 		'background_type'     => 'solid',
+		'background_image'    => 7,
 		'background_color'    => '#111111',
 		'gradient_start'      => '#222222',
 		'gradient_end'        => '#333333',
@@ -830,6 +832,7 @@ private function forged_input(): array {
 		'profile_bio'         => 'New bio',
 		'profile_image'       => 'https://example.com/new.jpg',
 		'background_type'     => 'gradient',
+		'background_image'    => '99',
 		'background_color'    => '#aaaaaa',
 		'gradient_start'      => '#bbbbbb',
 		'gradient_end'        => '#cccccc',
@@ -935,11 +938,13 @@ public function test_administrator_save_applies_all_keys(): void {
 	$this->stub_sanitizers();
 	$this->stub_sanitize_key();
 	$this->can_design = true;
+	Functions\when( 'wp_attachment_is_image' )->justReturn( true );
 	Functions\expect( 'get_option' )->never();
 
 	$out = GULOLI_Settings::sanitize_settings( $this->forged_input() );
 
 	$this->assertSame( 99, $out['page_id'] );
+	$this->assertSame( 99, $out['background_image'] );
 	$this->assertSame( 'person', $out['profile_type'] );
 	$this->assertSame( '#aaaaaa', $out['background_color'] );
 	$this->assertSame( 'https://evil.example/', $out['imprint_url'] );
@@ -1042,5 +1047,82 @@ public function test_blog_key_classification(): void {
 	$this->assertContains( 'blog_count', GULOLI_Settings::CONTENT_KEYS );
 	$this->assertContains( 'blog_section_label', GULOLI_Settings::CONTENT_KEYS );
 	$this->assertNotContains( 'blog_open_in_new_tab', GULOLI_Settings::CONTENT_KEYS );
+}
+
+	/**
+	 * The background image is a design key; the default is no image.
+	 */
+public function test_background_image_is_a_design_key_with_default_zero(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+	$this->assertNotContains( 'background_image', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertSame( 0, GULOLI_Settings::get_defaults()['background_image'] );
+}
+
+	/**
+	 * An administrator can choose the image type and an existing image attachment.
+	 */
+public function test_admin_saves_image_background_and_attachment_id(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	Functions\when( 'wp_attachment_is_image' )->justReturn( true );
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'background_type'  => 'image',
+			'background_image' => '12',
+		)
+	);
+
+	$this->assertSame( 'image', $out['background_type'] );
+	$this->assertSame( 12, $out['background_image'] );
+}
+
+	/**
+	 * An ID that is not an image attachment, or a non-numeric value, is stored as 0.
+	 */
+public function test_admin_background_image_must_be_an_image_attachment(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	Functions\when( 'wp_attachment_is_image' )->justReturn( false );
+
+	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => '12' ) )['background_image'] );
+	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => 'abc' ) )['background_image'] );
+	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => array( 1 ) ) )['background_image'] ?? 0 );
+}
+
+	/**
+	 * An unknown background type is still dropped.
+	 */
+public function test_unknown_background_type_is_dropped(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+
+	$this->assertArrayNotHasKey( 'background_type', GULOLI_Settings::sanitize_settings( array( 'background_type' => 'video' ) ) );
+}
+
+	/**
+	 * An editor cannot change the background image or type, even with a forged POST.
+	 */
+public function test_editor_cannot_change_background_image(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn(
+		array(
+			'background_type'  => 'image',
+			'background_image' => 7,
+		)
+	);
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'background_type'  => 'solid',
+			'background_image' => '99',
+			'profile_name'     => 'X',
+		)
+	);
+
+	$this->assertSame( 'image', $out['background_type'] );
+	$this->assertSame( 7, $out['background_image'] );
 }
 }
