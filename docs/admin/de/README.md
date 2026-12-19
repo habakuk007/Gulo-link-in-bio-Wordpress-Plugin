@@ -29,7 +29,7 @@ Die Einstellungsseite (**Gulo Link-in-Bio** im Admin-Menü) und das Speichern si
 | Berechtigung | Zugewiesen an | Was sie erlaubt |
 |--------------|---------------|-----------------|
 | `guloli_manage_settings` | Administrator, Redakteur | Die Einstellungsseite öffnen, speichern und den **Inhalt** bearbeiten: Profilname, Bio, Profilbild, die Liste der Links sowie die Social-Media-Icon-Zeile (ein oder aus) mit den Social-Media-Links. |
-| `guloli_manage_design` | Administrator | Die **Design- und technischen** Optionen: die ausgewählte Seite, Profiltyp, Erscheinungsbild (Hintergrund, Verlauf, Button-Stil und -Farben, Profil-Textfarbe), „Links in einem neuen Tab öffnen“, Position, Größe, Stil, Farbe und Neuer-Tab-Option der Social-Media-Icons, Impressums- und Datenschutz-URL, `noindex` und Clean-Modus. |
+| `guloli_manage_design` | Administrator | Die **Design- und technischen** Optionen: die ausgewählte Seite, Profiltyp, Erscheinungsbild (Hintergrund: Verlauf, Einfarbig oder Bild; Button-Stil und -Farben, Profil-Textfarbe), „Links in einem neuen Tab öffnen“, Position, Größe, Stil, Farbe und Neuer-Tab-Option der Social-Media-Icons, Impressums- und Datenschutz-URL, `noindex` und Clean-Modus. |
 
 Wer `guloli_manage_settings` hat, aber nicht `guloli_manage_design` (standardmäßig ein Redakteur), sieht das Inhaltsformular und darunter einen geschlossenen Abschnitt **Design- und technische Einstellungen (von Administratoren verwaltet)** mit den aktuellen Werten als schreibgeschütztem Text. Die Trennung wird beim Speichern auf dem Server durchgesetzt: Die Design- und technischen Werte bleiben wie gespeichert, auch wenn eine Anfrage andere enthält. Die Link-Liste gehört zum Inhalt und bleibt für Redakteure bearbeitbar.
 

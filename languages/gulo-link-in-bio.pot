@@ -706,4 +706,21 @@ msgstr ""
 
 #: includes/class-guloli-admin.php
 msgid "Documentation"
+msgid "Image"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Select Background Image"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Background image"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "An overlay keeps the profile text readable. Without a valid image, the background color is used."
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color."
 msgstr ""

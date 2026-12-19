@@ -11,6 +11,7 @@ Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre
 - [Profil](#profil)
 - [Apparence](#apparence)
 - [Liens et titres](#liens-et-titres)
+- [Articles de blog](#articles-de-blog)
 - [Liens de réseaux sociaux](#liens-de-réseaux-sociaux)
 - [Mentions légales](#mentions-légales)
 - [SEO](#seo)
@@ -42,6 +43,10 @@ Seuls les administrateurs peuvent modifier les réglages de design et techniques
 
 Si un éditeur doit modifier un réglage de design, demandez à un administrateur ou consultez le [guide de l’administrateur](../../admin/fr/README.md#qui-peut-modifier-les-réglages) pour donner à ce rôle l’accès au design.
 
+Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, la section fermée **Réglages de design et techniques (gérés par les administrateurs)** (dans l’interface en anglais : « Design & technical settings »).
+
+![Capture d’écran : vue de l’éditeur sur la page de réglages, avec les sections de contenu, la liste des liens sociaux et la section fermée « Design & technical settings » au-dessus des boutons « Save Settings » et « View page » (interface en anglais)](../images/settings-editor.png)
+
 ## Profil
 
 *Les éditeurs peuvent modifier le nom, la bio et l’image. Le **Type de profil** est réservé aux administrateurs.*
@@ -53,16 +58,22 @@ Si un éditeur doit modifier un réglage de design, demandez à un administrateu
 | Bio / Slogan | Un court texte sous le nom. |
 | URL de l’image de profil | **Sélectionner une image** permet de choisir une image de la médiathèque, **Supprimer** l’efface. Renseignez le texte alternatif dans la médiathèque ; la page l’utilise comme description de l’image. |
 
+![Capture d’écran : réglages du profil, avec le choix de la page et les champs nom, bio et image (interface en anglais)](../images/settings-profile.png)
+
 ## Apparence
 
 *Réservé aux administrateurs.*
 
 | Réglage | Effet |
 |---------|-------|
-| Arrière-plan | **Dégradé** (deux couleurs : début et fin du dégradé) ou **Couleur unie** (couleur d’arrière-plan). |
+| Arrière-plan | **Dégradé** (deux couleurs : début et fin du dégradé), **Couleur unie** (couleur d’arrière-plan) ou **Image** (une image de la médiathèque, voir ci-dessous). |
 | Couleur du texte du profil | Couleur du nom et de la bio. Choisissez une couleur suffisamment contrastée avec l’arrière-plan. |
 | Style des boutons | **Plein** ou **Verre (givré)**. |
 | Couleurs des boutons | Arrière-plan et texte des boutons. |
+
+![Capture d’écran : réglages d’apparence avec l’arrière-plan Image sélectionné (Select Background Image, aperçu et note sur la surcouche), puis couleur du texte, style et couleurs des boutons (interface en anglais)](../images/settings-appearance.png)
+
+**Image** d’arrière-plan : cliquez sur **Select Background Image** pour choisir une image dans la médiathèque, ou sur **Supprimer** pour l’effacer. L’extension ajoute une surcouche sombre ou claire sur l’image pour que le texte du profil reste lisible ; vous ne réglez pas cette surcouche vous-même. Si l’image est absente ou n’est plus valide, la page utilise la couleur d’arrière-plan. Si la couleur du texte du profil est une teinte moyenne, aucune surcouche ne peut la garder lisible sur toutes les images et la page de réglages affiche un avertissement ; choisissez alors une couleur de texte plus claire ou plus sombre.
 
 Astuce : gardez un contraste du texte d’au moins 4,5:1 pour que tout le monde puisse lire la page. Pour d’autres personnalisations, voir l’[API de style](../../dev/styling.md) (en anglais).
 
@@ -78,6 +89,23 @@ La section **Liens** contient les boutons de votre page.
 - Décochez **Actif** pour masquer un lien ou un titre sans le supprimer.
 - **Supprimer** efface une ligne après confirmation.
 - **Ouvrir les liens dans un nouvel onglet** détermine l’ouverture des boutons. Les lecteurs d’écran l’annoncent pour ces liens.
+
+![Capture d’écran : réglages des liens, avec la liste des boutons et « Add Link » et « Add Heading » (interface en anglais)](../images/settings-links.png)
+
+## Articles de blog
+
+*Les éditeurs peuvent activer ou désactiver la section et définir le nombre d’articles et le titre. **Ouvrir les liens des articles dans un nouvel onglet** est réservé aux administrateurs.*
+
+La section **Blog Posts** affiche vos derniers articles de blog sous forme de boutons de lien, sous vos liens. Les nouveaux articles apparaissent automatiquement.
+
+| Réglage | Ce qu’il fait |
+|---------|---------------|
+| Blog section | Afficher ou masquer les derniers articles de blog. |
+| Number of posts | De 1 à 20. Les articles les plus récents viennent en premier. |
+| Section heading | Le titre au-dessus des articles. Laissez vide pour utiliser « Blog ». |
+| Post links | Ouvrir les liens des articles dans un nouvel onglet (administrateurs uniquement). |
+
+![Capture d’écran : réglages des articles de blog, avec l’interrupteur, le nombre d’articles, le titre de section et l’option nouvel onglet (interface en anglais)](../images/settings-blog.png)
 
 ## Liens de réseaux sociaux
 
@@ -110,6 +138,8 @@ Dans la section **Mentions légales**, saisissez l’URL de vos mentions légale
 ![Capture d’écran : mentions légales, SEO et boutons « Save Settings » et « View page » (interface en anglais)](../images/settings-legal-seo.png)
 
 Par défaut, la page peut apparaître dans les résultats de recherche, et l’extension ajoute titre, description et balises d’aperçu social (Open Graph et Twitter Card). Pour exclure la page de Google et de Bing, cochez **Exclure cette page des moteurs de recherche (noindex)** sous **SEO**.
+
+Sous **Performance**, **Clean mode** empêche le chargement des styles et scripts des autres extensions et du thème sur cette page ; seuls les fichiers de cette extension et la barre d’administration restent. Désactivez-le si un outil d’analyse ou de consentement cesse de fonctionner. Il est désactivé par défaut.
 
 ## Cache, extensions SEO et traductions
 

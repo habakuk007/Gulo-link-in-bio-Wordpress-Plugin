@@ -29,7 +29,7 @@ The settings page (**Gulo Link-in-Bio** in the admin menu) and saving it are pro
 | Capability | Granted to | What it allows |
 |------------|------------|----------------|
 | `guloli_manage_settings` | Administrator, Editor | Open the settings page, save it, and edit the **content**: profile name, bio, profile image, the list of links, and the social icon row on or off together with the social links. |
-| `guloli_manage_design` | Administrator | The **design and technical** options: the selected page, profile type, appearance (background, gradient, button style and colors, profile text color), "open links in a new tab", social icon position, size, style, color and new-tab option, imprint and privacy URLs, `noindex` and clean mode. |
+| `guloli_manage_design` | Administrator | The **design and technical** options: the selected page, profile type, appearance (background with gradient, solid color or image, button style and colors, profile text color), "open links in a new tab", social icon position, size, style, color and new-tab option, imprint and privacy URLs, `noindex` and clean mode. |
 
 A user with `guloli_manage_settings` but without `guloli_manage_design` (an Editor by default) sees the content form and, below it, a closed section **Design & technical settings (managed by administrators)** with the current values as read-only text. The split is enforced on the server when the settings are saved: the design and technical values stay as stored even if a request contains different ones. The links list is content and stays editable for Editors.
 

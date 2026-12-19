@@ -11,6 +11,7 @@ Gulo Link-in-Bio macht aus einer WordPress-Seite eine Link-in-Bio-Seite: dein Fo
 - [Profil](#profil)
 - [Erscheinungsbild](#erscheinungsbild)
 - [Links und Überschriften](#links-und-überschriften)
+- [Blogbeiträge](#blogbeiträge)
 - [Social-Media-Links](#social-media-links)
 - [Rechtliches](#rechtliches)
 - [SEO](#seo)
@@ -42,6 +43,10 @@ Nur Administratoren können die Design- und technischen Einstellungen ändern: d
 
 Wenn ein Redakteur eine Design-Einstellung ändern soll, bitte einen Administrator darum, oder lies in der [Administrator-Anleitung](../../admin/de/README.md#wer-die-einstellungen-ändern-darf), wie du der Rolle Design-Zugriff gibst.
 
+So sieht ein Redakteur die Seite: die Inhaltsfelder und ganz unten den geschlossenen Abschnitt **Design- und technische Einstellungen (von Administratoren verwaltet)** (in der englischen Oberfläche: „Design & technical settings“).
+
+![Screenshot: Ansicht des Redakteurs auf der Einstellungsseite mit den Inhaltsabschnitten, der Liste der Social-Media-Links und dem geschlossenen Abschnitt „Design & technical settings“ über den Schaltflächen „Save Settings“ und „View page“ (Oberfläche auf Englisch)](../images/settings-editor.png)
+
 ## Profil
 
 *Redakteure können Name, Bio und Bild ändern. Der **Profiltyp** ist nur für Administratoren.*
@@ -53,16 +58,22 @@ Wenn ein Redakteur eine Design-Einstellung ändern soll, bitte einen Administrat
 | Bio / Untertitel | Ein kurzer Text unter dem Namen. |
 | Profilbild-URL | Mit **Bild auswählen** wählst du ein Bild aus der Mediathek, mit **Entfernen** löschst du es. Den Alternativtext pflegst du in der Mediathek; die Seite verwendet ihn als Bildbeschreibung. |
 
+![Screenshot: Profil-Einstellungen mit Seitenauswahl sowie den Feldern Name, Bio und Bild (Oberfläche auf Englisch)](../images/settings-profile.png)
+
 ## Erscheinungsbild
 
 *Nur für Administratoren.*
 
 | Einstellung | Wirkung |
 |-------------|---------|
-| Hintergrund | **Verlauf** (zwei Farben unter Verlaufsstart und Verlaufsende) oder **Einfarbig** (Hintergrundfarbe). |
+| Hintergrund | **Verlauf** (zwei Farben unter Verlaufsstart und Verlaufsende), **Einfarbig** (Hintergrundfarbe) oder **Bild** (ein Bild aus der Mediathek, siehe unten). |
 | Profil-Textfarbe | Farbe von Name und Bio. Wähle eine Farbe mit genug Kontrast zum Hintergrund. |
 | Button-Stil | **Ausgefüllt** oder **Glas (milchig)**. |
 | Button-Farben | Button-Hintergrund und Button-Text. |
+
+![Screenshot: Einstellungen zum Erscheinungsbild mit ausgewähltem Bild-Hintergrund (Select Background Image, Vorschau und Hinweis zur Überlagerung), darunter Textfarbe, Button-Stil und Button-Farben (Oberfläche auf Englisch)](../images/settings-appearance.png)
+
+**Bild**-Hintergrund: Klicke auf **Hintergrundbild auswählen**, um ein Bild aus der Mediathek zu wählen, oder auf **Entfernen**, um es zu entfernen. Das Plugin legt eine dunkle oder helle Überlagerung über das Bild, damit der Profiltext lesbar bleibt; die Überlagerung stellst du nicht selbst ein. Fehlt das Bild oder ist es nicht mehr gültig, nutzt die Seite stattdessen die Hintergrundfarbe. Ist deine Profil-Textfarbe ein mittlerer Ton, kann keine Überlagerung sie auf jedem Bild lesbar halten, und die Einstellungsseite zeigt eine Warnung; wähle dann eine hellere oder dunklere Textfarbe.
 
 Tipp: Halte einen Textkontrast von mindestens 4,5:1 ein, damit alle die Seite lesen können. Weitere Anpassungen findest du in der [Styling-API](../../dev/styling.md) (auf Englisch).
 
@@ -78,6 +89,23 @@ Der Abschnitt **Links** enthält die Buttons deiner Seite.
 - Entferne das Häkchen bei **Aktiv**, um einen Link oder eine Überschrift auszublenden, ohne sie zu löschen.
 - **Entfernen** löscht eine Zeile nach einer Rückfrage.
 - **Links in einem neuen Tab öffnen** legt fest, wie sich die Buttons öffnen. Links, die in einem neuen Tab öffnen, werden Screenreadern so angesagt.
+
+![Screenshot: Links-Einstellungen mit der Liste der Link-Buttons sowie „Add Link“ und „Add Heading“ (Oberfläche auf Englisch)](../images/settings-links.png)
+
+## Blogbeiträge
+
+*Redakteure können den Abschnitt ein- oder ausschalten sowie die Anzahl der Beiträge und die Überschrift festlegen. **Links zu Blogbeiträgen in neuem Tab öffnen** ist nur für Administratoren.*
+
+Der Abschnitt **Blog Posts** zeigt deine neuesten Blogbeiträge als Link-Buttons unter deinen Links. Neue Beiträge erscheinen automatisch.
+
+| Einstellung | Was sie bewirkt |
+|-------------|-----------------|
+| Blog section | Die neuesten Blogbeiträge ein- oder ausblenden. |
+| Number of posts | Von 1 bis 20. Die neuesten Beiträge stehen oben. |
+| Section heading | Die Überschrift über den Beiträgen. Leer lassen, um „Blog“ zu verwenden. |
+| Post links | Die Beitragslinks in einem neuen Tab öffnen (nur Administratoren). |
+
+![Screenshot: Einstellungen für Blogbeiträge mit Schalter, Anzahl der Beiträge, Abschnittsüberschrift und Neuer-Tab-Option (Oberfläche auf Englisch)](../images/settings-blog.png)
 
 ## Social-Media-Links
 
@@ -110,6 +138,8 @@ Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschut
 ![Screenshot: Rechtliches, SEO sowie die Schaltflächen „Save Settings“ und „View page“ (Oberfläche auf Englisch)](../images/settings-legal-seo.png)
 
 Standardmäßig kann die Seite in Suchergebnissen erscheinen, und das Plugin ergänzt Titel, Beschreibung und Vorschau-Tags für soziale Netzwerke (Open Graph und Twitter Card). Damit die Seite nicht bei Google und Bing erscheint, aktiviere unter **SEO** die Option **Diese Seite von Suchmaschinen ausschließen (noindex)**.
+
+Unter **Performance** verhindert **Clean mode**, dass die Styles und Skripte anderer Plugins und des Themes auf dieser Seite geladen werden; nur die Dateien dieses Plugins und die Admin-Leiste bleiben. Schalte den Modus aus, wenn Analytics oder ein Einwilligungstool nicht mehr funktioniert. Er ist standardmäßig ausgeschaltet.
 
 ## Caching, SEO-Plugins und Übersetzungen
 
