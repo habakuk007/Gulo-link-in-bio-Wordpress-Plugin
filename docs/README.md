@@ -29,6 +29,8 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 
 How to contribute and run the tests is described in [CONTRIBUTING.md](../CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](../SECURITY.md).
 
+Statistics on this documentation site are described in the [privacy notice](de/datenschutz.md) (German).
+
 ## Other sources
 
 - [Issues and wishes](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues)

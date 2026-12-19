@@ -248,7 +248,7 @@ You can react to a settings change with the standard WordPress hooks, for exampl
 
 ## Privacy and network access
 
-- No cookies, no tracking, no analytics.
+- The plugin sets no cookies and does no tracking or analytics. (This applies to the plugin on your site, not to this documentation site, which has its own [privacy notice](../../de/datenschutz.md).)
 - No request to an external host: no fonts, scripts, icons or images from a CDN. The social icons are bundled with the plugin.
 - Links point to the URLs you enter. The profile image comes from your Media Library or the URL you enter; an image on another host is loaded by the visitor's browser from that host.
 - Security reports: [SECURITY.md](../../../SECURITY.md). The protection measures are described in the [security model](../../dev/security-model.md).

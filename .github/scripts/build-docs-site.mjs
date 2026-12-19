@@ -5,7 +5,8 @@
 //
 // - docs/<path>/README.md becomes <path>/index.html, other .md files become <name>.html.
 // - Relative links between the pages are rewritten; links to files outside docs/ point to GitHub.
-// - Images next to the pages are copied. No JavaScript, no external fonts, no CDN, no tracking.
+// - Images next to the pages are copied. No external fonts, no CDN. The only script is the cookieless Matomo
+//   statistics snippet below (self-hosted, Site ID 30); docs/de/datenschutz.md explains it and has the opt-out.
 
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative, resolve, sep } from 'node:path';
@@ -72,6 +73,16 @@ code,pre{background:var(--code);border-radius:4px;font-size:.9em}code{padding:.1
 h1,h2,h3{line-height:1.25}footer{color:var(--muted);font-size:.9rem}
 `;
 
+// Cookieless Matomo (self-hosted). disableCookies must come before trackPageView.
+const matomo = `<script>
+var _paq=window._paq=window._paq||[];
+_paq.push(['disableCookies']);
+_paq.push(['trackPageView']);
+_paq.push(['enableLinkTracking']);
+(function(){var u="https://statistik.trumpkin.de/";_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','30']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);})();
+</script>`;
+const legal = ( base ) => `<span lang="de">Reichweitenmessung mit Matomo, ohne Cookies. <a href="https://trumpkin.de/impressum/">Impressum</a> · <a href="${ base }/de/datenschutz.html">Datenschutz</a></span>`;
+
 const esc = ( s ) => s.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ).replace( /"/g, '&quot;' );
 
 rmSync( outDir, { recursive: true, force: true } );
@@ -97,7 +108,7 @@ for ( const file of walk( docsDir ) ) {
 	} );
 	const source = readFileSync( file, 'utf8' );
 	const title = ( source.match( /^# (.+)$/m ) || [ , 'Gulo Link-in-Bio' ] )[ 1 ];
-	const lang = ( rel.match( /^(?:user|admin)\/([a-z]{2})\// ) || [] )[ 1 ] || 'en';
+	const lang = ( rel.match( /^(?:user|admin)\/([a-z]{2})\// ) || rel.match( /^(de)\/datenschutz\.md$/ ) || [] )[ 1 ] || 'en';
 	const dest = target( rel );
 	const base = posix.relative( posix.dirname( dest ), '.' ) || '.';
 	const section = rel.split( '/' )[ 0 ];
@@ -111,6 +122,7 @@ for ( const file of walk( docsDir ) ) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${ esc( title ) }</title>
 <style>${ css }</style>
+${ matomo }
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -118,7 +130,7 @@ for ( const file of walk( docsDir ) ) {
 <main id="main">
 ${ marked.parse( source ) }
 </main>
-<footer><p>No cookies, no tracking, no external resources. <a href="https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin">Source on GitHub</a></p></footer>
+<footer><p>${ legal( base ) } · <a href="https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin">Source on GitHub</a></p></footer>
 </body>
 </html>
 `;
@@ -129,11 +141,11 @@ ${ marked.parse( source ) }
 // Landing page: the language index of the user guide.
 const index = Object.entries( langs ).map( ( [ code, name ] ) => `<li><a href="user/${ code }/" hreflang="${ code }" lang="${ code }">${ name }</a></li>` ).join( '' );
 writeFileSync( join( outDir, 'index.html' ), `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gulo Link-in-Bio documentation</title><style>${ css }</style></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gulo Link-in-Bio documentation</title><style>${ css }</style>${ matomo }</head>
 <body><a class="skip" href="#main">Skip to content</a>
 <main id="main"><h1>Gulo Link-in-Bio documentation</h1>
 <p>Free link-in-bio page for WordPress. Choose a language for the user guide:</p><ul>${ index }</ul>
 <p><a href="admin/en/">Administrator guide</a> (English, Deutsch, Français, Español, Українська) · <a href="dev/styling.html">Styling API</a></p></main>
-<footer><p><a href="https://wordpress.org/plugins/gulo-link-in-bio/">Plugin on WordPress.org</a></p></footer></body></html>
+<footer><p><a href="https://wordpress.org/plugins/gulo-link-in-bio/">Plugin on WordPress.org</a> · ${ legal( '.' ) }</p></footer></body></html>
 ` );
 console.log( `Site written to ${ outDir }` );

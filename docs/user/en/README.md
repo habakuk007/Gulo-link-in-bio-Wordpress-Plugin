@@ -2,7 +2,7 @@
 
 [English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
 
-Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a short text, a list of buttons and a row of social icons. It is free, has no tracking and loads nothing from external hosts.
+Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a short text, a list of buttons and a row of social icons. It is free, the plugin does no tracking and loads nothing from external hosts.
 
 ## Contents
 

@@ -248,7 +248,7 @@ Vous pouvez réagir à une modification des réglages avec les hooks WordPress s
 
 ## Confidentialité et accès réseau
 
-- Pas de cookies, pas de suivi, pas d’analyse d’audience.
+- Le plugin ne dépose pas de cookies et ne fait ni suivi ni analyse d’audience. (Cela concerne le plugin sur votre site, pas ce site de documentation, qui a sa propre [déclaration de confidentialité](../../de/datenschutz.md), en allemand.)
 - Aucune requête vers un hôte externe : ni polices, ni scripts, ni icônes, ni images depuis un CDN. Les icônes sociales sont incluses dans l’extension.
 - Les liens pointent vers les URL que vous saisissez. L’image de profil provient de votre médiathèque ou de l’URL que vous saisissez ; une image hébergée ailleurs est chargée par le navigateur du visiteur depuis cet hôte.
 - Signalements de sécurité : [SECURITY.md](../../../SECURITY.md). Les mesures de protection sont décrites dans le [modèle de sécurité](../../dev/security-model.md) (en anglais).

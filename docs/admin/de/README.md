@@ -248,7 +248,7 @@ Auf eine Änderung der Einstellungen kannst du mit den Standard-Hooks von WordPr
 
 ## Datenschutz und Netzwerkzugriff
 
-- Keine Cookies, kein Tracking, keine Analyse.
+- Das Plugin setzt keine Cookies und betreibt kein Tracking und keine Analyse. (Das gilt für das Plugin auf deiner Website, nicht für diese Dokumentationsseite; sie hat eine eigene [Datenschutzerklärung](../../de/datenschutz.md).)
 - Keine Anfrage an einen externen Host: keine Schriften, Skripte, Icons oder Bilder von einem CDN. Die Social-Icons sind im Plugin enthalten.
 - Links zeigen auf die URLs, die du einträgst. Das Profilbild stammt aus deiner Mediathek oder von der URL, die du einträgst; ein Bild auf einem anderen Host lädt der Browser des Besuchers von diesem Host.
 - Sicherheitsmeldungen: [SECURITY.md](../../../SECURITY.md). Die Schutzmaßnahmen sind im [Sicherheitsmodell](../../dev/security-model.md) (auf Englisch) beschrieben.
