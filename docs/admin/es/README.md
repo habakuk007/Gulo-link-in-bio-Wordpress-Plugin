@@ -29,7 +29,7 @@ La página de ajustes (**Gulo Link-in-Bio** en el menú de administración) y su
 | Capacidad | Se concede a | Qué permite |
 |-----------|--------------|-------------|
 | `guloli_manage_settings` | Administrador, Editor | Abrir la página de ajustes, guardarla y editar el **contenido**: nombre del perfil, bio, imagen de perfil, la lista de enlaces y la fila de iconos sociales (activada o no) con los enlaces sociales. |
-| `guloli_manage_design` | Administrador | Las opciones de **diseño y técnicas**: la página elegida, el tipo de perfil, la apariencia (fondo, degradado, estilo y colores de los botones, color del texto del perfil), «abrir enlaces en una pestaña nueva», la posición, el tamaño, el estilo, el color y la opción de pestaña nueva de los iconos sociales, las URL del aviso legal, `noindex` y el clean mode. |
+| `guloli_manage_design` | Administrador | Las opciones de **diseño y técnicas**: la página elegida, el tipo de perfil, la apariencia (fondo con degradado, color sólido o imagen, estilo y colores de los botones, color del texto del perfil), «abrir enlaces en una pestaña nueva», la posición, el tamaño, el estilo, el color y la opción de pestaña nueva de los iconos sociales, las URL del aviso legal, `noindex` y el clean mode. |
 
 Un usuario con `guloli_manage_settings` pero sin `guloli_manage_design` (por defecto un editor) ve el formulario de contenido y, debajo, una sección cerrada **Design & technical settings (managed by administrators)** con los valores actuales como texto de solo lectura. La separación se aplica en el servidor al guardar: los valores de diseño y técnicos se quedan como están guardados aunque una petición contenga otros. La lista de enlaces es contenido y los editores pueden seguir editándola.
 

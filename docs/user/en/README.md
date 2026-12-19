@@ -66,12 +66,14 @@ Editors see the content sections and, at the bottom, the closed section **Design
 
 | Setting | What it does |
 |---------|--------------|
-| Background | **Gradient** (two colors, set under Gradient Start and Gradient End) or **Solid color** (Background Color). |
+| Background | **Gradient** (two colors, set under Gradient Start and Gradient End), **Solid color** (Background Color) or **Image** (a picture from the Media Library, see below). |
 | Profile Text Color | Color of the name and bio. Choose one that has enough contrast with the background. |
 | Button Style | **Solid** or **Glass (frosted)**. |
 | Button Colors | Button Background and Button Text. |
 
-![Appearance settings: background, text color, button style and button colors](../images/settings-appearance.png)
+![Appearance settings with the Image background selected: Select Background Image, a preview and the overlay note, followed by text color, button style and button colors](../images/settings-appearance.png)
+
+**Image** background: click **Select Background Image** to pick a picture from the Media Library, or **Remove** to clear it. The plugin adds a dark or light overlay on top of the picture so that the profile text stays readable; you do not set the overlay yourself. If the picture is missing or no longer valid, the page uses the Background Color instead. If your Profile Text Color is a mid-tone, no overlay can keep it readable on every picture and the settings page shows a warning; choose a lighter or darker text color then.
 
 Tip: keep a text contrast of at least 4.5:1 so everyone can read the page. For more design changes see the [Styling API](../../dev/styling.md).
 

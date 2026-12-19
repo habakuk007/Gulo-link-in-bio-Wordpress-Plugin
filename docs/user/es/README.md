@@ -66,12 +66,14 @@ Así ve la página un editor: los campos de contenido y, al final, la sección c
 
 | Ajuste | Qué hace |
 |--------|----------|
-| Fondo | **Degradado** (dos colores: inicio y fin del degradado) o **Color sólido** (color de fondo). |
+| Fondo | **Degradado** (dos colores: inicio y fin del degradado), **Color sólido** (color de fondo) o **Imagen** (una imagen de la biblioteca de medios, ver abajo). |
 | Color del texto del perfil | Color del nombre y de la bio. Elige uno con suficiente contraste con el fondo. |
 | Estilo de botón | **Sólido** o **Vidrio (esmerilado)**. |
 | Colores de botón | Fondo y texto del botón. |
 
-![Captura de pantalla: ajustes de apariencia, con el fondo, el color del texto, el estilo y los colores de los botones (interfaz en inglés)](../images/settings-appearance.png)
+![Captura de pantalla: ajustes de apariencia con el fondo Imagen seleccionado (Select Background Image, vista previa y nota sobre la capa), seguido del color del texto, el estilo y los colores de los botones (interfaz en inglés)](../images/settings-appearance.png)
+
+Fondo de **Imagen**: haz clic en **Select Background Image** para elegir una imagen de la biblioteca de medios, o en **Remove** para quitarla. El plugin añade una capa oscura o clara sobre la imagen para que el texto del perfil siga siendo legible; la capa no se configura a mano. Si falta la imagen o ya no es válida, la página usa el color de fondo. Si el color del texto del perfil es un tono medio, ninguna capa puede mantenerlo legible en todas las imágenes y la página de ajustes muestra una advertencia; elige entonces un color de texto más claro o más oscuro.
 
 Consejo: mantén un contraste de texto de al menos 4,5:1 para que todos puedan leer la página. Para más cambios de diseño, consulta la [API de estilos](../../dev/styling.md) (en inglés).
 

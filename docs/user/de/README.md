@@ -66,12 +66,14 @@ So sieht ein Redakteur die Seite: die Inhaltsfelder und ganz unten den geschloss
 
 | Einstellung | Wirkung |
 |-------------|---------|
-| Hintergrund | **Verlauf** (zwei Farben unter Verlaufsstart und Verlaufsende) oder **Einfarbig** (Hintergrundfarbe). |
+| Hintergrund | **Verlauf** (zwei Farben unter Verlaufsstart und Verlaufsende), **Einfarbig** (Hintergrundfarbe) oder **Bild** (ein Bild aus der Mediathek, siehe unten). |
 | Profil-Textfarbe | Farbe von Name und Bio. Wähle eine Farbe mit genug Kontrast zum Hintergrund. |
 | Button-Stil | **Ausgefüllt** oder **Glas (milchig)**. |
 | Button-Farben | Button-Hintergrund und Button-Text. |
 
-![Screenshot: Einstellungen zum Erscheinungsbild mit Hintergrund, Textfarbe, Button-Stil und Button-Farben (Oberfläche auf Englisch)](../images/settings-appearance.png)
+![Screenshot: Einstellungen zum Erscheinungsbild mit ausgewähltem Bild-Hintergrund (Select Background Image, Vorschau und Hinweis zur Überlagerung), darunter Textfarbe, Button-Stil und Button-Farben (Oberfläche auf Englisch)](../images/settings-appearance.png)
+
+**Bild**-Hintergrund: Klicke auf **Select Background Image**, um ein Bild aus der Mediathek zu wählen, oder auf **Remove**, um es zu entfernen. Das Plugin legt eine dunkle oder helle Überlagerung über das Bild, damit der Profiltext lesbar bleibt; die Überlagerung stellst du nicht selbst ein. Fehlt das Bild oder ist es nicht mehr gültig, nutzt die Seite stattdessen die Hintergrundfarbe. Ist deine Profil-Textfarbe ein mittlerer Ton, kann keine Überlagerung sie auf jedem Bild lesbar halten, und die Einstellungsseite zeigt eine Warnung; wähle dann eine hellere oder dunklere Textfarbe.
 
 Tipp: Halte einen Textkontrast von mindestens 4,5:1 ein, damit alle die Seite lesen können. Weitere Anpassungen findest du in der [Styling-API](../../dev/styling.md) (auf Englisch).
 
