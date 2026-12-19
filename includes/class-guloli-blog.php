@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 class GULOLI_Blog {
 
 	/** Prefix of the transients that hold the cached posts (one per locale and language). */
-	const TRANSIENT = 'guloli_blog_posts';
+	const TRANSIENT_PREFIX = 'guloli_blog_posts';
 
 	/** Option that holds the cache version; bumping it invalidates every cached list at once. */
 	const VERSION_OPTION = 'guloli_blog_cache_version';
@@ -105,6 +105,10 @@ class GULOLI_Blog {
 	/**
 	 * Returns the current cache version.
 	 *
+	 * The option is deliberately not autoloaded: it is only read on pages that show the blog section.
+	 *
+	 * @internal Public so tests can reach it; not a supported API.
+	 *
 	 * @return int
 	 */
 	public static function cache_version(): int {
@@ -136,13 +140,15 @@ class GULOLI_Blog {
 	/**
 	 * Builds the transient name for the current locale, language and cache version.
 	 *
+	 * @internal Public so tests can reach it; not a supported API.
+	 *
 	 * @param string $lang Language code from current_language().
 	 * @return string Transient name (prefix plus a hash, well below the 172 character limit).
 	 */
 	public static function cache_key( string $lang = '' ): string {
 		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 
-		return self::TRANSIENT . '_' . md5( $locale . '|' . $lang . '|' . self::cache_version() );
+		return self::TRANSIENT_PREFIX . '_' . md5( $locale . '|' . $lang . '|' . self::cache_version() );
 	}
 
 	/**

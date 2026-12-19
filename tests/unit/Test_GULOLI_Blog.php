@@ -73,6 +73,7 @@ final class Test_GULOLI_Blog extends TestCase {
 		Functions\expect( 'delete_transient' )->never();
 
 		GULOLI_Blog::flush_cache();
+		$this->addToAssertionCount( 1 ); // The Brain\Monkey expectations above are verified on tearDown.
 	}
 
 	/**
@@ -124,6 +125,16 @@ final class Test_GULOLI_Blog extends TestCase {
 	}
 
 	/**
+	 * Polylang's slug (a string by default) is used and sanitized.
+	 */
+	public function test_current_language_reads_polylang(): void {
+		Functions\when( 'pll_current_language' )->justReturn( 'de' );
+		Functions\when( 'sanitize_key' )->returnArg();
+
+		$this->assertSame( 'de', GULOLI_Blog::current_language() );
+	}
+
+	/**
 	 * The key is deterministic for identical inputs.
 	 */
 	public function test_cache_key_is_stable_for_same_inputs(): void {
@@ -159,6 +170,7 @@ final class Test_GULOLI_Blog extends TestCase {
 		GULOLI_Blog::maybe_flush_cache( 2 );
 		GULOLI_Blog::maybe_flush_cache( 3 );
 		GULOLI_Blog::maybe_flush_cache( 4 );
+		$this->addToAssertionCount( 1 ); // The update_option expectation is verified on tearDown.
 	}
 
 	/**

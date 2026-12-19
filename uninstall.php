@@ -18,7 +18,7 @@ delete_option( 'guloli_settings' );
 delete_option( 'guloli_links' );
 delete_option( 'guloli_blog_cache_version' );
 
-// The blog cache uses one transient per locale/language/version; remove them all (they hold no secrets and expire after 5 minutes anyway).
+// The blog cache keeps one transient per locale, language and version; remove them all.
 global $wpdb;
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off cleanup on uninstall.
 $wpdb->query(

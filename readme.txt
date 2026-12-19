@@ -155,10 +155,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 == Changelog ==
 
 = 0.6.0 =
-* Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes and the cache is cleared when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the `guloli_manage_design` capability.
+* Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes per language (locale, plus the Polylang or WPML language when active) and the cache is cleared for all languages when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the `guloli_manage_design` capability.
 
 = 1.0.0 =
-* Fixed: The cached list of blog posts is now kept per language (locale, plus Polylang or WPML language when active), so multilingual sites no longer show one language's posts to another for up to 5 minutes. Saving or deleting a post clears the cache for all languages.
 * Added: "Documentation" link on the settings page and in the readme, pointing to the user guide in your language (English, German, French, Spanish, Ukrainian). It is a plain link; the plugin makes no request to the documentation site.
 * Added: Background image from the Media Library (Appearance > Background > Image). An overlay is added automatically so the profile text stays readable; it is chosen from the profile text color to reach WCAG AA contrast. Small screens get the large image size, wide screens the full size. Needs the `guloli_manage_design` capability; existing pages are unchanged.
 * Changed: Editors now manage only the content (profile name, bio and image, links, social links). Design and technical settings (page, colors, button style, profile type, social icon style, legal URLs, noindex) need the new `guloli_manage_design` capability, granted to Administrators only; Editors see them as a read-only summary. To let Editors keep design access, grant `guloli_manage_design` with a role-editor plugin.
