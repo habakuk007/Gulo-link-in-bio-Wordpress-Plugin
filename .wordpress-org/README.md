@@ -93,7 +93,7 @@ File names must be lowercase and match the numbering in `readme.txt`.
 | `screenshot-10.png` | Settings page as an Editor sees it (read-only design settings) | **Done** |
 | `screenshot-11.png` | Live frontend profile page (mobile) with Blog section | **Done** |
 
-Settings screenshots are 2560 × 1800 px (Chrome viewport 1280 × 900 at device scale factor 2, Administrator view, WordPress Playground demo data from `blueprints/blueprint.json`); frontend mobile shots are 1236 × 1734 px or taller.
+Settings screenshots are 2560 × 1800 px (Chrome viewport 1280 × 900 at device scale factor 2, i.e. retina captures on purpose; Administrator view except `screenshot-10.png`, which is the Editor view; WordPress Playground demo data from `blueprints/blueprint.json`). Frontend mobile shots are 1236 px wide (618 CSS px at device scale factor 2).
 
 ### Screenshot requirements
 
