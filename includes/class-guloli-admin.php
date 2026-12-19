@@ -22,7 +22,7 @@ class GULOLI_Admin {
 	/** Settings group used with settings_fields(). */
 	const SETTINGS_GROUP = 'guloli_settings_group';
 
-	/** Base URL of the documentation site (GitHub Pages). Linked only, never requested by the plugin. */
+	/** Base URL of the documentation site (GitHub Pages, built by .github/workflows/docs-pages.yml; change it together with readme.txt if the repository moves). Linked only, never requested by the plugin. */
 	const DOCS_BASE_URL = 'https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/';
 
 	/** Documentation languages; English is the fallback. */
@@ -200,6 +200,7 @@ class GULOLI_Admin {
 	 * @return string Documentation URL ending in a slash.
 	 */
 	public static function get_docs_url( string $locale ): string {
+		// The first two letters are the language, so regional variants such as de_CH or de_DE_formal share one guide.
 		$lang = strtolower( substr( $locale, 0, 2 ) );
 		if ( ! in_array( $lang, self::DOCS_LANGUAGES, true ) ) {
 			$lang = 'en';

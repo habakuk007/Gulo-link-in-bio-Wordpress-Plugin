@@ -64,6 +64,7 @@ a{color:var(--link)}a:focus-visible{outline:3px solid currentColor;outline-offse
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.5rem;z-index:1}
 header,main,footer{max-width:50rem;margin:0 auto;padding:1rem}
 nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;min-height:24px;padding-block:.25rem}
 nav a[aria-current]{font-weight:700;color:var(--fg)}
 img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
 table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
