@@ -11,6 +11,7 @@ Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a
 - [Profile](#profile)
 - [Appearance](#appearance)
 - [Links and headings](#links-and-headings)
+- [Blog posts](#blog-posts)
 - [Social links](#social-links)
 - [Legal links](#legal-links)
 - [SEO](#seo)
@@ -42,6 +43,10 @@ Only Administrators can change the design and technical settings: the **Page** s
 
 If an Editor needs to change a design setting, ask an Administrator, or see the [administrator guide](../../admin/en/README.md#who-can-change-the-settings) to give the role design access.
 
+Editors see the content sections and, at the bottom, the closed section **Design & technical settings (managed by administrators)**.
+
+![Editor view of the settings page: the content sections, the social links list and the closed Design & technical settings section above the Save Settings and View page buttons](../images/settings-editor.png)
+
 ## Profile
 
 *Editors can change the name, bio and image. **Profile Type** is for Administrators only.*
@@ -53,16 +58,22 @@ If an Editor needs to change a design setting, ask an Administrator, or see the 
 | Bio / Tagline | A short text below the name. |
 | Profile Image URL | Click **Select Image** to pick a picture from the Media Library, or **Remove** to clear it. Set the alt text in the Media Library; the page uses it as the image description. |
 
+![Profile settings: the page selection and the profile fields name, bio and image](../images/settings-profile.png)
+
 ## Appearance
 
 *Administrators only.*
 
 | Setting | What it does |
 |---------|--------------|
-| Background | **Gradient** (two colors, set under Gradient Start and Gradient End) or **Solid color** (Background Color). |
+| Background | **Gradient** (two colors, set under Gradient Start and Gradient End), **Solid color** (Background Color) or **Image** (a picture from the Media Library, see below). |
 | Profile Text Color | Color of the name and bio. Choose one that has enough contrast with the background. |
 | Button Style | **Solid** or **Glass (frosted)**. |
 | Button Colors | Button Background and Button Text. |
+
+![Appearance settings with the Image background selected: Select Background Image, a preview and the overlay note, followed by text color, button style and button colors](../images/settings-appearance.png)
+
+**Image** background: click **Select Background Image** to pick a picture from the Media Library, or **Remove** to clear it. The plugin adds a dark or light overlay on top of the picture so that the profile text stays readable; you do not set the overlay yourself. If the picture is missing or no longer valid, the page uses the Background Color instead. If your Profile Text Color is a mid-tone, no overlay can keep it readable on every picture and the settings page shows a warning; choose a lighter or darker text color then.
 
 Tip: keep a text contrast of at least 4.5:1 so everyone can read the page. For more design changes see the [Styling API](../../dev/styling.md).
 
@@ -78,6 +89,23 @@ The **Links** section holds the buttons of your page.
 - Uncheck **Active** to hide a link or heading without deleting it.
 - **Remove** deletes a row after a confirmation.
 - **Open links in a new tab** controls how the buttons open. Links that open in a new tab are announced as such to screen readers.
+
+![Links settings: the list of link buttons with Add Link and Add Heading](../images/settings-links.png)
+
+## Blog posts
+
+*Editors can turn the section on or off and set the number of posts and the heading. **Open blog post links in a new tab** is for Administrators only.*
+
+The **Blog Posts** section shows your latest blog posts as link buttons below your links. New posts appear automatically.
+
+| Setting | What it does |
+|---------|--------------|
+| Blog section | Show or hide the latest blog posts. |
+| Number of posts | From 1 to 20. The newest posts come first. |
+| Section heading | The heading above the posts. Leave it empty to use "Blog". |
+| Post links | Open the post links in a new tab (Administrators only). |
+
+![Blog Posts settings: switch, number of posts, section heading and new-tab option](../images/settings-blog.png)
 
 ## Social links
 
@@ -110,6 +138,8 @@ Under **Legal** you can enter the URL of your imprint (Impressum) and of your pr
 ![Legal and SEO settings with the Save Settings and View page buttons](../images/settings-legal-seo.png)
 
 By default the page can appear in search results, and the plugin adds title, description and social preview tags (Open Graph and Twitter Card). To keep the page out of Google and Bing, check **Exclude this page from search engines (noindex)** under **SEO**.
+
+Under **Performance**, **Clean mode** stops other plugins' and the theme's styles and scripts from loading on this page; only this plugin's files and the admin bar stay. Turn it off if analytics or a consent tool stops working. It is off by default.
 
 ## Caching, SEO plugins and translations
 

@@ -11,6 +11,7 @@ Gulo Link-in-Bio convierte una página de WordPress en una página «link in bio
 - [Perfil](#perfil)
 - [Apariencia](#apariencia)
 - [Enlaces y encabezados](#enlaces-y-encabezados)
+- [Entradas del blog](#entradas-del-blog)
 - [Enlaces a redes sociales](#enlaces-a-redes-sociales)
 - [Aviso legal](#aviso-legal)
 - [SEO](#seo)
@@ -42,6 +43,10 @@ Solo los administradores pueden cambiar los ajustes de diseño y técnicos: la s
 
 Si un editor necesita cambiar un ajuste de diseño, pídeselo a un administrador o consulta la [guía del administrador](../../admin/es/README.md#quién-puede-cambiar-los-ajustes) para dar al rol acceso al diseño.
 
+Así ve la página un editor: los campos de contenido y, al final, la sección cerrada **Ajustes de diseño y técnicos (gestionados por administradores)** (en la interfaz en inglés: «Design & technical settings»).
+
+![Captura de pantalla: vista del editor en la página de ajustes, con las secciones de contenido, la lista de enlaces sociales y la sección cerrada «Design & technical settings» sobre los botones «Save Settings» y «View page» (interfaz en inglés)](../images/settings-editor.png)
+
 ## Perfil
 
 *Los editores pueden cambiar el nombre, la bio y la imagen. El **Tipo de perfil** es solo para administradores.*
@@ -53,16 +58,22 @@ Si un editor necesita cambiar un ajuste de diseño, pídeselo a un administrador
 | Bio / Descripción corta | Un texto breve bajo el nombre. |
 | URL de la imagen de perfil | **Seleccionar imagen** elige una imagen de la biblioteca de medios; **Quitar** la borra. Define el texto alternativo en la biblioteca de medios; la página lo usa como descripción de la imagen. |
 
+![Captura de pantalla: ajustes del perfil, con la selección de página y los campos de nombre, bio e imagen (interfaz en inglés)](../images/settings-profile.png)
+
 ## Apariencia
 
 *Solo para administradores.*
 
 | Ajuste | Qué hace |
 |--------|----------|
-| Fondo | **Degradado** (dos colores: inicio y fin del degradado) o **Color sólido** (color de fondo). |
+| Fondo | **Degradado** (dos colores: inicio y fin del degradado), **Color sólido** (color de fondo) o **Imagen** (una imagen de la biblioteca de medios, ver abajo). |
 | Color del texto del perfil | Color del nombre y de la bio. Elige uno con suficiente contraste con el fondo. |
 | Estilo de botón | **Sólido** o **Vidrio (esmerilado)**. |
 | Colores de botón | Fondo y texto del botón. |
+
+![Captura de pantalla: ajustes de apariencia con el fondo Imagen seleccionado (Select Background Image, vista previa y nota sobre la capa), seguido del color del texto, el estilo y los colores de los botones (interfaz en inglés)](../images/settings-appearance.png)
+
+Fondo de **Imagen**: haz clic en **Select Background Image** para elegir una imagen de la biblioteca de medios, o en **Quitar** para quitarla. El plugin añade una capa oscura o clara sobre la imagen para que el texto del perfil siga siendo legible; la capa no se configura a mano. Si falta la imagen o ya no es válida, la página usa el color de fondo. Si el color del texto del perfil es un tono medio, ninguna capa puede mantenerlo legible en todas las imágenes y la página de ajustes muestra una advertencia; elige entonces un color de texto más claro o más oscuro.
 
 Consejo: mantén un contraste de texto de al menos 4,5:1 para que todos puedan leer la página. Para más cambios de diseño, consulta la [API de estilos](../../dev/styling.md) (en inglés).
 
@@ -78,6 +89,23 @@ La sección **Enlaces** contiene los botones de tu página.
 - Desmarca **Activo** para ocultar un enlace o encabezado sin borrarlo.
 - **Quitar** elimina una fila tras una confirmación.
 - **Abrir enlaces en una pestaña nueva** define cómo se abren los botones. Los lectores de pantalla lo anuncian para esos enlaces.
+
+![Captura de pantalla: ajustes de enlaces, con la lista de botones y «Add Link» y «Add Heading» (interfaz en inglés)](../images/settings-links.png)
+
+## Entradas del blog
+
+*Los editores pueden activar o desactivar la sección y definir el número de entradas y el encabezado. **Abrir los enlaces de las entradas en una pestaña nueva** es solo para administradores.*
+
+La sección **Blog Posts** muestra tus últimas entradas del blog como botones de enlace debajo de tus enlaces. Las entradas nuevas aparecen automáticamente.
+
+| Ajuste | Qué hace |
+|--------|----------|
+| Blog section | Mostrar u ocultar las últimas entradas del blog. |
+| Number of posts | De 1 a 20. Las entradas más recientes van primero. |
+| Section heading | El encabezado sobre las entradas. Déjalo vacío para usar «Blog». |
+| Post links | Abrir los enlaces de las entradas en una pestaña nueva (solo administradores). |
+
+![Captura de pantalla: ajustes de las entradas del blog, con el interruptor, el número de entradas, el encabezado de la sección y la opción de pestaña nueva (interfaz en inglés)](../images/settings-blog.png)
 
 ## Enlaces a redes sociales
 
@@ -110,6 +138,8 @@ En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de
 ![Captura de pantalla: aviso legal, SEO y los botones «Save Settings» y «View page» (interfaz en inglés)](../images/settings-legal-seo.png)
 
 Por defecto la página puede aparecer en los resultados de búsqueda y el plugin añade título, descripción y etiquetas de vista previa social (Open Graph y Twitter Card). Para excluir la página de Google y Bing, marca **Excluir esta página de los motores de búsqueda (noindex)** en **SEO**.
+
+En **Performance**, **Clean mode** evita que se carguen los estilos y scripts de otros plugins y del tema en esta página; solo quedan los archivos de este plugin y la barra de administración. Desactívalo si una herramienta de analítica o de consentimiento deja de funcionar. Está desactivado por defecto.
 
 ## Caché, plugins SEO y traducciones
 
