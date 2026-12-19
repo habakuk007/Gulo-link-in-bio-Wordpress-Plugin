@@ -124,7 +124,7 @@ class GULOLI_Admin {
 		wp_enqueue_script(
 			'guloli-admin',
 			GULOLI_PLUGIN_URL . 'assets/js/admin.js',
-			array( 'jquery', 'wp-color-picker', 'jquery-ui-sortable' ),
+			array( 'jquery', 'wp-color-picker', 'jquery-ui-sortable', 'wp-a11y' ),
 			GULOLI_VERSION,
 			true
 		);
@@ -1018,6 +1018,57 @@ class GULOLI_Admin {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by GULOLI_Social::build_sprite() from escaped path data.
 			echo GULOLI_Social::build_sprite( $sprite_links );
 			?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Renders the style preset picker (design capability only; the caller checks it).
+	 *
+	 * Plain buttons: admin.js fills the form fields on click. Nothing is saved until
+	 * the form is submitted, and saving runs the normal sanitizers.
+	 *
+	 * @return void
+	 */
+	private function render_presets(): void {
+		?>
+		<div class="lib-presets" id="lib-presets">
+			<h3 id="lib-presets-title"><?php esc_html_e( 'Style presets', 'gulo-link-in-bio' ); ?></h3>
+			<p class="description" id="lib-presets-desc">
+				<?php
+				esc_html_e(
+					'Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings.',
+					'gulo-link-in-bio'
+				);
+				?>
+			</p>
+			<ul class="lib-preset-list" aria-labelledby="lib-presets-title" aria-describedby="lib-presets-desc">
+				<?php foreach ( GULOLI_Presets::get_all() as $id => $preset ) : ?>
+					<?php $v = $preset['values']; ?>
+					<li>
+						<button type="button" class="button lib-preset-btn" data-preset="<?php echo esc_attr( $id ); ?>">
+							<svg class="lib-preset-swatch" width="56" height="36" viewBox="0 0 56 36" aria-hidden="true" focusable="false">
+								<?php if ( 'solid' === $v['background_type'] ) : ?>
+									<rect width="56" height="36" fill="<?php echo esc_attr( $v['background_color'] ); ?>" />
+								<?php else : ?>
+									<rect width="28" height="36" fill="<?php echo esc_attr( $v['gradient_start'] ); ?>" />
+									<rect x="28" width="28" height="36" fill="<?php echo esc_attr( $v['gradient_end'] ); ?>" />
+								<?php endif; ?>
+								<?php $glass = 'glass' === $v['button_style']; ?>
+								<rect
+									x="8" y="13" width="40" height="10" rx="5"
+									fill="<?php echo esc_attr( $v['button_bg_color'] ); ?>"
+									fill-opacity="<?php echo $glass ? '0.3' : '1'; ?>"
+									stroke="<?php echo esc_attr( $v['profile_text_color'] ); ?>"
+									stroke-opacity="0.4"
+								/>
+							</svg>
+							<span><?php echo esc_html( $preset['label'] ); ?></span>
+						</button>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p id="lib-preset-status" class="lib-preset-status" aria-hidden="true"></p>
 		</div>
 		<?php
 	}
