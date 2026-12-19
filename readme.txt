@@ -141,16 +141,17 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Screenshots ==
 
-1. The Gulo Link-in-Bio settings page — Profile and Page selection section.
-2. The Appearance settings — background type, gradient/solid color pickers, and button style.
-3. The Links manager — drag-to-reorder rows with active toggle and URL fields.
-4. The legal and SEO settings area.
+1. The Gulo Link-in-Bio settings page — Documentation link, Page selection and Profile section.
+2. The Appearance settings — one-click style presets (Dark, Light, Minimal, Colorful, Glass), background type (gradient, solid color or Media Library image), and button style and colors.
+3. The Links manager with active toggles, URL fields and move up/down buttons, followed by the Blog Posts section.
+4. The Legal and SEO settings, including the Performance "Clean mode" option, with the Save Settings and View page buttons.
 5. The live frontend profile page as seen by a visitor (desktop view, with solid buttons, imprint and privacy policy).
 6. The live frontend profile page on a mobile screen (glass buttons).
 7. The live frontend profile page on a mobile screen (solid buttons).
 8. The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles.
 9. The live frontend profile page on a mobile screen with the social icon row below the profile photo.
-10. The settings page with the "View page" button next to "Save Settings".
+10. The settings page as an Editor sees it: profile and links can be edited, design and technical settings are managed by administrators.
+11. The live frontend profile page on a mobile screen with the social icon row and the Blog section showing the latest posts.
 
 == Changelog ==
 
