@@ -243,7 +243,7 @@ You can react to a settings change with the standard WordPress hooks, for exampl
 ## Customizing the look
 
 - Use **Additional CSS** with the documented custom properties and `lib-*` classes: [Styling API](../../dev/styling.md). The properties and class names are stable.
-- The plugin has no custom CSS field and no template override. Colors, background and button style are settings.
+- The plugin has no custom CSS field and no template override. Colors, background and button style are settings. Style presets (Appearance) only fill these settings in the form; nothing is stored until you save, and no extra option is saved.
 - The page template ignores the page content and the theme's header, footer and sidebars. Page builders and block content on that page are not shown.
 
 ## Privacy and network access

@@ -243,7 +243,7 @@ Vous pouvez réagir à une modification des réglages avec les hooks WordPress s
 ## Personnaliser l’apparence
 
 - Utilisez le **CSS additionnel** avec les propriétés personnalisées et les classes `lib-*` documentées : [API de style](../../dev/styling.md) (en anglais). Les propriétés et les noms de classes sont stables.
-- L’extension n’a ni champ de CSS personnalisé ni remplacement de modèle. Les couleurs, l’arrière-plan et le style des boutons sont des réglages.
+- L’extension n’a ni champ de CSS personnalisé ni remplacement de modèle. Les couleurs, l’arrière-plan et le style des boutons sont des réglages. Les styles prédéfinis (Apparence) ne font que remplir ces réglages dans le formulaire ; rien n’est enregistré avant l’enregistrement, et aucune option supplémentaire n’est stockée.
 - Le modèle de page ignore le contenu de la page ainsi que l’en-tête, le pied de page et les barres latérales du thème. Les constructeurs de pages et le contenu en blocs de cette page ne sont pas affichés.
 
 ## Confidentialité et accès réseau

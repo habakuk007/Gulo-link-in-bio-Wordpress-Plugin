@@ -243,7 +243,7 @@ Auf eine Änderung der Einstellungen kannst du mit den Standard-Hooks von WordPr
 ## Erscheinungsbild anpassen
 
 - Nutze **Zusätzliches CSS** mit den dokumentierten Custom Properties und `lib-*`-Klassen: [Styling-API](../../dev/styling.md) (auf Englisch). Die Properties und Klassennamen bleiben stabil.
-- Das Plugin hat kein eigenes CSS-Feld und keine Möglichkeit, die Vorlage zu überschreiben. Farben, Hintergrund und Button-Stil sind Einstellungen.
+- Das Plugin hat kein eigenes CSS-Feld und keine Möglichkeit, die Vorlage zu überschreiben. Farben, Hintergrund und Button-Stil sind Einstellungen. Stil-Vorlagen (Erscheinungsbild) füllen diese Einstellungen nur im Formular aus; gespeichert wird erst beim Speichern, und es wird keine zusätzliche Option abgelegt.
 - Die Seitenvorlage ignoriert den Seiteninhalt sowie Header, Footer und Seitenleisten des Themes. Page-Builder und Block-Inhalte auf dieser Seite werden nicht angezeigt.
 
 ## Datenschutz und Netzwerkzugriff

@@ -243,7 +243,7 @@ Puedes reaccionar a un cambio de ajustes con los hooks estándar de WordPress, p
 ## Personalizar el aspecto
 
 - Usa **CSS adicional** con las propiedades personalizadas y las clases `lib-*` documentadas: [API de estilos](../../dev/styling.md) (en inglés). Las propiedades y los nombres de clase son estables.
-- El plugin no tiene un campo de CSS propio ni sustitución de plantilla. Los colores, el fondo y el estilo de botón son ajustes.
+- El plugin no tiene un campo de CSS propio ni sustitución de plantilla. Los colores, el fondo y el estilo de botón son ajustes. Los estilos predefinidos (Apariencia) solo rellenan estos ajustes en el formulario; no se guarda nada hasta que guardes, y no se almacena ninguna opción adicional.
 - La plantilla de la página ignora el contenido de la página y la cabecera, el pie y las barras laterales del tema. Los constructores de páginas y el contenido de bloques en esa página no se muestran.
 
 ## Privacidad y acceso a la red

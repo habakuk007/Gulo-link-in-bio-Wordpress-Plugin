@@ -73,6 +73,8 @@ Editors see the content sections and, at the bottom, the closed section **Design
 
 ![Appearance settings with the Image background selected: Select Background Image, a preview and the overlay note, followed by text color, button style and button colors](../images/settings-appearance.png)
 
+**Style presets:** at the top of Appearance, click **Dark**, **Light**, **Minimal**, **Colorful** or **Glass** to fill in the background, text and button settings in one step. A preset only fills in the fields below; it does not save anything. Check the result, change any value you like, and click **Save Settings** to keep it. A preset sets a gradient or solid background, so it replaces an Image background selection in the form; the picture you chose stays available and returns when you select **Image** again. All presets keep a text contrast of at least 4.5:1.
+
 **Image** background: click **Select Background Image** to pick a picture from the Media Library, or **Remove** to clear it. The plugin adds a dark or light overlay on top of the picture so that the profile text stays readable; you do not set the overlay yourself. If the picture is missing or no longer valid, the page uses the Background Color instead. If your Profile Text Color is a mid-tone, no overlay can keep it readable on every picture and the settings page shows a warning; choose a lighter or darker text color then.
 
 Tip: keep a text contrast of at least 4.5:1 so everyone can read the page. For more design changes see the [Styling API](../../dev/styling.md).
