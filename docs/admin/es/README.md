@@ -248,7 +248,7 @@ Puedes reaccionar a un cambio de ajustes con los hooks estándar de WordPress, p
 
 ## Privacidad y acceso a la red
 
-- Sin cookies, sin rastreo, sin analítica.
+- El plugin no usa cookies ni hace rastreo ni analítica. (Esto se refiere al plugin en tu sitio, no a este sitio de documentación, que tiene su propio [aviso de privacidad](../../de/datenschutz.md), en alemán.)
 - Sin peticiones a servidores externos: ni fuentes, ni scripts, ni iconos, ni imágenes de una CDN. Los iconos sociales vienen incluidos en el plugin.
 - Los enlaces apuntan a las URL que introduces. La imagen de perfil viene de tu biblioteca de medios o de la URL que introduces; una imagen de otro servidor la carga el navegador del visitante desde ese servidor.
 - Informes de seguridad: [SECURITY.md](../../../SECURITY.md). Las medidas de protección se describen en el [modelo de seguridad](../../dev/security-model.md) (en inglés).

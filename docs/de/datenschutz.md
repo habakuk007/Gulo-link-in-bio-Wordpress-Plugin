@@ -24,7 +24,9 @@ Ich nutze die Webanalyse-Software Matomo, die ich selbst auf einem eigenen Serve
 
 Sie können der Messung jederzeit widersprechen. Dazu können Sie das folgende Feld verwenden. Dabei wird in Ihrem Browser ein Cookie gesetzt, das nur diesen Widerspruch speichert. Löschen Sie es, gilt die Messung wieder.
 
-<iframe title="Matomo Opt-out" style="border:0;height:12rem;width:100%" src="https://statistik.trumpkin.de/index.php?module=CoreAdminHome&amp;action=optOut&amp;language=de"></iframe>
+<iframe title="Matomo Opt-out" style="border:0;min-height:14rem;width:100%" src="https://statistik.trumpkin.de/index.php?module=CoreAdminHome&amp;action=optOut&amp;language=de"></iframe>
+
+Wenn das Feld nicht angezeigt wird oder Ihr Browser Cookies von Drittanbietern blockiert, können Sie den Widerspruch auch [direkt auf dem Statistik-Server](https://statistik.trumpkin.de/index.php?module=CoreAdminHome&action=optOut&language=de) setzen.
 
 ## Ihre Rechte
 

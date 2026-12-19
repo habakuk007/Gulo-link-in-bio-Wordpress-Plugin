@@ -80,7 +80,7 @@ _paq.push(['trackPageView']);
 _paq.push(['enableLinkTracking']);
 (function(){var u="https://statistik.trumpkin.de/";_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','30']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);})();
 </script>`;
-const legal = ( base ) => `Reichweitenmessung mit Matomo, ohne Cookies. <a href="https://trumpkin.de/impressum/">Impressum</a> · <a href="${ base }/de/datenschutz.html">Datenschutz</a>`;
+const legal = ( base ) => `<span lang="de">Reichweitenmessung mit Matomo, ohne Cookies. <a href="https://trumpkin.de/impressum/">Impressum</a> · <a href="${ base }/de/datenschutz.html">Datenschutz</a></span>`;
 
 const esc = ( s ) => s.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ).replace( /"/g, '&quot;' );
 
