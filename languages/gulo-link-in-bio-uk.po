@@ -318,3 +318,11 @@ msgstr "Діючий"
 #: includes/class-guloli-admin.php
 msgid "Remove link"
 msgstr "Видалити посилання"
+
+#: includes/class-guloli-admin.php
+msgid "Documentation (opens in new tab)"
+msgstr "Документація (відкривається у новій вкладці)"
+
+#: includes/class-guloli-admin.php
+msgid "Documentation"
+msgstr "Документація"

@@ -19,6 +19,8 @@ A self-hosted link-in-bio page for WordPress: your domain, no subscription, no t
 
 **No account. No subscription. No third-party tracking.** This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells.
 
+**Documentation:** step-by-step guides for editors and administrators in English, German, French, Spanish and Ukrainian are at [habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin](https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/). The plugin only links to this site; it never contacts it.
+
 = Why Gulo instead of Linktree? =
 
 * **Cost** — free, with no paid tier. Every feature is included and the number of links is not limited.
@@ -129,6 +131,10 @@ Use WordPress' own Additional CSS (Appearance > Customize > Additional CSS, or A
 
 Available properties: `--lib-font`, `--lib-content-width`, `--lib-gap`, `--lib-avatar-size`, `--lib-name-size`, `--lib-btn-radius`, `--lib-btn-padding`, `--lib-btn-font-size`, `--lib-btn-font-weight`, `--lib-btn-shadow` and `--lib-btn-shadow-hover`. These properties and the `lib-*` class names are not renamed without a changelog note. Colors are set on the plugin's settings page.
 
+= Where is the documentation? =
+
+In the [user and administrator guides](https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/) (English, German, French, Spanish, Ukrainian). The settings page has a "Documentation" link to the guide in your language. The plugin does not load anything from that site.
+
 = Where can I report a bug or request a feature? =
 
 On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues).
@@ -152,6 +158,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes and the cache is cleared when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the `guloli_manage_design` capability.
 
 = 1.0.0 =
+* Added: "Documentation" link on the settings page and in the readme, pointing to the user guide in your language (English, German, French, Spanish, Ukrainian). It is a plain link; the plugin makes no request to the documentation site.
 * Added: Background image from the Media Library (Appearance > Background > Image). An overlay is added automatically so the profile text stays readable; it is chosen from the profile text color to reach WCAG AA contrast. Small screens get the large image size, wide screens the full size. Needs the `guloli_manage_design` capability; existing pages are unchanged.
 * Changed: Editors now manage only the content (profile name, bio and image, links, social links). Design and technical settings (page, colors, button style, profile type, social icon style, legal URLs, noindex) need the new `guloli_manage_design` capability, granted to Administrators only; Editors see them as a read-only summary. To let Editors keep design access, grant `guloli_manage_design` with a role-editor plugin.
 

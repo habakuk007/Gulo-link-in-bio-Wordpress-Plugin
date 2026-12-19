@@ -318,3 +318,11 @@ msgstr "Activo"
 #: includes/class-guloli-admin.php
 msgid "Remove link"
 msgstr "Quitar enlace"
+
+#: includes/class-guloli-admin.php
+msgid "Documentation (opens in new tab)"
+msgstr "Documentación (abre en nueva pestaña)"
+
+#: includes/class-guloli-admin.php
+msgid "Documentation"
+msgstr "Documentación"

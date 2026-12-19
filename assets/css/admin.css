@@ -10,6 +10,11 @@
 	margin-bottom: 0.25rem;
 }
 
+.lib-docs-link {
+	margin: 0.25rem 0;
+	font-size: 0.9rem;
+}
+
 .lib-shortcode-tip {
 	margin-top: 0.25rem;
 	font-size: 0.9rem;

@@ -22,6 +22,12 @@ class GULOLI_Admin {
 	/** Settings group used with settings_fields(). */
 	const SETTINGS_GROUP = 'guloli_settings_group';
 
+	/** Base URL of the documentation site (GitHub Pages, built by .github/workflows/docs-pages.yml; change it together with readme.txt if the repository moves). Linked only, never requested by the plugin. */
+	const DOCS_BASE_URL = 'https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/';
+
+	/** Documentation languages; English is the fallback. */
+	const DOCS_LANGUAGES = array( 'en', 'de', 'fr', 'es', 'uk' );
+
 	/** Constructor — registers hooks. */
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
@@ -186,6 +192,24 @@ class GULOLI_Admin {
 	}
 
 	/**
+	 * Returns the URL of the user guide in the language matching a WordPress locale.
+	 *
+	 * German, French, Spanish and Ukrainian locales map to their guide; every other locale falls back to English.
+	 *
+	 * @param string $locale WordPress locale, e.g. de_DE_formal or en_US.
+	 * @return string Documentation URL ending in a slash.
+	 */
+	public static function get_docs_url( string $locale ): string {
+		// The first two letters are the language, so regional variants such as de_CH or de_DE_formal share one guide.
+		$lang = strtolower( substr( $locale, 0, 2 ) );
+		if ( ! in_array( $lang, self::DOCS_LANGUAGES, true ) ) {
+			$lang = 'en';
+		}
+
+		return self::DOCS_BASE_URL . 'user/' . $lang . '/';
+	}
+
+	/**
 	 * Renders the admin settings page.
 	 *
 	 * @return void
@@ -203,6 +227,15 @@ class GULOLI_Admin {
 			<h1><?php esc_html_e( 'Gulo Link-in-Bio', 'gulo-link-in-bio' ); ?></h1>
 
 			<?php settings_errors( GULOLI_Settings::OPTION_SETTINGS ); ?>
+
+			<p class="lib-docs-link">
+				<a
+					href="<?php echo esc_url( self::get_docs_url( get_user_locale() ) ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="<?php esc_attr_e( 'Documentation (opens in new tab)', 'gulo-link-in-bio' ); ?>"
+				><?php esc_html_e( 'Documentation', 'gulo-link-in-bio' ); ?></a>
+			</p>
 
 			<p class="lib-shortcode-tip">
 				<?php

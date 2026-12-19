@@ -645,6 +645,12 @@ msgid "Blog"
 msgstr "Blog"
 
 #: includes/class-guloli-admin.php
+msgid "Documentation (opens in new tab)"
+msgstr "Dokumentation (öffnet in neuem Tab)"
+
+#: includes/class-guloli-admin.php
+msgid "Documentation"
+msgstr "Dokumentation"
 msgid "Image"
 msgstr "Bild"
 
