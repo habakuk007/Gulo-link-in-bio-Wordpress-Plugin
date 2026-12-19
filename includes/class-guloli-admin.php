@@ -164,7 +164,10 @@ class GULOLI_Admin {
 					'socialRemoved'      => __( '%s removed.', 'gulo-link-in-bio' ),
 					'untitledLink'       => __( 'Untitled link', 'gulo-link-in-bio' ),
 					'untitledHeading'    => __( 'Untitled heading', 'gulo-link-in-bio' ),
+					/* translators: %s: style preset name, e.g. Dark */
+					'presetApplied'      => __( '%s preset applied. Nothing is saved until you click Save Settings.', 'gulo-link-in-bio' ),
 				),
+				'presets'       => current_user_can( GULOLI_Settings::CAP_DESIGN ) ? GULOLI_Presets::get_all() : array(),
 				'social'        => array(
 					'platforms' => $this->get_social_platforms_for_js(),
 					'links'     => GULOLI_Settings::get( 'social_links', array() ),
@@ -390,6 +393,7 @@ class GULOLI_Admin {
 				<!-- ── Appearance ───────────────────────────────────── -->
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Appearance', 'gulo-link-in-bio' ); ?></h2>
+					<?php $this->render_presets(); ?>
 					<table class="form-table" role="presentation">
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Background', 'gulo-link-in-bio' ); ?></th>
@@ -1068,7 +1072,7 @@ class GULOLI_Admin {
 					</li>
 				<?php endforeach; ?>
 			</ul>
-			<p id="lib-preset-status" class="lib-preset-status" aria-hidden="true"></p>
+			<p id="lib-preset-status" class="lib-preset-status"></p>
 		</div>
 		<?php
 	}
