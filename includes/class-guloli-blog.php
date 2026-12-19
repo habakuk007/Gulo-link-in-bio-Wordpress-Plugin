@@ -11,13 +11,17 @@ defined( 'ABSPATH' ) || exit;
  * Class GULOLI_Blog
  *
  * Fetches the newest published posts for the optional Blog section of the
- * link-in-bio page. The result is cached for five minutes; the cache is
- * dropped whenever a post is saved, trashed or deleted.
+ * link-in-bio page. The result is cached for five minutes per language; the
+ * cache is dropped for all languages whenever a post is saved, trashed or
+ * deleted.
  */
 class GULOLI_Blog {
 
-	/** Transient that holds the cached posts. */
+	/** Prefix of the transients that hold the cached posts (one per locale and language). */
 	const TRANSIENT = 'guloli_blog_posts';
+
+	/** Option that holds the cache version; bumping it invalidates every cached list at once. */
+	const VERSION_OPTION = 'guloli_blog_cache_version';
 
 	/** Cache lifetime in seconds. */
 	const CACHE_TTL = 300;
@@ -73,45 +77,99 @@ class GULOLI_Blog {
 	 */
 	public static function get_posts( int $count ): array {
 		$count  = self::clamp_count( $count );
-		$cached = get_transient( self::TRANSIENT );
+		$lang   = self::current_language();
+		$key    = self::cache_key( $lang );
+		$cached = get_transient( $key );
 
 		if ( ! is_array( $cached ) ) {
-			$cached = self::query_posts();
-			set_transient( self::TRANSIENT, $cached, self::CACHE_TTL );
+			$cached = self::query_posts( $lang );
+			set_transient( $key, $cached, self::CACHE_TTL );
 		}
 
 		return array_slice( $cached, 0, $count );
 	}
 
 	/**
-	 * Drops the cached posts unconditionally.
+	 * Drops the cached posts of every locale and language.
+	 *
+	 * Bumps the cache version instead of deleting single transients: the
+	 * version is part of each key, so all entries become unreachable at once
+	 * and expire on their own after CACHE_TTL.
 	 *
 	 * @return void
 	 */
 	public static function flush_cache(): void {
-		delete_transient( self::TRANSIENT );
+		update_option( self::VERSION_OPTION, self::cache_version() + 1, false );
+	}
+
+	/**
+	 * Returns the current cache version.
+	 *
+	 * @return int
+	 */
+	public static function cache_version(): int {
+		return max( 0, (int) get_option( self::VERSION_OPTION, 0 ) );
+	}
+
+	/**
+	 * Returns the language code of the active multilingual plugin, if any.
+	 *
+	 * Reads Polylang (`pll_current_language()`) and WPML (`wpml_current_language`
+	 * filter); both are optional and nothing is required. TranslatePress and
+	 * plain locale switching are covered by the locale in the cache key.
+	 *
+	 * @return string Language code, or an empty string when no plugin reports one.
+	 */
+	public static function current_language(): string {
+		$lang = '';
+
+		if ( function_exists( 'pll_current_language' ) ) {
+			$lang = pll_current_language();
+		} else {
+			// WPML (and compatible plugins) answer this filter; without one the default stays.
+			$lang = apply_filters( 'wpml_current_language', '' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Third-party WPML filter.
+		}
+
+		return is_string( $lang ) ? sanitize_key( $lang ) : '';
+	}
+
+	/**
+	 * Builds the transient name for the current locale, language and cache version.
+	 *
+	 * @param string $lang Language code from current_language().
+	 * @return string Transient name (prefix plus a hash, well below the 172 character limit).
+	 */
+	public static function cache_key( string $lang = '' ): string {
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+
+		return self::TRANSIENT . '_' . md5( $locale . '|' . $lang . '|' . self::cache_version() );
 	}
 
 	/**
 	 * Queries the newest published posts.
 	 *
+	 * @param string $lang Language code to query (only Polylang needs it passed; WPML filters on its own).
 	 * @return array<int, array{title: string, url: string}>
 	 */
-	private static function query_posts(): array {
-		$query = new WP_Query(
-			array(
-				'post_type'              => 'post',
-				'post_status'            => 'publish',
-				'posts_per_page'         => self::MAX_COUNT,
-				'orderby'                => 'date',
-				'order'                  => 'DESC',
-				'has_password'           => false,
-				'ignore_sticky_posts'    => true,
-				'no_found_rows'          => true,
-				'update_post_meta_cache' => false,
-				'update_post_term_cache' => false,
-			)
+	private static function query_posts( string $lang = '' ): array {
+		$args = array(
+			'post_type'              => 'post',
+			'post_status'            => 'publish',
+			'posts_per_page'         => self::MAX_COUNT,
+			'orderby'                => 'date',
+			'order'                  => 'DESC',
+			'has_password'           => false,
+			'ignore_sticky_posts'    => true,
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
 		);
+
+		if ( '' !== $lang && function_exists( 'pll_current_language' ) ) {
+			$args['lang'] = $lang;
+		}
+
+		$query = new WP_Query( $args );
 
 		$posts = array();
 		foreach ( $query->posts as $post ) {

@@ -334,6 +334,10 @@ final class Test_GULOLI_Display extends TestCase {
 	 * Enabled: heading, labelled nav and the same link button class; new-tab label only when set.
 	 */
 	public function test_blog_section_renders_posts(): void {
+		Functions\when( 'get_option' )->justReturn( 0 );
+		Functions\when( 'determine_locale' )->justReturn( 'en_US' );
+		Functions\when( 'sanitize_key' )->returnArg();
+		Functions\when( 'apply_filters' )->returnArg( 2 );
 		Functions\when( 'get_transient' )->justReturn(
 			array(
 				array(
@@ -368,6 +372,10 @@ final class Test_GULOLI_Display extends TestCase {
 	 * New-tab option adds target, rel and the "(opens in new tab)" label.
 	 */
 	public function test_blog_section_new_tab(): void {
+		Functions\when( 'get_option' )->justReturn( 0 );
+		Functions\when( 'determine_locale' )->justReturn( 'en_US' );
+		Functions\when( 'sanitize_key' )->returnArg();
+		Functions\when( 'apply_filters' )->returnArg( 2 );
 		Functions\when( 'get_transient' )->justReturn(
 			array(
 				array(

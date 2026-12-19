@@ -51,7 +51,11 @@ final class Test_GULOLI_Blog extends TestCase {
 				'url'   => "https://example.com/{$i}/",
 			);
 		}
-		Functions\expect( 'get_transient' )->once()->with( 'guloli_blog_posts' )->andReturn( $cached );
+		Functions\when( 'get_option' )->justReturn( 0 );
+		Functions\when( 'determine_locale' )->justReturn( 'en_US' );
+		Functions\when( 'sanitize_key' )->returnArg();
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+		Functions\expect( 'get_transient' )->once()->with( GULOLI_Blog::cache_key() )->andReturn( $cached );
 		Functions\expect( 'set_transient' )->never();
 
 		$posts = GULOLI_Blog::get_posts( 3 );
@@ -61,12 +65,72 @@ final class Test_GULOLI_Blog extends TestCase {
 	}
 
 	/**
-	 * Flushing deletes the transient.
+	 * Flushing bumps the version option (no autoload), which invalidates every locale at once.
 	 */
-	public function test_flush_cache_deletes_transient(): void {
-		Functions\expect( 'delete_transient' )->once()->with( 'guloli_blog_posts' );
+	public function test_flush_cache_bumps_version(): void {
+		Functions\when( 'get_option' )->justReturn( 4 );
+		Functions\expect( 'update_option' )->once()->with( 'guloli_blog_cache_version', 5, false );
+		Functions\expect( 'delete_transient' )->never();
 
 		GULOLI_Blog::flush_cache();
+	}
+
+	/**
+	 * The cache key differs per locale and language and changes with the version.
+	 */
+	public function test_cache_key_varies_by_locale_language_and_version(): void {
+		$locale  = 'en_US';
+		$version = 0;
+		Functions\when( 'determine_locale' )->alias(
+			static function () use ( &$locale ) {
+				return $locale;
+			}
+		);
+		Functions\when( 'get_option' )->alias(
+			static function () use ( &$version ) {
+				return $version;
+			}
+		);
+
+		$en      = GULOLI_Blog::cache_key();
+		$locale  = 'de_DE';
+		$de      = GULOLI_Blog::cache_key();
+		$de_l    = GULOLI_Blog::cache_key( 'de' );
+		$version = 1;
+		$de_v    = GULOLI_Blog::cache_key();
+
+		$this->assertCount( 4, array_unique( array( $en, $de, $de_l, $de_v ) ) );
+		$this->assertStringStartsWith( 'guloli_blog_posts_', $en );
+		$this->assertLessThan( 172, strlen( $en ) );
+	}
+
+	/**
+	 * Without a multilingual plugin the language is empty; WPML's filter is honoured.
+	 */
+	public function test_current_language_falls_back_and_reads_wpml(): void {
+		Functions\when( 'sanitize_key' )->alias(
+			static function ( $value ) {
+				return strtolower( preg_replace( '/[^a-z0-9_\\-]/i', '', (string) $value ) );
+			}
+		);
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+		$this->assertSame( '', GULOLI_Blog::current_language() );
+
+		Functions\when( 'apply_filters' )->justReturn( 'FR' );
+		$this->assertSame( 'fr', GULOLI_Blog::current_language() );
+
+		Functions\when( 'apply_filters' )->justReturn( null );
+		$this->assertSame( '', GULOLI_Blog::current_language() );
+	}
+
+	/**
+	 * The key is deterministic for identical inputs.
+	 */
+	public function test_cache_key_is_stable_for_same_inputs(): void {
+		Functions\when( 'determine_locale' )->justReturn( 'en_US' );
+		Functions\when( 'get_option' )->justReturn( 2 );
+
+		$this->assertSame( GULOLI_Blog::cache_key( 'en' ), GULOLI_Blog::cache_key( 'en' ) );
 	}
 
 	/**
@@ -88,7 +152,8 @@ final class Test_GULOLI_Blog extends TestCase {
 				return 4 === $id;
 			}
 		);
-		Functions\expect( 'delete_transient' )->once()->with( 'guloli_blog_posts' );
+		Functions\when( 'get_option' )->justReturn( 0 );
+		Functions\expect( 'update_option' )->once()->with( 'guloli_blog_cache_version', 1, false );
 
 		GULOLI_Blog::maybe_flush_cache( 1 );
 		GULOLI_Blog::maybe_flush_cache( 2 );
