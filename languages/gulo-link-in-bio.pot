@@ -699,3 +699,11 @@ msgstr ""
 msgctxt "default heading of the blog section"
 msgid "Blog"
 msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Documentation (opens in new tab)"
+msgstr ""
+
+#: includes/class-guloli-admin.php
+msgid "Documentation"
+msgstr ""

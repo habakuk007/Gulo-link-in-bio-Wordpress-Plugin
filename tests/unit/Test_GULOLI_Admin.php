@@ -208,4 +208,38 @@ final class Test_GULOLI_Admin extends TestCase {
 			'missing' => array( false ),
 		);
 	}
+
+	/**
+	 * Locale to documentation URL mapping, English as fallback.
+	 *
+	 * @dataProvider docs_url_provider
+	 *
+	 * @param string $locale   WordPress locale.
+	 * @param string $expected Expected language folder.
+	 */
+	public function test_get_docs_url_maps_locale_to_language( string $locale, string $expected ): void {
+		$this->assertSame(
+			'https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/user/' . $expected . '/',
+			GULOLI_Admin::get_docs_url( $locale )
+		);
+	}
+
+	/**
+	 * Locales and the expected guide language.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public function docs_url_provider(): array {
+		return array(
+			'german'        => array( 'de_DE', 'de' ),
+			'german formal' => array( 'de_DE_formal', 'de' ),
+			'swiss german'  => array( 'de_CH', 'de' ),
+			'french'        => array( 'fr_FR', 'fr' ),
+			'spanish'       => array( 'es_MX', 'es' ),
+			'ukrainian'     => array( 'uk', 'uk' ),
+			'english'       => array( 'en_US', 'en' ),
+			'other'         => array( 'ja', 'en' ),
+			'empty'         => array( '', 'en' ),
+		);
+	}
 }

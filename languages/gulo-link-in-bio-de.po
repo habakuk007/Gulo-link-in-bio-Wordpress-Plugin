@@ -643,3 +643,11 @@ msgstr "Links zu Blog-Beiträgen in einem neuen Tab öffnen"
 msgctxt "default heading of the blog section"
 msgid "Blog"
 msgstr "Blog"
+
+#: includes/class-guloli-admin.php
+msgid "Documentation (opens in new tab)"
+msgstr "Dokumentation (öffnet in neuem Tab)"
+
+#: includes/class-guloli-admin.php
+msgid "Documentation"
+msgstr "Dokumentation"
