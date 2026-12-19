@@ -3,8 +3,8 @@
  *
  * Manages:
  *  - Dynamic links repeater (add / remove / reorder via sortable)
- *  - WordPress media uploader for profile image
- *  - Background-type radio toggle (gradient vs. solid)
+ *  - WordPress media uploader for profile image and background image
+ *  - Background-type radio toggle (gradient, solid or image)
  *  - wp-color-picker initialization
  *  - JSON serialization of links into the hidden field before form submit
  *  - Social links picker (add / remove / reorder platform rows)
@@ -30,6 +30,11 @@
 	const $bgTypeRadios = $( '.lib-bg-type-radio' );
 	const $bgGradient = $( '#lib-bg-gradient' );
 	const $bgSolid = $( '#lib-bg-solid' );
+	const $bgImage = $( '#lib-bg-image' );
+	const $bgImageId = $( '#lib-bg-image-id' );
+	const $bgImagePreview = $( '#lib-bg-image-preview' );
+	const $bgUploadBtn = $( '#lib-upload-bg-image' );
+	const $bgRemoveBtn = $( '#lib-remove-bg-image' );
 
 	// ── Color pickers ───────────────────────────────────────────────
 
@@ -42,13 +47,9 @@
 
 	function updateBgVisibility() {
 		const type = $bgTypeRadios.filter( ':checked' ).val();
-		if ( 'gradient' === type ) {
-			$bgGradient.removeClass( 'hidden' );
-			$bgSolid.addClass( 'hidden' );
-		} else {
-			$bgGradient.addClass( 'hidden' );
-			$bgSolid.removeClass( 'hidden' );
-		}
+		$bgGradient.toggleClass( 'hidden', 'gradient' !== type );
+		$bgSolid.toggleClass( 'hidden', 'solid' !== type );
+		$bgImage.toggleClass( 'hidden', 'image' !== type );
 	}
 
 	$bgTypeRadios.on( 'change', updateBgVisibility );
@@ -93,6 +94,50 @@
 		$imageField.val( '' );
 		$imagePreview.attr( 'src', '' );
 		$imagePreview.closest( '.lib-image-preview-wrap' ).addClass( 'hidden' );
+		$( this ).addClass( 'hidden' );
+	} );
+
+	// ── Background image picker (stores the attachment ID) ──────────
+
+	let bgFrame;
+
+	$bgUploadBtn.on( 'click', function( e ) {
+		e.preventDefault();
+
+		if ( bgFrame ) {
+			bgFrame.open();
+			return;
+		}
+
+		bgFrame = wp.media( {
+			title: guloAdmin.mediaTitle,
+			button: { text: guloAdmin.mediaButton },
+			multiple: false,
+			library: { type: 'image' },
+		} );
+
+		bgFrame.on( 'select', function() {
+			const attachment = bgFrame
+				.state()
+				.get( 'selection' )
+				.first()
+				.toJSON();
+			const sizes = attachment.sizes || {};
+			const previewUrl = ( sizes.medium || attachment ).url;
+			$bgImageId.val( attachment.id );
+			$bgImagePreview.attr( 'src', previewUrl );
+			$bgImagePreview.closest( '.lib-image-preview-wrap' ).removeClass( 'hidden' );
+			$bgRemoveBtn.removeClass( 'hidden' );
+		} );
+
+		bgFrame.open();
+	} );
+
+	$bgRemoveBtn.on( 'click', function( e ) {
+		e.preventDefault();
+		$bgImageId.val( '0' );
+		$bgImagePreview.attr( 'src', '' );
+		$bgImagePreview.closest( '.lib-image-preview-wrap' ).addClass( 'hidden' );
 		$( this ).addClass( 'hidden' );
 	} );
 

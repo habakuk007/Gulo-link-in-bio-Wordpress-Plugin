@@ -61,6 +61,7 @@ class GULOLI_Settings {
 			'profile_bio'          => get_bloginfo( 'description' ),
 			'profile_image'        => '',
 			'background_type'      => 'gradient',
+			'background_image'     => 0,
 			'background_color'     => '#1a1a2e',
 			'gradient_start'       => '#1a1a2e',
 			'gradient_end'         => '#16213e',
@@ -289,9 +290,16 @@ class GULOLI_Settings {
 		// Enum fields — strict allowlist validation.
 		if ( isset( $input['background_type'] ) ) {
 			$val = sanitize_key( $input['background_type'] );
-			if ( in_array( $val, array( 'gradient', 'solid' ), true ) ) {
+			if ( in_array( $val, array( 'gradient', 'solid', 'image' ), true ) ) {
 				$output['background_type'] = $val;
 			}
+		}
+
+		// Background image: a Media Library attachment ID. Anything that is not an
+		// existing image attachment is stored as 0 (no image).
+		if ( isset( $input['background_image'] ) && is_scalar( $input['background_image'] ) ) {
+			$image_id                   = absint( $input['background_image'] );
+			$output['background_image'] = ( $image_id > 0 && wp_attachment_is_image( $image_id ) ) ? $image_id : 0;
 		}
 
 		// Profile type — allowlist. An invalid value is dropped, not replaced:

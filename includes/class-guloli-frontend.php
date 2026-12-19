@@ -16,6 +16,15 @@ defined( 'ABSPATH' ) || exit;
  */
 class GULOLI_Frontend {
 
+	/** Minimum text contrast (WCAG AA, normal text) the background overlay aims for. */
+	private const TARGET_CONTRAST = 4.5;
+
+	/** Lowest and highest overlay opacity used on a background image. */
+	private const OVERLAY_MIN = 0.4;
+	private const OVERLAY_MAX = 0.85;
+
+	/** Viewport width (px) from which the larger image size is used. */
+	private const WIDE_BREAKPOINT = 1025;
 	/**
 	 * Whether the profile image was handed to Yoast SEO as the og:image of the lib page.
 	 *
@@ -497,28 +506,183 @@ class GULOLI_Frontend {
 	}
 
 	/**
+	 * Returns a CSS-safe URL of the background image attachment in the given size, or '' when it is missing.
+	 *
+	 * @param int    $attachment_id Attachment ID from the settings.
+	 * @param string $size          Registered image size name.
+	 * @return string
+	 */
+	private function background_image_url( int $attachment_id, string $size ): string {
+		if ( $attachment_id <= 0 ) {
+			return '';
+		}
+		$url = wp_get_attachment_image_url( $attachment_id, $size );
+		if ( ! is_string( $url ) || '' === $url ) {
+			return '';
+		}
+		// esc_url_raw(), not esc_url(): the value is CSS, so "&" must stay "&" (esc_url makes it "&#038;").
+		// The URL ends up inside url("..."): drop quotes, backslashes and whitespace.
+		return str_replace( array( '"', "'", '\\', ' ', "\r", "\n" ), '', esc_url_raw( $url ) );
+	}
+
+	/**
+	 * WCAG relative luminance (0 to 1) of a #rgb / #rrggbb colour, or null when it is not a valid hex colour.
+	 *
+	 * @param string $hex Hex colour.
+	 * @return float|null
+	 */
+	private static function relative_luminance( string $hex ): ?float {
+		$hex = ltrim( $hex, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+			return null;
+		}
+		$channels = array();
+		foreach ( array( 0, 2, 4 ) as $pos ) {
+			$c          = hexdec( substr( $hex, $pos, 2 ) ) / 255;
+			$channels[] = $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 );
+		}
+		return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+	}
+
+	/**
+	 * WCAG contrast ratio between two relative luminances.
+	 *
+	 * @param float $a First luminance.
+	 * @param float $b Second luminance.
+	 * @return float
+	 */
+	private static function contrast_ratio( float $a, float $b ): float {
+		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 );
+	}
+
+	/**
+	 * Contrast of text over the worst-case photo under a black or white overlay.
+	 *
+	 * A photo is unknown, so assume the worst: pure white under a black overlay (the
+	 * overlay darkens it least) and pure black under a white overlay. The overlay is
+	 * composited in sRGB space, like the browser does.
+	 *
+	 * @param float $text_lum Relative luminance of the text colour.
+	 * @param bool  $dark     True for a black overlay, false for a white one.
+	 * @param float $alpha    Overlay opacity.
+	 * @return float
+	 */
+	private static function worst_case_contrast( float $text_lum, bool $dark, float $alpha ): float {
+		$v = $dark ? ( 1 - $alpha ) : $alpha;
+		$c = $v <= 0.03928 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 );
+		return self::contrast_ratio( $text_lum, $c );
+	}
+
+	/**
+	 * Chooses the background-image overlay for a text colour.
+	 *
+	 * Picks the overlay side (black or white) that can reach the better contrast, then the
+	 * lowest opacity (OVERLAY_MIN to OVERLAY_MAX) that gives WCAG AA (4.5:1) for the text on
+	 * the worst-case photo. `reliable` is false when no overlay reaches 4.5:1, which happens
+	 * for mid-tone text colours; the opacity is then the maximum.
+	 *
+	 * @param string $text_color Profile text colour (hex).
+	 * @return array{dark: bool, alpha: float, contrast: float, reliable: bool}
+	 */
+	public static function overlay_for( string $text_color ): array {
+		$lum = self::relative_luminance( $text_color );
+		if ( null === $lum ) {
+			$lum = 1.0; // Invalid value: treat like the default white text.
+		}
+
+		$dark = self::worst_case_contrast( $lum, true, self::OVERLAY_MAX ) >= self::worst_case_contrast( $lum, false, self::OVERLAY_MAX );
+
+		$alpha    = self::OVERLAY_MAX;
+		$contrast = self::worst_case_contrast( $lum, $dark, $alpha );
+		$last     = (int) round( self::OVERLAY_MAX * 100 );
+		for ( $step = (int) round( self::OVERLAY_MIN * 100 ); $step <= $last; $step++ ) {
+			$candidate = self::worst_case_contrast( $lum, $dark, $step / 100 );
+			if ( $candidate >= self::TARGET_CONTRAST ) {
+				$alpha    = $step / 100;
+				$contrast = $candidate;
+				break;
+			}
+		}
+
+		return array(
+			'dark'     => $dark,
+			'alpha'    => $alpha,
+			'contrast' => $contrast,
+			'reliable' => $contrast >= self::TARGET_CONTRAST,
+		);
+	}
+
+	/**
+	 * Builds the CSS background value for an image with the readability overlay.
+	 *
+	 * @param string $url     CSS-safe image URL.
+	 * @param string $overlay CSS colour of the overlay.
+	 * @param string $color   Fallback colour shown while the image loads.
+	 * @return string
+	 */
+	private static function image_background( string $url, string $overlay, string $color ): string {
+		return sprintf(
+			'linear-gradient(%1$s,%1$s),url("%2$s") center / cover no-repeat %3$s',
+			$overlay,
+			$url,
+			$color
+		);
+	}
+
+	/**
 	 * Generates inline CSS custom properties from saved settings.
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @return string CSS rule block (no surrounding tags).
 	 */
 	private function build_custom_css( array $settings ): string {
-		if ( 'gradient' === $settings['background_type'] ) {
+		$wide_bg   = '';
+		$image_url = '';
+		if ( 'image' === $settings['background_type'] ) {
+			/**
+			 * Filters the image size used for the background image.
+			 *
+			 * @param string $size Registered size name. Default 'large' (base) and 'full' (wide screens).
+			 * @param string $tier 'base' for viewports below 1025 px, 'wide' from 1025 px.
+			 */
+			$image_url = $this->background_image_url( (int) $settings['background_image'], (string) apply_filters( 'guloli_background_image_size', 'large', 'base' ) );
+			$wide_url  = '' !== $image_url ? $this->background_image_url( (int) $settings['background_image'], (string) apply_filters( 'guloli_background_image_size', 'full', 'wide' ) ) : '';
+		}
+
+		if ( '' !== $image_url ) {
+			// Overlay side and opacity follow the text colour so text keeps AA contrast on any photo.
+			$o       = self::overlay_for( (string) $settings['profile_text_color'] );
+			$overlay = sprintf( 'rgb(%1$s %1$s %1$s / %2$s)', $o['dark'] ? '0' : '255', number_format( $o['alpha'], 2, '.', '' ) );
+			$color   = esc_attr( $settings['background_color'] );
+			$bg      = self::image_background( $image_url, $overlay, $color );
+			if ( '' !== $wide_url && $wide_url !== $image_url ) {
+				$wide_bg = sprintf(
+					'@media (min-width:%dpx){.lib-container{--lib-bg:%s;}}',
+					self::WIDE_BREAKPOINT,
+					self::image_background( $wide_url, $overlay, $color )
+				);
+			}
+		} elseif ( 'gradient' === $settings['background_type'] ) {
 			$bg = sprintf(
 				'linear-gradient(160deg, %s 0%%, %s 100%%)',
 				esc_attr( $settings['gradient_start'] ),
 				esc_attr( $settings['gradient_end'] )
 			);
 		} else {
+			// Solid colour; also the fallback when the chosen image no longer exists.
 			$bg = esc_attr( $settings['background_color'] );
 		}
 
 		return sprintf(
-			'.lib-container{--lib-bg:%s;--lib-btn-bg:%s;--lib-btn-color:%s;--lib-text-color:%s;}',
+			'.lib-container{--lib-bg:%s;--lib-btn-bg:%s;--lib-btn-color:%s;--lib-text-color:%s;}%s',
 			$bg,
 			esc_attr( $settings['button_bg_color'] ),
 			esc_attr( $settings['button_text_color'] ),
-			esc_attr( $settings['profile_text_color'] )
+			esc_attr( $settings['profile_text_color'] ),
+			$wide_bg
 		);
 	}
 }
