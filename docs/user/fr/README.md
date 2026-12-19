@@ -73,7 +73,7 @@ Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, 
 
 ![Capture d’écran : réglages d’apparence avec l’arrière-plan Image sélectionné (Select Background Image, aperçu et note sur la surcouche), puis couleur du texte, style et couleurs des boutons (interface en anglais)](../images/settings-appearance.png)
 
-**Image** d’arrière-plan : cliquez sur **Select Background Image** pour choisir une image dans la médiathèque, ou sur **Remove** pour l’effacer. L’extension ajoute une surcouche sombre ou claire sur l’image pour que le texte du profil reste lisible ; vous ne réglez pas cette surcouche vous-même. Si l’image est absente ou n’est plus valide, la page utilise la couleur d’arrière-plan. Si la couleur du texte du profil est une teinte moyenne, aucune surcouche ne peut la garder lisible sur toutes les images et la page de réglages affiche un avertissement ; choisissez alors une couleur de texte plus claire ou plus sombre.
+**Image** d’arrière-plan : cliquez sur **Select Background Image** pour choisir une image dans la médiathèque, ou sur **Supprimer** pour l’effacer. L’extension ajoute une surcouche sombre ou claire sur l’image pour que le texte du profil reste lisible ; vous ne réglez pas cette surcouche vous-même. Si l’image est absente ou n’est plus valide, la page utilise la couleur d’arrière-plan. Si la couleur du texte du profil est une teinte moyenne, aucune surcouche ne peut la garder lisible sur toutes les images et la page de réglages affiche un avertissement ; choisissez alors une couleur de texte plus claire ou plus sombre.
 
 Astuce : gardez un contraste du texte d’au moins 4,5:1 pour que tout le monde puisse lire la page. Pour d’autres personnalisations, voir l’[API de style](../../dev/styling.md) (en anglais).
 
