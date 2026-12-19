@@ -384,9 +384,20 @@ class GULOLI_Admin {
 										/>
 										<?php esc_html_e( 'Solid color', 'gulo-link-in-bio' ); ?>
 									</label>
+									&nbsp;&nbsp;
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[background_type]"
+											value="image"
+											<?php checked( $s['background_type'], 'image' ); ?>
+											class="lib-bg-type-radio"
+										/>
+										<?php esc_html_e( 'Image', 'gulo-link-in-bio' ); ?>
+									</label>
 								</fieldset>
 
-								<div id="lib-bg-gradient" class="lib-color-group<?php echo 'solid' === $s['background_type'] ? ' hidden' : ''; ?>">
+								<div id="lib-bg-gradient" class="lib-color-group<?php echo 'gradient' === $s['background_type'] ? '' : ' hidden'; ?>">
 									<label for="lib-gradient-start"><?php esc_html_e( 'Gradient Start', 'gulo-link-in-bio' ); ?></label>
 									<input
 										type="text"
@@ -407,7 +418,7 @@ class GULOLI_Admin {
 									/>
 								</div>
 
-								<div id="lib-bg-solid" class="lib-color-group<?php echo 'gradient' === $s['background_type'] ? ' hidden' : ''; ?>">
+								<div id="lib-bg-solid" class="lib-color-group<?php echo 'solid' === $s['background_type'] ? '' : ' hidden'; ?>">
 									<label for="lib-bg-color"><?php esc_html_e( 'Background Color', 'gulo-link-in-bio' ); ?></label>
 									<input
 										type="text"
@@ -417,6 +428,36 @@ class GULOLI_Admin {
 										class="lib-color-picker"
 										data-default-color="#1a1a2e"
 									/>
+								</div>
+
+								<?php
+								$bg_image_id  = (int) $s['background_image'];
+								$bg_image_url = $bg_image_id > 0 ? wp_get_attachment_image_url( $bg_image_id, 'medium' ) : '';
+								?>
+								<div id="lib-bg-image" class="lib-color-group<?php echo 'image' === $s['background_type'] ? '' : ' hidden'; ?>">
+									<input
+										type="hidden"
+										id="lib-bg-image-id"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[background_image]"
+										value="<?php echo esc_attr( (string) $bg_image_id ); ?>"
+									/>
+									<button type="button" id="lib-upload-bg-image" class="button">
+										<?php esc_html_e( 'Select Background Image', 'gulo-link-in-bio' ); ?>
+									</button>
+									<button type="button" id="lib-remove-bg-image" class="button button-link-delete<?php echo $bg_image_url ? '' : ' hidden'; ?>">
+										<?php esc_html_e( 'Remove', 'gulo-link-in-bio' ); ?>
+									</button>
+									<div class="lib-image-preview-wrap<?php echo $bg_image_url ? '' : ' hidden'; ?>">
+										<img id="lib-bg-image-preview" src="<?php echo esc_url( (string) $bg_image_url ); ?>" alt="" width="160" />
+									</div>
+									<p class="description">
+										<?php esc_html_e( 'An overlay keeps the profile text readable. Without a valid image, the background color is used.', 'gulo-link-in-bio' ); ?>
+									</p>
+									<?php if ( ! GULOLI_Frontend::overlay_for( (string) $s['profile_text_color'] )['reliable'] ) : ?>
+										<p class="notice notice-warning inline">
+											<?php esc_html_e( 'No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color.', 'gulo-link-in-bio' ); ?>
+										</p>
+									<?php endif; ?>
 								</div>
 							</td>
 						</tr>
@@ -957,44 +998,55 @@ class GULOLI_Admin {
 	 * @return void
 	 */
 	private function render_readonly_summary( array $s ): void {
-		$page_title = $s['page_id'] ? get_the_title( (int) $s['page_id'] ) : '';
-		$yes        = __( 'Yes', 'gulo-link-in-bio' );
-		$no         = __( 'No', 'gulo-link-in-bio' );
-		$none       = __( 'Not set', 'gulo-link-in-bio' );
-		$positions  = array(
+		$page_title     = $s['page_id'] ? get_the_title( (int) $s['page_id'] ) : '';
+		$yes            = __( 'Yes', 'gulo-link-in-bio' );
+		$no             = __( 'No', 'gulo-link-in-bio' );
+		$none           = __( 'Not set', 'gulo-link-in-bio' );
+		$positions      = array(
 			'below-profile' => __( 'Below profile photo', 'gulo-link-in-bio' ),
 			'below-links'   => __( 'Below main links', 'gulo-link-in-bio' ),
 		);
-		$sizes      = array(
+		$sizes          = array(
 			'sm' => __( 'Small', 'gulo-link-in-bio' ),
 			'md' => __( 'Medium', 'gulo-link-in-bio' ),
 			'lg' => __( 'Large', 'gulo-link-in-bio' ),
 		);
-		$styles     = array(
+		$styles         = array(
 			'mono'   => __( 'Monochrome (matches the button color)', 'gulo-link-in-bio' ),
 			'brand'  => __( 'Brand colors', 'gulo-link-in-bio' ),
 			'custom' => __( 'Custom color', 'gulo-link-in-bio' ),
 		);
-		$profile    = GULOLI_Social_Meta::profile_type( $s );
+		$profile        = GULOLI_Social_Meta::profile_type( $s );
+		$bg_image_id    = (int) $s['background_image'];
+		$bg_title       = $bg_image_id > 0 ? get_the_title( $bg_image_id ) : '';
+		$bg_image_label = $bg_image_id > 0
+			? ( '' !== $bg_title ? $bg_title : '#' . $bg_image_id )
+			: $none;
+		$backgrounds    = array(
+			'gradient' => __( 'Gradient', 'gulo-link-in-bio' ),
+			'solid'    => __( 'Solid color', 'gulo-link-in-bio' ),
+			'image'    => __( 'Image', 'gulo-link-in-bio' ),
+		);
 
 		// Text rows: label => value. Colors are listed separately as swatch plus hex.
 		$rows = array(
-			__( 'Page', 'gulo-link-in-bio' )         => '' !== $page_title ? $page_title : $none,
-			__( 'Profile Type', 'gulo-link-in-bio' ) => GULOLI_Settings::PROFILE_ORGANIZATION === $profile
+			__( 'Page', 'gulo-link-in-bio' )             => '' !== $page_title ? $page_title : $none,
+			__( 'Profile Type', 'gulo-link-in-bio' )     => GULOLI_Settings::PROFILE_ORGANIZATION === $profile
 				? __( 'Organization (club, church, company, band …)', 'gulo-link-in-bio' )
 				: __( 'Person', 'gulo-link-in-bio' ),
-			__( 'Background', 'gulo-link-in-bio' )   => 'solid' === $s['background_type'] ? __( 'Solid color', 'gulo-link-in-bio' ) : __( 'Gradient', 'gulo-link-in-bio' ),
-			__( 'Button Style', 'gulo-link-in-bio' ) => 'glass' === $s['button_style'] ? __( 'Glass (frosted)', 'gulo-link-in-bio' ) : __( 'Solid', 'gulo-link-in-bio' ),
+			__( 'Background', 'gulo-link-in-bio' )       => $backgrounds[ $s['background_type'] ] ?? $backgrounds['gradient'],
+			__( 'Background image', 'gulo-link-in-bio' ) => $bg_image_label,
+			__( 'Button Style', 'gulo-link-in-bio' )     => 'glass' === $s['button_style'] ? __( 'Glass (frosted)', 'gulo-link-in-bio' ) : __( 'Solid', 'gulo-link-in-bio' ),
 			__( 'Open links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['links_open_new_tab'] ) ? $yes : $no,
 			__( 'Open blog post links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['blog_open_in_new_tab'] ) ? $yes : $no,
-			__( 'Position', 'gulo-link-in-bio' )     => $positions[ $s['social_position'] ] ?? $s['social_position'],
-			__( 'Icon size', 'gulo-link-in-bio' )    => $sizes[ $s['social_icon_size'] ] ?? $s['social_icon_size'],
-			__( 'Icon color', 'gulo-link-in-bio' )   => $styles[ $s['social_icon_style'] ] ?? $s['social_icon_style'],
+			__( 'Position', 'gulo-link-in-bio' )         => $positions[ $s['social_position'] ] ?? $s['social_position'],
+			__( 'Icon size', 'gulo-link-in-bio' )        => $sizes[ $s['social_icon_size'] ] ?? $s['social_icon_size'],
+			__( 'Icon color', 'gulo-link-in-bio' )       => $styles[ $s['social_icon_style'] ] ?? $s['social_icon_style'],
 			__( 'Open social links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['social_open_new_tab'] ) ? $yes : $no,
 			__( 'Imprint URL (Impressum)', 'gulo-link-in-bio' ) => '' !== $s['imprint_url'] ? $s['imprint_url'] : $none,
 			__( 'Privacy Policy URL (Datenschutzerklärung)', 'gulo-link-in-bio' ) => '' !== $s['privacy_url'] ? $s['privacy_url'] : $none,
 			__( 'Exclude this page from search engines (noindex)', 'gulo-link-in-bio' ) => ! empty( $s['seo_noindex'] ) ? $yes : $no,
-			__( 'Clean mode', 'gulo-link-in-bio' )   => ! empty( $s['clean_mode'] ) ? $yes : $no,
+			__( 'Clean mode', 'gulo-link-in-bio' )       => ! empty( $s['clean_mode'] ) ? $yes : $no,
 		);
 
 		$colors = array(

@@ -500,4 +500,209 @@ final class Test_GULOLI_Frontend extends TestCase {
 		$this->assertSame( array( 'theme' ), $styles->dequeued );
 		$this->assertSame( array( 'jquery' ), $scripts->dequeued );
 	}
+
+	/**
+	 * Builds the custom CSS through the private method.
+	 *
+	 * @param array<string, mixed> $settings Settings overrides.
+	 * @return string
+	 */
+	private function custom_css( array $settings ): string {
+		Functions\when( 'esc_attr' )->returnArg();
+		Functions\when( 'esc_url_raw' )->returnArg();
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+		$method = new ReflectionMethod( GULOLI_Frontend::class, 'build_custom_css' );
+		$method->setAccessible( true );
+		return $method->invoke( new GULOLI_Frontend(), $settings + GULOLI_Settings::get_defaults() );
+	}
+
+	/**
+	 * Existing gradient settings produce the same CSS as before.
+	 */
+	public function test_custom_css_gradient_unchanged(): void {
+		$css = $this->custom_css(
+			array(
+				'gradient_start' => '#111111',
+				'gradient_end'   => '#222222',
+			)
+		);
+		$this->assertStringContainsString( '--lib-bg:linear-gradient(160deg, #111111 0%, #222222 100%);', $css );
+	}
+
+	/**
+	 * An image background gets a dark overlay for light text.
+	 */
+	public function test_custom_css_image_dark_overlay_for_light_text(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/a.jpg' );
+		$css = $this->custom_css(
+			array(
+				'background_type'    => 'image',
+				'background_image'   => 5,
+				'profile_text_color' => '#ffffff',
+			)
+		);
+		$this->assertStringContainsString( 'linear-gradient(rgb(0 0 0 / 0.54),rgb(0 0 0 / 0.54)),url("https://example.com/a.jpg") center / cover no-repeat', $css );
+	}
+
+	/**
+	 * Dark text gets a light overlay.
+	 */
+	public function test_custom_css_image_light_overlay_for_dark_text(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/a.jpg' );
+		$css = $this->custom_css(
+			array(
+				'background_type'    => 'image',
+				'background_image'   => 5,
+				'profile_text_color' => '#111',
+			)
+		);
+		$this->assertStringContainsString( 'rgb(255 255 255 / 0.4', $css );
+	}
+
+	/**
+	 * A missing attachment falls back to the solid background colour.
+	 */
+	public function test_custom_css_image_falls_back_to_color(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( false );
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+				'background_color' => '#abcdef',
+			)
+		);
+		$this->assertStringContainsString( '--lib-bg:#abcdef;', $css );
+		$this->assertStringNotContainsString( 'url(', $css );
+	}
+
+	/**
+	 * An ampersand in the URL stays a plain ampersand (no HTML entity in CSS).
+	 */
+	public function test_custom_css_image_url_keeps_ampersand(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://cdn.example.com/a.jpg?w=1&h=2' );
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+			)
+		);
+		$this->assertStringContainsString( 'a.jpg?w=1&h=2', $css );
+		$this->assertStringNotContainsString( '&amp;', $css );
+	}
+
+	/**
+	 * Quotes and backslashes cannot break out of the url() value.
+	 */
+	public function test_custom_css_image_url_is_neutralised(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/a"); } body{x:y}\\.jpg' );
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+			)
+		);
+		$this->assertStringNotContainsString( '"); }', $css );
+		$this->assertStringNotContainsString( '\\', $css );
+	}
+
+	/**
+	 * Small screens get the large size, wide screens the full size.
+	 */
+	public function test_custom_css_image_uses_two_sizes(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->alias(
+			static function ( $id, $size ) {
+				return 'https://example.com/' . $size . '.jpg';
+			}
+		);
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+			)
+		);
+		$this->assertStringContainsString( 'url("https://example.com/large.jpg")', $css );
+		$this->assertStringContainsString( '@media (min-width:1025px){.lib-container{--lib-bg:linear-gradient(', $css );
+		$this->assertStringContainsString( 'url("https://example.com/full.jpg")', $css );
+	}
+
+	/**
+	 * When both sizes resolve to the same file, no media query is emitted.
+	 */
+	public function test_custom_css_image_same_url_has_no_media_query(): void {
+		Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/a.jpg' );
+		$css = $this->custom_css(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 5,
+			)
+		);
+		$this->assertStringNotContainsString( '@media', $css );
+	}
+
+	/**
+	 * Computes the WCAG contrast between a text colour and a background, both as hex.
+	 *
+	 * @param string $fg Foreground hex.
+	 * @param string $bg Background hex.
+	 * @return float
+	 */
+	private function wcag( string $fg, string $bg ): float {
+		$lum = static function ( string $hex ): float {
+			$hex = ltrim( $hex, '#' );
+			$out = 0.0;
+			foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $w ) {
+				$c    = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+				$out += $w * ( $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 ) );
+			}
+			return $out;
+		};
+		$a   = $lum( $fg );
+		$b   = $lum( $bg );
+		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 );
+	}
+
+	/**
+	 * For every text colour the overlay reports as reliable, the real contrast on the
+	 * worst-case photo (white under a black overlay, black under a white one) is at least 4.5:1.
+	 */
+	public function test_overlay_reaches_aa_on_worst_case_photo(): void {
+		$colors = array( '#ffffff', '#f0f0f0', '#dddddd', '#cccccc', '#bbbbbb', '#000000', '#111111', '#222222', '#333333', '#444444', '#ffe066', '#1a1a2e' );
+		foreach ( $colors as $color ) {
+			$o = GULOLI_Frontend::overlay_for( $color );
+			$this->assertTrue( $o['reliable'], $color );
+			$v  = (int) round( ( $o['dark'] ? ( 1 - $o['alpha'] ) : $o['alpha'] ) * 255 );
+			$bg = sprintf( '#%02x%02x%02x', $v, $v, $v );
+			// Rounding the grey to 8 bit can cost a hair of contrast; allow 0.05.
+			$this->assertGreaterThanOrEqual( 4.45, $this->wcag( $color, $bg ), $color );
+		}
+	}
+
+	/**
+	 * Mid-tone text colours cannot be made readable on every photo: flagged unreliable.
+	 */
+	public function test_overlay_flags_mid_tone_text_as_unreliable(): void {
+		$this->assertFalse( GULOLI_Frontend::overlay_for( '#808080' )['reliable'] );
+		$this->assertFalse( GULOLI_Frontend::overlay_for( '#777777' )['reliable'] );
+	}
+
+	/**
+	 * Light text gets a dark overlay, dark text a light one; opacity stays within bounds.
+	 */
+	public function test_overlay_side_and_bounds(): void {
+		$light = GULOLI_Frontend::overlay_for( '#ffffff' );
+		$dark  = GULOLI_Frontend::overlay_for( '#000000' );
+		$this->assertTrue( $light['dark'] );
+		$this->assertFalse( $dark['dark'] );
+		foreach ( array( $light, $dark ) as $o ) {
+			$this->assertGreaterThanOrEqual( 0.4, $o['alpha'] );
+			$this->assertLessThanOrEqual( 0.85, $o['alpha'] );
+		}
+	}
+
+	/**
+	 * An invalid colour is treated like the default white text.
+	 */
+	public function test_overlay_invalid_color_defaults_to_light_text(): void {
+		$this->assertTrue( GULOLI_Frontend::overlay_for( 'nonsense' )['dark'] );
+	}
 }
