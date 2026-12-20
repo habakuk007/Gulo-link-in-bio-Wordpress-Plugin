@@ -22,7 +22,8 @@ This page states what the plugin guarantees and what it trusts. It contains no e
 - **External links.** Links that open in a new tab announce "(opens in new tab)".
 - **No remote assets.** All CSS and JavaScript are bundled; nothing is loaded from a CDN. The plugin sends no data to external servers and stores no data about visitors.
 - **Assets only where needed.** The frontend stylesheet loads on the selected page only.
-- **Uninstall.** `uninstall.php` removes both options and both capabilities.
+- **Capabilities live in roles, never in usermeta.** The upgrade repair in `GULOLI_Plugin::init()` adds the caps to the Administrator role and refreshes the already loaded current user in memory with `WP_User::get_role_caps()`; it never calls `WP_User::add_cap()`, which would write the caps into the user's own `wp_capabilities` usermeta where they survive demotion (a demoted editor would keep `guloli_manage_design` and bypass the split), deactivation and deletion. Earlier builds (0.5.0 for `guloli_manage_settings`, 1.0.0 development builds for both) did write them. A one-time cleanup (option `guloli_user_caps_cleaned`) removes `guloli_manage_design` from every user that holds it directly and `guloli_manage_settings` from administrators and editors (redundant, they get it via the role); a user with another role who holds `guloli_manage_settings` directly is left alone because a site admin may have granted it on purpose.
+- **Uninstall and deactivation.** `uninstall.php` removes the options (including the cleanup flag) and both capabilities from the roles and from every user that holds them directly, on every site of a multisite network. Deactivation removes the capabilities from the roles and from every user of the current site.
 
 ## What the visitor's browser contacts
 
