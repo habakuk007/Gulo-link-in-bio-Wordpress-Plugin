@@ -83,7 +83,7 @@ msgstr "URL посилання"
 
 #: includes/class-guloli-admin.php:148
 msgid "Active"
-msgstr "Діючий"
+msgstr "Активне"
 
 #: includes/class-guloli-admin.php:149 includes/class-guloli-admin.php:369 includes/class-guloli-admin.php:485
 msgid "Remove"
@@ -221,7 +221,7 @@ msgstr "Ім’я"
 
 #: includes/class-guloli-admin.php:340
 msgid "Bio / Tagline"
-msgstr "Біо / Ключова фраза"
+msgstr "Біо / Слоган"
 
 #: includes/class-guloli-admin.php:353
 msgid "Profile Image URL"
@@ -321,7 +321,7 @@ msgstr "Посилання"
 
 #: includes/class-guloli-admin.php:576
 msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
-msgstr "Перетягуйте рядки для зміни порядку. Зніміть позначку «Діючий», щоб приховати посилання або заголовок без видалення."
+msgstr "Перетягуйте рядки для зміни порядку. Зніміть позначку «Активне», щоб приховати посилання або заголовок без видалення."
 
 #: includes/class-guloli-admin.php:577
 msgid "A heading is only shown when a visible link follows it."
