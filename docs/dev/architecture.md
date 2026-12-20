@@ -6,7 +6,7 @@ The plugin has no runtime dependencies and no build step. It stores one profile 
 
 ```text
 gulo-link-in-bio.php           entry point: plugin header, constants, requires, hooks
-uninstall.php                  removes the options and the capability
+uninstall.php                  removes the options and the capabilities (roles and users)
 includes/
   class-guloli-plugin.php      singleton boot class; activate and deactivate
   class-guloli-settings.php    GULOLI_Settings: get(), get_links(), sanitize callbacks
@@ -35,7 +35,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 
 | Class | Role |
 |-------|------|
-| `GULOLI_Plugin` | Singleton. Loads the other classes, grants `guloli_manage_settings` to administrators and editors and `guloli_manage_design` to administrators only on activation (and on upgrade, when an administrator lacks one of them), removes both on deactivation |
+| `GULOLI_Plugin` | Singleton. Loads the other classes, grants `guloli_manage_settings` to administrators and editors and `guloli_manage_design` to administrators only on activation (and on upgrade, when an administrator lacks one of them; the current user is refreshed in memory with `get_role_caps()`, never `add_cap()`, so nothing lands in usermeta), runs a one-time cleanup of caps that earlier builds wrote into usermeta (flag option `guloli_user_caps_cleaned`), removes both from the roles and from all users holding them directly on deactivation |
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity; `sanitize_settings` enforces the capability split (see below) |
 | `GULOLI_Presets` | The one-click style presets (Dark, Light, Minimal, Colorful, Glass): a constant map of existing design values plus translated labels; see [Style presets](#style-presets) |
 | `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
