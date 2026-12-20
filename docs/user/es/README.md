@@ -123,7 +123,7 @@ La sección de redes sociales muestra tus perfiles como una fila compacta de ico
 | Iconos sociales | Activa o desactiva la fila de iconos. |
 | Posición | **Debajo de la foto de perfil** o **Debajo de los enlaces principales**. |
 | Tamaño de los iconos | Pequeño, mediano o grande. |
-| Color de los iconos | **Monocromo** (como el texto), **Colores de marca** o **Color personalizado**. |
+| Color de los iconos | **Monocromo (coincide con el color del texto)**, **Colores de marca** o **Color personalizado**. |
 | Enlaces | Abrir los iconos en una pestaña nueva o en la misma. |
 
 ![Captura de pantalla: ajustes de enlaces sociales con las opciones de la fila de iconos y la lista (interfaz en inglés)](../images/settings-social.png)

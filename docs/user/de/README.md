@@ -123,7 +123,7 @@ Der Abschnitt **Social-Media-Links** zeigt deine Profile als kompakte Icon-Reihe
 | Social-Icons | Schaltet die Icon-Reihe ein oder aus. |
 | Position | **Unter dem Profilfoto** oder **Unter den Hauptlinks**. |
 | Icon-Größe | Klein, Mittel oder Groß. |
-| Icon-Farbe | **Einfarbig** (passt zur Textfarbe), **Markenfarben** oder **Eigene Farbe**. |
+| Icon-Farbe | **Einfarbig (passend zur Textfarbe)**, **Markenfarben** oder **Eigene Farbe**. |
 | Links | Die Icons in einem neuen oder im selben Tab öffnen. |
 
 ![Screenshot: Einstellungen für Social-Media-Links mit Optionen der Symbolleiste und Liste (Oberfläche auf Englisch)](../images/settings-social.png)

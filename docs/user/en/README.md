@@ -123,7 +123,7 @@ The **Social Links** section shows your profiles as a compact row of icons. Only
 | Social icons | Turn the icon row on or off. |
 | Position | **Below profile photo** or **Below main links**. |
 | Icon size | Small, Medium or Large. |
-| Icon color | **Monochrome** (matches the text color), **Brand colors** or **Custom color**. |
+| Icon color | **Monochrome (matches the text color)**, **Brand colors** or **Custom color**. |
 | Links | Open the icons in a new tab or in the same tab. |
 
 ![Social Links settings: icon row options and the list of social links](../images/settings-social.png)
