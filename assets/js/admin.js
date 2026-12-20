@@ -3,8 +3,9 @@
  *
  * Manages:
  *  - Dynamic links repeater (add / remove / reorder via sortable)
- *  - WordPress media uploader for profile image
- *  - Background-type radio toggle (gradient vs. solid)
+ *  - WordPress media uploader for profile image and background image
+ *  - Background-type radio toggle (gradient, solid or image)
+ *  - Style presets (fill the design fields on click, without saving)
  *  - wp-color-picker initialization
  *  - JSON serialization of links into the hidden field before form submit
  *  - Social links picker (add / remove / reorder platform rows)
@@ -30,26 +31,91 @@
 	const $bgTypeRadios = $( '.lib-bg-type-radio' );
 	const $bgGradient = $( '#lib-bg-gradient' );
 	const $bgSolid = $( '#lib-bg-solid' );
+	const $bgImage = $( '#lib-bg-image' );
+	const $bgImageId = $( '#lib-bg-image-id' );
+	const $bgImagePreview = $( '#lib-bg-image-preview' );
+	const $bgUploadBtn = $( '#lib-upload-bg-image' );
+	const $bgRemoveBtn = $( '#lib-remove-bg-image' );
 
 	// ── Color pickers ───────────────────────────────────────────────
 
-	$( '.lib-color-picker' ).wpColorPicker();
+	// Design fields are only rendered for users with the design capability.
+	if ( guloAdmin.canDesign ) {
+		$( '.lib-color-picker' ).wpColorPicker();
+	}
 
 	// ── Background type toggle ──────────────────────────────────────
 
 	function updateBgVisibility() {
 		const type = $bgTypeRadios.filter( ':checked' ).val();
-		if ( 'gradient' === type ) {
-			$bgGradient.removeClass( 'hidden' );
-			$bgSolid.addClass( 'hidden' );
-		} else {
-			$bgGradient.addClass( 'hidden' );
-			$bgSolid.removeClass( 'hidden' );
-		}
+		$bgGradient.toggleClass( 'hidden', 'gradient' !== type );
+		$bgSolid.toggleClass( 'hidden', 'solid' !== type );
+		$bgImage.toggleClass( 'hidden', 'image' !== type );
 	}
 
 	$bgTypeRadios.on( 'change', updateBgVisibility );
 	updateBgVisibility();
+
+	// ── Style presets ───────────────────────────────────────────────
+
+	// Maps preset keys to their form fields; colors use the color picker widget.
+	const presetColorFields = {
+		gradient_start: '#lib-gradient-start',
+		gradient_end: '#lib-gradient-end',
+		background_color: '#lib-bg-color',
+		profile_text_color: '#lib-text-color',
+		button_bg_color: '#lib-btn-bg',
+		button_text_color: '#lib-btn-text',
+	};
+
+	/**
+	 * Fills the design fields from a preset. Nothing is saved; the user can still
+	 * change every value and must click "Save Settings".
+	 *
+	 * @param {Object} preset Preset with a label and a values map.
+	 */
+	function applyPreset( preset ) {
+		const values = preset.values || {};
+
+		$.each( presetColorFields, function( key, selector ) {
+			if ( values[ key ] ) {
+				$( selector ).wpColorPicker( 'color', values[ key ] );
+			}
+		} );
+
+		if ( values.background_type ) {
+			$bgTypeRadios
+				.filter( function() {
+					return this.value === values.background_type;
+				} )
+				.prop( 'checked', true )
+				.trigger( 'change' );
+		}
+
+		if ( values.button_style ) {
+			$( 'input[name$="[button_style]"]' )
+				.filter( function() {
+					return this.value === values.button_style;
+				} )
+				.prop( 'checked', true );
+		}
+
+		const message = fill( i18n.presetApplied, preset.label );
+		$( '#lib-preset-status' ).text( message );
+		if ( window.wp && wp.a11y && wp.a11y.speak ) {
+			wp.a11y.speak( message );
+		}
+	}
+
+	// The presets are only localized (and rendered) for users with the design capability.
+	if ( guloAdmin.canDesign && guloAdmin.presets ) {
+		$( '#lib-presets' ).on( 'click', '.lib-preset-btn', function() {
+			const preset = guloAdmin.presets[ $( this ).attr( 'data-preset' ) ];
+			if ( preset ) {
+				applyPreset( preset );
+			}
+		} );
+	}
 
 	// ── Media uploader ──────────────────────────────────────────────
 
@@ -92,6 +158,161 @@
 		$imagePreview.closest( '.lib-image-preview-wrap' ).addClass( 'hidden' );
 		$( this ).addClass( 'hidden' );
 	} );
+
+	// ── Background image picker (stores the attachment ID) ──────────
+
+	let bgFrame;
+
+	$bgUploadBtn.on( 'click', function( e ) {
+		e.preventDefault();
+
+		if ( bgFrame ) {
+			bgFrame.open();
+			return;
+		}
+
+		bgFrame = wp.media( {
+			title: guloAdmin.mediaTitle,
+			button: { text: guloAdmin.mediaButton },
+			multiple: false,
+			library: { type: 'image' },
+		} );
+
+		bgFrame.on( 'select', function() {
+			const attachment = bgFrame
+				.state()
+				.get( 'selection' )
+				.first()
+				.toJSON();
+			const sizes = attachment.sizes || {};
+			const previewUrl = ( sizes.medium || attachment ).url;
+			$bgImageId.val( attachment.id );
+			$bgImagePreview.attr( 'src', previewUrl );
+			$bgImagePreview.closest( '.lib-image-preview-wrap' ).removeClass( 'hidden' );
+			$bgRemoveBtn.removeClass( 'hidden' );
+		} );
+
+		bgFrame.open();
+	} );
+
+	$bgRemoveBtn.on( 'click', function( e ) {
+		e.preventDefault();
+		$bgImageId.val( '0' );
+		$bgImagePreview.attr( 'src', '' );
+		$bgImagePreview.closest( '.lib-image-preview-wrap' ).addClass( 'hidden' );
+		$( this ).addClass( 'hidden' );
+	} );
+
+	// ── Move up / down (non-drag alternative, WCAG 2.5.7) ───────────
+
+	const $linksStatus = $( '#lib-links-status' );
+
+	/**
+	 * Replaces %s in a translated template with a value.
+	 *
+	 * @param {string} template Template containing %s.
+	 * @param {string} value    Replacement.
+	 * @return {string} The filled string.
+	 */
+	function fill( template, value ) {
+		return ( template || '%s' ).replace( '%s', value );
+	}
+
+	/**
+	 * Announces a message to screen readers via a live region.
+	 *
+	 * @param {jQuery} $region Live region element.
+	 * @param {string} message Text to announce.
+	 */
+	function announceIn( $region, message ) {
+		$region.text( '' );
+		window.setTimeout( function() {
+			$region.text( message );
+		}, 50 );
+	}
+
+	/**
+	 * Builds the move up / move down button pair shared by both lists.
+	 * Labels are filled in by refreshMoveButtons().
+	 *
+	 * @return {jQuery} The wrapper holding both buttons.
+	 */
+	function buildMoveButtons() {
+		return $( '<span>', { class: 'lib-move' } ).append(
+			$( '<button>', {
+				type: 'button',
+				class: 'lib-move-up button',
+				html: '&#8593;',
+			} ),
+			$( '<button>', {
+				type: 'button',
+				class: 'lib-move-down button',
+				html: '&#8595;',
+			} )
+		);
+	}
+
+	/**
+	 * Refreshes the accessible names and the end-of-list state of one row's
+	 * move buttons. Uses aria-disabled so a pressed button keeps focus.
+	 *
+	 * @param {jQuery} $row The row.
+	 * @param {string} name Name of the item, used in the button labels.
+	 */
+	function refreshMoveButtons( $row, name ) {
+		const $up = $row.find( '.lib-move-up' );
+		const $down = $row.find( '.lib-move-down' );
+		$up.attr( 'aria-label', fill( i18n.socialMoveUp, name ) );
+		$down.attr( 'aria-label', fill( i18n.socialMoveDown, name ) );
+		$up.attr( 'aria-disabled', $row.is( ':first-child' ) ? 'true' : 'false' );
+		$down.attr( 'aria-disabled', $row.is( ':last-child' ) ? 'true' : 'false' );
+	}
+
+	/**
+	 * Wires move buttons, state refreshing and sortable updates for a list.
+	 *
+	 * @param {jQuery}   $list    The list container.
+	 * @param {string}   rowClass Row selector, e.g. '.lib-link-row'.
+	 * @param {Function} getName  Returns the display name of a row.
+	 * @param {jQuery}   $region  Live region for announcements.
+	 * @return {Function} Refresh function for all rows of the list.
+	 */
+	function initMovable( $list, rowClass, getName, $region ) {
+		function refreshAll() {
+			$list.children( rowClass ).each( function() {
+				refreshMoveButtons( $( this ), getName( $( this ) ) );
+			} );
+		}
+
+		$list.on( 'click', '.lib-move-up, .lib-move-down', function() {
+			const $btn = $( this );
+			if ( 'true' === $btn.attr( 'aria-disabled' ) ) {
+				return;
+			}
+			const $row = $btn.closest( rowClass );
+			const up = $btn.hasClass( 'lib-move-up' );
+			const $other = up ? $row.prev() : $row.next();
+			if ( ! $other.length ) {
+				return;
+			}
+			if ( up ) {
+				$row.insertBefore( $other );
+			} else {
+				$row.insertAfter( $other );
+			}
+			refreshAll();
+			$btn.trigger( 'focus' );
+			announceIn(
+				$region,
+				( i18n.socialMoved || '%1$s: %2$d' )
+					.replace( '%1$s', getName( $row ) )
+					.replace( '%2$d', $row.index() + 1 )
+			);
+		} );
+
+		$list.on( 'sortupdate', refreshAll );
+		return refreshAll;
+	}
 
 	// ── Link row template ───────────────────────────────────────────
 
@@ -150,7 +371,7 @@
 			'aria-label': i18n.removeLink || 'Remove link',
 		} );
 
-		$row.append( $handle, $fields, $removeBtn );
+		$row.append( $handle, $fields, buildMoveButtons(), $removeBtn );
 		return $row;
 	}
 
@@ -210,6 +431,7 @@
 	$addLinkBtn.on( 'click', function() {
 		const $row = buildLinkRow( '', '', true );
 		$linksList.append( $row );
+		refreshLinkMoves();
 		$row.find( '.lib-link-title' ).trigger( 'focus' );
 	} );
 
@@ -218,6 +440,7 @@
 	$addHeadingBtn.on( 'click', function() {
 		const $row = buildHeadingRow( '', true );
 		$linksList.append( $row );
+		refreshLinkMoves();
 		$row.find( '.lib-link-title' ).trigger( 'focus' );
 	} );
 
@@ -225,6 +448,7 @@
 
 	$linksList.on( 'click', '.lib-remove-link', function() {
 		$( this ).closest( '.lib-link-row' ).remove();
+		refreshLinkMoves();
 	} );
 
 	// ── Drag-to-sort ────────────────────────────────────────────────
@@ -235,6 +459,34 @@
 		tolerance: 'pointer',
 		axis: 'y',
 	} );
+
+	/**
+	 * Display name of a links-list row: its title, or a generic name.
+	 *
+	 * @param {jQuery} $row The row.
+	 * @return {string} Name for labels and announcements.
+	 */
+	function getLinkName( $row ) {
+		const title = ( $row.find( '.lib-link-title' ).val() || '' ).trim();
+		if ( title ) {
+			return title;
+		}
+		return 'heading' === $row.attr( 'data-type' )
+			? i18n.untitledHeading || 'Untitled heading'
+			: i18n.untitledLink || 'Untitled link';
+	}
+
+	const refreshLinkMoves = initMovable(
+		$linksList,
+		'.lib-link-row',
+		getLinkName,
+		$linksStatus
+	);
+	$linksList.on( 'input', '.lib-link-title', function() {
+		const $row = $( this ).closest( '.lib-link-row' );
+		refreshMoveButtons( $row, getLinkName( $row ) );
+	} );
+	refreshLinkMoves();
 
 	// ── Serialize links to JSON before submit ───────────────────────
 
@@ -262,6 +514,19 @@
 		$linksJson.val( JSON.stringify( links ) );
 	} );
 
+	// ── Blog posts ──────────────────────────────────────────────────
+
+	const $blogEnabled = $( '#lib-blog-enabled' );
+	const $blogOptions = $( '#lib-blog-options' );
+
+	/** Shows the blog options only while the master toggle is on. */
+	function updateBlogVisibility() {
+		$blogOptions.toggleClass( 'hidden', ! $blogEnabled.is( ':checked' ) );
+	}
+
+	$blogEnabled.on( 'change', updateBlogVisibility );
+	updateBlogVisibility();
+
 	// ── Social links ────────────────────────────────────────────────
 
 	const social = guloAdmin.social || { platforms: {}, links: [] };
@@ -275,26 +540,12 @@
 	const $socialCustom = $( '#lib-social-custom-color' );
 
 	/**
-	 * Replaces %s in a translated template with a value.
-	 *
-	 * @param {string} template Template containing %s.
-	 * @param {string} value    Replacement.
-	 * @return {string} The filled string.
-	 */
-	function fill( template, value ) {
-		return ( template || '%s' ).replace( '%s', value );
-	}
-
-	/**
-	 * Announces a message to screen readers.
+	 * Announces a message in the social list's live region.
 	 *
 	 * @param {string} message Text to announce.
 	 */
 	function announce( message ) {
-		$socialStatus.text( '' );
-		window.setTimeout( function() {
-			$socialStatus.text( message );
-		}, 50 );
+		announceIn( $socialStatus, message );
 	}
 
 	/**
@@ -365,23 +616,19 @@
 			'aria-label': fill( i18n.socialRemove, platform.name ),
 		} );
 
-		const $move = $( '<span>', { class: 'lib-social-move' } ).append(
-			$( '<button>', {
-				type: 'button',
-				class: 'lib-social-up button',
-				html: '&#8593;',
-				'aria-label': fill( i18n.socialMoveUp, platform.name ),
-			} ),
-			$( '<button>', {
-				type: 'button',
-				class: 'lib-social-down button',
-				html: '&#8595;',
-				'aria-label': fill( i18n.socialMoveDown, platform.name ),
-			} )
-		);
-
-		return $row.append( $handle, $fields, $move, $remove );
+		$row.append( $handle, $fields, buildMoveButtons(), $remove );
+		return $row;
 	}
+
+	// Non-drag alternative for reordering (WCAG 2.5.7): shared with the links list.
+	const refreshSocialMoves = initMovable(
+		$socialList,
+		'.lib-social-row',
+		function( $row ) {
+			return social.platforms[ $row.attr( 'data-platform' ) ].name;
+		},
+		$socialStatus
+	);
 
 	/** Disables picker buttons of platforms already in the list; toggles the empty hint. */
 	function refreshSocialState() {
@@ -394,6 +641,7 @@
 			$( this ).prop( 'disabled', taken );
 		} );
 		$socialEmpty.toggleClass( 'hidden', $socialList.children().length > 0 );
+		refreshSocialMoves();
 	}
 
 	$.each( social.links || [], function( i, link ) {
@@ -423,28 +671,6 @@
 		$row.remove();
 		refreshSocialState();
 		announce( fill( i18n.socialRemoved, name ) );
-	} );
-
-	// Non-drag alternative for reordering (WCAG 2.5.7): move buttons keep focus.
-	$socialList.on( 'click', '.lib-social-up, .lib-social-down', function() {
-		const $btn = $( this );
-		const $row = $btn.closest( '.lib-social-row' );
-		const up = $btn.hasClass( 'lib-social-up' );
-		const $other = up ? $row.prev() : $row.next();
-		if ( ! $other.length ) {
-			return;
-		}
-		if ( up ) {
-			$row.insertBefore( $other );
-		} else {
-			$row.insertAfter( $other );
-		}
-		$btn.trigger( 'focus' );
-		announce(
-			( i18n.socialMoved || '%1$s: %2$d' )
-				.replace( '%1$s', social.platforms[ $row.attr( 'data-platform' ) ].name )
-				.replace( '%2$d', $row.index() + 1 )
-		);
 	} );
 
 	$socialList.sortable( {

@@ -33,9 +33,16 @@ $guloli_new_tab = ! empty( $guloli_settings['social_open_new_tab'] );
 				<a
 					class="lib-social-link lib-social-link--<?php echo esc_attr( $guloli_social['platform'] ); ?>"
 					href="<?php echo esc_url( $guloli_social['url'], array( 'http', 'https', 'mailto' ) ); ?>"
-					<?php if ( $guloli_new_tab ) : ?>
+					<?php
+					/*
+					 * rel="me" is always kept: fediverse profile verification (Mastodon etc.)
+					 * looks for it. noreferrer does not affect that check, which is a
+					 * server-side fetch of this page.
+					 */
+					if ( $guloli_new_tab ) :
+						?>
 						target="_blank"
-						rel="noopener noreferrer"
+						rel="me noopener noreferrer"
 					<?php else : ?>
 						rel="me noopener"
 					<?php endif; ?>

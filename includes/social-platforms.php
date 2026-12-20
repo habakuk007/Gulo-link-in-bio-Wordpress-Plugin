@@ -4,6 +4,8 @@
  *
  * Returns the default platform list. Do not call directly: use
  * GULOLI_Social::get_platforms(), which applies the guloli_social_platforms filter.
+ * The file is loaded on each get_platforms() call, so the generic (non-brand)
+ * names are translated at runtime in the current locale; brand names stay as they are.
  *
  * Each entry: name, group (key of the groups array), color (brand hex, no #),
  * icon (file name in assets/images/si/ without .svg), protocols (allowed URL
@@ -528,7 +530,8 @@ return array(
 		'placeholder' => 'https://',
 	),
 	'amazon'        => array(
-		'name'        => 'Amazon storefront',
+		/* translators: Social platform name. */
+		'name'        => __( 'Amazon storefront', 'gulo-link-in-bio' ),
 		'group'       => 'shopping',
 		'color'       => 'ff9900',
 		'icon'        => 'amazon',
@@ -536,7 +539,8 @@ return array(
 		'placeholder' => 'https://',
 	),
 	'email'         => array(
-		'name'        => 'E-mail',
+		/* translators: Social platform name. */
+		'name'        => __( 'E-mail', 'gulo-link-in-bio' ),
 		'group'       => 'universal',
 		'color'       => '6B7280',
 		'icon'        => 'email',
@@ -544,7 +548,8 @@ return array(
 		'placeholder' => 'name@example.com',
 	),
 	'rss'           => array(
-		'name'        => 'RSS / Atom feed',
+		/* translators: Social platform name. */
+		'name'        => __( 'RSS / Atom feed', 'gulo-link-in-bio' ),
 		'group'       => 'universal',
 		'color'       => 'FFA500',
 		'icon'        => 'rss',
@@ -552,7 +557,8 @@ return array(
 		'placeholder' => 'https://example.com/feed',
 	),
 	'website'       => array(
-		'name'        => 'Website',
+		/* translators: Social platform name. */
+		'name'        => __( 'Website', 'gulo-link-in-bio' ),
 		'group'       => 'universal',
 		'color'       => '6B7280',
 		'icon'        => 'website',

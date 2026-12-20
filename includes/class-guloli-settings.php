@@ -21,11 +21,32 @@ class GULOLI_Settings {
 	/** WordPress option key for the links JSON array. */
 	const OPTION_LINKS = 'guloli_links';
 
+	/** Capability that lets a user edit the content: profile text/image, links, social links. */
+	public const CAP_CONTENT = 'guloli_manage_settings';
+
+	/** Capability that lets a user edit design and technical options (administrators only). */
+	public const CAP_DESIGN = 'guloli_manage_design';
+
+	/**
+	 * Setting keys that need only CAP_CONTENT. Every other key is design or technical
+	 * and needs CAP_DESIGN.
+	 */
+	public const CONTENT_KEYS = array( 'profile_name', 'profile_bio', 'profile_image', 'social_enabled', 'social_links', 'blog_enabled', 'blog_count', 'blog_section_label' );
+
 	/** Item type: a regular link button (default when `type` is absent). */
 	public const TYPE_LINK = 'link';
 
 	/** Item type: a sub-heading that structures the links (title only, no URL). */
 	public const TYPE_HEADING = 'heading';
+
+	/** Profile type: a single person (schema.org Person, og:type profile). Default. */
+	public const PROFILE_PERSON = 'person';
+
+	/** Profile type: a club, church, company, band etc. (schema.org Organization, og:type website). */
+	public const PROFILE_ORGANIZATION = 'organization';
+
+	/** Allowed values of the `profile_type` setting. */
+	public const PROFILE_TYPES = array( self::PROFILE_PERSON, self::PROFILE_ORGANIZATION );
 
 	/**
 	 * Returns default settings values.
@@ -34,28 +55,36 @@ class GULOLI_Settings {
 	 */
 	public static function get_defaults(): array {
 		return array(
-			'page_id'             => 0,
-			'profile_name'        => get_bloginfo( 'name' ),
-			'profile_bio'         => get_bloginfo( 'description' ),
-			'profile_image'       => '',
-			'background_type'     => 'gradient',
-			'background_color'    => '#1a1a2e',
-			'gradient_start'      => '#1a1a2e',
-			'gradient_end'        => '#16213e',
-			'button_style'        => 'filled',
-			'button_bg_color'     => '#ffffff',
-			'button_text_color'   => '#1a1a1a',
-			'profile_text_color'  => '#ffffff',
-			'seo_noindex'         => false,
-			'imprint_url'         => '',
-			'privacy_url'         => '',
-			'social_enabled'      => false,
-			'social_position'     => 'below-profile',
-			'social_icon_size'    => 'md',
-			'social_icon_style'   => 'mono',
-			'social_icon_color'   => '#ffffff',
-			'social_open_new_tab' => true,
-			'social_links'        => array(),
+			'page_id'              => 0,
+			'profile_type'         => self::PROFILE_PERSON,
+			'profile_name'         => get_bloginfo( 'name' ),
+			'profile_bio'          => get_bloginfo( 'description' ),
+			'profile_image'        => '',
+			'background_type'      => 'gradient',
+			'background_image'     => 0,
+			'background_color'     => '#1a1a2e',
+			'gradient_start'       => '#1a1a2e',
+			'gradient_end'         => '#16213e',
+			'button_style'         => 'filled',
+			'links_open_new_tab'   => true,
+			'button_bg_color'      => '#ffffff',
+			'button_text_color'    => '#1a1a1a',
+			'profile_text_color'   => '#ffffff',
+			'seo_noindex'          => false,
+			'clean_mode'           => false,
+			'imprint_url'          => '',
+			'privacy_url'          => '',
+			'social_enabled'       => false,
+			'social_position'      => 'below-profile',
+			'social_icon_size'     => 'md',
+			'social_icon_style'    => 'mono',
+			'social_icon_color'    => '#ffffff',
+			'social_open_new_tab'  => true,
+			'social_links'         => array(),
+			'blog_enabled'         => false,
+			'blog_count'           => 5,
+			'blog_section_label'   => '',
+			'blog_open_in_new_tab' => false,
 		);
 	}
 
@@ -147,26 +176,95 @@ class GULOLI_Settings {
 	/**
 	 * Sanitize callback for the settings option.
 	 *
+	 * This is the trust boundary of the capability split. Users with only
+	 * guloli_manage_settings (Editors) start from the stored value and replace the
+	 * content keys; every design and technical key is kept as stored, whatever the
+	 * request contains. Users with guloli_manage_design (Administrators) also save
+	 * the design and technical keys.
+	 *
 	 * @param array<string, mixed> $input Raw input from the form.
-	 * @return array<string, string>
+	 * @return array<string, mixed>
 	 */
 	public static function sanitize_settings( $input ): array {
 		if ( ! is_array( $input ) ) {
 			return self::get_defaults();
 		}
 
+		$content = self::sanitize_content_fields( $input );
+
+		if ( current_user_can( self::CAP_DESIGN ) ) {
+			return array_merge( $content, self::sanitize_design_fields( $input ) );
+		}
+
+		$stored = get_option( self::OPTION_SETTINGS, array() );
+		$stored = is_array( $stored ) ? $stored : array();
+
+		// Stored values win for every non-content key; only content keys are replaced.
+		return array_merge( $stored, $content );
+	}
+
+	/**
+	 * Sanitizes the content keys (CONTENT_KEYS): profile text and image, social links, blog section.
+	 *
+	 * @param array<string, mixed> $input Raw input from the form.
+	 * @return array<string, mixed>
+	 */
+	private static function sanitize_content_fields( array $input ): array {
+		$output = array();
+
+		// Checkbox — absent when unchecked, so default is false.
+		$output['social_enabled'] = ! empty( $input['social_enabled'] );
+
+		if ( isset( $input['social_links'] ) ) {
+			$output['social_links'] = GULOLI_Social::sanitize_links( $input['social_links'] );
+		}
+
+		// Blog section content: the toggle (absent when unchecked), how many posts, the heading.
+		$output['blog_enabled'] = ! empty( $input['blog_enabled'] );
+
+		if ( isset( $input['blog_count'] ) && is_scalar( $input['blog_count'] ) ) {
+			$output['blog_count'] = GULOLI_Blog::clamp_count( $input['blog_count'] );
+		}
+
+		if ( isset( $input['blog_section_label'] ) && is_string( $input['blog_section_label'] ) ) {
+			$output['blog_section_label'] = sanitize_text_field( $input['blog_section_label'] );
+		}
+
+		$text_fields = array( 'profile_name', 'profile_bio' );
+		foreach ( $text_fields as $field ) {
+			if ( isset( $input[ $field ] ) ) {
+				$output[ $field ] = sanitize_text_field( $input[ $field ] );
+			}
+		}
+
+		if ( isset( $input['profile_image'] ) ) {
+			$output['profile_image'] = esc_url_raw( trim( $input['profile_image'] ) );
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Sanitizes the design and technical keys (everything except CONTENT_KEYS).
+	 *
+	 * Only called for users with CAP_DESIGN.
+	 *
+	 * @param array<string, mixed> $input Raw input from the form.
+	 * @return array<string, mixed>
+	 */
+	private static function sanitize_design_fields( array $input ): array {
 		$output = array();
 
 		if ( isset( $input['page_id'] ) ) {
 			$output['page_id'] = absint( $input['page_id'] );
 		}
 
-		// Checkbox — absent when unchecked, so default is false.
-		$output['seo_noindex'] = ! empty( $input['seo_noindex'] );
-
-		// Social links — checkboxes are absent when unchecked.
-		$output['social_enabled']      = ! empty( $input['social_enabled'] );
-		$output['social_open_new_tab'] = ! empty( $input['social_open_new_tab'] );
+		// Checkboxes — absent when unchecked, so default is false.
+		$output['seo_noindex']          = ! empty( $input['seo_noindex'] );
+		$output['clean_mode']           = ! empty( $input['clean_mode'] );
+		$output['links_open_new_tab']   = ! empty( $input['links_open_new_tab'] );
+		$output['social_open_new_tab']  = ! empty( $input['social_open_new_tab'] );
+		$output['blog_open_in_new_tab'] = ! empty( $input['blog_open_in_new_tab'] );
 
 		$social_enums = array(
 			'social_position'   => GULOLI_Social::POSITIONS,
@@ -189,22 +287,27 @@ class GULOLI_Settings {
 			}
 		}
 
-		if ( isset( $input['social_links'] ) ) {
-			$output['social_links'] = GULOLI_Social::sanitize_links( $input['social_links'] );
-		}
-
-		$text_fields = array( 'profile_name', 'profile_bio' );
-		foreach ( $text_fields as $field ) {
-			if ( isset( $input[ $field ] ) ) {
-				$output[ $field ] = sanitize_text_field( $input[ $field ] );
-			}
-		}
-
 		// Enum fields — strict allowlist validation.
 		if ( isset( $input['background_type'] ) ) {
 			$val = sanitize_key( $input['background_type'] );
-			if ( in_array( $val, array( 'gradient', 'solid' ), true ) ) {
+			if ( in_array( $val, array( 'gradient', 'solid', 'image' ), true ) ) {
 				$output['background_type'] = $val;
+			}
+		}
+
+		// Background image: a Media Library attachment ID. Anything that is not an
+		// existing image attachment is stored as 0 (no image).
+		if ( isset( $input['background_image'] ) && is_scalar( $input['background_image'] ) ) {
+			$image_id                   = absint( $input['background_image'] );
+			$output['background_image'] = ( $image_id > 0 && wp_attachment_is_image( $image_id ) ) ? $image_id : 0;
+		}
+
+		// Profile type — allowlist. An invalid value is dropped, not replaced:
+		// get() merges the defaults on read, so the default (person) applies.
+		if ( isset( $input['profile_type'] ) && is_string( $input['profile_type'] ) ) {
+			$val = sanitize_key( $input['profile_type'] );
+			if ( in_array( $val, self::PROFILE_TYPES, true ) ) {
+				$output['profile_type'] = $val;
 			}
 		}
 
@@ -213,10 +316,6 @@ class GULOLI_Settings {
 			if ( in_array( $val, array( 'filled', 'glass' ), true ) ) {
 				$output['button_style'] = $val;
 			}
-		}
-
-		if ( isset( $input['profile_image'] ) ) {
-			$output['profile_image'] = esc_url_raw( trim( $input['profile_image'] ) );
 		}
 
 		$url_fields = array( 'imprint_url', 'privacy_url' );

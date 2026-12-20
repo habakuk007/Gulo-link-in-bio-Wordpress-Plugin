@@ -19,7 +19,7 @@ class GULOLI_Social_Meta {
 	/** No SEO plugin that emits social tags is active. */
 	const SEO_NONE = '';
 
-	/** Yoast SEO is active; its og:title/url/type and Twitter tags are corrected via filters. */
+	/** Yoast SEO is active; it prints the tags and gets the profile values through its filters. */
 	const SEO_YOAST = 'yoast';
 
 	/** Another SEO plugin is active; it emits its own tags and we add none. */
@@ -60,8 +60,11 @@ class GULOLI_Social_Meta {
 	/**
 	 * Builds the list of tags to print. Empty values yield no tag.
 	 *
-	 * With Yoast only og:description and og:image are returned (Yoast prints
-	 * the rest); with any other SEO plugin nothing is returned.
+	 * With Yoast only og:image:alt is returned, and only when an alt text is
+	 * given: Yoast prints every other tag (the profile values reach it through
+	 * its filters, see GULOLI_Frontend) but has no og:image:alt. The caller
+	 * passes the alt text only when Yoast's og:image is the profile image.
+	 * With any other SEO plugin nothing is returned.
 	 *
 	 * @param array<string, mixed> $settings  Plugin settings.
 	 * @param string               $page_url  Permalink of the link-in-bio page ('' if unknown).
@@ -76,35 +79,32 @@ class GULOLI_Social_Meta {
 
 		$name  = isset( $settings['profile_name'] ) ? trim( (string) $settings['profile_name'] ) : '';
 		$bio   = isset( $settings['profile_bio'] ) ? trim( (string) $settings['profile_bio'] ) : '';
-		$image = isset( $settings['profile_image'] ) ? self::absolute_url( trim( (string) $settings['profile_image'] ) ) : '';
+		$image = self::profile_image_url( $settings );
 		$alt   = '' !== $image ? trim( $image_alt ) : '';
-		$own   = self::SEO_NONE === $seo;
+
+		if ( self::SEO_YOAST === $seo ) {
+			return '' !== $alt ? array( self::tag( 'property', 'og:image:alt', $alt ) ) : array();
+		}
 
 		// Nothing to preview: constant-only tags (og:type, twitter:card) are useless.
 		if ( '' === $name && '' === $bio && '' === $image ) {
 			return array();
 		}
 
-		$tags = array();
-
-		if ( $own ) {
-			$tags[] = self::tag( 'property', 'og:type', 'profile' );
-			$tags[] = self::tag( 'property', 'og:title', $name );
-			$tags[] = self::tag( 'property', 'og:url', $page_url, true );
-		}
-
-		$tags[] = self::tag( 'property', 'og:description', $bio );
-		$tags[] = self::tag( 'property', 'og:image', $image, true );
-		$tags[] = self::tag( 'property', 'og:image:alt', $alt );
-
-		if ( $own ) {
-			// Large card whenever there is an image (unchanged behaviour); a square avatar may be cropped.
-			$tags[] = self::tag( 'name', 'twitter:card', '' !== $image ? 'summary_large_image' : 'summary' );
-			$tags[] = self::tag( 'name', 'twitter:title', $name );
-			$tags[] = self::tag( 'name', 'twitter:description', $bio );
-			$tags[] = self::tag( 'name', 'twitter:image', $image, true );
-			$tags[] = self::tag( 'name', 'twitter:image:alt', $alt );
-		}
+		$tags = array(
+			self::tag( 'property', 'og:type', self::og_type( $settings ) ),
+			self::tag( 'property', 'og:title', $name ),
+			self::tag( 'property', 'og:url', $page_url, true ),
+			self::tag( 'property', 'og:description', $bio ),
+			self::tag( 'property', 'og:image', $image, true ),
+			self::tag( 'property', 'og:image:alt', $alt ),
+			// The only image is the square profile image: the large card would crop it.
+			self::tag( 'name', 'twitter:card', 'summary' ),
+			self::tag( 'name', 'twitter:title', $name ),
+			self::tag( 'name', 'twitter:description', $bio ),
+			self::tag( 'name', 'twitter:image', $image, true ),
+			self::tag( 'name', 'twitter:image:alt', $alt ),
+		);
 
 		return array_values(
 			array_filter(
@@ -119,21 +119,23 @@ class GULOLI_Social_Meta {
 	/**
 	 * Renders the robots and description meta tags.
 	 *
-	 * Printed unless another SEO plugin (not Yoast) is active, as it emits its
-	 * own. With Yoast the noindex is applied through its robots filter instead.
+	 * Printed only when no SEO plugin is active. Yoast prints its own
+	 * description (the profile bio reaches it through the wpseo_metadesc filter
+	 * as a fallback) and gets the noindex through its robots filter; other SEO
+	 * plugins emit both themselves.
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @param string               $seo      SEO plugin in use (SEO_* constant).
 	 * @return string
 	 */
 	public static function render_basic_meta( array $settings, string $seo = self::SEO_NONE ): string {
-		if ( self::SEO_OTHER === $seo ) {
+		if ( self::SEO_NONE !== $seo ) {
 			return '';
 		}
 
 		$html = '';
 
-		if ( self::SEO_NONE === $seo && ! empty( $settings['seo_noindex'] ) ) {
+		if ( ! empty( $settings['seo_noindex'] ) ) {
 			$html .= '<meta name="robots" content="noindex,follow">' . "\n";
 		}
 
@@ -145,10 +147,57 @@ class GULOLI_Social_Meta {
 	}
 
 	/**
-	 * Renders the Schema.org Person JSON-LD block.
+	 * Returns the profile type: GULOLI_Settings::PROFILE_PERSON (default) or PROFILE_ORGANIZATION.
 	 *
-	 * Skipped when another SEO plugin (not Yoast) is active, as it emits its
-	 * own schema graph. The image is made absolute like the og:image.
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return string
+	 */
+	public static function profile_type( array $settings ): string {
+		return isset( $settings['profile_type'] ) && GULOLI_Settings::PROFILE_ORGANIZATION === $settings['profile_type']
+			? GULOLI_Settings::PROFILE_ORGANIZATION
+			: GULOLI_Settings::PROFILE_PERSON;
+	}
+
+	/**
+	 * Returns the Open Graph type for the profile type.
+	 *
+	 * "profile" describes a person; an organization page is a "website".
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return string
+	 */
+	public static function og_type( array $settings ): string {
+		return GULOLI_Settings::PROFILE_ORGANIZATION === self::profile_type( $settings ) ? 'website' : 'profile';
+	}
+
+	/**
+	 * Returns the http(s) URLs of the visible social links, for schema.org sameAs.
+	 *
+	 * Email and other non-web links are not profiles of the entity and are left out.
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return array<int, string>
+	 */
+	public static function same_as( array $settings ): array {
+		$urls = array();
+
+		foreach ( GULOLI_Social::get_visible_links( $settings ) as $link ) {
+			$url = trim( (string) $link['url'] );
+			if ( preg_match( '#^https?://#i', $url ) && ! in_array( $url, $urls, true ) ) {
+				$urls[] = $url;
+			}
+		}
+
+		return $urls;
+	}
+
+	/**
+	 * Renders the Schema.org JSON-LD block: Person or Organization.
+	 *
+	 * Person carries the profile image as `image`, Organization as `logo`.
+	 * Both list the visible social links as `sameAs`. Skipped when another
+	 * SEO plugin (not Yoast) is active, as it emits its own schema graph.
+	 * The image is made absolute like the og:image.
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @param string               $page_url Permalink of the link-in-bio page ('' if unknown).
@@ -160,18 +209,20 @@ class GULOLI_Social_Meta {
 			return '';
 		}
 
+		$is_org = GULOLI_Settings::PROFILE_ORGANIZATION === self::profile_type( $settings );
+
 		$ld = array(
 			'@context' => 'https://schema.org',
-			'@type'    => 'Person',
+			'@type'    => $is_org ? 'Organization' : 'Person',
 		);
 
 		if ( ! empty( $settings['profile_name'] ) ) {
 			$ld['name'] = $settings['profile_name'];
 		}
 
-		$image = isset( $settings['profile_image'] ) ? self::absolute_url( trim( (string) $settings['profile_image'] ) ) : '';
+		$image = self::profile_image_url( $settings );
 		if ( '' !== $image ) {
-			$ld['image'] = $image;
+			$ld[ $is_org ? 'logo' : 'image' ] = $image;
 		}
 
 		if ( '' !== $page_url ) {
@@ -182,7 +233,22 @@ class GULOLI_Social_Meta {
 			$ld['description'] = $settings['profile_bio'];
 		}
 
+		$same_as = self::same_as( $settings );
+		if ( ! empty( $same_as ) ) {
+			$ld['sameAs'] = $same_as;
+		}
+
 		return '<script type="application/ld+json">' . wp_json_encode( $ld ) . '</script>' . "\n";
+	}
+
+	/**
+	 * Returns the absolute URL of the profile image ('' if none or unusable).
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return string
+	 */
+	public static function profile_image_url( array $settings ): string {
+		return isset( $settings['profile_image'] ) ? self::absolute_url( trim( (string) $settings['profile_image'] ) ) : '';
 	}
 
 	/**

@@ -19,6 +19,19 @@ $guloli_active_links = array_filter( $guloli_items, static fn( array $guloli_lin
 $guloli_social_links    = GULOLI_Social::get_visible_links( $guloli_settings );
 $guloli_social_position = 'below-links' === ( $guloli_settings['social_position'] ?? '' ) ? 'below-links' : 'below-profile';
 
+// Link buttons open in a new tab unless the setting is switched off (default on).
+$guloli_links_new_tab = (bool) ( $guloli_settings['links_open_new_tab'] ?? true );
+
+// Blog section: the newest posts, only when enabled; nothing is rendered when there are none.
+$guloli_blog_posts = ! empty( $guloli_settings['blog_enabled'] )
+	? GULOLI_Blog::get_posts( (int) ( $guloli_settings['blog_count'] ?? 5 ) )
+	: array();
+$guloli_blog_label = trim( (string) ( $guloli_settings['blog_section_label'] ?? '' ) );
+if ( '' === $guloli_blog_label ) {
+	$guloli_blog_label = __( 'Blog', 'gulo-link-in-bio' );
+}
+$guloli_blog_new_tab = ! empty( $guloli_settings['blog_open_in_new_tab'] );
+
 // CSS class added to container when glass button style is selected.
 $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-btn-glass' : '';
 ?>
@@ -30,6 +43,9 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 			<?php esc_html_e( 'Skip to links', 'gulo-link-in-bio' ); ?>
 		</a>
 	<?php endif; ?>
+
+	<?php // Main landmark: profile, social row and links (inner markup not re-indented); the footer stays outside. ?>
+	<main class="lib-main">
 
 	<!-- ── Profile ────────────────────────────────────────────── -->
 	<section class="lib-profile" aria-label="<?php esc_attr_e( 'Profile', 'gulo-link-in-bio' ); ?>">
@@ -44,6 +60,26 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 			$guloli_is_amp = function_exists( 'amp_is_request' )
 				? amp_is_request()
 				: ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() );
+
+			/*
+			 * Media Library image: let WordPress pick a ~192 px size (2x of the 96 px
+			 * slot) with srcset/sizes and the attachment alt. Empty for external URLs
+			 * or non-image attachments, which keep the plain <img> below.
+			 */
+			$guloli_avatar_html = '';
+			if ( ! $guloli_is_amp && $guloli_avatar_id ) {
+				$guloli_avatar_html = wp_get_attachment_image(
+					$guloli_avatar_id,
+					array( 192, 192 ),
+					false,
+					array(
+						'sizes'         => '(min-width: 640px) 120px, 96px',
+						'loading'       => 'eager',
+						'fetchpriority' => 'high',
+						'decoding'      => 'async',
+					)
+				);
+			}
 			?>
 			<div class="lib-avatar">
 				<?php if ( $guloli_is_amp ) : ?>
@@ -55,6 +91,8 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						layout="fixed"
 						object-fit="cover"
 					></amp-img>
+				<?php elseif ( $guloli_avatar_html ) : ?>
+					<?php echo $guloli_avatar_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup built and escaped by wp_get_attachment_image(). ?>
 				<?php else : ?>
 					<img
 						src="<?php echo esc_url( $guloli_settings['profile_image'] ); ?>"
@@ -63,6 +101,7 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						height="96"
 						loading="eager"
 						decoding="async"
+						fetchpriority="high"
 					/>
 				<?php endif; ?>
 			</div>
@@ -120,17 +159,19 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						<a
 							href="<?php echo esc_url( $guloli_link['url'] ); ?>"
 							class="lib-link-btn"
+							<?php if ( $guloli_links_new_tab ) : ?>
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label="
-							<?php
-							printf(
-								/* translators: %s: link title */
-								esc_attr__( '%s (opens in new tab)', 'gulo-link-in-bio' ),
-								esc_attr( $guloli_link['title'] )
-							);
-							?>
+								<?php
+								printf(
+									/* translators: %s: link title */
+									esc_attr__( '%s (opens in new tab)', 'gulo-link-in-bio' ),
+									esc_attr( $guloli_link['title'] )
+								);
+								?>
 							"
+							<?php endif; ?>
 						>
 							<span class="lib-link-title"><?php echo esc_html( $guloli_link['title'] ); ?></span>
 							<span class="lib-link-arrow" aria-hidden="true">
@@ -159,9 +200,57 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 		</nav>
 	<?php endif; ?>
 
+	<!-- ── Blog ───────────────────────────────────────────────── -->
+	<?php if ( ! empty( $guloli_blog_posts ) ) : ?>
+		<section class="lib-blog" aria-labelledby="lib-blog-heading">
+			<h2 class="lib-blog-heading" id="lib-blog-heading"><?php echo esc_html( $guloli_blog_label ); ?></h2>
+			<nav aria-label="<?php esc_attr_e( 'Blog posts', 'gulo-link-in-bio' ); ?>">
+				<ul class="lib-links-list" role="list">
+					<?php foreach ( $guloli_blog_posts as $guloli_blog_index => $guloli_blog_post ) : ?>
+						<li
+							class="lib-link-item"
+							role="listitem"
+							style="--lib-item-index:<?php echo esc_attr( (string) ( count( $guloli_items ) + $guloli_blog_index ) ); ?>"
+						>
+							<a
+								href="<?php echo esc_url( $guloli_blog_post['url'] ); ?>"
+								class="lib-link-btn"
+								<?php if ( $guloli_blog_new_tab ) : ?>
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: blog post title */ __( '%s (opens in new tab)', 'gulo-link-in-bio' ), $guloli_blog_post['title'] ) ); ?>"
+								<?php endif; ?>
+							>
+								<span class="lib-link-title"><?php echo esc_html( $guloli_blog_post['title'] ); ?></span>
+								<span class="lib-link-arrow" aria-hidden="true">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										width="14"
+										height="14"
+										focusable="false"
+									>
+										<path d="M7 17L17 7M17 7H7M17 7v10"/>
+									</svg>
+								</span>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</nav>
+		</section>
+	<?php endif; ?>
+
 	<?php if ( ! empty( $guloli_social_links ) && 'below-links' === $guloli_social_position ) : ?>
 		<?php require __DIR__ . '/social-links.php'; ?>
 	<?php endif; ?>
+
+	</main>
 
 	<!-- ── Footer ─────────────────────────────────────────────── -->
 	<footer class="lib-footer">

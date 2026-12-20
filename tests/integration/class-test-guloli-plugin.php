@@ -13,6 +13,60 @@
 final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 
 	/**
+	 * Logs in a user holding the plugin capabilities of the given role.
+	 *
+	 * @param string $role administrator (content + design) or editor (content only).
+	 */
+	private function act_as( string $role ): void {
+		$user = self::factory()->user->create_and_get( array( 'role' => $role ) );
+		$user->add_cap( GULOLI_Settings::CAP_CONTENT );
+		if ( 'administrator' === $role ) {
+			$user->add_cap( GULOLI_Settings::CAP_DESIGN );
+		}
+		wp_set_current_user( $user->ID );
+	}
+
+	/**
+	 * An editor save leaves admin-only keys as stored, even for a forged POST.
+	 */
+	public function test_editor_cannot_change_admin_only_settings(): void {
+		update_option(
+			GULOLI_Settings::OPTION_SETTINGS,
+			array(
+				'page_id'     => 5,
+				'seo_noindex' => true,
+				'imprint_url' => 'https://example.com/imprint',
+			)
+		);
+		$this->act_as( 'editor' );
+
+		$result = GULOLI_Settings::sanitize_settings(
+			array(
+				'page_id'      => '99',
+				'seo_noindex'  => '',
+				'imprint_url'  => 'https://evil.example/',
+				'profile_name' => 'Editor name',
+			)
+		);
+
+		$this->assertSame( 5, $result['page_id'] );
+		$this->assertTrue( $result['seo_noindex'] );
+		$this->assertSame( 'https://example.com/imprint', $result['imprint_url'] );
+		$this->assertSame( 'Editor name', $result['profile_name'] );
+	}
+
+	/**
+	 * Activation grants the design capability to administrators only.
+	 */
+	public function test_activation_grants_design_capability_to_administrators_only(): void {
+		GULOLI_Plugin::activate();
+
+		$this->assertTrue( get_role( 'administrator' )->has_cap( 'guloli_manage_design' ) );
+		$this->assertFalse( get_role( 'editor' )->has_cap( 'guloli_manage_design' ) );
+		$this->assertTrue( get_role( 'editor' )->has_cap( 'guloli_manage_settings' ) );
+	}
+
+	/**
 	 * Tests that GULOLI_Settings class is loaded.
 	 */
 	public function test_guloli_settings_class_is_loaded(): void {
@@ -37,12 +91,15 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertFalse( $defaults['seo_noindex'] );
 		$this->assertSame( 'gradient', $defaults['background_type'] );
 		$this->assertSame( 'filled', $defaults['button_style'] );
+		$this->assertSame( 'person', $defaults['profile_type'] );
+		$this->assertTrue( $defaults['links_open_new_tab'] );
 	}
 
 	/**
 	 * Tests sanitize_settings with real WP functions.
 	 */
 	public function test_sanitize_settings_with_real_wp_functions(): void {
+		$this->act_as( 'administrator' );
 		$input = array(
 			'page_id'         => '10',
 			'profile_name'    => '<b>Test Name</b>',
@@ -56,12 +113,25 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertSame( 'Test Name', $result['profile_name'] );
 		$this->assertTrue( $result['seo_noindex'] );
 		$this->assertSame( '#ff0000', $result['button_bg_color'] );
+		$this->assertFalse( $result['links_open_new_tab'] );
+		$this->assertArrayNotHasKey( 'profile_type', $result );
+
+		$result = GULOLI_Settings::sanitize_settings(
+			array(
+				'profile_type'       => 'Organization',
+				'links_open_new_tab' => '1',
+			)
+		);
+		$this->assertSame( 'organization', $result['profile_type'] );
+		$this->assertTrue( $result['links_open_new_tab'] );
+		$this->assertArrayNotHasKey( 'profile_type', GULOLI_Settings::sanitize_settings( array( 'profile_type' => 'company' ) ) );
 	}
 
 	/**
 	 * Tests that sanitize_settings rejects an invalid hex color.
 	 */
 	public function test_sanitize_settings_rejects_invalid_hex_color(): void {
+		$this->act_as( 'administrator' );
 		$result = GULOLI_Settings::sanitize_settings( array( 'button_bg_color' => 'not-a-color' ) );
 
 		$this->assertArrayNotHasKey( 'button_bg_color', $result );
@@ -71,6 +141,7 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	 * Tests that seo_noindex is false when absent from input.
 	 */
 	public function test_sanitize_settings_seo_noindex_false_when_absent(): void {
+		$this->act_as( 'administrator' );
 		$result = GULOLI_Settings::sanitize_settings( array( 'profile_name' => 'Test' ) );
 
 		$this->assertFalse( $result['seo_noindex'] );
@@ -181,7 +252,7 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<meta property="og:description" content="Designer &amp; maker">', $head );
 		$this->assertStringContainsString( '<meta property="og:image" content="https://example.com/jane.jpg?a=1&#038;b=2">', $head );
 		$this->assertStringContainsString( 'property="og:url"', $head );
-		$this->assertStringContainsString( '<meta name="twitter:card" content="summary_large_image">', $head );
+		$this->assertStringContainsString( '<meta name="twitter:card" content="summary">', $head );
 	}
 
 	/**
@@ -259,6 +330,57 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Tests the Person JSON-LD (default) with sameAs and og:type profile.
+	 */
+	public function test_person_json_ld_has_same_as_and_og_type_profile(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_name'   => 'Jane',
+				'social_enabled' => true,
+				'social_links'   => array(
+					array(
+						'platform' => 'github',
+						'url'      => 'https://github.com/jane',
+						'enabled'  => true,
+					),
+				),
+			)
+		);
+
+		$this->assertStringContainsString( '"@type":"Person"', $head );
+		$this->assertStringContainsString( '"sameAs":["https:\/\/github.com\/jane"]', $head );
+		$this->assertStringContainsString( '<meta property="og:type" content="profile">', $head );
+	}
+
+	/**
+	 * Tests the Organization JSON-LD with logo and sameAs, and og:type website.
+	 */
+	public function test_organization_json_ld_and_og_type_website(): void {
+		$head = $this->get_head_output(
+			array(
+				'profile_type'   => 'organization',
+				'profile_name'   => 'Community',
+				'profile_bio'    => 'Our church',
+				'profile_image'  => 'https://example.com/logo.png',
+				'social_enabled' => true,
+				'social_links'   => array(
+					array(
+						'platform' => 'mastodon',
+						'url'      => 'https://mastodon.social/@community',
+						'enabled'  => true,
+					),
+				),
+			)
+		);
+
+		$this->assertStringContainsString( '"@type":"Organization"', $head );
+		$this->assertStringContainsString( '"logo":"https:\/\/example.com\/logo.png"', $head );
+		$this->assertStringContainsString( '"sameAs":["https:\/\/mastodon.social\/@community"]', $head );
+		$this->assertStringNotContainsString( '"@type":"Person"', $head );
+		$this->assertStringContainsString( '<meta property="og:type" content="website">', $head );
+	}
+
+	/**
 	 * Tests that robots, description and JSON-LD are skipped when another SEO plugin is active.
 	 */
 	public function test_robots_description_and_json_ld_skipped_for_other_seo_plugin(): void {
@@ -283,9 +405,10 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Tests that Yoast keeps description and JSON-LD but gets no robots tag from this plugin.
+	 * Tests that with Yoast only JSON-LD is printed: robots, description and the
+	 * social tags reach Yoast through its filters instead (no duplicates).
 	 */
-	public function test_yoast_keeps_description_and_json_ld_without_own_robots_tag(): void {
+	public function test_yoast_keeps_json_ld_without_own_robots_or_description(): void {
 		add_filter(
 			'guloli_social_meta_seo_plugin',
 			static function () {
@@ -302,8 +425,31 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		);
 
 		$this->assertStringNotContainsString( 'name="robots"', $head );
-		$this->assertStringContainsString( 'name="description"', $head );
+		$this->assertStringNotContainsString( 'name="description"', $head );
+		$this->assertStringNotContainsString( 'og:description', $head );
 		$this->assertStringContainsString( 'application/ld+json', $head );
+	}
+
+	/**
+	 * Tests that the core block-theme viewport tag is unhooked on the lib page only.
+	 */
+	public function test_block_template_viewport_tag_removed_on_lib_page(): void {
+		$lib_page = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+			)
+		);
+		update_option( GULOLI_Settings::OPTION_SETTINGS, array_merge( GULOLI_Settings::get_defaults(), array( 'page_id' => $lib_page ) ) );
+
+		// Fails if core renames the function, so the unhook would silently miss.
+		$this->assertTrue( function_exists( '_block_template_viewport_meta_tag' ) );
+
+		$this->go_to( get_permalink( $lib_page ) );
+		add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
+		apply_filters( 'template_include', 'theme-template.php' );
+
+		$this->assertFalse( has_action( 'wp_head', '_block_template_viewport_meta_tag' ) );
 	}
 
 	/**

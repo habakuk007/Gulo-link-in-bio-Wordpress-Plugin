@@ -4,6 +4,18 @@ This documentation belongs to the WordPress plugin "Gulo Link-in-Bio". It descri
 
 A short description is also in the [README](../README.md) and in `readme.txt` (the plugin page on WordPress.org).
 
+## For users
+
+| Page | Content |
+|------|---------|
+| [User guide](user/README.md) | End-user guide in English, German, French, Spanish and Ukrainian, and how to add a language |
+
+## For administrators
+
+| Page | Content |
+|------|---------|
+| [Administrator guide](admin/en/README.md) | Capability and roles, stored data, backup, caching, SEO plugins, filters and hooks. Also in [Deutsch](admin/de/README.md), [Français](admin/fr/README.md), [Español](admin/es/README.md) and [Українська](admin/uk/README.md) |
+
 ## For developers
 
 | Page | Content |
@@ -16,6 +28,8 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 | [Playground demo assets](dev/playground-demo-assets.md) | Source and licence of the demo avatar, placeholder social links |
 
 How to contribute and run the tests is described in [CONTRIBUTING.md](../CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](../SECURITY.md).
+
+Statistics on this documentation site are described in the [privacy notice](de/datenschutz.md) (German).
 
 ## Other sources
 

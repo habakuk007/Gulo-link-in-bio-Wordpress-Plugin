@@ -10,6 +10,11 @@
 	margin-bottom: 0.25rem;
 }
 
+.lib-docs-link {
+	margin: 0.25rem 0;
+	font-size: 0.9rem;
+}
+
 .lib-shortcode-tip {
 	margin-top: 0.25rem;
 	font-size: 0.9rem;
@@ -310,7 +315,82 @@
 	gap: 6px;
 }
 
-.lib-social-move {
+.lib-move {
 	display: inline-flex;
 	gap: 4px;
+}
+
+/* ── Read-only summary of admin-only settings (editors) ───────────── */
+.lib-readonly-summary > summary {
+	cursor: pointer;
+}
+
+.lib-summary-list {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 20px;
+	margin: 12px 0 0;
+}
+
+.lib-summary-list dt {
+	font-weight: 600;
+}
+
+.lib-summary-list dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.lib-color-swatch {
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 6px;
+	border: 1px solid #8c8f94;
+}
+
+.lib-summary-title {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.lib-move .button[aria-disabled="true"] {
+	cursor: default;
+	opacity: 0.5;
+}
+
+/* ── Style presets ────────────────────────────────────────────────── */
+.lib-preset-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lib-preset-btn.button {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	height: auto;
+	min-width: 88px;
+	padding: 8px 12px;
+}
+
+.lib-preset-swatch {
+	display: block;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+}
+
+.lib-preset-status {
+	margin: 10px 0 0;
+	font-weight: 600;
+}
+
+.lib-preset-status:empty {
+	display: none;
 }

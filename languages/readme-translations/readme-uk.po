@@ -1,0 +1,329 @@
+# Translation of Plugins - Gulo Link-in-Bio - Stable Readme (latest release) in Ukrainian
+# This file is distributed under the same license as the Plugins - Gulo Link-in-Bio - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-06-11 21:49:20+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: uk\n"
+"Project-Id-Version: Plugins - Gulo Link-in-Bio - Stable Readme (latest release)\n"
+
+#. Plugin name.
+#, gp-priority: high
+msgid "Gulo Link-in-Bio"
+msgstr "Gulo Link-in-Bio"
+
+#. Found in description list item.
+msgid "<strong>Translated</strong> — ships with German, French, Spanish, and Ukrainian translations"
+msgstr "<strong>Перекладено</strong> — постачається з перекладами німецькою, французькою, іспанською та українською мовами"
+
+#. Found in description list item.
+msgid "<strong>Fully accessible</strong> — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support"
+msgstr "<strong>Повна доступність</strong> — відповідає WCAG 2.2 AA: посилання для пропуску, семантичні орієнтири, видимий фокус і підтримка зменшеного руху"
+
+#. Found in description list item.
+msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta tags"
+msgstr "<strong>Коректно працює з Yoast SEO</strong> — уникає дублювання метатегів"
+
+#. Found in description list item.
+msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
+msgstr "<strong>Юридичний футер</strong> — необов’язкові посилання на ваші вихідні дані (Impressum) і політику конфіденційності у футері сторінки"
+
+#. Found in faq paragraph.
+msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
+msgstr "На <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
+
+#. Found in faq paragraph.
+msgid "By default, yes. To exclude it, check <strong>Exclude this page from search engines (noindex)</strong> in the SEO section of the settings. This adds a <code>noindex</code> meta tag (and instructs Yoast SEO to do the same if installed)."
+msgstr "За замовчуванням так. Щоб виключити її, позначте <strong>Виключити цю сторінку з пошукових систем (noindex)</strong> у розділі SEO налаштувань. Це додає метатег <code>noindex</code> (і, якщо встановлено Yoast SEO, вказує йому зробити те саме)."
+
+#. Found in faq paragraph.
+msgid "Yes. The plugin calls <code>wp_head()</code> and <code>wp_footer()</code> on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally."
+msgstr "Так. Плагін викликає <code>wp_head()</code> і <code>wp_footer()</code> на сторінці, тож будь-який код відстеження, що підключається до цих дій (Matomo через Connect Matomo, Google Site Kit тощо), завантажується як зазвичай."
+
+#. Found in faq paragraph.
+msgid "Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-in-Bio page from the following caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler. It also calls <code>clean_post_cache()</code> for WordPress's built-in object cache. If you use a different caching plugin, purge the page manually after saving settings."
+msgstr "Так. Щоразу, коли налаштування зберігаються, плагін автоматично очищає сторінку Gulo Link-in-Bio з таких кешів: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache та Cache Enabler. Також він викликає <code>clean_post_cache()</code> для вбудованого об’єктного кешу WordPress. Якщо ви використовуєте інший плагін кешування, очистіть сторінку вручну після збереження налаштувань."
+
+#. Found in faq paragraph.
+msgid "Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (<code>wpseo_title</code>, <code>wpseo_opengraph_type</code>, <code>wpseo_opengraph_title</code>, <code>wpseo_robots</code>) instead of emitting competing HTML tags. There are no duplicate meta tags."
+msgstr "Так. Коли Yoast SEO активний, плагін підключається до власних фільтрів Yoast (<code>wpseo_title</code>, <code>wpseo_opengraph_type</code>, <code>wpseo_opengraph_title</code>, <code>wpseo_robots</code>) замість виведення конкуруючих HTML-тегів. Дублювання метатегів немає."
+
+#. Found in faq paragraph.
+msgid "Administrators and Editors. The plugin grants both roles the <code>gulo_manage_settings</code> capability on activation. Authors, Contributors, and Subscribers cannot access the settings."
+msgstr "Адміністратори та редактори. Під час активації плагін надає обом ролям право <code>gulo_manage_settings</code>. Автори, дописувачі та передплатники не мають доступу до налаштувань."
+
+#. Found in faq paragraph.
+msgid "Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the page under <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Page</strong> in the settings."
+msgstr "Наразі плагін підтримує лише одну сторінку Gulo Link-in-Bio одночасно. Виберіть сторінку в налаштуваннях у розділі <strong>Gulo Link-in-Bio → Сторінка Gulo Link-in-Bio</strong>."
+
+#. Found in faq paragraph.
+msgid "No. The plugin only affects the single WordPress Page you designate in settings. All other pages continue to use your active theme normally. The Gulo Link-in-Bio page is served as a completely standalone HTML document."
+msgstr "Ні. Плагін впливає лише на ту сторінку WordPress, яку ви вказали в налаштуваннях. Усі інші сторінки й надалі використовують вашу активну тему як зазвичай. Сторінка Gulo Link-in-Bio подається як цілком окремий HTML-документ."
+
+#. Found in faq header.
+msgid "Where can I report a bug or request a feature?"
+msgstr "Де повідомити про помилку або запропонувати функцію?"
+
+#. Found in faq header.
+msgid "Does the page appear in search results?"
+msgstr "Чи з’являється сторінка в результатах пошуку?"
+
+#. Found in faq header.
+msgid "Does it work with Matomo / other analytics?"
+msgstr "Чи працює це з Matomo та іншими засобами аналітики?"
+
+#. Found in faq header.
+msgid "Does it work with caching plugins?"
+msgstr "Чи працює це з плагінами кешування?"
+
+#. Found in faq header.
+msgid "Does it work with Yoast SEO?"
+msgstr "Чи працює це з Yoast SEO?"
+
+#. Found in faq header.
+msgid "Which user roles can edit the settings?"
+msgstr "Які ролі користувачів можуть змінювати налаштування?"
+
+#. Found in faq header.
+msgid "Can I use it on more than one page?"
+msgstr "Чи можна використовувати його більш ніж на одній сторінці?"
+
+#. Found in faq header.
+msgid "Does this replace my theme?"
+msgstr "Чи замінює це мою тему?"
+
+#. Found in installation list item.
+msgid "Visit the selected page — it will display the Gulo Link-in-Bio layout."
+msgstr "Відкрийте вибрану сторінку — вона відображатиме макет Gulo Link-in-Bio."
+
+#. Found in installation list item.
+msgid "Click <strong>Save Settings</strong>."
+msgstr "Натисніть <strong>Зберегти налаштування</strong>."
+
+#. Found in installation list item.
+msgid "Add your <strong>Links</strong> (title + URL). Drag rows to reorder."
+msgstr "Додайте свої <strong>Посилання</strong> (назва + URL). Перетягніть рядки, щоб змінити порядок."
+
+#. Found in installation list item.
+msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
+msgstr "У полі <strong>Сторінка Gulo Link-in-Bio</strong> виберіть сторінку WordPress, яка має показувати профіль."
+
+#. Found in installation list item.
+msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."
+msgstr "Виберіть <strong>Фон</strong> (градієнт або суцільний колір) і <strong>Стиль кнопок</strong>."
+
+#. Found in installation list item.
+msgid "Set your <strong>Name</strong>, <strong>Bio</strong>, and <strong>Profile Image</strong>."
+msgstr "Вкажіть своє <strong>Ім’я</strong>, <strong>біографію</strong> та <strong>зображення профілю</strong>."
+
+#. Found in installation list item.
+msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."
+msgstr "У меню адміністратора натисніть <strong>Gulo Link-in-Bio</strong>."
+
+#. Found in installation list item.
+msgid "Upload the ZIP and click <strong>Install Now</strong>, then <strong>Activate</strong>."
+msgstr "Завантажте ZIP-файл і натисніть <strong>Установити зараз</strong>, а потім <strong>Активувати</strong>."
+
+#. Found in installation list item.
+msgid "Go to <strong>Plugins → Add New → Upload Plugin</strong>."
+msgstr "Перейдіть до <strong>Плагіни → Додати новий → Завантажити плагін</strong>."
+
+#. Found in installation list item.
+msgid "Download the ZIP from the <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">plugin page</a> or <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">GitHub releases</a>."
+msgstr "Завантажте ZIP-файл зі <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">сторінки плагіна</a> або з <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">релізів GitHub</a>."
+
+#. Found in installation list item.
+msgid "Click <strong>Install Now</strong>, then <strong>Activate</strong>."
+msgstr "Натисніть <strong>Установити зараз</strong>, а потім <strong>Активувати</strong>."
+
+#. Found in installation list item.
+msgid "Search for <strong>Gulo Link-in-Bio</strong>."
+msgstr "Знайдіть <strong>Gulo Link-in-Bio</strong>."
+
+#. Found in installation list item.
+msgid "Go to <strong>Plugins → Add New</strong>."
+msgstr "Перейдіть до <strong>Плагіни → Додати новий</strong>."
+
+#. Found in installation header.
+msgid "First setup"
+msgstr "Перше налаштування"
+
+#. Found in installation header.
+msgid "Manual installation"
+msgstr "Ручне встановлення"
+
+#. Found in installation header.
+msgid "From the WordPress Plugin Directory"
+msgstr "Із каталогу плагінів WordPress"
+
+#. Found in description paragraph.
+msgid "The plugin serves a standalone HTML page (bypasses the active theme entirely), so your link-in-bio page looks identical no matter which theme is installed."
+msgstr "Плагін подає окрему HTML-сторінку (повністю оминаючи активну тему), тому ваша сторінка link-in-bio виглядає однаково незалежно від встановленої теми."
+
+#. Found in description paragraph.
+msgid "<strong>Gulo Link-in-Bio</strong> turns a WordPress Page into a dedicated social landing page, without touching your active theme. It is a self-hosted alternative to Linktree and is ideal for social media bios, creator profiles, and landing pages that collect all your important links in one place."
+msgstr "<strong>Gulo Link-in-Bio</strong> перетворює сторінку WordPress на окрему соціальну посадкову сторінку, не чіпаючи вашу активну тему. Це самостійно розміщувана альтернатива Linktree, ідеальна для біографій у соцмережах, профілів авторів і посадкових сторінок, що збирають усі ваші важливі посилання в одному місці."
+
+#. Found in description list item.
+msgid "<strong>Editor access</strong> — Administrators and Editors can manage the settings via a custom capability"
+msgstr "<strong>Доступ для редакторів</strong> — адміністратори та редактори можуть керувати налаштуваннями за допомогою спеціального права"
+
+#. Found in description list item.
+msgid "<strong>SEO options</strong> — optional noindex to keep the page out of search results"
+msgstr "<strong>Параметри SEO</strong> — необов’язковий noindex, щоб сторінка не потрапляла в результати пошуку"
+
+#. Found in description list item.
+msgid "<strong>Theming</strong> — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color"
+msgstr "<strong>Оформлення</strong> — градієнтний або суцільний фон, власні кольори кнопок (суцільний або матовий скляний стиль), власний колір тексту"
+
+#. Found in description list item.
+msgid "<strong>Unlimited links</strong> — drag to reorder, toggle active/inactive without deleting"
+msgstr "<strong>Необмежена кількість посилань</strong> — перетягуйте для зміни порядку, вмикайте й вимикайте без видалення"
+
+#. Found in description list item.
+msgid "<strong>Profile section</strong> — circular avatar, name, and bio/tagline"
+msgstr "<strong>Розділ профілю</strong> — круглий аватар, ім’я та біографія/слоган"
+
+#. Found in description list item.
+msgid "Create any WordPress Page, select it in the settings, then publish it."
+msgstr "Створіть будь-яку сторінку WordPress, виберіть її в налаштуваннях і опублікуйте."
+
+#. Found in description list item.
+msgid "Go to <strong>Gulo Link-in-Bio</strong> in the admin menu and configure your profile."
+msgstr "Перейдіть до <strong>Gulo Link-in-Bio</strong> в меню адміністратора та налаштуйте свій профіль."
+
+#. Found in description list item.
+msgid "Install and activate the plugin."
+msgstr "Встановіть і активуйте плагін."
+
+#. Found in description header.
+msgid "Features"
+msgstr "Можливості"
+
+#. Found in description header.
+msgid "How it works"
+msgstr "Як це працює"
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen (solid buttons)."
+msgstr "Сторінка профілю на сайті на екрані мобільного пристрою (суцільні кнопки)."
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen (glass buttons)."
+msgstr "Сторінка профілю на сайті на екрані мобільного пристрою (скляні кнопки)."
+
+#. Screenshot description.
+msgid "The live frontend profile page as seen by a visitor (desktop view, with solid buttons, imprint and privacy policy)."
+msgstr "Сторінка профілю на сайті очима відвідувача (версія для комп’ютера, із суцільними кнопками, вихідними даними та політикою конфіденційності)."
+
+#. Screenshot description.
+msgid "The legal and SEO settings area."
+msgstr "Розділ юридичних налаштувань і налаштувань SEO."
+
+#. Screenshot description.
+msgid "The Links manager — drag-to-reorder rows with active toggle and URL fields."
+msgstr "Менеджер посилань — рядки з перетягуванням для зміни порядку, перемикачем активності та полями URL."
+
+#. Screenshot description.
+msgid "The Appearance settings — background type, gradient/solid color pickers, and button style."
+msgstr "Налаштування вигляду — тип фону, вибір кольору градієнта/суцільного кольору та стиль кнопок."
+
+#. Screenshot description.
+msgid "The Gulo Link-in-Bio settings page — Profile and Page selection section."
+msgstr "Сторінка налаштувань Gulo Link-in-Bio — розділ профілю та вибір сторінки."
+
+#. Short description.
+#, gp-priority: high
+msgid "A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes."
+msgstr "Самостійно розміщувана сторінка link-in-bio для WordPress: ваш домен, без підписки та стороннього відстеження. Призначте шаблон будь-якій сторінці. Без шорткодів."
+
+#. Found in description paragraph.
+msgid "<strong>Your link in bio belongs to you:</strong> your domain, no subscription, and all the traffic stays with you."
+msgstr "<strong>Ваше посилання в біо належить вам:</strong> ваш домен, без підписки, і весь трафік залишається у вас."
+
+#. Found in description paragraph.
+msgid "<strong>No account. No subscription. No third-party tracking.</strong> This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells."
+msgstr "<strong>Без облікового запису. Без підписки. Без стороннього відстеження.</strong> Цей плагін на 100 % безкоштовний і має ліцензію GPL, без Pro-версії, без реклами та без нав’язливих пропозицій оновлення."
+
+#. Found in description header.
+msgid "Why Gulo instead of Linktree?"
+msgstr "Чому Gulo, а не Linktree?"
+
+#. Found in description list item.
+msgid "<strong>Cost</strong> — free, with no paid tier. Every feature is included and the number of links is not limited."
+msgstr "<strong>Вартість</strong> — безкоштовно, без платного тарифу. Усі функції включено, а кількість посилань не обмежена."
+
+#. Found in description list item.
+msgid "<strong>Privacy</strong> — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin."
+msgstr "<strong>Конфіденційність</strong> — не потрібно створювати обліковий запис, немає cookie, і нічого не завантажується із зовнішнього хоста: значки та стилі входять до складу плагіна."
+
+#. Found in description list item.
+msgid "<strong>Your own domain</strong> — the page lives on your WordPress site, under your address, with your own SEO and analytics tools."
+msgstr "<strong>Ваш власний домен</strong> — сторінка розміщується на вашому сайті WordPress, за вашою адресою, з вашими власними інструментами SEO та аналітики."
+
+#. Found in description list item.
+msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors."
+msgstr "<strong>Без обмежень</strong> — необмежена кількість посилань, підзаголовки, понад 60 значків соцмереж і ваші власні кольори."
+
+#. Found in description list item.
+msgid "<strong>Cache friendly</strong> — purges the page from popular caching plugins when you save"
+msgstr "<strong>Дружній до кешу</strong> — очищає сторінку в популярних плагінах кешування під час збереження"
+
+#. Found in description list item.
+msgid "<strong>No third-party tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
+msgstr "<strong>Без стороннього відстеження, без реклами, без Pro-версії</strong> — повністю безкоштовний і з відкритим кодом (GPL-2.0-or-later)"
+
+#. Found in faq header.
+msgid "Is it really free?"
+msgstr "Чи справді це безкоштовно?"
+
+#. Found in faq paragraph.
+msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
+msgstr "Так. Плагін на 100 % безкоштовний і має ліцензію GPL-2.0-or-later. Немає ні Pro-версії, ні платного тарифу, ні реклами, і жодна функція не заблокована. Якщо він вам подобається, ви можете підтримати розробку за посиланням для пожертв на цій сторінці."
+
+#. Found in faq header.
+msgid "What happens when I uninstall it?"
+msgstr "Що станеться, якщо я його видалю?"
+
+#. Found in faq paragraph.
+msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> capability from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
+msgstr "Деактивація плагіна зберігає ваші налаштування. Видалення в розділі <strong>Плагіни</strong> стирає збережені налаштування (профіль, кольори, посилання та значки соцмереж) і право <code>guloli_manage_settings</code> у ролей «Адміністратор» і «Редактор». Зображення, які ви завантажили, залишаються у вашій медіатеці, а створена вами сторінка WordPress не видаляється."
+
+#. Found in faq header.
+msgid "Does it use cookies?"
+msgstr "Чи використовує він cookie?"
+
+#. Found in faq paragraph.
+msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
+msgstr "Ні. Плагін не встановлює cookie і не завантажує нічого з іншого сайту на сторінці link-in-bio: ні CDN, ні зовнішніх шрифтів, а значки входять до складу плагіна. Ваш вебсервер усе ж може вести звичайні журнали доступу; це поза контролем плагіна. Cookie інших плагінів, що працюють на сторінці, наприклад плагіна аналітики, це не стосується."
+
+#. Found in upgrade notice paragraph.
+msgid "Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, set noindex in that SEO plugin instead of in Gulo Link-in-Bio."
+msgstr "Додає рядок значків соцмереж. З Rank Math, AIOSEO, SEOPress або The SEO Framework налаштуйте noindex у цьому SEO-плагіні, а не в Gulo Link-in-Bio."
+
+#. Screenshot description.
+msgid "The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles."
+msgstr "Налаштування соціальних посилань — параметри рядка значків (розташування, розмір, колір) і список профілів соцмереж із сортуванням."
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen with the social icon row below the profile photo."
+msgstr "Сторінка профілю на сайті на екрані мобільного пристрою з рядком значків соцмереж під фото профілю."
+
+#. Screenshot description.
+msgid "The settings page with the \"View page\" button next to \"Save Settings\"."
+msgstr "Сторінка налаштувань із кнопкою «Переглянути сторінку» поруч із «Зберегти налаштування»."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries."
+msgstr "Змінено: німецькі (неформальний і формальний варіанти), іспанські та французькі переклади узгоджено з офіційними глосаріями WordPress.org."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid "See <code>changelog.txt</code> for older entries."
+msgstr "Старіші записи дивіться у файлі <code>changelog.txt</code>."
+

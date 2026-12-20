@@ -17,11 +17,23 @@ use PHPUnit\Framework\TestCase;
 final class Test_GULOLI_Settings extends TestCase {
 
 	/**
+	 * Whether the simulated user holds guloli_manage_design (administrator).
+	 *
+	 * @var bool
+	 */
+	private bool $can_design = true;
+
+	/**
 	 * Sets up Brain\Monkey before each test.
 	 */
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		Functions\when( 'current_user_can' )->alias(
+			function ( $cap ) {
+				return GULOLI_Settings::CAP_DESIGN === $cap ? $this->can_design : true;
+			}
+		);
 	}
 
 	/**
@@ -79,6 +91,7 @@ final class Test_GULOLI_Settings extends TestCase {
 			'profile_bio',
 			'profile_image',
 			'background_type',
+			'background_image',
 			'background_color',
 			'gradient_start',
 			'gradient_end',
@@ -87,8 +100,11 @@ final class Test_GULOLI_Settings extends TestCase {
 			'button_text_color',
 			'profile_text_color',
 			'seo_noindex',
+			'clean_mode',
 			'imprint_url',
 			'privacy_url',
+			'profile_type',
+			'links_open_new_tab',
 		);
 
 		foreach ( $expected as $key ) {
@@ -103,6 +119,24 @@ final class Test_GULOLI_Settings extends TestCase {
 		Functions\when( 'get_bloginfo' )->justReturn( '' );
 
 		$this->assertFalse( GULOLI_Settings::get_defaults()['seo_noindex'] );
+	}
+
+	/**
+	 * Tests that clean_mode defaults to false.
+	 */
+	public function test_get_defaults_clean_mode_is_false(): void {
+		Functions\when( 'get_bloginfo' )->justReturn( '' );
+
+		$this->assertFalse( GULOLI_Settings::get_defaults()['clean_mode'] );
+	}
+
+	/**
+	 * Tests that clean_mode is true for a checked checkbox and false when absent or empty.
+	 */
+	public function test_sanitize_settings_clean_mode(): void {
+		$this->assertTrue( GULOLI_Settings::sanitize_settings( array( 'clean_mode' => '1' ) )['clean_mode'] );
+		$this->assertFalse( GULOLI_Settings::sanitize_settings( array() )['clean_mode'] );
+		$this->assertFalse( GULOLI_Settings::sanitize_settings( array( 'clean_mode' => '' ) )['clean_mode'] );
 	}
 
 	/**
@@ -687,5 +721,408 @@ public function test_get_visible_items_drops_inactive_and_orphan_headings(): voi
 	$visible = GULOLI_Settings::get_visible_items( $items );
 
 	$this->assertSame( array( 'Social', 'A' ), array_column( $visible, 'title' ) );
+}
+
+	// ── profile_type / links_open_new_tab (#98, #99) ─────────────────────
+
+	/**
+	 * Stubs sanitize_key() like WordPress (lowercase, a-z0-9_- only).
+	 */
+private function stub_sanitize_key(): void {
+	Functions\when( 'sanitize_key' )->alias(
+		static function ( $key ) {
+			return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+		}
+	);
+}
+
+	/**
+	 * New settings default to the previous behaviour: person, links in a new tab.
+	 */
+public function test_get_defaults_profile_type_person_and_links_new_tab(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+
+	$defaults = GULOLI_Settings::get_defaults();
+
+	$this->assertSame( 'person', $defaults['profile_type'] );
+	$this->assertTrue( $defaults['links_open_new_tab'] );
+}
+
+	/**
+	 * Allowed profile types are kept (case-normalized by sanitize_key()).
+	 */
+public function test_sanitize_settings_accepts_valid_profile_type(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+
+	$this->assertSame( 'organization', GULOLI_Settings::sanitize_settings( array( 'profile_type' => 'organization' ) )['profile_type'] );
+	$this->assertSame( 'person', GULOLI_Settings::sanitize_settings( array( 'profile_type' => 'Person' ) )['profile_type'] );
+}
+
+	/**
+	 * Unknown or non-string profile types are dropped, so the default (person) applies.
+	 */
+public function test_sanitize_settings_rejects_invalid_profile_type(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+
+	foreach ( array( 'company', '<script>', '', array( 'organization' ) ) as $value ) {
+		$this->assertArrayNotHasKey( 'profile_type', GULOLI_Settings::sanitize_settings( array( 'profile_type' => $value ) ) );
+	}
+}
+
+	/**
+	 * The new-tab checkbox is true when checked and false when absent or empty.
+	 */
+public function test_sanitize_settings_links_open_new_tab_checkbox(): void {
+	$this->stub_sanitizers();
+
+	$this->assertTrue( GULOLI_Settings::sanitize_settings( array( 'links_open_new_tab' => '1' ) )['links_open_new_tab'] );
+	$this->assertFalse( GULOLI_Settings::sanitize_settings( array() )['links_open_new_tab'] );
+	$this->assertFalse( GULOLI_Settings::sanitize_settings( array( 'links_open_new_tab' => '' ) )['links_open_new_tab'] );
+}
+
+	// ── Capability split (#109) ──────────────────────────────────────────
+
+	/**
+	 * Stored settings with non-default values in every admin-only key.
+	 *
+	 * @return array<string, mixed>
+	 */
+private function stored_admin_settings(): array {
+	return array(
+		'page_id'             => 42,
+		'profile_type'        => 'organization',
+		'profile_name'        => 'Old name',
+		'profile_bio'         => 'Old bio',
+		'profile_image'       => 'https://example.com/old.jpg',
+		'background_type'     => 'solid',
+		'background_image'    => 7,
+		'background_color'    => '#111111',
+		'gradient_start'      => '#222222',
+		'gradient_end'        => '#333333',
+		'button_style'        => 'glass',
+		'links_open_new_tab'  => true,
+		'button_bg_color'     => '#444444',
+		'button_text_color'   => '#555555',
+		'profile_text_color'  => '#666666',
+		'seo_noindex'         => true,
+		'imprint_url'         => 'https://example.com/imprint',
+		'privacy_url'         => 'https://example.com/privacy',
+		'social_enabled'      => true,
+		'social_position'     => 'below-links',
+		'social_icon_size'    => 'lg',
+		'social_icon_style'   => 'custom',
+		'social_icon_color'   => '#777777',
+		'social_open_new_tab' => true,
+		'social_links'        => array(),
+	);
+}
+
+	/**
+	 * A forged POST with every admin-only key, plus new content values.
+	 *
+	 * @return array<string, mixed>
+	 */
+private function forged_input(): array {
+	return array(
+		'page_id'             => '99',
+		'profile_type'        => 'person',
+		'profile_name'        => 'New name',
+		'profile_bio'         => 'New bio',
+		'profile_image'       => 'https://example.com/new.jpg',
+		'background_type'     => 'gradient',
+		'background_image'    => '99',
+		'background_color'    => '#aaaaaa',
+		'gradient_start'      => '#bbbbbb',
+		'gradient_end'        => '#cccccc',
+		'button_style'        => 'filled',
+		'links_open_new_tab'  => '',
+		'button_bg_color'     => '#dddddd',
+		'button_text_color'   => '#eeeeee',
+		'profile_text_color'  => '#ffffff',
+		'seo_noindex'         => '',
+		'imprint_url'         => 'https://evil.example/',
+		'privacy_url'         => 'https://evil.example/',
+		'social_position'     => 'below-profile',
+		'social_icon_size'    => 'sm',
+		'social_icon_style'   => 'mono',
+		'social_icon_color'   => '#000000',
+		'social_open_new_tab' => '',
+	);
+}
+
+	/**
+	 * Editors save content keys, but a forged POST cannot change any admin-only key,
+	 * including checkboxes that are absent from the request.
+	 */
+public function test_editor_save_keeps_every_admin_only_key_as_stored(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	$this->can_design = false;
+	$stored           = $this->stored_admin_settings();
+	Functions\when( 'get_option' )->justReturn( $stored );
+
+	$out = GULOLI_Settings::sanitize_settings( $this->forged_input() );
+
+	foreach ( $stored as $key => $value ) {
+		if ( in_array( $key, GULOLI_Settings::CONTENT_KEYS, true ) ) {
+			continue;
+		}
+		$this->assertSame( $value, $out[ $key ], "Admin-only key changed by an editor: {$key}" );
+	}
+	$this->assertSame( 'New name', $out['profile_name'] );
+	$this->assertSame( 'New bio', $out['profile_bio'] );
+	$this->assertSame( 'https://example.com/new.jpg', $out['profile_image'] );
+}
+
+	/**
+	 * An editor request without any checkbox keys leaves the stored checkboxes alone.
+	 */
+public function test_editor_save_without_checkbox_keys_keeps_stored_checkboxes(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( $this->stored_admin_settings() );
+
+	$out = GULOLI_Settings::sanitize_settings( array( 'profile_name' => 'Name' ) );
+
+	$this->assertTrue( $out['seo_noindex'] );
+	$this->assertTrue( $out['links_open_new_tab'] );
+	$this->assertTrue( $out['social_open_new_tab'] );
+}
+
+	/**
+	 * The editor-owned social_enabled checkbox follows the request (unchecked = not posted).
+	 */
+public function test_editor_save_updates_social_enabled_checkbox(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( $this->stored_admin_settings() );
+
+	$this->assertFalse( GULOLI_Settings::sanitize_settings( array() )['social_enabled'] );
+	$this->assertTrue( GULOLI_Settings::sanitize_settings( array( 'social_enabled' => '1' ) )['social_enabled'] );
+}
+
+	/**
+	 * Editors still sanitize their content fields.
+	 */
+public function test_editor_save_sanitizes_content_fields(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( array() );
+
+	$out = GULOLI_Settings::sanitize_settings( array( 'profile_name' => '<b>Bold</b>' ) );
+
+	$this->assertSame( 'Bold', $out['profile_name'] );
+}
+
+	/**
+	 * Without a stored value an editor save writes no admin-only keys at all (defaults apply on read).
+	 */
+public function test_editor_save_with_empty_store_writes_no_admin_keys(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( false );
+
+	$out = GULOLI_Settings::sanitize_settings( $this->forged_input() );
+
+	foreach ( array( 'page_id', 'seo_noindex', 'imprint_url', 'background_color', 'links_open_new_tab', 'profile_type' ) as $key ) {
+		$this->assertArrayNotHasKey( $key, $out, $key );
+	}
+}
+
+	/**
+	 * Administrators keep today's behavior: every key is saved from the request.
+	 */
+public function test_administrator_save_applies_all_keys(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	$this->can_design = true;
+	Functions\when( 'wp_attachment_is_image' )->justReturn( true );
+	Functions\expect( 'get_option' )->never();
+
+	$out = GULOLI_Settings::sanitize_settings( $this->forged_input() );
+
+	$this->assertSame( 99, $out['page_id'] );
+	$this->assertSame( 99, $out['background_image'] );
+	$this->assertSame( 'person', $out['profile_type'] );
+	$this->assertSame( '#aaaaaa', $out['background_color'] );
+	$this->assertSame( 'https://evil.example/', $out['imprint_url'] );
+	$this->assertFalse( $out['seo_noindex'] );
+	$this->assertFalse( $out['links_open_new_tab'] );
+	$this->assertSame( 'New name', $out['profile_name'] );
+}
+
+	/**
+	 * Every content key is a known setting, and the capability slugs are unchanged.
+	 */
+public function test_content_keys_are_a_subset_of_the_defaults(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+
+	foreach ( GULOLI_Settings::CONTENT_KEYS as $key ) {
+		$this->assertArrayHasKey( $key, GULOLI_Settings::get_defaults(), $key );
+	}
+	$this->assertSame( 'guloli_manage_design', GULOLI_Settings::CAP_DESIGN );
+	$this->assertSame( 'guloli_manage_settings', GULOLI_Settings::CAP_CONTENT );
+}
+
+	// ── Blog section ──────────────────────────────────────────────────────
+
+	/**
+	 * Defaults: off, five posts, empty heading (the template shows a translated "Blog"), same tab.
+	 */
+public function test_blog_defaults(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+	$d = GULOLI_Settings::get_defaults();
+
+	$this->assertFalse( $d['blog_enabled'] );
+	$this->assertSame( 5, $d['blog_count'] );
+	$this->assertSame( '', $d['blog_section_label'] );
+	$this->assertFalse( $d['blog_open_in_new_tab'] );
+}
+
+	/**
+	 * The blog count is clamped to 1–20, junk becomes the minimum.
+	 */
+public function test_blog_count_is_clamped(): void {
+	$this->stub_sanitizers();
+	$this->assertSame( 1, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '0' ) )['blog_count'] );
+	$this->assertSame( 1, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '-4' ) )['blog_count'] );
+	$this->assertSame( 20, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '99' ) )['blog_count'] );
+	$this->assertSame( 7, GULOLI_Settings::sanitize_settings( array( 'blog_count' => '7' ) )['blog_count'] );
+	$this->assertSame( 1, GULOLI_Settings::sanitize_settings( array( 'blog_count' => 'abc' ) )['blog_count'] );
+	$this->assertArrayNotHasKey( 'blog_count', GULOLI_Settings::sanitize_settings( array( 'blog_count' => array( 5 ) ) ) );
+}
+
+	/**
+	 * The blog toggle and new-tab checkbox are false when absent; the label is stripped of markup.
+	 */
+public function test_blog_checkboxes_and_label_are_sanitized(): void {
+	$this->stub_sanitizers();
+
+	$out = GULOLI_Settings::sanitize_settings( array() );
+	$this->assertFalse( $out['blog_enabled'] );
+	$this->assertFalse( $out['blog_open_in_new_tab'] );
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'blog_enabled'         => '1',
+			'blog_open_in_new_tab' => '1',
+			'blog_section_label'   => '<b>News</b>',
+		)
+	);
+	$this->assertTrue( $out['blog_enabled'] );
+	$this->assertTrue( $out['blog_open_in_new_tab'] );
+	$this->assertSame( 'News', $out['blog_section_label'] );
+}
+
+	/**
+	 * Editors manage which posts show (toggle, count, heading) but cannot change the new-tab option.
+	 */
+public function test_editor_saves_blog_content_keys_but_not_new_tab(): void {
+	$this->stub_sanitizers();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn( array( 'blog_open_in_new_tab' => true ) );
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'blog_enabled'         => '1',
+			'blog_count'           => '8',
+			'blog_section_label'   => 'News',
+			'blog_open_in_new_tab' => '',
+		)
+	);
+
+	$this->assertTrue( $out['blog_enabled'] );
+	$this->assertSame( 8, $out['blog_count'] );
+	$this->assertSame( 'News', $out['blog_section_label'] );
+	$this->assertTrue( $out['blog_open_in_new_tab'] );
+}
+
+	/**
+	 * The blog classification: three content keys, the new-tab option is design.
+	 */
+public function test_blog_key_classification(): void {
+	$this->assertContains( 'blog_enabled', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertContains( 'blog_count', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertContains( 'blog_section_label', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertNotContains( 'blog_open_in_new_tab', GULOLI_Settings::CONTENT_KEYS );
+}
+
+	/**
+	 * The background image is a design key; the default is no image.
+	 */
+public function test_background_image_is_a_design_key_with_default_zero(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+	$this->assertNotContains( 'background_image', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertSame( 0, GULOLI_Settings::get_defaults()['background_image'] );
+}
+
+	/**
+	 * An administrator can choose the image type and an existing image attachment.
+	 */
+public function test_admin_saves_image_background_and_attachment_id(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	Functions\when( 'wp_attachment_is_image' )->justReturn( true );
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'background_type'  => 'image',
+			'background_image' => '12',
+		)
+	);
+
+	$this->assertSame( 'image', $out['background_type'] );
+	$this->assertSame( 12, $out['background_image'] );
+}
+
+	/**
+	 * An ID that is not an image attachment, or a non-numeric value, is stored as 0.
+	 */
+public function test_admin_background_image_must_be_an_image_attachment(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	Functions\when( 'wp_attachment_is_image' )->justReturn( false );
+
+	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => '12' ) )['background_image'] );
+	$this->assertSame( 0, GULOLI_Settings::sanitize_settings( array( 'background_image' => 'abc' ) )['background_image'] );
+	$this->assertArrayNotHasKey( 'background_image', GULOLI_Settings::sanitize_settings( array( 'background_image' => array( 1 ) ) ) );
+}
+
+	/**
+	 * An unknown background type is still dropped.
+	 */
+public function test_unknown_background_type_is_dropped(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+
+	$this->assertArrayNotHasKey( 'background_type', GULOLI_Settings::sanitize_settings( array( 'background_type' => 'video' ) ) );
+}
+
+	/**
+	 * An editor cannot change the background image or type, even with a forged POST.
+	 */
+public function test_editor_cannot_change_background_image(): void {
+	$this->stub_sanitizers();
+	$this->stub_sanitize_key();
+	$this->can_design = false;
+	Functions\when( 'get_option' )->justReturn(
+		array(
+			'background_type'  => 'image',
+			'background_image' => 7,
+		)
+	);
+
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'background_type'  => 'solid',
+			'background_image' => '99',
+			'profile_name'     => 'X',
+		)
+	);
+
+	$this->assertSame( 'image', $out['background_type'] );
+	$this->assertSame( 7, $out['background_image'] );
 }
 }

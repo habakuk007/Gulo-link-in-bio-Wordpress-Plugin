@@ -43,6 +43,7 @@ clover.xml
 .playwright-mcp/
 *.png
 *.jpg
+!docs/user/images/*.png
 
 # Temporary comment bodies of the gh-bot / cross-review skills, and Python caches
 .gh-bot-comment-*.md
@@ -52,3 +53,4 @@ __pycache__/
 
 # Playground demo avatar (docs/dev/playground-demo-assets.md)
 !docs/dev/playground/demo-avatar.png
+_site/

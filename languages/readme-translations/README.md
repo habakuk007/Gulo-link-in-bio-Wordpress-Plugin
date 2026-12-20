@@ -14,6 +14,8 @@ Each file is an export of the project "Stable Readme (latest release)" with the 
 
 Only `.po` files are kept here. The import accepts PO and MO, but a `.mo` carries no comments or context and can be generated from the `.po` at any time, so there is no reason to store one.
 
+The `es_ES`, `fr_FR` and `uk` files were derived from the German export (same `msgid`s, translated with the plugin UI terms of `languages/gulo-link-in-bio-<locale>.po`). Before importing, re-export the "all current" strings of the locale and merge, so that strings that changed on translate.wordpress.org are not overwritten.
+
 The GlotPress pages exist only once the plugin is listed on WordPress.org and the readme has been parsed.
 
 ## Workflow after a release

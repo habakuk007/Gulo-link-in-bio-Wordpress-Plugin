@@ -17,6 +17,7 @@ includes/class-guloli-plugin.php     Singleton boot class; activate/deactivate s
 includes/class-guloli-settings.php   Settings helper: get(), get_links(), sanitize callbacks
 includes/class-guloli-admin.php      Admin menu, Settings API registration, page render
 includes/class-guloli-social-meta.php OG / Twitter Card tag builder + renderer (unit-testable)
+includes/class-guloli-seo-compat.php   Hands profile values to Rank Math, AIOSEO, SEOPress and TSF via their filters
 includes/class-guloli-frontend.php   Page template registration + lazy asset enqueueing
 templates/page-simple-bio-links.php         Full HTML page (DOCTYPE → wp_footer); sets $guloli_settings/$guloli_links
 templates/display.php             Accessible link-in-bio HTML partial (profile + nav + footer)
@@ -56,6 +57,7 @@ docs/                             Developer docs (README.md index, dev/architect
 .github/scripts/                  build-release.sh (release file set + ZIP), check-doc-links.mjs (relative links), check-blueprints.mjs (Playground blueprint seed check)
 .github/workflows/plugin-check.yml  WordPress.org Plugin Check on the release file set
 .github/workflows/release-zip.yml   Builds the release ZIP and attaches it to the GitHub release on a tag
+.github/workflows/docs-pages.yml     Builds docs/ into a static site (build-docs-site.mjs) and deploys it to GitHub Pages
 .agents/                          SINGLE SOURCE OF TRUTH for AI config (see ai-tool-sync.instructions.md)
 .agents/instructions/             Instruction files (WP, WPCS, CSS, a11y, readme.txt, translations, AI sync)
 .agents/agents/                   Agent definitions (code-review, wp-security-review, refine-issue)
@@ -77,9 +79,10 @@ Developer documentation lives in `docs/` (index: `docs/README.md`). Keep `docs/d
 | `guloli_links`    | `string` JSON | Array of `{title, url, active}` objects  |
 
 Settings keys in `guloli_settings`:
-`profile_name`, `profile_bio`, `profile_image`, `background_type`, `background_color`,
-`gradient_start`, `gradient_end`, `button_style`, `button_bg_color`, `button_text_color`,
-`profile_text_color`, `page_id`, `seo_noindex`
+`profile_type` (`person`/`organization`), `profile_name`, `profile_bio`, `profile_image`,
+`background_type`, `background_image`, `background_color`, `gradient_start`, `gradient_end`, `button_style`,
+`links_open_new_tab`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`,
+`seo_noindex`, `imprint_url`, `privacy_url`, `social_*` (see `docs/dev/architecture.md`)
 
 ## Translation Conventions
 
@@ -96,7 +99,7 @@ When writing or reviewing German translations, use **du/dein** for the `de` file
 
 - **Prefix**: classes `GULOLI_`, functions/hooks/globals/options `guloli_`; JS is wrapped in an IIFE — no globals exposed
 - **Text domain**: `gulo-link-in-bio` in every i18n call
-- **Capability**: `guloli_manage_settings` for all permission checks in this plugin — never `manage_options`
+- **Capability**: `guloli_manage_settings` (content: editors + admins) and `guloli_manage_design` (design/technical options: admins only) for all permission checks in this plugin — never `manage_options`. `GULOLI_Settings::sanitize_settings` enforces the split server-side
 - **Escape outputs**: `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`
 - **Sanitize inputs**: `sanitize_text_field()`, `sanitize_hex_color()`, `esc_url_raw()`
 - **No inline JS/CSS** — CSS custom properties are injected via `wp_add_inline_style()` in `GULOLI_Frontend`
@@ -191,7 +194,7 @@ PRs are opened with `bash .agents/skills/gh-bot/gh-bot.sh pr <branch> "<title>" 
 - `templates/page-simple-bio-links.php` — the path is hardcoded in `GULOLI_Frontend::load_template()`; renaming the file breaks the template lookup
 - The prefixes `GULOLI_` (classes) / `guloli_` (functions, hooks, globals, options) — collision-avoidance contract
 - The `sanitize_*` callbacks in `GULOLI_Settings` — they protect data integrity
-- The capability slug `guloli_manage_settings` — it is stored in the WordPress roles table; renaming it silently locks out Editors
+- The capability slugs `guloli_manage_settings` / `guloli_manage_design` — they are stored in the WordPress roles table; renaming them silently locks users out
 
 ## Instruction Files Referenced
 

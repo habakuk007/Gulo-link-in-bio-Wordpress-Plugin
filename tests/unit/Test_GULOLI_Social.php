@@ -206,6 +206,7 @@ final class Test_GULOLI_Social extends TestCase {
 	 */
 	public function test_settings_sanitize_validates_social_keys(): void {
 		Functions\when( 'absint' )->alias( 'abs' );
+		Functions\when( 'current_user_can' )->justReturn( true );
 		Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
 
 		$out = GULOLI_Settings::sanitize_settings(
@@ -273,6 +274,33 @@ final class Test_GULOLI_Social extends TestCase {
 		);
 		$this->assertCount( 1, $visible );
 		$this->assertSame( 'GitHub', $visible[0]['name'] );
+	}
+
+	/**
+	 * Generic platform names are translated on each call (current locale);
+	 * brand names are not passed through __().
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_generic_platform_names_are_translated_at_runtime(): void {
+		$prefix = 'DE:';
+		Functions\when( '__' )->alias(
+			static function ( $text, $domain = 'default' ) use ( &$prefix ) {
+				return 'gulo-link-in-bio' === $domain ? $prefix . $text : $text;
+			}
+		);
+
+		$platforms = GULOLI_Social::get_platforms();
+		$this->assertSame( 'DE:Website', $platforms['website']['name'] );
+		$this->assertSame( 'DE:RSS / Atom feed', $platforms['rss']['name'] );
+		$this->assertSame( 'DE:E-mail', $platforms['email']['name'] );
+		$this->assertSame( 'Instagram', $platforms['instagram']['name'] );
+		$this->assertSame( 'Mastodon', $platforms['mastodon']['name'] );
+
+		// A later call (e.g. after switch_to_locale()) is not served from a stale cache.
+		$prefix = 'FR:';
+		$this->assertSame( 'FR:Website', GULOLI_Social::get_platforms()['website']['name'] );
 	}
 
 	/**

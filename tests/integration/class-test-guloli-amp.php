@@ -60,6 +60,10 @@ final class Test_GULOLI_AMP_Integration extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<img', $html );
 		$this->assertStringContainsString( 'loading="eager"', $html );
 		$this->assertStringNotContainsString( '<amp-img', $html );
+		$this->assertStringContainsString( 'fetchpriority="high"', $html );
+		$this->assertStringContainsString( 'srcset=', $html );
+		$this->assertStringContainsString( 'alt="Jane Doe portrait"', $html );
+		$this->assertStringContainsString( '<main class="lib-main">', $html );
 	}
 
 	/**

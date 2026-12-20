@@ -104,17 +104,20 @@ with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
 PYEOF
 fi
 
-# Verify the ZIP itself: every entry lives in "gulo-link-in-bio/".
-if [ -n "$(unzip -Z1 "${ZIP}" | grep -v "^${SLUG}/" || true)" ]; then
+# Verify the ZIP itself: every entry lives in "gulo-link-in-bio/". The listing is
+# captured once: piping unzip into "grep -q" lets grep exit on its first match,
+# unzip then dies with SIGPIPE and "set -o pipefail" reports a false failure.
+ENTRIES="$(unzip -Z1 "${ZIP}")"
+if [ -n "$(grep -v "^${SLUG}/" <<<"${ENTRIES}" || true)" ]; then
 	echo "::error::The ZIP has entries outside ${SLUG}/."
 	exit 1
 fi
-if ! unzip -Z1 "${ZIP}" | grep -qx "${SLUG}/${SLUG}.php"; then
+if ! grep -qx "${SLUG}/${SLUG}.php" <<<"${ENTRIES}"; then
 	echo "::error::${SLUG}/${SLUG}.php is missing in the ZIP."
 	exit 1
 fi
 
-echo "Built ${ZIP} (version ${VERSION}, $(du -h "${ZIP}" | cut -f1), $(unzip -Z1 "${ZIP}" | grep -vc '/$') files)"
+echo "Built ${ZIP} (version ${VERSION}, $(du -h "${ZIP}" | cut -f1), $(grep -vc '/$' <<<"${ENTRIES}") files)"
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
 	echo "zip=${ZIP}" >> "${GITHUB_OUTPUT}"
 	echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"

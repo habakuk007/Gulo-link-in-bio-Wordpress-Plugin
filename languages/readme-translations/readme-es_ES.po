@@ -1,4 +1,4 @@
-# Translation of Plugins - Gulo Link-in-Bio - Stable Readme (latest release) in German (Formal)
+# Translation of Plugins - Gulo Link-in-Bio - Stable Readme (latest release) in Spanish (Spain)
 # This file is distributed under the same license as the Plugins - Gulo Link-in-Bio - Stable Readme (latest release) package.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
-"Language: de_DE_formal\n"
+"Language: es\n"
 "Project-Id-Version: Plugins - Gulo Link-in-Bio - Stable Readme (latest release)\n"
 
 #. Plugin name.
@@ -18,311 +18,312 @@ msgstr "Gulo Link-in-Bio"
 
 #. Found in description list item.
 msgid "<strong>Translated</strong> — ships with German, French, Spanish, and Ukrainian translations"
-msgstr "<strong>Übersetzt</strong> – wird mit deutschen, französischen, spanischen und ukrainischen Übersetzungen ausgeliefert"
+msgstr "<strong>Traducido</strong> — incluye traducciones al alemán, francés, español y ucraniano"
 
 #. Found in description list item.
 msgid "<strong>Fully accessible</strong> — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support"
-msgstr "<strong>Vollständig barrierefrei</strong> – WCAG-2.2-AA-freundlich mit Sprunglink, semantischen Landmarken, sichtbarem Fokus und Unterstützung für reduzierte Bewegung"
+msgstr "<strong>Totalmente accesible</strong> — compatible con WCAG 2.2 AA, con enlace de salto, puntos de referencia semánticos, foco visible y compatibilidad con movimiento reducido"
 
 #. Found in description list item.
 msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta tags"
-msgstr "<strong>Funktioniert sauber mit Yoast SEO</strong> – vermeidet doppelte Meta-Tags"
+msgstr "<strong>Funciona sin problemas con Yoast SEO</strong> — evita etiquetas meta duplicadas"
 
 #. Found in description list item.
-msgid "<strong>Legal footer</strong> — optional Imprint and Privacy Policy links for GDPR / Impressum compliance"
-msgstr "<strong>Rechtlicher Footer</strong> – optionale Links zu Impressum und Datenschutzerklärung für die Einhaltung von DSGVO und Impressumspflicht"
+msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
+msgstr "<strong>Pie de página legal</strong> — enlaces opcionales a tu aviso legal y a tu política de privacidad en el pie de página"
 
 #. Found in faq paragraph.
 msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
-msgstr "Auf <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
+msgstr "En <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
 
 #. Found in faq paragraph.
 msgid "By default, yes. To exclude it, check <strong>Exclude this page from search engines (noindex)</strong> in the SEO section of the settings. This adds a <code>noindex</code> meta tag (and instructs Yoast SEO to do the same if installed)."
-msgstr "Standardmäßig ja. Um sie auszuschließen, aktivieren Sie im SEO-Bereich der Einstellungen die Option <strong>Diese Seite von Suchmaschinen ausschließen (noindex)</strong>. Dadurch wird ein <code>noindex</code>-Meta-Tag hinzugefügt (und Yoast SEO angewiesen, dasselbe zu tun, falls es installiert ist)."
+msgstr "De forma predeterminada, sí. Para excluirla, marca <strong>Excluir esta página de los motores de búsqueda (noindex)</strong> en la sección SEO de los ajustes. Esto añade una etiqueta meta <code>noindex</code> (y, si está instalado, indica a Yoast SEO que haga lo mismo)."
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin calls <code>wp_head()</code> and <code>wp_footer()</code> on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally."
-msgstr "Ja. Das Plugin ruft auf der Seite <code>wp_head()</code> und <code>wp_footer()</code> auf, sodass jeder Tracking-Code, der sich in diese Action-Hooks einhängt (Matomo über Connect Matomo, Google Site Kit usw.), ganz normal geladen wird."
+msgstr "Sí. El plugin llama a <code>wp_head()</code> y <code>wp_footer()</code> en la página, por lo que cualquier código de seguimiento que se enganche a esas acciones (Matomo mediante Connect Matomo, Google Site Kit, etc.) se carga con normalidad."
 
 #. Found in faq paragraph.
 msgid "Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-in-Bio page from the following caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler. It also calls <code>clean_post_cache()</code> for WordPress's built-in object cache. If you use a different caching plugin, purge the page manually after saving settings."
-msgstr "Ja. Bei jedem Speichern der Einstellungen entfernt das Plugin die Gulo-Link-in-Bio-Seite automatisch aus den folgenden Caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache und Cache Enabler. Zusätzlich ruft es <code>clean_post_cache()</code> für den integrierten Objekt-Cache von WordPress auf. Wenn Sie ein anderes Caching-Plugin verwenden, leeren Sie den Cache für die Seite nach dem Speichern der Einstellungen manuell."
+msgstr "Sí. Cada vez que se guardan los ajustes, el plugin purga automáticamente la página de Gulo Link-in-Bio de las siguientes cachés: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache y Cache Enabler. También llama a <code>clean_post_cache()</code> para la caché de objetos integrada de WordPress. Si usas otro plugin de caché, purga la página manualmente después de guardar los ajustes."
 
 #. Found in faq paragraph.
 msgid "Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (<code>wpseo_title</code>, <code>wpseo_opengraph_type</code>, <code>wpseo_opengraph_title</code>, <code>wpseo_robots</code>) instead of emitting competing HTML tags. There are no duplicate meta tags."
-msgstr "Ja. Ist Yoast SEO aktiv, nutzt das Plugin die eigenen Filter von Yoast (<code>wpseo_title</code>, <code>wpseo_opengraph_type</code>, <code>wpseo_opengraph_title</code>, <code>wpseo_robots</code>), anstatt konkurrierende HTML-Tags auszugeben. Es entstehen keine doppelten Meta-Tags."
+msgstr "Sí. Cuando Yoast SEO está activo, el plugin se engancha a los filtros propios de Yoast (<code>wpseo_title</code>, <code>wpseo_opengraph_type</code>, <code>wpseo_opengraph_title</code>, <code>wpseo_robots</code>) en lugar de emitir etiquetas HTML que compitan con las suyas. No hay etiquetas meta duplicadas."
 
 #. Found in faq paragraph.
 msgid "Administrators and Editors. The plugin grants both roles the <code>gulo_manage_settings</code> capability on activation. Authors, Contributors, and Subscribers cannot access the settings."
-msgstr "Administratoren und Redakteure. Das Plugin erteilt beiden Rollen bei der Aktivierung die Berechtigung <code>gulo_manage_settings</code>. Autoren, Mitwirkende und Abonnenten haben keinen Zugriff auf die Einstellungen."
+msgstr "Administradores y editores. El plugin concede a ambos roles la capacidad <code>gulo_manage_settings</code> al activarse. Los autores, colaboradores y suscriptores no pueden acceder a los ajustes."
 
 #. Found in faq paragraph.
 msgid "Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the page under <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Page</strong> in the settings."
-msgstr "Derzeit unterstützt das Plugin jeweils nur eine Gulo-Link-in-Bio-Seite. Wählen Sie die Seite in den Einstellungen unter <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Seite</strong> aus."
+msgstr "Actualmente el plugin admite una sola página de Gulo Link-in-Bio a la vez. Selecciona la página en <strong>Gulo Link-in-Bio → Página de Gulo Link-in-Bio</strong> en los ajustes."
 
 #. Found in faq paragraph.
 msgid "No. The plugin only affects the single WordPress Page you designate in settings. All other pages continue to use your active theme normally. The Gulo Link-in-Bio page is served as a completely standalone HTML document."
-msgstr "Nein. Das Plugin betrifft nur die eine WordPress-Seite, die Sie in den Einstellungen festlegen. Alle anderen Seiten verwenden weiterhin ganz normal Ihr aktives Theme. Die Gulo-Link-in-Bio-Seite wird als vollständig eigenständiges HTML-Dokument ausgeliefert."
+msgstr "No. El plugin solo afecta a la página de WordPress que designes en los ajustes. Todas las demás páginas siguen usando tu tema activo con normalidad. La página de Gulo Link-in-Bio se sirve como un documento HTML totalmente independiente."
 
 #. Found in faq header.
 msgid "Where can I report a bug or request a feature?"
-msgstr "Wo kann ich einen Fehler melden oder eine Funktion vorschlagen?"
+msgstr "¿Dónde puedo informar de un error o solicitar una función?"
 
 #. Found in faq header.
 msgid "Does the page appear in search results?"
-msgstr "Erscheint die Seite in den Suchergebnissen?"
+msgstr "¿Aparece la página en los resultados de búsqueda?"
 
 #. Found in faq header.
 msgid "Does it work with Matomo / other analytics?"
-msgstr "Funktioniert es mit Matomo / anderen Analyse-Tools?"
+msgstr "¿Funciona con Matomo u otras herramientas de analítica?"
 
 #. Found in faq header.
 msgid "Does it work with caching plugins?"
-msgstr "Funktioniert es mit Caching-Plugins?"
+msgstr "¿Funciona con plugins de caché?"
 
 #. Found in faq header.
 msgid "Does it work with Yoast SEO?"
-msgstr "Funktioniert es mit Yoast SEO?"
+msgstr "¿Funciona con Yoast SEO?"
 
 #. Found in faq header.
 msgid "Which user roles can edit the settings?"
-msgstr "Welche Benutzerrollen können die Einstellungen bearbeiten?"
+msgstr "¿Qué roles de usuario pueden editar los ajustes?"
 
 #. Found in faq header.
 msgid "Can I use it on more than one page?"
-msgstr "Kann ich es auf mehr als einer Seite verwenden?"
+msgstr "¿Puedo usarlo en más de una página?"
 
 #. Found in faq header.
 msgid "Does this replace my theme?"
-msgstr "Ersetzt dies mein Theme?"
+msgstr "¿Reemplaza esto mi tema?"
 
 #. Found in installation list item.
 msgid "Visit the selected page — it will display the Gulo Link-in-Bio layout."
-msgstr "Rufen Sie die ausgewählte Seite auf – sie zeigt das Gulo-Link-in-Bio-Layout an."
+msgstr "Visita la página seleccionada: mostrará el diseño de Gulo Link-in-Bio."
 
 #. Found in installation list item.
 msgid "Click <strong>Save Settings</strong>."
-msgstr "Klicken Sie auf <strong>Einstellungen speichern</strong>."
+msgstr "Haz clic en <strong>Guardar ajustes</strong>."
 
 #. Found in installation list item.
 msgid "Add your <strong>Links</strong> (title + URL). Drag rows to reorder."
-msgstr "Fügen Sie Ihre <strong>Links</strong> hinzu (Titel + URL). Ziehen Sie Zeilen, um sie neu anzuordnen."
+msgstr "Añade tus <strong>Enlaces</strong> (título + URL). Arrastra las filas para reordenarlas."
 
 #. Found in installation list item.
 msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
-msgstr "Wählen Sie unter <strong>Gulo Link-in-Bio Seite</strong> die WordPress-Seite aus, die das Profil anzeigen soll."
+msgstr "En <strong>Página de Gulo Link-in-Bio</strong>, selecciona la página de WordPress que debe mostrar el perfil."
 
 #. Found in installation list item.
 msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."
-msgstr "Wählen Sie einen <strong>Hintergrund</strong> (Verlauf oder Volltonfarbe) und einen <strong>Button-Stil</strong>."
+msgstr "Elige un <strong>Fondo</strong> (degradado o color sólido) y un <strong>Estilo de botón</strong>."
 
 #. Found in installation list item.
 msgid "Set your <strong>Name</strong>, <strong>Bio</strong>, and <strong>Profile Image</strong>."
-msgstr "Legen Sie Ihren <strong>Namen</strong>, Ihre <strong>Bio</strong> und Ihr <strong>Profilbild</strong> fest."
+msgstr "Define tu <strong>Nombre</strong>, tu <strong>biografía</strong> y tu <strong>imagen de perfil</strong>."
 
 #. Found in installation list item.
 msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."
-msgstr "Klicken Sie im Admin-Menü auf <strong>Gulo Link-in-Bio</strong>."
+msgstr "En el menú de administración, haz clic en <strong>Gulo Link-in-Bio</strong>."
 
 #. Found in installation list item.
 msgid "Upload the ZIP and click <strong>Install Now</strong>, then <strong>Activate</strong>."
-msgstr "Laden Sie die ZIP-Datei hoch und klicken Sie auf <strong>Jetzt installieren</strong> und anschließend auf <strong>Aktivieren</strong>."
+msgstr "Sube el ZIP y haz clic en <strong>Instalar ahora</strong> y luego en <strong>Activar</strong>."
 
 #. Found in installation list item.
 msgid "Go to <strong>Plugins → Add New → Upload Plugin</strong>."
-msgstr "Gehen Sie zu <strong>Plugins → Installieren → Plugin hochladen</strong>."
+msgstr "Ve a <strong>Plugins → Añadir nuevo → Subir plugin</strong>."
 
 #. Found in installation list item.
 msgid "Download the ZIP from the <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">plugin page</a> or <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">GitHub releases</a>."
-msgstr "Laden Sie die ZIP-Datei von der <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">Plugin-Seite</a> oder von den <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">GitHub-Releases</a> herunter."
+msgstr "Descarga el ZIP desde la <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">página del plugin</a> o desde las <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">versiones de GitHub</a>."
 
 #. Found in installation list item.
 msgid "Click <strong>Install Now</strong>, then <strong>Activate</strong>."
-msgstr "Klicken Sie auf <strong>Jetzt installieren</strong> und anschließend auf <strong>Aktivieren</strong>."
+msgstr "Haz clic en <strong>Instalar ahora</strong> y luego en <strong>Activar</strong>."
 
 #. Found in installation list item.
 msgid "Search for <strong>Gulo Link-in-Bio</strong>."
-msgstr "Suchen Sie nach <strong>Gulo Link-in-Bio</strong>."
+msgstr "Busca <strong>Gulo Link-in-Bio</strong>."
 
 #. Found in installation list item.
 msgid "Go to <strong>Plugins → Add New</strong>."
-msgstr "Gehen Sie zu <strong>Plugins → Installieren</strong>."
+msgstr "Ve a <strong>Plugins → Añadir nuevo</strong>."
 
 #. Found in installation header.
 msgid "First setup"
-msgstr "Ersteinrichtung"
+msgstr "Primera configuración"
 
 #. Found in installation header.
 msgid "Manual installation"
-msgstr "Manuelle Installation"
+msgstr "Instalación manual"
 
 #. Found in installation header.
 msgid "From the WordPress Plugin Directory"
-msgstr "Aus dem WordPress-Plugin-Verzeichnis"
+msgstr "Desde el directorio de plugins de WordPress"
 
 #. Found in description paragraph.
 msgid "The plugin serves a standalone HTML page (bypasses the active theme entirely), so your link-in-bio page looks identical no matter which theme is installed."
-msgstr "Das Plugin liefert eine eigenständige HTML-Seite aus (das aktive Theme wird vollständig umgangen), sodass Ihre Link-in-Bio-Seite unabhängig vom installierten Theme immer gleich aussieht."
+msgstr "El plugin sirve una página HTML independiente (omite por completo el tema activo), por lo que tu página de enlaces en la biografía se ve igual sea cual sea el tema instalado."
 
 #. Found in description paragraph.
 msgid "<strong>Gulo Link-in-Bio</strong> turns a WordPress Page into a dedicated social landing page, without touching your active theme. It is a self-hosted alternative to Linktree and is ideal for social media bios, creator profiles, and landing pages that collect all your important links in one place."
-msgstr "<strong>Gulo Link-in-Bio</strong> verwandelt eine WordPress-Seite in eine eigene Social-Media-Landingpage, ohne Ihr aktives Theme anzutasten. Es ist eine selbst gehostete Alternative zu Linktree und ideal für Social-Media-Bios, Creator-Profile und Landingpages, die alle Ihre wichtigen Links an einem Ort bündeln."
+msgstr "<strong>Gulo Link-in-Bio</strong> convierte una página de WordPress en una página de destino social dedicada, sin tocar tu tema activo. Es una alternativa autoalojada a Linktree, ideal para biografías de redes sociales, perfiles de creadores y páginas de destino que reúnen todos tus enlaces importantes en un solo lugar."
 
 #. Found in description list item.
 msgid "<strong>Editor access</strong> — Administrators and Editors can manage the settings via a custom capability"
-msgstr "<strong>Zugriff für Redakteure</strong> – Administratoren und Redakteure können die Einstellungen über eine individuelle Berechtigung verwalten"
+msgstr "<strong>Acceso para editores</strong> — los administradores y editores pueden gestionar los ajustes mediante una capacidad personalizada"
 
 #. Found in description list item.
 msgid "<strong>SEO options</strong> — optional noindex to keep the page out of search results"
-msgstr "<strong>SEO-Optionen</strong> – optionales noindex, um die Seite aus den Suchergebnissen herauszuhalten"
+msgstr "<strong>Opciones SEO</strong> — noindex opcional para mantener la página fuera de los resultados de búsqueda"
 
 #. Found in description list item.
 msgid "<strong>Theming</strong> — gradient or solid background, custom button colors (solid or glass/frosted style), custom text color"
-msgstr "<strong>Gestaltung</strong> – Hintergrund mit Verlauf oder in Volltonfarbe, individuelle Button-Farben (ausgefüllt oder Glas-Stil/mattiert), individuelle Textfarbe"
+msgstr "<strong>Personalización</strong> — fondo con degradado o color sólido, colores de botón personalizados (estilo sólido o de cristal esmerilado), color de texto personalizado"
 
 #. Found in description list item.
 msgid "<strong>Unlimited links</strong> — drag to reorder, toggle active/inactive without deleting"
-msgstr "<strong>Unbegrenzt viele Links</strong> – per Ziehen neu anordnen, aktiv/inaktiv schalten, ohne zu löschen"
+msgstr "<strong>Enlaces ilimitados</strong> — arrastra para reordenar, activa o desactiva sin eliminar"
 
 #. Found in description list item.
 msgid "<strong>Profile section</strong> — circular avatar, name, and bio/tagline"
-msgstr "<strong>Profilbereich</strong> – runder Avatar, Name und Bio/Untertitel"
+msgstr "<strong>Sección de perfil</strong> — avatar circular, nombre y biografía/lema"
 
 #. Found in description list item.
 msgid "Create any WordPress Page, select it in the settings, then publish it."
-msgstr "Erstellen Sie eine beliebige WordPress-Seite, wählen Sie sie in den Einstellungen aus und veröffentlichen Sie sie."
+msgstr "Crea cualquier página de WordPress, selecciónala en los ajustes y publícala."
 
 #. Found in description list item.
 msgid "Go to <strong>Gulo Link-in-Bio</strong> in the admin menu and configure your profile."
-msgstr "Gehen Sie im Admin-Menü zu <strong>Gulo Link-in-Bio</strong> und konfigurieren Sie Ihr Profil."
+msgstr "Ve a <strong>Gulo Link-in-Bio</strong> en el menú de administración y configura tu perfil."
 
 #. Found in description list item.
 msgid "Install and activate the plugin."
-msgstr "Installieren und aktivieren Sie das Plugin."
+msgstr "Instala y activa el plugin."
 
 #. Found in description header.
 msgid "Features"
-msgstr "Funktionen"
+msgstr "Funciones"
 
 #. Found in description header.
 msgid "How it works"
-msgstr "So funktioniert es"
+msgstr "Cómo funciona"
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen (solid buttons)."
-msgstr "Die Live-Profilseite im Frontend auf einem Mobilgerät (ausgefüllte Buttons)."
+msgstr "La página de perfil real en el frontend en una pantalla móvil (botones sólidos)."
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen (glass buttons)."
-msgstr "Die Live-Profilseite im Frontend auf einem Mobilgerät (Glas-Buttons)."
+msgstr "La página de perfil real en el frontend en una pantalla móvil (botones de cristal)."
 
 #. Screenshot description.
 msgid "The live frontend profile page as seen by a visitor (desktop view, with solid buttons, imprint and privacy policy)."
-msgstr "Die Live-Profilseite im Frontend aus Sicht eines Besuchers (Desktop-Ansicht, mit ausgefüllten Buttons, Impressum und Datenschutzerklärung)."
+msgstr "La página de perfil real en el frontend tal como la ve un visitante (vista de escritorio, con botones sólidos, aviso legal y política de privacidad)."
 
 #. Screenshot description.
 msgid "The legal and SEO settings area."
-msgstr "Der Bereich für rechtliche und SEO-Einstellungen."
+msgstr "El área de ajustes legales y de SEO."
 
 #. Screenshot description.
 msgid "The Links manager — drag-to-reorder rows with active toggle and URL fields."
-msgstr "Die Link-Verwaltung – per Ziehen neu anordenbare Zeilen mit Aktiv-Schalter und URL-Feldern."
+msgstr "El gestor de enlaces: filas reordenables arrastrando, con interruptor de activación y campos de URL."
 
 #. Screenshot description.
 msgid "The Appearance settings — background type, gradient/solid color pickers, and button style."
-msgstr "Die Einstellungen zum Erscheinungsbild – Hintergrundtyp, Farbauswahl für Verlauf/Volltonfarbe und Button-Stil."
+msgstr "Los ajustes de apariencia: tipo de fondo, selectores de color de degradado/sólido y estilo de botón."
 
 #. Screenshot description.
 msgid "The Gulo Link-in-Bio settings page — Profile and Page selection section."
-msgstr "Die Einstellungsseite von Gulo Link-in-Bio – Bereich für Profil und Seitenauswahl."
+msgstr "La página de ajustes de Gulo Link-in-Bio: sección de perfil y selección de página."
 
 #. Short description.
 #, gp-priority: high
 msgid "A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes."
-msgstr "Selbst gehostete Link-in-Bio-Seite für WordPress: Ihre Domain, kein Abo, kein Tracking durch Dritte. Template einer Seite zuweisen. Keine Shortcodes."
+msgstr "Una página link-in-bio autoalojada para WordPress: tu dominio, sin suscripción ni seguimiento de terceros. Asigna la plantilla a cualquier página. Sin shortcodes."
 
 #. Found in description paragraph.
 msgid "<strong>Your link in bio belongs to you:</strong> your domain, no subscription, and all the traffic stays with you."
-msgstr "<strong>Ihr Link in Bio gehört Ihnen:</strong> Ihre Domain, kein Abo, und der gesamte Traffic bleibt bei Ihnen."
+msgstr "<strong>Tu enlace en la biografía te pertenece:</strong> tu dominio, sin suscripción, y todo el tráfico se queda contigo."
 
 #. Found in description paragraph.
 msgid "<strong>No account. No subscription. No third-party tracking.</strong> This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells."
-msgstr "<strong>Kein Konto. Kein Abo. Kein Tracking durch Dritte.</strong> Dieses Plugin ist zu 100 % kostenlos und GPL-lizenziert – ohne Pro-Version, ohne Werbung und ohne aufdringliche Upsells."
+msgstr "<strong>Sin cuenta. Sin suscripción. Sin seguimiento de terceros.</strong> Este plugin es 100 % gratuito y con licencia GPL, sin versión Pro, sin anuncios y sin ventas agresivas de mejoras."
 
 #. Found in description header.
 msgid "Why Gulo instead of Linktree?"
-msgstr "Warum Gulo statt Linktree?"
+msgstr "¿Por qué Gulo en lugar de Linktree?"
 
 #. Found in description list item.
 msgid "<strong>Cost</strong> — free, with no paid tier. Every feature is included and the number of links is not limited."
-msgstr "<strong>Kosten</strong> – kostenlos, ohne Bezahlstufe. Alle Funktionen sind enthalten, und die Anzahl der Links ist nicht begrenzt."
+msgstr "<strong>Coste</strong> — gratuito, sin nivel de pago. Todas las funciones están incluidas y el número de enlaces no está limitado."
 
 #. Found in description list item.
 msgid "<strong>Privacy</strong> — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin."
-msgstr "<strong>Datenschutz</strong> – kein Konto nötig, keine Cookies, und es wird nichts von einem externen Host geladen: Die Icons und Stile sind im Plugin enthalten."
+msgstr "<strong>Privacidad</strong> — no hay que crear ninguna cuenta, no hay cookies y no se carga nada desde un host externo: los iconos y los estilos vienen incluidos en el plugin."
 
 #. Found in description list item.
 msgid "<strong>Your own domain</strong> — the page lives on your WordPress site, under your address, with your own SEO and analytics tools."
-msgstr "<strong>Ihre eigene Domain</strong> – die Seite liegt auf Ihrer WordPress-Website, unter Ihrer Adresse, mit Ihren eigenen SEO- und Analyse-Tools."
+msgstr "<strong>Tu propio dominio</strong> — la página vive en tu sitio WordPress, bajo tu dirección, con tus propias herramientas de SEO y analítica."
 
 #. Found in description list item.
 msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors."
-msgstr "<strong>Keine Grenzen</strong> – unbegrenzt Links, Zwischenüberschriften, über 60 Social-Icons und eigene Farben."
+msgstr "<strong>Sin límites</strong> — enlaces ilimitados, subtítulos, más de 60 iconos sociales y tus propios colores."
 
 #. Found in description list item.
 msgid "<strong>Cache friendly</strong> — purges the page from popular caching plugins when you save"
-msgstr "<strong>Cache-freundlich</strong> – leert die Seite beim Speichern aus gängigen Caching-Plugins"
+msgstr "<strong>Compatible con la caché</strong> — purga la página de los plugins de caché más populares al guardar"
 
 #. Found in description list item.
 msgid "<strong>No third-party tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
-msgstr "<strong>Kein Tracking durch Dritte, keine Werbung, keine Pro-Version</strong> – vollständig kostenlos und Open Source (GPL-2.0-or-later)"
+msgstr "<strong>Sin seguimiento de terceros, sin anuncios, sin versión Pro</strong> — totalmente gratuito y de código abierto (GPL-2.0-or-later)"
 
 #. Found in faq header.
 msgid "Is it really free?"
-msgstr "Ist es wirklich kostenlos?"
+msgstr "¿Es realmente gratuito?"
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
-msgstr "Ja. Das Plugin ist zu 100 % kostenlos und unter der GPL-2.0-or-later lizenziert. Es gibt keine Pro-Version, keine Bezahlstufe und keine Werbung, und keine Funktion ist gesperrt. Wenn es Ihnen gefällt, können Sie die Entwicklung über den Spendenlink auf dieser Seite unterstützen."
+msgstr "Sí. El plugin es 100 % gratuito y tiene licencia GPL-2.0-or-later. No hay versión Pro, ni nivel de pago, ni anuncios, y ninguna función está bloqueada. Si te gusta, puedes apoyar el desarrollo con el enlace de donación de esta página."
 
 #. Found in faq header.
 msgid "What happens when I uninstall it?"
-msgstr "Was passiert, wenn ich es deinstalliere?"
+msgstr "¿Qué pasa si lo desinstalo?"
 
 #. Found in faq paragraph.
 msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> capability from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
-msgstr "Beim Deaktivieren bleiben Ihre Einstellungen erhalten. Wenn Sie das Plugin unter <strong>Plugins</strong> löschen, werden die gespeicherten Einstellungen (Profil, Farben, Links und Social-Icons) sowie die Berechtigung <code>guloli_manage_settings</code> von den Rollen Administrator und Redakteur entfernt. Hochgeladene Bilder bleiben in Ihrer Mediathek, und die von Ihnen erstellte WordPress-Seite wird nicht gelöscht."
+msgstr "Al desactivar el plugin se conservan tus ajustes. Al eliminarlo en <strong>Plugins</strong> se borran los ajustes guardados (perfil, colores, enlaces e iconos sociales) y la capacidad <code>guloli_manage_settings</code> de los roles de administrador y editor. Las imágenes que subiste permanecen en tu biblioteca de medios, y la página de WordPress que creaste no se elimina."
 
 #. Found in faq header.
 msgid "Does it use cookies?"
-msgstr "Verwendet es Cookies?"
+msgstr "¿Usa cookies?"
 
 #. Found in faq paragraph.
 msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
-msgstr "Nein. Das Plugin setzt keine Cookies und lädt auf der Link-in-Bio-Seite nichts von einer anderen Website: kein CDN, keine externen Schriftarten, und die Icons sind im Plugin enthalten. Ihr Webserver kann weiterhin die üblichen Zugriffsprotokolle schreiben; darauf hat das Plugin keinen Einfluss. Cookies anderer Plugins, die auf der Seite laufen, etwa eines Analyse-Plugins, bleiben davon unberührt."
+msgstr "No. El plugin no establece cookies y no carga nada de otro sitio en la página link-in-bio: ni CDN, ni fuentes externas, y los iconos vienen incluidos. Tu servidor web puede seguir escribiendo sus registros de acceso habituales; eso queda fuera del control del plugin. Las cookies de otros plugins que se ejecutan en la página, como un plugin de analítica, no se ven afectadas."
 
 #. Found in upgrade notice paragraph.
 msgid "Adds a social icon row. With Rank Math, AIOSEO, SEOPress or The SEO Framework, set noindex in that SEO plugin instead of in Gulo Link-in-Bio."
-msgstr "Fügt eine Social-Icon-Zeile hinzu. Mit Rank Math, AIOSEO, SEOPress oder The SEO Framework setzen Sie noindex in diesem SEO-Plugin statt in Gulo Link-in-Bio."
+msgstr "Añade una fila de iconos sociales. Con Rank Math, AIOSEO, SEOPress o The SEO Framework, configura noindex en ese plugin de SEO en lugar de en Gulo Link-in-Bio."
 
 #. Screenshot description.
 msgid "The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles."
-msgstr "Die Einstellungen für Social Links – Optionen der Icon-Zeile (Position, Größe, Farbe) und eine sortierbare Liste der Social-Media-Profile."
+msgstr "Los ajustes de enlaces sociales: opciones de la fila de iconos (posición, tamaño, color) y una lista ordenable de perfiles sociales."
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen with the social icon row below the profile photo."
-msgstr "Die Profilseite im Frontend auf einem Mobilbildschirm, mit der Social-Icon-Zeile unter dem Profilbild."
+msgstr "La página de perfil real en el frontend en una pantalla móvil, con la fila de iconos sociales debajo de la foto de perfil."
 
 #. Screenshot description.
 msgid "The settings page with the \"View page\" button next to \"Save Settings\"."
-msgstr "Die Einstellungsseite mit der Schaltfläche „Seite ansehen“ neben „Einstellungen speichern“."
+msgstr "La página de ajustes con el botón «Ver página» junto a «Guardar ajustes»."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Changed: Aligned the German (informal and formal), Spanish and French translations with the official WordPress.org glossaries."
-msgstr "Geändert: Die deutschen (informell und formell), spanischen und französischen Übersetzungen wurden an die offiziellen Glossare von WordPress.org angeglichen."
+msgstr "Cambiado: las traducciones al alemán (informal y formal), español y francés se han alineado con los glosarios oficiales de WordPress.org."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
 msgid "See <code>changelog.txt</code> for older entries."
-msgstr "Ältere Einträge finden Sie in der <code>changelog.txt</code>."
+msgstr "Consulta <code>changelog.txt</code> para ver las entradas anteriores."
+

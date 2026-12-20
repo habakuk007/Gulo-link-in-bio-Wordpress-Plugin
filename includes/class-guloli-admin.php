@@ -22,6 +22,12 @@ class GULOLI_Admin {
 	/** Settings group used with settings_fields(). */
 	const SETTINGS_GROUP = 'guloli_settings_group';
 
+	/** Base URL of the documentation site (GitHub Pages, built by .github/workflows/docs-pages.yml; change it together with readme.txt if the repository moves). Linked only, never requested by the plugin. */
+	const DOCS_BASE_URL = 'https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/';
+
+	/** Documentation languages; English is the fallback. */
+	const DOCS_LANGUAGES = array( 'en', 'de', 'fr', 'es', 'uk' );
+
 	/** Constructor — registers hooks. */
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
@@ -46,7 +52,7 @@ class GULOLI_Admin {
 	 * @return string Capability slug.
 	 */
 	public function settings_capability(): string {
-		return 'guloli_manage_settings';
+		return GULOLI_Settings::CAP_CONTENT;
 	}
 
 	/**
@@ -61,7 +67,7 @@ class GULOLI_Admin {
 		add_menu_page(
 			__( 'Gulo Link-in-Bio Settings', 'gulo-link-in-bio' ),
 			__( 'Gulo Link-in-Bio', 'gulo-link-in-bio' ),
-			'guloli_manage_settings',
+			GULOLI_Settings::CAP_CONTENT,
 			self::PAGE_SLUG,
 			array( $this, 'render_page' ),
 			'dashicons-admin-links',
@@ -118,7 +124,7 @@ class GULOLI_Admin {
 		wp_enqueue_script(
 			'guloli-admin',
 			GULOLI_PLUGIN_URL . 'assets/js/admin.js',
-			array( 'jquery', 'wp-color-picker', 'jquery-ui-sortable' ),
+			array( 'jquery', 'wp-color-picker', 'jquery-ui-sortable', 'wp-a11y' ),
 			GULOLI_VERSION,
 			true
 		);
@@ -156,11 +162,17 @@ class GULOLI_Admin {
 					'socialMoved'        => __( '%1$s moved to position %2$d.', 'gulo-link-in-bio' ),
 					/* translators: %s: social network name */
 					'socialRemoved'      => __( '%s removed.', 'gulo-link-in-bio' ),
+					'untitledLink'       => __( 'Untitled link', 'gulo-link-in-bio' ),
+					'untitledHeading'    => __( 'Untitled heading', 'gulo-link-in-bio' ),
+					/* translators: %s: style preset name, e.g. Dark */
+					'presetApplied'      => __( '%s preset applied. Nothing is saved until you click Save Settings.', 'gulo-link-in-bio' ),
 				),
+				'presets'       => current_user_can( GULOLI_Settings::CAP_DESIGN ) ? GULOLI_Presets::get_all() : array(),
 				'social'        => array(
 					'platforms' => $this->get_social_platforms_for_js(),
 					'links'     => GULOLI_Settings::get( 'social_links', array() ),
 				),
+				'canDesign'     => current_user_can( GULOLI_Settings::CAP_DESIGN ),
 				'nonce'         => wp_create_nonce( 'guloli-admin' ),
 			)
 		);
@@ -183,29 +195,65 @@ class GULOLI_Admin {
 	}
 
 	/**
+	 * Returns the URL of the user guide in the language matching a WordPress locale.
+	 *
+	 * German, French, Spanish and Ukrainian locales map to their guide; every other locale falls back to English.
+	 *
+	 * @param string $locale WordPress locale, e.g. de_DE_formal or en_US.
+	 * @return string Documentation URL ending in a slash.
+	 */
+	public static function get_docs_url( string $locale ): string {
+		// The first two letters are the language, so regional variants such as de_CH or de_DE_formal share one guide.
+		$lang = strtolower( substr( $locale, 0, 2 ) );
+		if ( ! in_array( $lang, self::DOCS_LANGUAGES, true ) ) {
+			$lang = 'en';
+		}
+
+		return self::DOCS_BASE_URL . 'user/' . $lang . '/';
+	}
+
+	/**
 	 * Renders the admin settings page.
 	 *
 	 * @return void
 	 */
 	public function render_page(): void {
-		if ( ! current_user_can( 'guloli_manage_settings' ) ) {
+		if ( ! current_user_can( GULOLI_Settings::CAP_CONTENT ) ) {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'gulo-link-in-bio' ) );
 		}
 
-		$s = GULOLI_Settings::get();
+		// Design and technical options are editable for administrators only; editors get a read-only summary.
+		$can_design = current_user_can( GULOLI_Settings::CAP_DESIGN );
+		$s          = GULOLI_Settings::get();
 		?>
 		<div class="wrap lib-admin-wrap">
 			<h1><?php esc_html_e( 'Gulo Link-in-Bio', 'gulo-link-in-bio' ); ?></h1>
 
 			<?php settings_errors( GULOLI_Settings::OPTION_SETTINGS ); ?>
 
+			<p class="lib-docs-link">
+				<a
+					href="<?php echo esc_url( self::get_docs_url( get_user_locale() ) ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="<?php esc_attr_e( 'Documentation (opens in new tab)', 'gulo-link-in-bio' ); ?>"
+				><?php esc_html_e( 'Documentation', 'gulo-link-in-bio' ); ?></a>
+			</p>
+
 			<p class="lib-shortcode-tip">
-				<?php esc_html_e( 'Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically.', 'gulo-link-in-bio' ); ?>
+				<?php
+				if ( $can_design ) {
+					esc_html_e( 'Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically.', 'gulo-link-in-bio' );
+				} else {
+					esc_html_e( 'Edit your profile, links and social links here. Design and technical settings are managed by administrators.', 'gulo-link-in-bio' );
+				}
+				?>
 			</p>
 
 			<form method="post" action="options.php" novalidate>
 				<?php settings_fields( self::SETTINGS_GROUP ); ?>
 
+				<?php if ( $can_design ) : ?>
 				<!-- ── Page ─────────────────────────────────────────── -->
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Gulo Link-in-Bio Page', 'gulo-link-in-bio' ); ?></h2>
@@ -233,11 +281,45 @@ class GULOLI_Admin {
 						</tr>
 					</table>
 				</div>
+				<?php endif; ?>
 
 				<!-- ── Profile ──────────────────────────────────────── -->
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Profile', 'gulo-link-in-bio' ); ?></h2>
 					<table class="form-table" role="presentation">
+						<?php if ( $can_design ) : ?>
+							<?php $profile_type = GULOLI_Social_Meta::profile_type( $s ); ?>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Profile Type', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<fieldset aria-describedby="lib-profile-type-desc">
+									<legend class="screen-reader-text"><?php esc_html_e( 'Profile type', 'gulo-link-in-bio' ); ?></legend>
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_type]"
+											value="<?php echo esc_attr( GULOLI_Settings::PROFILE_PERSON ); ?>"
+											<?php checked( $profile_type, GULOLI_Settings::PROFILE_PERSON ); ?>
+										/>
+										<?php esc_html_e( 'Person', 'gulo-link-in-bio' ); ?>
+									</label>
+									&nbsp;&nbsp;
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_type]"
+											value="<?php echo esc_attr( GULOLI_Settings::PROFILE_ORGANIZATION ); ?>"
+											<?php checked( $profile_type, GULOLI_Settings::PROFILE_ORGANIZATION ); ?>
+										/>
+										<?php esc_html_e( 'Organization (club, church, company, band …)', 'gulo-link-in-bio' ); ?>
+									</label>
+								</fieldset>
+								<p class="description" id="lib-profile-type-desc">
+									<?php esc_html_e( 'Tells search engines and social networks whether this page is about a person or an organization.', 'gulo-link-in-bio' ); ?>
+								</p>
+							</td>
+						</tr>
+						<?php endif; ?>
 						<tr>
 							<th scope="row">
 								<label for="lib-profile-name"><?php esc_html_e( 'Name', 'gulo-link-in-bio' ); ?></label>
@@ -307,9 +389,11 @@ class GULOLI_Admin {
 					</table>
 				</div>
 
+				<?php if ( $can_design ) : ?>
 				<!-- ── Appearance ───────────────────────────────────── -->
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Appearance', 'gulo-link-in-bio' ); ?></h2>
+					<?php $this->render_presets(); ?>
 					<table class="form-table" role="presentation">
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Background', 'gulo-link-in-bio' ); ?></th>
@@ -337,9 +421,20 @@ class GULOLI_Admin {
 										/>
 										<?php esc_html_e( 'Solid color', 'gulo-link-in-bio' ); ?>
 									</label>
+									&nbsp;&nbsp;
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[background_type]"
+											value="image"
+											<?php checked( $s['background_type'], 'image' ); ?>
+											class="lib-bg-type-radio"
+										/>
+										<?php esc_html_e( 'Image', 'gulo-link-in-bio' ); ?>
+									</label>
 								</fieldset>
 
-								<div id="lib-bg-gradient" class="lib-color-group<?php echo 'solid' === $s['background_type'] ? ' hidden' : ''; ?>">
+								<div id="lib-bg-gradient" class="lib-color-group<?php echo 'gradient' === $s['background_type'] ? '' : ' hidden'; ?>">
 									<label for="lib-gradient-start"><?php esc_html_e( 'Gradient Start', 'gulo-link-in-bio' ); ?></label>
 									<input
 										type="text"
@@ -360,7 +455,7 @@ class GULOLI_Admin {
 									/>
 								</div>
 
-								<div id="lib-bg-solid" class="lib-color-group<?php echo 'gradient' === $s['background_type'] ? ' hidden' : ''; ?>">
+								<div id="lib-bg-solid" class="lib-color-group<?php echo 'solid' === $s['background_type'] ? '' : ' hidden'; ?>">
 									<label for="lib-bg-color"><?php esc_html_e( 'Background Color', 'gulo-link-in-bio' ); ?></label>
 									<input
 										type="text"
@@ -370,6 +465,36 @@ class GULOLI_Admin {
 										class="lib-color-picker"
 										data-default-color="#1a1a2e"
 									/>
+								</div>
+
+								<?php
+								$bg_image_id  = (int) $s['background_image'];
+								$bg_image_url = $bg_image_id > 0 ? wp_get_attachment_image_url( $bg_image_id, 'medium' ) : '';
+								?>
+								<div id="lib-bg-image" class="lib-color-group<?php echo 'image' === $s['background_type'] ? '' : ' hidden'; ?>">
+									<input
+										type="hidden"
+										id="lib-bg-image-id"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[background_image]"
+										value="<?php echo esc_attr( (string) $bg_image_id ); ?>"
+									/>
+									<button type="button" id="lib-upload-bg-image" class="button">
+										<?php esc_html_e( 'Select Background Image', 'gulo-link-in-bio' ); ?>
+									</button>
+									<button type="button" id="lib-remove-bg-image" class="button button-link-delete<?php echo $bg_image_url ? '' : ' hidden'; ?>">
+										<?php esc_html_e( 'Remove', 'gulo-link-in-bio' ); ?>
+									</button>
+									<div class="lib-image-preview-wrap<?php echo $bg_image_url ? '' : ' hidden'; ?>">
+										<img id="lib-bg-image-preview" src="<?php echo esc_url( (string) $bg_image_url ); ?>" alt="" width="160" />
+									</div>
+									<p class="description">
+										<?php esc_html_e( 'An overlay keeps the profile text readable. Without a valid image, the background color is used.', 'gulo-link-in-bio' ); ?>
+									</p>
+									<?php if ( ! GULOLI_Frontend::overlay_for( (string) $s['profile_text_color'] )['reliable'] ) : ?>
+										<p class="notice notice-warning inline">
+											<?php esc_html_e( 'No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color.', 'gulo-link-in-bio' ); ?>
+										</p>
+									<?php endif; ?>
 								</div>
 							</td>
 						</tr>
@@ -442,6 +567,7 @@ class GULOLI_Admin {
 						</tr>
 					</table>
 				</div>
+				<?php endif; ?>
 
 				<!-- ── Links ────────────────────────────────────────── -->
 				<div class="lib-section">
@@ -459,6 +585,7 @@ class GULOLI_Admin {
 					>
 						<!-- Populated by admin.js from libAdmin.links -->
 					</div>
+					<p id="lib-links-status" class="screen-reader-text" role="status" aria-live="polite"></p>
 
 					<button type="button" id="lib-add-link" class="button button-secondary lib-add-link-btn">
 						<span aria-hidden="true">+</span>
@@ -470,6 +597,20 @@ class GULOLI_Admin {
 						<?php esc_html_e( 'Add Heading', 'gulo-link-in-bio' ); ?>
 					</button>
 
+					<?php if ( $can_design ) : ?>
+					<p class="lib-links-option">
+						<label>
+							<input
+								type="checkbox"
+								name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[links_open_new_tab]"
+								value="1"
+								<?php checked( ! empty( $s['links_open_new_tab'] ) ); ?>
+							/>
+							<?php esc_html_e( 'Open links in a new tab', 'gulo-link-in-bio' ); ?>
+						</label>
+					</p>
+					<?php endif; ?>
+
 					<!-- Hidden input: JS serializes link rows to JSON here before submit -->
 					<input
 						type="hidden"
@@ -479,9 +620,90 @@ class GULOLI_Admin {
 					/>
 				</div>
 
-				<!-- ── Social links ─────────────────────────────────── -->
-				<?php $this->render_social_section( $s ); ?>
+				<!-- ── Blog posts ───────────────────────────────────── -->
+				<div class="lib-section" id="lib-blog-section">
+					<h2 class="lib-section-title"><?php esc_html_e( 'Blog Posts', 'gulo-link-in-bio' ); ?></h2>
+					<p class="description">
+						<?php esc_html_e( 'Show your latest blog posts as link buttons below the links. New posts appear automatically.', 'gulo-link-in-bio' ); ?>
+					</p>
 
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Blog section', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<label>
+									<input
+										type="checkbox"
+										id="lib-blog-enabled"
+										aria-controls="lib-blog-options"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_enabled]"
+										value="1"
+										<?php checked( ! empty( $s['blog_enabled'] ) ); ?>
+									/>
+									<?php esc_html_e( 'Show the latest blog posts', 'gulo-link-in-bio' ); ?>
+								</label>
+							</td>
+						</tr>
+					</table>
+
+					<div id="lib-blog-options">
+						<table class="form-table" role="presentation">
+							<tr>
+								<th scope="row">
+									<label for="lib-blog-count"><?php esc_html_e( 'Number of posts', 'gulo-link-in-bio' ); ?></label>
+								</th>
+								<td>
+									<input
+										type="number"
+										id="lib-blog-count"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_count]"
+										value="<?php echo esc_attr( (string) GULOLI_Blog::clamp_count( $s['blog_count'] ) ); ?>"
+										min="<?php echo esc_attr( (string) GULOLI_Blog::MIN_COUNT ); ?>"
+										max="<?php echo esc_attr( (string) GULOLI_Blog::MAX_COUNT ); ?>"
+										class="small-text"
+									/>
+									<p class="description"><?php esc_html_e( 'Between 1 and 20. The newest posts come first.', 'gulo-link-in-bio' ); ?></p>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
+									<label for="lib-blog-label"><?php esc_html_e( 'Section heading', 'gulo-link-in-bio' ); ?></label>
+								</th>
+								<td>
+									<input
+										type="text"
+										id="lib-blog-label"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_section_label]"
+										placeholder="<?php echo esc_attr_x( 'Blog', 'default heading of the blog section', 'gulo-link-in-bio' ); ?>"
+										value="<?php echo esc_attr( $s['blog_section_label'] ); ?>"
+										class="regular-text"
+									/>
+								</td>
+							</tr>
+							<?php if ( $can_design ) : ?>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Post links', 'gulo-link-in-bio' ); ?></th>
+								<td>
+									<label>
+										<input
+											type="checkbox"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[blog_open_in_new_tab]"
+											value="1"
+											<?php checked( ! empty( $s['blog_open_in_new_tab'] ) ); ?>
+										/>
+										<?php esc_html_e( 'Open blog post links in a new tab', 'gulo-link-in-bio' ); ?>
+									</label>
+								</td>
+							</tr>
+							<?php endif; ?>
+						</table>
+					</div>
+				</div>
+
+				<!-- ── Social links ─────────────────────────────────── -->
+				<?php $this->render_social_section( $s, $can_design ); ?>
+
+				<?php if ( $can_design ) : ?>
 				<!-- ── Legal ───────────────────────────────────────────── -->
 				<div class="lib-section">
 					<h2 class="lib-section-title"><?php esc_html_e( 'Legal', 'gulo-link-in-bio' ); ?></h2>
@@ -545,8 +767,28 @@ class GULOLI_Admin {
 								</p>
 							</td>
 						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Performance', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<label>
+									<input
+										type="checkbox"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[clean_mode]"
+										value="1"
+										<?php checked( $s['clean_mode'] ); ?>
+									/>
+									<?php esc_html_e( 'Clean mode: do not load other plugins\' and the theme\'s styles and scripts on this page', 'gulo-link-in-bio' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'Only this plugin\'s files and the admin bar stay. Turn this off if analytics or a consent tool stops working.', 'gulo-link-in-bio' ); ?>
+								</p>
+							</td>
+						</tr>
 					</table>
 				</div>
+				<?php else : ?>
+					<?php $this->render_readonly_summary( $s ); ?>
+				<?php endif; ?>
 
 				<p class="submit lib-submit-row">
 					<?php submit_button( __( 'Save Settings', 'gulo-link-in-bio' ), 'primary', 'submit', false ); ?>
@@ -589,10 +831,11 @@ class GULOLI_Admin {
 	 * (empty) sortable list, the grouped platform picker and the hidden field
 	 * the script serializes the list into.
 	 *
-	 * @param array<string, mixed> $s Settings.
+	 * @param array<string, mixed> $s          Settings.
+	 * @param bool                 $can_design Whether the user may edit the design options.
 	 * @return void
 	 */
-	private function render_social_section( array $s ): void {
+	private function render_social_section( array $s, bool $can_design ): void {
 		$platforms = GULOLI_Social::get_platforms();
 		$by_group  = array();
 		foreach ( $platforms as $id => $platform ) {
@@ -639,6 +882,7 @@ class GULOLI_Admin {
 			</table>
 
 			<div id="lib-social-options">
+				<?php if ( $can_design ) : ?>
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Position', 'gulo-link-in-bio' ); ?></th>
@@ -726,6 +970,7 @@ class GULOLI_Admin {
 						</td>
 					</tr>
 				</table>
+				<?php endif; ?>
 
 				<h3><?php esc_html_e( 'Your social links', 'gulo-link-in-bio' ); ?></h3>
 				<p class="description">
@@ -778,6 +1023,151 @@ class GULOLI_Admin {
 			echo GULOLI_Social::build_sprite( $sprite_links );
 			?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Renders the style preset picker (design capability only; the caller checks it).
+	 *
+	 * Plain buttons: admin.js fills the form fields on click. Nothing is saved until
+	 * the form is submitted, and saving runs the normal sanitizers.
+	 *
+	 * @return void
+	 */
+	private function render_presets(): void {
+		?>
+		<div class="lib-presets" id="lib-presets">
+			<h3 id="lib-presets-title"><?php esc_html_e( 'Style presets', 'gulo-link-in-bio' ); ?></h3>
+			<p class="description" id="lib-presets-desc">
+				<?php
+				esc_html_e(
+					'Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings.',
+					'gulo-link-in-bio'
+				);
+				?>
+			</p>
+			<ul class="lib-preset-list" aria-labelledby="lib-presets-title" aria-describedby="lib-presets-desc">
+				<?php foreach ( GULOLI_Presets::get_all() as $id => $preset ) : ?>
+					<?php $v = $preset['values']; ?>
+					<li>
+						<button type="button" class="button lib-preset-btn" data-preset="<?php echo esc_attr( $id ); ?>">
+							<svg class="lib-preset-swatch" width="56" height="36" viewBox="0 0 56 36" aria-hidden="true" focusable="false">
+								<?php if ( 'solid' === $v['background_type'] ) : ?>
+									<rect width="56" height="36" fill="<?php echo esc_attr( $v['background_color'] ); ?>" />
+								<?php else : ?>
+									<rect width="28" height="36" fill="<?php echo esc_attr( $v['gradient_start'] ); ?>" />
+									<rect x="28" width="28" height="36" fill="<?php echo esc_attr( $v['gradient_end'] ); ?>" />
+								<?php endif; ?>
+								<?php $glass = 'glass' === $v['button_style']; ?>
+								<rect
+									x="8" y="13" width="40" height="10" rx="5"
+									fill="<?php echo esc_attr( $v['button_bg_color'] ); ?>"
+									fill-opacity="<?php echo $glass ? '0.3' : '1'; ?>"
+									stroke="<?php echo esc_attr( $v['profile_text_color'] ); ?>"
+									stroke-opacity="0.4"
+								/>
+							</svg>
+							<span><?php echo esc_html( $preset['label'] ); ?></span>
+						</button>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p id="lib-preset-status" class="lib-preset-status"></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Renders the read-only summary of the design and technical settings for editors.
+	 *
+	 * Plain text instead of disabled inputs, so screen readers read the values.
+	 *
+	 * @param array<string, mixed> $s Settings.
+	 * @return void
+	 */
+	private function render_readonly_summary( array $s ): void {
+		$page_title     = $s['page_id'] ? get_the_title( (int) $s['page_id'] ) : '';
+		$yes            = __( 'Yes', 'gulo-link-in-bio' );
+		$no             = __( 'No', 'gulo-link-in-bio' );
+		$none           = __( 'Not set', 'gulo-link-in-bio' );
+		$positions      = array(
+			'below-profile' => __( 'Below profile photo', 'gulo-link-in-bio' ),
+			'below-links'   => __( 'Below main links', 'gulo-link-in-bio' ),
+		);
+		$sizes          = array(
+			'sm' => __( 'Small', 'gulo-link-in-bio' ),
+			'md' => __( 'Medium', 'gulo-link-in-bio' ),
+			'lg' => __( 'Large', 'gulo-link-in-bio' ),
+		);
+		$styles         = array(
+			'mono'   => __( 'Monochrome (matches the button color)', 'gulo-link-in-bio' ),
+			'brand'  => __( 'Brand colors', 'gulo-link-in-bio' ),
+			'custom' => __( 'Custom color', 'gulo-link-in-bio' ),
+		);
+		$profile        = GULOLI_Social_Meta::profile_type( $s );
+		$bg_image_id    = (int) $s['background_image'];
+		$bg_title       = $bg_image_id > 0 ? get_the_title( $bg_image_id ) : '';
+		$bg_image_label = $bg_image_id > 0
+			? ( '' !== $bg_title ? $bg_title : '#' . $bg_image_id )
+			: $none;
+		$backgrounds    = array(
+			'gradient' => __( 'Gradient', 'gulo-link-in-bio' ),
+			'solid'    => __( 'Solid color', 'gulo-link-in-bio' ),
+			'image'    => __( 'Image', 'gulo-link-in-bio' ),
+		);
+
+		// Text rows: label => value. Colors are listed separately as swatch plus hex.
+		$rows = array(
+			__( 'Page', 'gulo-link-in-bio' )             => '' !== $page_title ? $page_title : $none,
+			__( 'Profile Type', 'gulo-link-in-bio' )     => GULOLI_Settings::PROFILE_ORGANIZATION === $profile
+				? __( 'Organization (club, church, company, band …)', 'gulo-link-in-bio' )
+				: __( 'Person', 'gulo-link-in-bio' ),
+			__( 'Background', 'gulo-link-in-bio' )       => $backgrounds[ $s['background_type'] ] ?? $backgrounds['gradient'],
+			__( 'Background image', 'gulo-link-in-bio' ) => $bg_image_label,
+			__( 'Button Style', 'gulo-link-in-bio' )     => 'glass' === $s['button_style'] ? __( 'Glass (frosted)', 'gulo-link-in-bio' ) : __( 'Solid', 'gulo-link-in-bio' ),
+			__( 'Open links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['links_open_new_tab'] ) ? $yes : $no,
+			__( 'Open blog post links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['blog_open_in_new_tab'] ) ? $yes : $no,
+			__( 'Position', 'gulo-link-in-bio' )         => $positions[ $s['social_position'] ] ?? $s['social_position'],
+			__( 'Icon size', 'gulo-link-in-bio' )        => $sizes[ $s['social_icon_size'] ] ?? $s['social_icon_size'],
+			__( 'Icon color', 'gulo-link-in-bio' )       => $styles[ $s['social_icon_style'] ] ?? $s['social_icon_style'],
+			__( 'Open social links in a new tab', 'gulo-link-in-bio' ) => ! empty( $s['social_open_new_tab'] ) ? $yes : $no,
+			__( 'Imprint URL (Impressum)', 'gulo-link-in-bio' ) => '' !== $s['imprint_url'] ? $s['imprint_url'] : $none,
+			__( 'Privacy Policy URL (Datenschutzerklärung)', 'gulo-link-in-bio' ) => '' !== $s['privacy_url'] ? $s['privacy_url'] : $none,
+			__( 'Exclude this page from search engines (noindex)', 'gulo-link-in-bio' ) => ! empty( $s['seo_noindex'] ) ? $yes : $no,
+			__( 'Clean mode', 'gulo-link-in-bio' )       => ! empty( $s['clean_mode'] ) ? $yes : $no,
+		);
+
+		$colors = array(
+			__( 'Gradient Start', 'gulo-link-in-bio' )     => $s['gradient_start'],
+			__( 'Gradient End', 'gulo-link-in-bio' )       => $s['gradient_end'],
+			__( 'Background Color', 'gulo-link-in-bio' )   => $s['background_color'],
+			__( 'Profile Text Color', 'gulo-link-in-bio' ) => $s['profile_text_color'],
+			__( 'Button Background', 'gulo-link-in-bio' )  => $s['button_bg_color'],
+			__( 'Button Text', 'gulo-link-in-bio' )        => $s['button_text_color'],
+			__( 'Custom icon color', 'gulo-link-in-bio' )  => $s['social_icon_color'],
+		);
+		?>
+		<details class="lib-section lib-readonly-summary">
+			<summary><h2 class="lib-section-title lib-summary-title"><?php esc_html_e( 'Design & technical settings (managed by administrators)', 'gulo-link-in-bio' ); ?></h2></summary>
+			<p class="description">
+				<?php esc_html_e( 'These settings can only be changed by administrators. You see the current values here for reference.', 'gulo-link-in-bio' ); ?>
+			</p>
+			<dl class="lib-summary-list">
+				<?php foreach ( $rows as $label => $value ) : ?>
+					<dt><?php echo esc_html( $label ); ?></dt>
+					<dd><?php echo esc_html( (string) $value ); ?></dd>
+				<?php endforeach; ?>
+				<?php foreach ( $colors as $label => $hex ) : ?>
+					<dt><?php echo esc_html( $label ); ?></dt>
+					<dd>
+						<svg class="lib-color-swatch" width="16" height="16" aria-hidden="true" focusable="false">
+							<rect width="16" height="16" fill="<?php echo esc_attr( (string) sanitize_hex_color( (string) $hex ) ); ?>" />
+						</svg>
+						<?php echo esc_html( (string) $hex ); ?>
+					</dd>
+				<?php endforeach; ?>
+			</dl>
+		</details>
 		<?php
 	}
 
