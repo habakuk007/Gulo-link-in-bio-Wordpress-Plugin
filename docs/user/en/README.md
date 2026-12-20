@@ -37,7 +37,7 @@ The settings page has two levels of access:
 | Role | What the role can do |
 |------|----------------------|
 | Administrator | Everything: all sections described in this guide. |
-| Editor | Edit the content: **Name**, **Bio / Tagline**, **Profile Image URL**, the list of **Links**, and the social icons (switch the row on or off and manage **Your social links**). Below the content, Editors see a closed section **Design & technical settings (managed by administrators)**. Opening it shows the current values as plain text; there is nothing to edit. Editors can save and use **View page** as usual. |
+| Editor | Edit the content: **Name**, **Bio / Tagline**, **Profile Image URL**, the list of **Links**, and the social icons (switch the row on or off and manage **Your social links**). Below the content, Editors see a closed section **Design & technical settings (managed by administrators)**. Opening it shows a small preview of the page and the current values as plain text, grouped like the Administrator's sections. Only values that apply are listed: with an image background, for example, the picture, its overlay and the fallback color instead of the gradient colors. There is nothing to edit. Editors can save and use **View page** as usual. |
 
 Only Administrators can change the design and technical settings: the **Page** selection, **Profile Type**, everything under **Appearance**, **Open links in a new tab**, the social icon position, size, style, color and new-tab option, the **Legal** URLs, **noindex**, and **Clean mode**. The sections for Administrators only are marked below. When an Editor saves, these values stay exactly as an Administrator set them.
 
@@ -77,7 +77,7 @@ Editors see the content sections and, at the bottom, the closed section **Design
 
 ![Appearance settings with the Style presets Dark, Light, Minimal, Colorful and Glass, the Colorful preset applied with its confirmation message, followed by the filled-in background, text color, button style and button colors](../images/settings-presets.png)
 
-**Image** background: click **Select Background Image** to pick a picture from the Media Library, or **Remove** to clear it. The plugin adds a dark or light overlay on top of the picture so that the profile text stays readable; you do not set the overlay yourself. If the picture is missing or no longer valid, the page uses the Background Color instead. If your Profile Text Color is a mid-tone, no overlay can keep it readable on every picture and the settings page shows a warning; choose a lighter or darker text color then.
+**Image** background: click **Select Background Image** to pick a picture from the Media Library, or **Remove** to clear it. The plugin adds a dark or light overlay on top of the picture so that the profile text stays readable; you do not set the overlay yourself. The **Background Color** field stays visible below the picture: it shows while the picture loads and replaces it if the picture is missing or no longer valid. If your Profile Text Color is a mid-tone, no overlay can keep it readable on every picture and the settings page shows a warning; choose a lighter or darker text color then.
 
 Tip: keep a text contrast of at least 4.5:1 so everyone can read the page. For more design changes see the [Styling API](../../dev/styling.md).
 

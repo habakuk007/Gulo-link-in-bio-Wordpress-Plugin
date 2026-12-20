@@ -325,11 +325,61 @@
 	cursor: pointer;
 }
 
+.lib-readonly-summary[open] > summary {
+	margin-bottom: 0.5rem;
+}
+
+.lib-summary-layout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	align-items: flex-start;
+	margin-top: 12px;
+}
+
+.lib-summary-preview {
+	flex: 0 0 auto;
+	width: 150px;
+	margin: 0;
+}
+
+.lib-design-preview {
+	display: block;
+}
+
+.lib-summary-preview .description {
+	margin-top: 6px;
+}
+
+.lib-summary-groups {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.lib-summary-group-title {
+	margin: 1.25em 0 0;
+	font-size: 0.875rem;
+}
+
+.lib-summary-group-title:first-child {
+	margin-top: 0;
+}
+
+.lib-summary-thumb {
+	display: block;
+	width: auto;
+	max-width: 160px;
+	height: auto;
+	max-height: 120px;
+	margin-bottom: 4px;
+	border: 1px solid #8c8f94;
+}
+
 .lib-summary-list {
 	display: grid;
-	grid-template-columns: max-content 1fr;
+	grid-template-columns: minmax(0, 16em) minmax(0, 1fr);
 	gap: 6px 20px;
-	margin: 12px 0 0;
+	margin: 8px 0 0;
 }
 
 .lib-summary-list dt {
@@ -349,10 +399,8 @@
 }
 
 .lib-summary-title {
-	display: inline;
-	margin: 0;
-	padding: 0;
-	border: 0;
+	margin-bottom: 0;
+	font-weight: 600;
 }
 
 .lib-move .button[aria-disabled="true"] {

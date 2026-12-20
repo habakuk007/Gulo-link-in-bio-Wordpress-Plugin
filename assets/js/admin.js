@@ -49,7 +49,8 @@
 	function updateBgVisibility() {
 		const type = $bgTypeRadios.filter( ':checked' ).val();
 		$bgGradient.toggleClass( 'hidden', 'gradient' !== type );
-		$bgSolid.toggleClass( 'hidden', 'solid' !== type );
+		// The background color is also the fallback under an image.
+		$bgSolid.toggleClass( 'hidden', 'solid' !== type && 'image' !== type );
 		$bgImage.toggleClass( 'hidden', 'image' !== type );
 	}
 

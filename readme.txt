@@ -161,7 +161,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Fixed: Focus rings of link buttons and social icons use the profile text color, so they stay visible on light backgrounds (also in Windows high-contrast mode).
 * Fixed: The social icon row has space to the links next to it.
 * Fixed: Screen-reader labels of link buttons no longer contain stray whitespace.
+* Fixed: With an image background, the Background Color field stays visible. That color shows while the picture loads and replaces a missing picture, but could only be changed by switching to Solid color.
 * Fixed: `rel="me"` and the structured-data `sameAs` list only cover profiles, not WhatsApp, Telegram, Discord, Signal or Slack links, e-mail or feeds. Platforms added with the `guloli_social_platforms` filter can set `rel_me`.
+* Improved: The read-only design summary for Editors starts with a small preview of the page and groups the values like the Administrator's sections. It only lists values that apply: with an image background, the picture as a thumbnail, its overlay and the fallback background color instead of the gradient colors; the custom icon color only with the custom icon style.
 
 = 1.0.0 =
 * Added: Editors and Administrators now have separate roles in the settings page. Editors manage the content (profile name, bio and image, links, social links, the Blog section); design and technical settings need the new `guloli_manage_design` capability, granted to Administrators only. Editors see those settings as a read-only summary.

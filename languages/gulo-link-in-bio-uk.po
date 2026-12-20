@@ -721,3 +721,28 @@ msgstr "Працює на %s"
 #: templates/social-links.php:20
 msgid "Social media profiles"
 msgstr "Профілі в соцмережах"
+
+msgid "Overlay"
+msgstr "Шар"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Dark, %d%% opacity"
+msgstr "Темний, непрозорість %d%%"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Light, %d%% opacity"
+msgstr "Світлий, непрозорість %d%%"
+
+msgid "Missing: the fallback color is shown instead."
+msgstr "Відсутнє: натомість показано резервний колір."
+
+msgid "Background Color (fallback)"
+msgstr "Колір фону (резервний)"
+
+msgid "Legal and SEO"
+msgstr "Юридичні відомості та SEO"
+
+msgid "Approximate preview. \"View page\" shows the real page."
+msgstr "Приблизний попередній перегляд. «Переглянути сторінку» показує справжню сторінку."
