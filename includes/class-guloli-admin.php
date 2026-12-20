@@ -852,7 +852,7 @@ class GULOLI_Admin {
 			'lg' => __( 'Large', 'gulo-link-in-bio' ),
 		);
 		$styles    = array(
-			'mono'   => __( 'Monochrome (matches the button color)', 'gulo-link-in-bio' ),
+			'mono'   => __( 'Monochrome (matches the text color)', 'gulo-link-in-bio' ),
 			'brand'  => __( 'Brand colors', 'gulo-link-in-bio' ),
 			'custom' => __( 'Custom color', 'gulo-link-in-bio' ),
 		);
@@ -1193,7 +1193,7 @@ class GULOLI_Admin {
 			'lg' => __( 'Large', 'gulo-link-in-bio' ),
 		);
 		$styles    = array(
-			'mono'   => __( 'Monochrome (matches the button color)', 'gulo-link-in-bio' ),
+			'mono'   => __( 'Monochrome (matches the text color)', 'gulo-link-in-bio' ),
 			'brand'  => __( 'Brand colors', 'gulo-link-in-bio' ),
 			'custom' => __( 'Custom color', 'gulo-link-in-bio' ),
 		);
@@ -1330,7 +1330,8 @@ class GULOLI_Admin {
 		} elseif ( 'brand' === $s['social_icon_style'] ) {
 			$icon_colors = array( '#1877f2', '#e4405f', '#25d366' );
 		} else {
-			$icon_colors = array_fill( 0, 3, $glass ? $text : $btn_bg );
+			// Monochrome icons sit on the page background and use the profile text color.
+			$icon_colors = array_fill( 0, 3, $text );
 		}
 
 		$buttons_y = ( $show_social && $social_top ) ? 98 : 86;

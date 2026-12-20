@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T20:33:35+00:00\n"
+"POT-Creation-Date: 2026-12-20T20:55:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gulo-link-in-bio\n"
@@ -498,7 +498,7 @@ msgstr ""
 
 #: includes/class-guloli-admin.php:855
 #: includes/class-guloli-admin.php:1196
-msgid "Monochrome (matches the button color)"
+msgid "Monochrome (matches the text color)"
 msgstr ""
 
 #: includes/class-guloli-admin.php:856
@@ -636,36 +636,36 @@ msgstr ""
 msgid "Clean mode"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1425
-#: includes/class-guloli-admin.php:1427
+#: includes/class-guloli-admin.php:1426
+#: includes/class-guloli-admin.php:1428
 msgid "Design & technical settings (managed by administrators)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1429
+#: includes/class-guloli-admin.php:1430
 msgid "These settings can only be changed by administrators. You see the current values here for reference."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1434
+#: includes/class-guloli-admin.php:1435
 msgid "Approximate preview. \"View page\" shows the real page."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1498
+#: includes/class-guloli-admin.php:1499
 msgid "View page (opens in new tab)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1499
+#: includes/class-guloli-admin.php:1500
 msgid "View page"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1507
+#: includes/class-guloli-admin.php:1508
 msgid "Select a page above and save the settings to view it."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1509
+#: includes/class-guloli-admin.php:1510
 msgid "The selected page no longer exists. Select another page and save the settings."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1511
+#: includes/class-guloli-admin.php:1512
 msgid "Publish the selected page to view it."
 msgstr ""
 

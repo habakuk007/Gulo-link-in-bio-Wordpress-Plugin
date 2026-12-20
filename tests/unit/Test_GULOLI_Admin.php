@@ -379,6 +379,24 @@ final class Test_GULOLI_Admin extends TestCase {
 	}
 
 	/**
+	 * Monochrome icons use the profile text color, also with solid buttons.
+	 */
+	public function test_design_preview_draws_mono_icons_in_text_color(): void {
+		$s = $this->summary_settings(
+			array(
+				'social_enabled'     => true,
+				'profile_text_color' => '#123456',
+			)
+		);
+
+		ob_start();
+		GULOLI_Admin::render_design_preview( $s );
+		$html = (string) ob_get_clean();
+
+		$this->assertSame( 3, substr_count( $html, 'r="3.5" fill="#123456"' ) );
+	}
+
+	/**
 	 * Glass buttons are drawn as a faint tint with an outline.
 	 */
 	public function test_design_preview_draws_glass_buttons_as_tint(): void {

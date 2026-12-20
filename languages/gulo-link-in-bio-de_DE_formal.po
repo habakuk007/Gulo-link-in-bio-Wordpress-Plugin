@@ -461,8 +461,8 @@ msgid "Large"
 msgstr "Groß"
 
 #: includes/class-guloli-admin.php:855 includes/class-guloli-admin.php:1103
-msgid "Monochrome (matches the button color)"
-msgstr "Einfarbig (passend zur Button-Farbe)"
+msgid "Monochrome (matches the text color)"
+msgstr "Einfarbig (passend zur Textfarbe)"
 
 #: includes/class-guloli-admin.php:856 includes/class-guloli-admin.php:1104
 msgid "Brand colors"
