@@ -400,21 +400,14 @@ body.lib-page {
 	justify-content: center;
 	padding: 0.5rem;
 	border-radius: 50%;
-	color: var(--lib-btn-bg);
+
+	/* Icons sit on the page background, like the profile text, so they share its color. */
+	color: var(--lib-text-color);
 	transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/*
- * A glass button shows its color only as a faint tint; what reads as "the
- * button color" is its text. Mono icons follow that, so white icons do not
- * vanish on a light background.
- */
-.lib-btn-glass .lib-social-mono .lib-social-link {
-	color: var(--lib-text-color);
-}
-
 .lib-social-custom .lib-social-link {
-	color: var(--lib-social-color, var(--lib-btn-bg));
+	color: var(--lib-social-color, var(--lib-text-color));
 }
 
 /* Brand colors sit on a fixed chip (white, or dark for light brand colors) so the 3:1 contrast holds on any theme. */
