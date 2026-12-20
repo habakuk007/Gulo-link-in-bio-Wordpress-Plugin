@@ -29,8 +29,8 @@ msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta t
 msgstr "<strong>Funktioniert sauber mit Yoast SEO</strong> – vermeidet doppelte Meta-Tags"
 
 #. Found in description list item.
-msgid "<strong>Legal footer</strong> — optional Imprint and Privacy Policy links for GDPR / Impressum compliance"
-msgstr "<strong>Rechtlicher Footer</strong> – optionale Links zu Impressum und Datenschutzerklärung für die Einhaltung von DSGVO und Impressumspflicht"
+msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
+msgstr "<strong>Rechtlicher Footer</strong> – optionale Links zu deinem Impressum und deiner Datenschutzerklärung im Seitenfooter"
 
 #. Found in faq paragraph.
 msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."

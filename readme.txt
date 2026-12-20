@@ -45,7 +45,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 * **Social icon row** — 60+ platforms (including the Fediverse) as a compact row of icons, reorderable, in three sizes and color modes
 * **Theming** — five one-click style presets, gradient or solid background, custom button colors (solid or glass/frosted style), custom text color
 * **SEO options** — optional noindex to keep the page out of search results
-* **Legal footer** — optional Imprint and Privacy Policy links for GDPR / Impressum compliance
+* **Legal footer** — optional links to your Imprint and Privacy Policy in the page footer
 * **Works cleanly with Yoast SEO** — avoids duplicate meta tags
 * **Cache friendly** — purges the page from popular caching plugins when you save
 * **Editor access** — Editors can manage the profile and links; design and technical settings stay with Administrators (two custom capabilities)

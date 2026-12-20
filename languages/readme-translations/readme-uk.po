@@ -29,8 +29,8 @@ msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta t
 msgstr "<strong>Коректно працює з Yoast SEO</strong> — уникає дублювання метатегів"
 
 #. Found in description list item.
-msgid "<strong>Legal footer</strong> — optional Imprint and Privacy Policy links for GDPR / Impressum compliance"
-msgstr "<strong>Юридичний футер</strong> — необов’язкові посилання на вихідні дані (Impressum) і політику конфіденційності для відповідності GDPR"
+msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
+msgstr "<strong>Юридичний футер</strong> — необов’язкові посилання на ваші вихідні дані (Impressum) і політику конфіденційності у футері сторінки"
 
 #. Found in faq paragraph.
 msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
