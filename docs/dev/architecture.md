@@ -11,6 +11,7 @@ includes/
   class-guloli-plugin.php      singleton boot class; activate and deactivate
   class-guloli-settings.php    GULOLI_Settings: get(), get_links(), sanitize callbacks
   class-guloli-blog.php        GULOLI_Blog: newest posts for the Blog section, 5-minute per-language transient, version-based flush
+  class-guloli-presets.php     GULOLI_Presets: style preset definitions (admin picker data)
   class-guloli-social.php      GULOLI_Social: platform catalogue, social link sanitizing, SVG sprite
   social-platforms.php         default platform catalogue (returned array)
   class-guloli-admin.php       menu, Settings API registration, settings page, page cache purge
@@ -36,6 +37,7 @@ Everything that is not needed at runtime is listed in `.distignore` and stays ou
 |-------|------|
 | `GULOLI_Plugin` | Singleton. Loads the other classes, grants `guloli_manage_settings` to administrators and editors and `guloli_manage_design` to administrators only on activation (and on upgrade, when an administrator lacks one of them), removes both on deactivation |
 | `GULOLI_Settings` | Reads the options with defaults, decodes the links, holds the `sanitize_*` callbacks that guard data integrity; `sanitize_settings` enforces the capability split (see below) |
+| `GULOLI_Presets` | The one-click style presets (Dark, Light, Minimal, Colorful, Glass): a constant map of existing design values plus translated labels; see [Style presets](#style-presets) |
 | `GULOLI_Social` | The social platform catalogue (filter `guloli_social_platforms`), allowlist and URL sanitizing for `social_links`, the visible-links list, the inline SVG sprite and the brand/custom color CSS |
 | `GULOLI_Admin` | Top-level menu (position 81), Settings API registration, the settings page with a "View page" link to the saved page (published pages only, otherwise a hint), the plugin action link; a "Documentation" link at the top of the page (`get_docs_url()` maps the user locale to the GitHub Pages guide `user/<lang>/` for en, de, fr, es and uk, English fallback; a plain link, the plugin never requests that host); purges page caches when the settings change; renders the design and technical sections only for `guloli_manage_design` and a read-only summary for everyone else |
 | `GULOLI_SEO_Compat` | Feeds the profile title, description, image, type and noindex into Rank Math, AIOSEO, SEOPress and The SEO Framework through their filters (see below); pure value builders are static and unit-tested |
@@ -122,6 +124,15 @@ One settings page, two capabilities:
 | `guloli_manage_design` | Administrators | Design and technical: `page_id`, `profile_type`, `links_open_new_tab`, all appearance keys (`background_type`, `background_image`, `background_color`, `gradient_*`, `button_*`, `profile_text_color`), `social_position`, `social_icon_*`, `social_open_new_tab`, `blog_open_in_new_tab`, `imprint_url`, `privacy_url`, `seo_noindex`, `clean_mode` |
 
 The key lists live in `GULOLI_Settings` (`CONTENT_KEYS`, `CAP_CONTENT`, `CAP_DESIGN`). A user without `guloli_manage_design` sees an editable content form plus a closed `<details>` with a read-only text summary of the design values (no disabled inputs). `assets/js/admin.js` initializes the color pickers only when `guloAdmin.canDesign` is true. Sites that want editors to keep design access can grant `guloli_manage_design` with a role-editor plugin.
+
+## Style presets
+
+`GULOLI_Presets::PRESETS` maps a preset id to values of existing design settings only: `background_type`, `gradient_start`, `gradient_end`, `background_color`, `profile_text_color`, `button_style`, `button_bg_color`, `button_text_color`. There is no new option, no stored preset id and no per-preset layout.
+
+- **Admin only, no save.** `GULOLI_Admin::render_presets()` prints one plain `<button>` per preset at the top of the Appearance section, inside the `guloli_manage_design` block; `enqueue_assets()` localizes the preset data (`guloAdmin.presets`) only for that capability, so Editors get neither the buttons nor the data. A click runs `applyPreset()` in `assets/js/admin.js`, which sets the color pickers (`wpColorPicker( 'color', hex )`), the background type and the button style, and announces the result through `wp.a11y.speak()` plus a visible status line. Nothing is stored until the user saves; the normal `sanitize_settings()` path (hex colors, allowlisted enums, capability split) then applies, so a preset can never write more than a hand-edited form could.
+- **Background.** Presets use a gradient or solid background and switch `background_type` away from `image`. They never touch `background_image`, so the chosen photo is kept and returns when the user selects "Image" again. Both color pairs (gradient and solid) are always filled so a later switch of the background type still looks coherent.
+- **Contrast.** Every preset meets WCAG AA (4.5:1): the profile text on each background color, and the button text on the button background. For the glass button style the profile text is checked over the page color tinted with the button color at the hover opacity (28%). `Test_GULOLI_Presets` checks this for all presets, so a new preset that fails breaks the build.
+- **Adding a preset.** Add an entry to `PRESETS` and a label in `get_labels()` (and translate it). Keep all eight keys, and use a gradient or solid background.
 
 ## Constants
 

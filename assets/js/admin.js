@@ -5,6 +5,7 @@
  *  - Dynamic links repeater (add / remove / reorder via sortable)
  *  - WordPress media uploader for profile image and background image
  *  - Background-type radio toggle (gradient, solid or image)
+ *  - Style presets (fill the design fields on click, without saving)
  *  - wp-color-picker initialization
  *  - JSON serialization of links into the hidden field before form submit
  *  - Social links picker (add / remove / reorder platform rows)
@@ -54,6 +55,67 @@
 
 	$bgTypeRadios.on( 'change', updateBgVisibility );
 	updateBgVisibility();
+
+	// ── Style presets ───────────────────────────────────────────────
+
+	// Maps preset keys to their form fields; colors use the color picker widget.
+	const presetColorFields = {
+		gradient_start: '#lib-gradient-start',
+		gradient_end: '#lib-gradient-end',
+		background_color: '#lib-bg-color',
+		profile_text_color: '#lib-text-color',
+		button_bg_color: '#lib-btn-bg',
+		button_text_color: '#lib-btn-text',
+	};
+
+	/**
+	 * Fills the design fields from a preset. Nothing is saved; the user can still
+	 * change every value and must click "Save Settings".
+	 *
+	 * @param {Object} preset Preset with a label and a values map.
+	 */
+	function applyPreset( preset ) {
+		const values = preset.values || {};
+
+		$.each( presetColorFields, function( key, selector ) {
+			if ( values[ key ] ) {
+				$( selector ).wpColorPicker( 'color', values[ key ] );
+			}
+		} );
+
+		if ( values.background_type ) {
+			$bgTypeRadios
+				.filter( function() {
+					return this.value === values.background_type;
+				} )
+				.prop( 'checked', true )
+				.trigger( 'change' );
+		}
+
+		if ( values.button_style ) {
+			$( 'input[name$="[button_style]"]' )
+				.filter( function() {
+					return this.value === values.button_style;
+				} )
+				.prop( 'checked', true );
+		}
+
+		const message = fill( i18n.presetApplied, preset.label );
+		$( '#lib-preset-status' ).text( message );
+		if ( window.wp && wp.a11y && wp.a11y.speak ) {
+			wp.a11y.speak( message );
+		}
+	}
+
+	// The presets are only localized (and rendered) for users with the design capability.
+	if ( guloAdmin.canDesign && guloAdmin.presets ) {
+		$( '#lib-presets' ).on( 'click', '.lib-preset-btn', function() {
+			const preset = guloAdmin.presets[ $( this ).attr( 'data-preset' ) ];
+			if ( preset ) {
+				applyPreset( preset );
+			}
+		} );
+	}
 
 	// ── Media uploader ──────────────────────────────────────────────
 

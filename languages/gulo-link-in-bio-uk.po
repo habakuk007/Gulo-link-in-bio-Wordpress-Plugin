@@ -326,3 +326,37 @@ msgstr "Документація (відкривається у новій вк�
 #: includes/class-guloli-admin.php
 msgid "Documentation"
 msgstr "Документація"
+
+#: includes/class-guloli-presets.php
+msgid "Dark"
+msgstr "Темна"
+
+#: includes/class-guloli-presets.php
+msgid "Light"
+msgstr "Світла"
+
+#: includes/class-guloli-presets.php
+msgid "Minimal"
+msgstr "Мінімалістична"
+
+#: includes/class-guloli-presets.php
+msgid "Colorful"
+msgstr "Кольорова"
+
+#: includes/class-guloli-presets.php
+msgid "Glass"
+msgstr "Скло"
+
+#: includes/class-guloli-admin.php
+msgid "Style presets"
+msgstr "Готові стилі"
+
+#: includes/class-guloli-admin.php
+msgid "Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings."
+msgstr "Виберіть готовий стиль, щоб заповнити налаштування фону, тексту та кнопок нижче. Потім можна змінити кожне значення, а збереження відбудеться лише після натискання «Зберегти налаштування»."
+
+#. translators: %s: style preset name, e.g. Dark
+#: includes/class-guloli-admin.php
+#, php-format
+msgid "%s preset applied. Nothing is saved until you click Save Settings."
+msgstr "Стиль «%s» застосовано. Нічого не збережено, доки ви не натиснете «Зберегти налаштування»."

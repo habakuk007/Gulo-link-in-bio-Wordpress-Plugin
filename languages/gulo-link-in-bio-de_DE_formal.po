@@ -669,3 +669,37 @@ msgstr "Eine Überlagerung sorgt dafür, dass der Profiltext gut lesbar bleibt. 
 #: includes/class-guloli-admin.php
 msgid "No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color."
 msgstr "Bei einer mittleren Textfarbe kann keine Überlagerung sie auf jedem Foto lesbar halten. Wählen Sie eine hellere oder dunklere Textfarbe."
+
+#: includes/class-guloli-presets.php
+msgid "Dark"
+msgstr "Dunkel"
+
+#: includes/class-guloli-presets.php
+msgid "Light"
+msgstr "Hell"
+
+#: includes/class-guloli-presets.php
+msgid "Minimal"
+msgstr "Minimal"
+
+#: includes/class-guloli-presets.php
+msgid "Colorful"
+msgstr "Farbenfroh"
+
+#: includes/class-guloli-presets.php
+msgid "Glass"
+msgstr "Glas"
+
+#: includes/class-guloli-admin.php
+msgid "Style presets"
+msgstr "Stil-Vorlagen"
+
+#: includes/class-guloli-admin.php
+msgid "Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings."
+msgstr "Wählen Sie eine Vorlage, um die Einstellungen für Hintergrund, Text und Buttons unten auszufüllen. Sie können danach jeden Wert noch ändern, und es wird erst gespeichert, wenn Sie auf „Einstellungen speichern“ klicken."
+
+#. translators: %s: style preset name, e.g. Dark
+#: includes/class-guloli-admin.php
+#, php-format
+msgid "%s preset applied. Nothing is saved until you click Save Settings."
+msgstr "Vorlage „%s“ angewendet. Es wird erst gespeichert, wenn Sie auf „Einstellungen speichern“ klicken."

@@ -73,6 +73,10 @@ So sieht ein Redakteur die Seite: die Inhaltsfelder und ganz unten den geschloss
 
 ![Screenshot: Einstellungen zum Erscheinungsbild mit ausgewähltem Bild-Hintergrund (Select Background Image, Vorschau und Hinweis zur Überlagerung), darunter Textfarbe, Button-Stil und Button-Farben (Oberfläche auf Englisch)](../images/settings-appearance.png)
 
+**Stil-Vorlagen:** Klicke oben im Bereich „Erscheinungsbild“ auf **Dunkel**, **Hell**, **Minimal**, **Farbenfroh** oder **Glas**, um Hintergrund-, Text- und Button-Einstellungen in einem Schritt auszufüllen. Eine Vorlage füllt nur die Felder darunter aus und speichert nichts. Prüfe das Ergebnis, ändere beliebige Werte und klicke auf **Einstellungen speichern**, um es zu behalten. Eine Vorlage setzt einen Verlauf oder eine einfarbige Fläche als Hintergrund und ersetzt dadurch im Formular die Auswahl „Bild“; das gewählte Bild bleibt erhalten und ist wieder da, sobald du erneut **Bild** wählst. Alle Vorlagen halten einen Textkontrast von mindestens 4,5:1 ein.
+
+![Screenshot: Einstellungen zum Erscheinungsbild mit den Stil-Vorlagen Dunkel, Hell, Minimal, Farbenfroh und Glas, angewendeter Vorlage „Colorful“ mit Bestätigungsmeldung, darunter die ausgefüllten Felder für Hintergrund, Textfarbe, Button-Stil und Button-Farben (Oberfläche auf Englisch)](../images/settings-presets.png)
+
 **Bild**-Hintergrund: Klicke auf **Hintergrundbild auswählen**, um ein Bild aus der Mediathek zu wählen, oder auf **Entfernen**, um es zu entfernen. Das Plugin legt eine dunkle oder helle Überlagerung über das Bild, damit der Profiltext lesbar bleibt; die Überlagerung stellst du nicht selbst ein. Fehlt das Bild oder ist es nicht mehr gültig, nutzt die Seite stattdessen die Hintergrundfarbe. Ist deine Profil-Textfarbe ein mittlerer Ton, kann keine Überlagerung sie auf jedem Bild lesbar halten, und die Einstellungsseite zeigt eine Warnung; wähle dann eine hellere oder dunklere Textfarbe.
 
 Tipp: Halte einen Textkontrast von mindestens 4,5:1 ein, damit alle die Seite lesen können. Weitere Anpassungen findest du in der [Styling-API](../../dev/styling.md) (auf Englisch).

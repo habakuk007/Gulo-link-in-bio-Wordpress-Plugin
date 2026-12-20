@@ -359,3 +359,38 @@
 	cursor: default;
 	opacity: 0.5;
 }
+
+/* ── Style presets ────────────────────────────────────────────────── */
+.lib-preset-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lib-preset-btn.button {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	height: auto;
+	min-width: 88px;
+	padding: 8px 12px;
+}
+
+.lib-preset-swatch {
+	display: block;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+}
+
+.lib-preset-status {
+	margin: 10px 0 0;
+	font-weight: 600;
+}
+
+.lib-preset-status:empty {
+	display: none;
+}

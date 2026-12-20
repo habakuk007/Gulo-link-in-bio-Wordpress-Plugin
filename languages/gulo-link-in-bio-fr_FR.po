@@ -326,3 +326,37 @@ msgstr "Documentation (ouvre dans un nouvel onglet)"
 #: includes/class-guloli-admin.php
 msgid "Documentation"
 msgstr "Documentation"
+
+#: includes/class-guloli-presets.php
+msgid "Dark"
+msgstr "Sombre"
+
+#: includes/class-guloli-presets.php
+msgid "Light"
+msgstr "Clair"
+
+#: includes/class-guloli-presets.php
+msgid "Minimal"
+msgstr "Minimal"
+
+#: includes/class-guloli-presets.php
+msgid "Colorful"
+msgstr "Coloré"
+
+#: includes/class-guloli-presets.php
+msgid "Glass"
+msgstr "Verre"
+
+#: includes/class-guloli-admin.php
+msgid "Style presets"
+msgstr "Styles prédéfinis"
+
+#: includes/class-guloli-admin.php
+msgid "Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings."
+msgstr "Choisissez un style prédéfini pour remplir les réglages d’arrière-plan, de texte et de boutons ci-dessous. Vous pouvez ensuite modifier chaque valeur, et rien n’est enregistré tant que vous ne cliquez pas sur « Enregistrer les réglages »."
+
+#. translators: %s: style preset name, e.g. Dark
+#: includes/class-guloli-admin.php
+#, php-format
+msgid "%s preset applied. Nothing is saved until you click Save Settings."
+msgstr "Style « %s » appliqué. Rien n’est enregistré tant que vous ne cliquez pas sur « Enregistrer les réglages »."
