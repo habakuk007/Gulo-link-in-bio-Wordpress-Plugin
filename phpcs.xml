@@ -2,7 +2,18 @@
 <ruleset name="Gulo Link-in-Bio WPCS">
 	<description>WordPress Coding Standards for the Gulo Link-in-Bio plugin.</description>
 
-	<file>.</file>
+	<!-- Scan only the PHP the plugin owns. Pointing at "." makes PHPCS walk vendor/, node_modules/ and any nested
+	     .claude/worktrees/ checkouts before the exclude patterns filter them out, which is very slow.
+	     When a new top-level PHP file or directory is added, list it here too, or it is not linted. -->
+	<file>gulo-link-in-bio.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+	<file>templates</file>
+	<file>tests</file>
+
+	<!-- Cache results (stored in the system temp directory, not in the repo). -->
+	<arg name="cache"/>
+	<arg name="parallel" value="8"/>
 
 	<exclude-pattern>vendor/*</exclude-pattern>
 	<exclude-pattern>node_modules/*</exclude-pattern>
