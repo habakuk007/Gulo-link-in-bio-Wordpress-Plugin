@@ -9,6 +9,7 @@ use Brain\Monkey;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname( __DIR__, 2 ) . '/includes/class-guloli-settings.php';
+require_once dirname( __DIR__, 2 ) . '/includes/class-guloli-frontend.php';
 require_once dirname( __DIR__, 2 ) . '/includes/class-guloli-admin.php';
 
 /**
@@ -241,5 +242,143 @@ final class Test_GULOLI_Admin extends TestCase {
 			'other'         => array( 'ja', 'en' ),
 			'empty'         => array( '', 'en' ),
 		);
+	}
+
+	/**
+	 * Returns default settings for the summary tests, merged with overrides.
+	 *
+	 * @param array<string, mixed> $overrides Values to change.
+	 * @return array<string, mixed>
+	 */
+	private function summary_settings( array $overrides = array() ): array {
+		$this->stub_output_functions();
+		Monkey\Functions\when( 'get_bloginfo' )->justReturn( 'Example' );
+		Monkey\Functions\when( 'sanitize_hex_color' )->alias(
+			static function ( $color ) {
+				return preg_match( '/^#([0-9a-f]{3}){1,2}$/i', (string) $color ) ? $color : null;
+			}
+		);
+		return array_merge( GULOLI_Settings::get_defaults(), $overrides );
+	}
+
+	/**
+	 * Flattens the summary groups to label => row.
+	 *
+	 * @param array<int, array<string, mixed>> $groups Groups from get_summary_groups().
+	 * @return array<string, array<string, string>>
+	 */
+	private function summary_rows( array $groups ): array {
+		$rows = array();
+		foreach ( $groups as $group ) {
+			foreach ( $group['rows'] as $row ) {
+				$rows[ $row['label'] ] = $row;
+			}
+		}
+		return $rows;
+	}
+
+	/**
+	 * A gradient background lists both gradient colors and no background or image rows.
+	 */
+	public function test_summary_lists_only_gradient_colors_for_a_gradient(): void {
+		$rows = $this->summary_rows( GULOLI_Admin::get_summary_groups( $this->summary_settings() ) );
+
+		$this->assertSame( '#1a1a2e', $rows['Gradient Start']['color'] );
+		$this->assertSame( '#16213e', $rows['Gradient End']['color'] );
+		$this->assertArrayNotHasKey( 'Background Color', $rows );
+		$this->assertArrayNotHasKey( 'Fallback color', $rows );
+		$this->assertArrayNotHasKey( 'Background image', $rows );
+	}
+
+	/**
+	 * An image background lists the image with a thumbnail, the overlay and the fallback color.
+	 */
+	public function test_summary_shows_image_overlay_and_fallback_for_an_image(): void {
+		$s = $this->summary_settings(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 42,
+			)
+		);
+		Monkey\Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/bg-300x200.jpg' );
+		Monkey\Functions\when( 'get_the_title' )->justReturn( 'Church at night' );
+
+		$rows = $this->summary_rows( GULOLI_Admin::get_summary_groups( $s ) );
+
+		$this->assertSame( 'Church at night', $rows['Background image']['value'] );
+		$this->assertSame( 'https://example.com/bg-300x200.jpg', $rows['Background image']['image'] );
+		$this->assertStringStartsWith( 'Dark, ', $rows['Overlay']['value'] );
+		$this->assertSame( '#1a1a2e', $rows['Fallback color']['color'] );
+		$this->assertArrayNotHasKey( 'Gradient Start', $rows );
+		$this->assertArrayNotHasKey( 'Gradient End', $rows );
+	}
+
+	/**
+	 * A deleted background image says the fallback color is shown, with no overlay row.
+	 */
+	public function test_summary_explains_a_missing_background_image(): void {
+		$s = $this->summary_settings(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 42,
+			)
+		);
+		Monkey\Functions\when( 'wp_get_attachment_image_url' )->justReturn( false );
+
+		$rows = $this->summary_rows( GULOLI_Admin::get_summary_groups( $s ) );
+
+		$this->assertStringStartsWith( 'Missing', $rows['Background image']['value'] );
+		$this->assertArrayNotHasKey( 'image', $rows['Background image'] );
+		$this->assertArrayNotHasKey( 'Overlay', $rows );
+		$this->assertArrayHasKey( 'Fallback color', $rows );
+	}
+
+	/**
+	 * The custom icon color is only listed with the custom icon style.
+	 */
+	public function test_summary_lists_custom_icon_color_only_for_custom_style(): void {
+		$mono   = $this->summary_rows( GULOLI_Admin::get_summary_groups( $this->summary_settings() ) );
+		$custom = $this->summary_rows( GULOLI_Admin::get_summary_groups( $this->summary_settings( array( 'social_icon_style' => 'custom' ) ) ) );
+
+		$this->assertArrayNotHasKey( 'Custom icon color', $mono );
+		$this->assertSame( '#ffffff', $custom['Custom icon color']['color'] );
+	}
+
+	/**
+	 * The preview draws the image under its overlay, escapes the name and is hidden from screen readers.
+	 */
+	public function test_design_preview_draws_image_with_overlay(): void {
+		$s = $this->summary_settings(
+			array(
+				'background_type'  => 'image',
+				'background_image' => 42,
+				'profile_name'     => 'A <b>name</b>',
+			)
+		);
+		Monkey\Functions\when( 'wp_get_attachment_image_url' )->justReturn( 'https://example.com/bg.jpg' );
+
+		ob_start();
+		GULOLI_Admin::render_design_preview( $s );
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'aria-hidden="true"', $html );
+		$this->assertStringContainsString( '<image href="https://example.com/bg.jpg"', $html );
+		$this->assertMatchesRegularExpression( '/fill="#000000"\s+fill-opacity="0\.\d\d"/', $html );
+		$this->assertStringContainsString( 'A &lt;b&gt;name&lt;/b&gt;', $html );
+		$this->assertStringNotContainsString( 'lib-preview-gradient', $html );
+	}
+
+	/**
+	 * Glass buttons are drawn as a faint tint with an outline.
+	 */
+	public function test_design_preview_draws_glass_buttons_as_tint(): void {
+		$s = $this->summary_settings( array( 'button_style' => 'glass' ) );
+
+		ob_start();
+		GULOLI_Admin::render_design_preview( $s );
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'fill-opacity="0.18"', $html );
+		$this->assertStringContainsString( 'url(#lib-preview-gradient)', $html );
 	}
 }

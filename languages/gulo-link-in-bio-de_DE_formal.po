@@ -721,3 +721,28 @@ msgstr "Bereitgestellt von %s"
 #: templates/social-links.php:20
 msgid "Social media profiles"
 msgstr "Social-Media-Profile"
+
+msgid "Overlay"
+msgstr "Überlagerung"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Dark, %d%% opacity"
+msgstr "Dunkel, %d %% Deckkraft"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Light, %d%% opacity"
+msgstr "Hell, %d %% Deckkraft"
+
+msgid "Missing: the fallback color is shown instead."
+msgstr "Fehlt: Stattdessen wird die Ersatzfarbe angezeigt."
+
+msgid "Fallback color"
+msgstr "Ersatzfarbe"
+
+msgid "Legal and SEO"
+msgstr "Rechtliches und SEO"
+
+msgid "Approximate preview. \"View page\" shows the real page."
+msgstr "Ungefähre Vorschau. „Seite ansehen“ zeigt die echte Seite."
