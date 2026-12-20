@@ -20,6 +20,10 @@ final class Test_GULOLI_Blog extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		// An earlier test may have defined Polylang's function globally; report no language either way.
+		if ( function_exists( 'pll_current_language' ) ) {
+			Functions\when( 'pll_current_language' )->justReturn( '' );
+		}
 	}
 
 	/**
@@ -107,6 +111,12 @@ final class Test_GULOLI_Blog extends TestCase {
 
 	/**
 	 * Without a multilingual plugin the language is empty; WPML's filter is honoured.
+	 *
+	 * Runs in its own process: Brain\Monkey defines pll_current_language() globally as soon as
+	 * any test stubs it, and the Polylang branch would then win over the WPML one.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
 	 */
 	public function test_current_language_falls_back_and_reads_wpml(): void {
 		Functions\when( 'sanitize_key' )->alias(

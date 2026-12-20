@@ -11,6 +11,12 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Test_GULOLI_SEO_Compat class
+ *
+ * Every test runs in its own process: the helper defines RANK_MATH_VERSION, a constant that
+ * cannot be undefined and would make SEO-plugin detection in other test files see Rank Math.
+ *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
  */
 final class Test_GULOLI_SEO_Compat extends TestCase {
 

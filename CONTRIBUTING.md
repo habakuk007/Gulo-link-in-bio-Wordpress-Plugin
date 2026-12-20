@@ -134,6 +134,7 @@ composer run test:unit
 ```
 
 - Test file naming: `Test_ClassName.php` containing `class Test_ClassName extends TestCase`.
+- `phpunit.unit.xml` scans the whole folder for `Test_*.php`, so a new test file runs without being registered. Tests must not depend on run order: set up everything in the file's own `setUp()`. Brain\Monkey keeps functions it defined (for example `pll_current_language`) and a `define()` cannot be undone, so tests that rely on a function or constant being absent or present run in a separate process (`@runInSeparateProcess`, `@preserveGlobalState disabled`). Check with `vendor/bin/phpunit -c phpunit.unit.xml --order-by=random`.
 - Every new public method in `includes/` should have corresponding unit test coverage.
 - WordPress functions must be stubbed with `Functions\when()` or `Functions\expect()`.
 
