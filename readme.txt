@@ -48,7 +48,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 * **Legal footer** — optional Imprint and Privacy Policy links for GDPR / Impressum compliance
 * **Works cleanly with Yoast SEO** — avoids duplicate meta tags
 * **Cache friendly** — purges the page from popular caching plugins when you save
-* **Editor access** — Administrators and Editors can manage the settings via a custom capability
+* **Editor access** — Editors can manage the profile and links; design and technical settings stay with Administrators (two custom capabilities)
 * **Fully accessible** — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support
 * **Translated** — ships with German, French, Spanish, and Ukrainian translations
 * **No third-party tracking, no ads, no Pro version** — fully free and open source (GPL-2.0-or-later)
@@ -89,7 +89,7 @@ Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the pa
 
 = Which user roles can edit the settings? =
 
-Administrators and Editors. The plugin grants both roles the `guloli_manage_settings` capability on activation. Authors, Contributors, and Subscribers cannot access the settings.
+Administrators and Editors can open the settings page. Both roles hold the `guloli_manage_settings` capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the `guloli_manage_design` capability, which only Administrators hold; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings.
 
 = Does it work with Yoast SEO? =
 
@@ -113,7 +113,7 @@ Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pr
 
 = What happens when I uninstall it? =
 
-Deactivating the plugin keeps your settings. Deleting it under **Plugins** removes the saved settings (profile, colors, links and social icons) and the `guloli_manage_settings` capability from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted.
+Deactivating the plugin keeps your settings. Deleting it under **Plugins** removes the saved settings (profile, colors, links and social icons) and the `guloli_manage_settings` and `guloli_manage_design` capabilities from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted.
 
 = Does it use cookies? =
 

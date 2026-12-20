@@ -110,7 +110,7 @@ msgstr "Füge deine <strong>Links</strong> hinzu (Titel + URL). Ziehe Zeilen, um
 
 #. Found in installation list item.
 msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
-msgstr "Wähle unter <strong>Gulo Link-in-Bio Seite</strong> die WordPress-Seite aus, die das Profil anzeigen soll."
+msgstr "Wähle unter <strong>Seite für Gulo Link-in-Bio</strong> die WordPress-Seite aus, die das Profil anzeigen soll."
 
 #. Found in installation list item.
 msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."

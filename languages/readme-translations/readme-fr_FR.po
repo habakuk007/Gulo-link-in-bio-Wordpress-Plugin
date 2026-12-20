@@ -38,7 +38,7 @@ msgstr "Sur <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-P
 
 #. Found in faq paragraph.
 msgid "By default, yes. To exclude it, check <strong>Exclude this page from search engines (noindex)</strong> in the SEO section of the settings. This adds a <code>noindex</code> meta tag (and instructs Yoast SEO to do the same if installed)."
-msgstr "Par défaut, oui. Pour l’exclure, cochez <strong>Exclude this page from search engines (noindex)</strong> dans la section SEO des réglages. Cela ajoute une balise meta <code>noindex</code> (et demande à Yoast SEO d’en faire autant s’il est installé)."
+msgstr "Par défaut, oui. Pour l’exclure, cochez <strong>Exclure cette page des moteurs de recherche (noindex)</strong> dans la section SEO des réglages. Cela ajoute une balise meta <code>noindex</code> (et demande à Yoast SEO d’en faire autant s’il est installé)."
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin calls <code>wp_head()</code> and <code>wp_footer()</code> on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally."
@@ -106,7 +106,7 @@ msgstr "Cliquez sur <strong>Enregistrer les réglages</strong>."
 
 #. Found in installation list item.
 msgid "Add your <strong>Links</strong> (title + URL). Drag rows to reorder."
-msgstr "Ajoutez vos <strong>liens</strong> (titre + URL). Faites glisser les lignes pour les réorganiser."
+msgstr "Ajoutez vos <strong>Liens</strong> (titre + URL). Faites glisser les lignes pour les réorganiser."
 
 #. Found in installation list item.
 msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
@@ -114,11 +114,11 @@ msgstr "Sous <strong>Page Gulo Link-in-Bio</strong>, sélectionnez la page WordP
 
 #. Found in installation list item.
 msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."
-msgstr "Choisissez un <strong>arrière-plan</strong> (dégradé ou couleur unie) et un <strong>style des boutons</strong>."
+msgstr "Choisissez un <strong>Arrière-plan</strong> (dégradé ou couleur unie) et un <strong>Style des boutons</strong>."
 
 #. Found in installation list item.
 msgid "Set your <strong>Name</strong>, <strong>Bio</strong>, and <strong>Profile Image</strong>."
-msgstr "Définissez votre <strong>nom</strong>, votre <strong>bio</strong> et votre <strong>image de profil</strong>."
+msgstr "Définissez votre <strong>Nom</strong>, votre <strong>bio</strong> et votre <strong>image de profil</strong>."
 
 #. Found in installation list item.
 msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."
