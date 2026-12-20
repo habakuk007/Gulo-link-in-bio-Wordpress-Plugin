@@ -57,9 +57,11 @@ final class Test_GULOLI_Plugin extends TestCase {
 
 	/**
 	 * Stubs init()'s collaborators that are irrelevant here.
+	 *
+	 * @param bool $admin Whether the request is an admin request.
 	 */
-	private function stub_boot(): void {
-		Functions\when( 'is_admin' )->justReturn( false );
+	private function stub_boot( bool $admin = false ): void {
+		Functions\when( 'is_admin' )->justReturn( $admin );
 		Functions\when( 'wp_get_current_user' )->alias(
 			static function () {
 				return new WP_User( 7 );
@@ -116,13 +118,31 @@ final class Test_GULOLI_Plugin extends TestCase {
 		$role->add_cap( 'guloli_manage_design' );
 		Functions\when( 'get_role' )->justReturn( $role );
 		Functions\when( 'get_option' )->justReturn( false );
-		Functions\expect( 'update_option' )->once()->with( GULOLI_Plugin::OPTION_USER_CAPS_CLEANED, '1' );
-		$this->stub_boot();
+		Functions\expect( 'update_option' )->once()->with( GULOLI_Plugin::OPTION_USER_CAPS_CLEANED, '1', false );
+		$this->stub_boot( true );
 		$this->stubClasses();
 
 		$this->plugin()->init();
 
 		$this->assertCount( 2, WP_User_Query::$queries );
+	}
+
+	/**
+	 * Frontend requests never run the cleanup.
+	 */
+	public function test_init_skips_cleanup_on_frontend(): void {
+		$role = new WP_Role();
+		$role->add_cap( 'guloli_manage_settings' );
+		$role->add_cap( 'guloli_manage_design' );
+		Functions\when( 'get_role' )->justReturn( $role );
+		Functions\when( 'get_option' )->justReturn( false );
+		Functions\expect( 'update_option' )->never();
+		$this->stub_boot( false );
+		$this->stubClasses();
+
+		$this->plugin()->init();
+
+		$this->assertSame( array(), WP_User_Query::$queries );
 	}
 
 	/**
@@ -161,10 +181,16 @@ final class Test_GULOLI_Plugin extends TestCase {
 		$admin->add_cap( 'guloli_manage_settings' );
 		$admin->add_cap( 'guloli_manage_design' );
 		$editor->add_cap( 'guloli_manage_settings' );
-		Functions\when( 'get_role' )->alias(
-			static function ( $name ) use ( $admin, $editor ) {
-				return 'administrator' === $name ? $admin : $editor;
-			}
+		$author = new WP_Role();
+		$author->add_cap( 'guloli_manage_design' );
+		Functions\when( 'wp_roles' )->justReturn(
+			(object) array(
+				'role_objects' => array(
+					'administrator' => $admin,
+					'editor'        => $editor,
+					'author'        => $author,
+				),
+			)
 		);
 		WP_User::$roles_by_id                             = array( 3 => array( 'subscriber' ) );
 		WP_User_Query::$results['guloli_manage_settings'] = array( 3 );
@@ -173,6 +199,7 @@ final class Test_GULOLI_Plugin extends TestCase {
 
 		$this->assertFalse( $admin->has_cap( 'guloli_manage_design' ) );
 		$this->assertFalse( $editor->has_cap( 'guloli_manage_settings' ) );
+		$this->assertFalse( $author->has_cap( 'guloli_manage_design' ) );
 		$this->assertSame( array( 'remove_cap:3:guloli_manage_settings' ), WP_User::$calls );
 	}
 

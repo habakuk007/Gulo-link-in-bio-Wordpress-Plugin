@@ -34,12 +34,10 @@ $wpdb->query(
 $guloli_remove_caps = static function () {
 	global $wpdb;
 
-	foreach ( array( 'administrator', 'editor' ) as $guloli_role_name ) {
-		$guloli_role = get_role( $guloli_role_name );
-		if ( $guloli_role instanceof WP_Role ) {
-			$guloli_role->remove_cap( 'guloli_manage_settings' );
-			$guloli_role->remove_cap( 'guloli_manage_design' );
-		}
+	// Every role, not only administrator and editor: a role-editor plugin may have granted the caps elsewhere.
+	foreach ( wp_roles()->role_objects as $guloli_role ) {
+		$guloli_role->remove_cap( 'guloli_manage_settings' );
+		$guloli_role->remove_cap( 'guloli_manage_design' );
 	}
 
 	$guloli_meta_key = $wpdb->get_blog_prefix() . 'capabilities';

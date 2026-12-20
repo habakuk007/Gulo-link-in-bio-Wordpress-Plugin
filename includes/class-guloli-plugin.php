@@ -74,10 +74,11 @@ class GULOLI_Plugin {
 			}
 		}
 
-		// One-time cleanup of caps that earlier builds wrote into usermeta.
-		if ( ! get_option( self::OPTION_USER_CAPS_CLEANED ) ) {
+		// One-time cleanup of caps that earlier builds wrote into usermeta. Admin requests only,
+		// so a public page load never pays for the user query.
+		if ( is_admin() && ! get_option( self::OPTION_USER_CAPS_CLEANED ) ) {
 			self::cleanup_leaked_user_caps();
-			update_option( self::OPTION_USER_CAPS_CLEANED, '1' );
+			update_option( self::OPTION_USER_CAPS_CLEANED, '1', false );
 		}
 
 		GULOLI_Blog::register();
@@ -119,12 +120,10 @@ class GULOLI_Plugin {
 	 * @return void
 	 */
 	public static function deactivate(): void {
-		foreach ( array( 'administrator', 'editor' ) as $role_name ) {
-			$role = get_role( $role_name );
-			if ( $role instanceof WP_Role ) {
-				$role->remove_cap( 'guloli_manage_settings' );
-				$role->remove_cap( 'guloli_manage_design' );
-			}
+		// Every role, not only administrator and editor: a role-editor plugin may have granted the caps elsewhere.
+		foreach ( wp_roles()->role_objects as $role ) {
+			$role->remove_cap( 'guloli_manage_settings' );
+			$role->remove_cap( 'guloli_manage_design' );
 		}
 
 		self::remove_user_caps( array( 'guloli_manage_settings', 'guloli_manage_design' ) );
