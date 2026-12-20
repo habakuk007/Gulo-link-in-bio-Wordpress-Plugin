@@ -20,6 +20,12 @@ final class Test_GULOLI_SEO_Compat extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		Functions\when( 'wp_parse_url' )->alias( 'parse_url' );
+		Functions\when( 'wp_parse_args' )->alias(
+			static function ( $args, $defaults = array() ) {
+				return array_merge( $defaults, $args );
+			}
+		);
 		Functions\when( 'esc_attr' )->alias(
 			static function ( $value ) {
 				return htmlspecialchars( (string) $value, ENT_QUOTES );
