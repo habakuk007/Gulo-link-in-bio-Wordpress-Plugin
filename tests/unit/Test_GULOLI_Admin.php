@@ -286,7 +286,7 @@ final class Test_GULOLI_Admin extends TestCase {
 		$this->assertSame( '#1a1a2e', $rows['Gradient Start']['color'] );
 		$this->assertSame( '#16213e', $rows['Gradient End']['color'] );
 		$this->assertArrayNotHasKey( 'Background Color', $rows );
-		$this->assertArrayNotHasKey( 'Fallback color', $rows );
+		$this->assertArrayNotHasKey( 'Background Color (fallback)', $rows );
 		$this->assertArrayNotHasKey( 'Background image', $rows );
 	}
 
@@ -308,7 +308,7 @@ final class Test_GULOLI_Admin extends TestCase {
 		$this->assertSame( 'Church at night', $rows['Background image']['value'] );
 		$this->assertSame( 'https://example.com/bg-300x200.jpg', $rows['Background image']['image'] );
 		$this->assertStringStartsWith( 'Dark, ', $rows['Overlay']['value'] );
-		$this->assertSame( '#1a1a2e', $rows['Fallback color']['color'] );
+		$this->assertSame( '#1a1a2e', $rows['Background Color (fallback)']['color'] );
 		$this->assertArrayNotHasKey( 'Gradient Start', $rows );
 		$this->assertArrayNotHasKey( 'Gradient End', $rows );
 	}
@@ -330,7 +330,17 @@ final class Test_GULOLI_Admin extends TestCase {
 		$this->assertStringStartsWith( 'Missing', $rows['Background image']['value'] );
 		$this->assertArrayNotHasKey( 'image', $rows['Background image'] );
 		$this->assertArrayNotHasKey( 'Overlay', $rows );
-		$this->assertArrayHasKey( 'Fallback color', $rows );
+		$this->assertArrayHasKey( 'Background Color (fallback)', $rows );
+	}
+
+	/**
+	 * Image chosen but no picture picked yet: "Not set", not "Missing".
+	 */
+	public function test_summary_says_not_set_when_no_image_was_picked(): void {
+		$rows = $this->summary_rows( GULOLI_Admin::get_summary_groups( $this->summary_settings( array( 'background_type' => 'image' ) ) ) );
+
+		$this->assertSame( 'Not set', $rows['Background image']['value'] );
+		$this->assertArrayHasKey( 'Background Color (fallback)', $rows );
 	}
 
 	/**

@@ -738,8 +738,8 @@ msgstr "Claire, opacité de %d %%"
 msgid "Missing: the fallback color is shown instead."
 msgstr "Manquante : la couleur de secours est affichée à la place."
 
-msgid "Fallback color"
-msgstr "Couleur de secours"
+msgid "Background Color (fallback)"
+msgstr "Couleur d’arrière-plan (secours)"
 
 msgid "Legal and SEO"
 msgstr "Mentions légales et SEO"

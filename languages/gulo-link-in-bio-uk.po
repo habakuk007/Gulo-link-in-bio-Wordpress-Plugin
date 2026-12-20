@@ -738,8 +738,8 @@ msgstr "Світлий, непрозорість %d%%"
 msgid "Missing: the fallback color is shown instead."
 msgstr "Відсутнє: натомість показано резервний колір."
 
-msgid "Fallback color"
-msgstr "Резервний колір"
+msgid "Background Color (fallback)"
+msgstr "Колір фону (резервний)"
 
 msgid "Legal and SEO"
 msgstr "Юридичні відомості та SEO"

@@ -347,7 +347,7 @@
 	display: block;
 }
 
-.lib-summary-preview figcaption {
+.lib-summary-preview .description {
 	margin-top: 6px;
 }
 

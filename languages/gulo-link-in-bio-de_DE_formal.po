@@ -738,8 +738,8 @@ msgstr "Hell, %d %% Deckkraft"
 msgid "Missing: the fallback color is shown instead."
 msgstr "Fehlt: Stattdessen wird die Ersatzfarbe angezeigt."
 
-msgid "Fallback color"
-msgstr "Ersatzfarbe"
+msgid "Background Color (fallback)"
+msgstr "Hintergrundfarbe (Ersatz)"
 
 msgid "Legal and SEO"
 msgstr "Rechtliches und SEO"

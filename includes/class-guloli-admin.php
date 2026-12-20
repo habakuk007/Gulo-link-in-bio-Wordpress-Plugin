@@ -1130,13 +1130,16 @@ class GULOLI_Admin {
 						: sprintf( __( 'Light, %d%% opacity', 'gulo-link-in-bio' ), $percent ),
 				);
 			} else {
+				// No image picked yet, or the attachment is gone: the frontend then shows the color.
 				$appearance[] = array(
 					'label' => __( 'Background image', 'gulo-link-in-bio' ),
-					'value' => __( 'Missing: the fallback color is shown instead.', 'gulo-link-in-bio' ),
+					'value' => (int) $s['background_image'] > 0
+						? __( 'Missing: the fallback color is shown instead.', 'gulo-link-in-bio' )
+						: $none,
 				);
 			}
 			$appearance[] = array(
-				'label' => __( 'Fallback color', 'gulo-link-in-bio' ),
+				'label' => __( 'Background Color (fallback)', 'gulo-link-in-bio' ),
 				'value' => (string) $s['background_color'],
 				'color' => (string) $s['background_color'],
 			);
@@ -1222,7 +1225,7 @@ class GULOLI_Admin {
 
 		return array(
 			array(
-				'title' => __( 'Page', 'gulo-link-in-bio' ),
+				'title' => __( 'Gulo Link-in-Bio Page', 'gulo-link-in-bio' ),
 				'rows'  => array(
 					array(
 						'label' => __( 'Page', 'gulo-link-in-bio' ),
@@ -1357,7 +1360,7 @@ class GULOLI_Admin {
 					<image href="<?php echo esc_url( $image_url ); ?>" width="120" height="200" preserveAspectRatio="xMidYMid slice" />
 					<rect
 						width="120" height="200"
-						fill="<?php echo $overlay['dark'] ? '#000000' : '#ffffff'; ?>"
+						fill="<?php echo esc_attr( $overlay['dark'] ? '#000000' : '#ffffff' ); ?>"
 						fill-opacity="<?php echo esc_attr( number_format( (float) $overlay['alpha'], 2, '.', '' ) ); ?>"
 					/>
 				<?php endif; ?>
@@ -1394,7 +1397,7 @@ class GULOLI_Admin {
 					<rect
 						x="12" y="<?php echo esc_attr( (string) $y ); ?>" width="96" height="16" rx="8"
 						fill="<?php echo esc_attr( $btn_bg ); ?>"
-						fill-opacity="<?php echo $glass ? '0.18' : '1'; ?>"
+						fill-opacity="<?php echo esc_attr( $glass ? '0.18' : '1' ); ?>"
 						<?php if ( $glass ) : ?>
 						stroke="<?php echo esc_attr( $btn_bg ); ?>" stroke-opacity="0.35"
 						<?php endif; ?>
@@ -1416,18 +1419,20 @@ class GULOLI_Admin {
 	 * @param array<string, mixed> $s Settings.
 	 * @return void
 	 */
-	public function render_readonly_summary( array $s ): void {
+	private function render_readonly_summary( array $s ): void {
 		?>
 		<details class="lib-section lib-readonly-summary">
 			<summary class="lib-section-title lib-summary-title"><?php esc_html_e( 'Design & technical settings (managed by administrators)', 'gulo-link-in-bio' ); ?></summary>
+			<?php // The summary text is not a heading; this one keeps the section in the heading outline above the group <h3>s. ?>
+			<h2 class="screen-reader-text"><?php esc_html_e( 'Design & technical settings (managed by administrators)', 'gulo-link-in-bio' ); ?></h2>
 			<p class="description">
 				<?php esc_html_e( 'These settings can only be changed by administrators. You see the current values here for reference.', 'gulo-link-in-bio' ); ?>
 			</p>
 			<div class="lib-summary-layout">
-				<figure class="lib-summary-preview">
+				<div class="lib-summary-preview">
 					<?php self::render_design_preview( $s ); ?>
-					<figcaption class="description"><?php esc_html_e( 'Approximate preview. "View page" shows the real page.', 'gulo-link-in-bio' ); ?></figcaption>
-				</figure>
+					<p class="description"><?php esc_html_e( 'Approximate preview. "View page" shows the real page.', 'gulo-link-in-bio' ); ?></p>
+				</div>
 				<div class="lib-summary-groups">
 					<?php foreach ( self::get_summary_groups( $s ) as $group ) : ?>
 						<h3 class="lib-summary-group-title"><?php echo esc_html( $group['title'] ); ?></h3>

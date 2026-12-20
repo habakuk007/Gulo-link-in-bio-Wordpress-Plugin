@@ -738,8 +738,8 @@ msgstr "Clara, opacidad del %d %%"
 msgid "Missing: the fallback color is shown instead."
 msgstr "Falta: se muestra el color de reserva en su lugar."
 
-msgid "Fallback color"
-msgstr "Color de reserva"
+msgid "Background Color (fallback)"
+msgstr "Color de fondo (reserva)"
 
 msgid "Legal and SEO"
 msgstr "Legal y SEO"
