@@ -123,7 +123,7 @@ La section des réseaux sociaux affiche vos profils sous forme de rangée d’ic
 | Icônes sociales | Active ou désactive la rangée d’icônes. |
 | Position | **Sous la photo de profil** ou **Sous les liens principaux**. |
 | Taille des icônes | Petite, moyenne ou grande. |
-| Couleur des icônes | **Monochrome** (comme les boutons), **Couleurs de marque** ou **Couleur personnalisée**. |
+| Couleur des icônes | **Monochrome (assorti à la couleur du texte)**, **Couleurs de marque** ou **Couleur personnalisée**. |
 | Liens | Ouvrir les icônes dans un nouvel onglet ou dans le même. |
 
 ![Capture d’écran : réglages des liens sociaux, options de la rangée d’icônes et liste (interface en anglais)](../images/settings-social.png)

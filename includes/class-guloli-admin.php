@@ -852,7 +852,7 @@ class GULOLI_Admin {
 			'lg' => __( 'Large', 'gulo-link-in-bio' ),
 		);
 		$styles    = array(
-			'mono'   => __( 'Monochrome (matches the button color)', 'gulo-link-in-bio' ),
+			'mono'   => __( 'Monochrome (matches the text color)', 'gulo-link-in-bio' ),
 			'brand'  => __( 'Brand colors', 'gulo-link-in-bio' ),
 			'custom' => __( 'Custom color', 'gulo-link-in-bio' ),
 		);
@@ -1100,7 +1100,7 @@ class GULOLI_Admin {
 			'lg' => __( 'Large', 'gulo-link-in-bio' ),
 		);
 		$styles         = array(
-			'mono'   => __( 'Monochrome (matches the button color)', 'gulo-link-in-bio' ),
+			'mono'   => __( 'Monochrome (matches the text color)', 'gulo-link-in-bio' ),
 			'brand'  => __( 'Brand colors', 'gulo-link-in-bio' ),
 			'custom' => __( 'Custom color', 'gulo-link-in-bio' ),
 		);

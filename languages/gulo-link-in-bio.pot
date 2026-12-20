@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T02:33:24+00:00\n"
+"POT-Creation-Date: 2026-12-20T19:57:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gulo-link-in-bio\n"
@@ -495,7 +495,7 @@ msgstr ""
 
 #: includes/class-guloli-admin.php:855
 #: includes/class-guloli-admin.php:1103
-msgid "Monochrome (matches the button color)"
+msgid "Monochrome (matches the text color)"
 msgstr ""
 
 #: includes/class-guloli-admin.php:856
@@ -631,7 +631,7 @@ msgstr ""
 msgid "Publish the selected page to view it."
 msgstr ""
 
-#: includes/class-guloli-frontend.php:464
+#: includes/class-guloli-frontend.php:530
 msgid "Edit Gulo Link-in-Bio"
 msgstr ""
 
@@ -704,22 +704,22 @@ msgid "Other"
 msgstr ""
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:534
+#: includes/social-platforms.php:542
 msgid "Amazon storefront"
 msgstr ""
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:543
+#: includes/social-platforms.php:551
 msgid "E-mail"
 msgstr ""
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:552
+#: includes/social-platforms.php:561
 msgid "RSS / Atom feed"
 msgstr ""
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:561
+#: includes/social-platforms.php:571
 msgid "Website"
 msgstr ""
 
@@ -738,27 +738,27 @@ msgstr ""
 #. translators: %s: link title
 #. translators: %s: blog post title
 #. translators: %s: social network name
-#: templates/display.php:169
-#: templates/display.php:221
+#: templates/display.php:165
+#: templates/display.php:213
 #: templates/social-links.php:27
 #, php-format
 msgid "%s (opens in new tab)"
 msgstr ""
 
-#: templates/display.php:207
+#: templates/display.php:199
 msgid "Blog posts"
 msgstr ""
 
-#: templates/display.php:264
+#: templates/display.php:256
 msgid "Imprint"
 msgstr ""
 
-#: templates/display.php:273
+#: templates/display.php:265
 msgid "Privacy Policy"
 msgstr ""
 
 #. translators: %s: site name as a link
-#: templates/display.php:282
+#: templates/display.php:274
 #, php-format
 msgid "Powered by %s"
 msgstr ""
