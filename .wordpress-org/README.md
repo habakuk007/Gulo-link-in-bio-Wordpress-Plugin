@@ -81,13 +81,19 @@ File names must be lowercase and match the numbering in `readme.txt`.
 
 | File | Shows | Status |
 |------|-------|--------|
-| `screenshot-1.png` | Settings page — Profile and Page selection | **Done** |
-| `screenshot-2.png` | Settings page — Appearance (colors, gradient, button style) | **Done** |
-| `screenshot-3.png` | Settings page — Links manager | **Done** |
-| `screenshot-4.png` | Settings page — Leagel and SEO | **Done** |
+| `screenshot-1.png` | Settings page — Documentation link, Page selection and Profile | **Done** |
+| `screenshot-2.png` | Settings page — Appearance (style presets, background incl. image, button style) | **Done** |
+| `screenshot-3.png` | Settings page — Links manager and Blog Posts section | **Done** |
+| `screenshot-4.png` | Settings page — Legal, SEO incl. Clean mode, Save Settings and View page | **Done** |
 | `screenshot-5.png` | Live frontend profile page (desktop) | **Done** |
 | `screenshot-6.png` | Live frontend profile page (mobile) - glass buttons | **Done** |
 | `screenshot-7.png` | Live frontend profile page (mobile) - solid buttons | **Done** |
+| `screenshot-8.png` | Settings page — Social Links | **Done** |
+| `screenshot-9.png` | Live frontend profile page (mobile) with social icon row | **Done** |
+| `screenshot-10.png` | Settings page as an Editor sees it (read-only design settings) | **Done** |
+| `screenshot-11.png` | Live frontend profile page (mobile) with Blog section | **Done** |
+
+Settings screenshots are 2560 × 1800 px (Chrome viewport 1280 × 900 at device scale factor 2, i.e. retina captures on purpose; Administrator view except `screenshot-10.png`, which is the Editor view; WordPress Playground demo data from `blueprints/blueprint.json`). Frontend mobile shots are 1236 px wide (618 CSS px at device scale factor 2).
 
 ### Screenshot requirements
 
