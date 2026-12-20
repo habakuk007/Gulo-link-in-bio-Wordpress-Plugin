@@ -16,6 +16,13 @@ defined( 'ABSPATH' ) || exit;
 class GULOLI_Plugin {
 
 	/**
+	 * Option flag: the one-time user-level capability cleanup has run.
+	 *
+	 * @var string
+	 */
+	const OPTION_USER_CAPS_CLEANED = 'guloli_user_caps_cleaned';
+
+	/**
 	 * Single instance.
 	 *
 	 * @var GULOLI_Plugin|null
@@ -56,13 +63,21 @@ class GULOLI_Plugin {
 		) {
 			self::grant_settings_capability();
 
-			// Also update the current user's in-memory capability object so that
-			// this same request benefits from the newly granted caps without a reload.
+			// The role object is updated, but the already loaded current user still
+			// carries the old merged capability list. Rebuild it from the roles in
+			// memory so this request sees the new caps. get_role_caps() only sets
+			// the in-memory property and writes nothing; never use WP_User::add_cap()
+			// here, it persists the cap into the user's own usermeta.
 			$current_user = wp_get_current_user();
-			if ( $current_user instanceof WP_User && $current_user->exists() && in_array( 'administrator', (array) $current_user->roles, true ) ) {
-				$current_user->add_cap( 'guloli_manage_settings' );
-				$current_user->add_cap( 'guloli_manage_design' );
+			if ( $current_user instanceof WP_User && $current_user->exists() ) {
+				$current_user->get_role_caps();
 			}
+		}
+
+		// One-time cleanup of caps that earlier builds wrote into usermeta.
+		if ( ! get_option( self::OPTION_USER_CAPS_CLEANED ) ) {
+			self::cleanup_leaked_user_caps();
+			update_option( self::OPTION_USER_CAPS_CLEANED, '1' );
 		}
 
 		GULOLI_Blog::register();
@@ -98,7 +113,8 @@ class GULOLI_Plugin {
 
 	/**
 	 * Runs on plugin deactivation.
-	 * Removes the custom capability from all roles that held it.
+	 * Removes the custom capabilities from all roles and from every user that
+	 * holds them directly in usermeta.
 	 *
 	 * @return void
 	 */
@@ -108,6 +124,60 @@ class GULOLI_Plugin {
 			if ( $role instanceof WP_Role ) {
 				$role->remove_cap( 'guloli_manage_settings' );
 				$role->remove_cap( 'guloli_manage_design' );
+			}
+		}
+
+		self::remove_user_caps( array( 'guloli_manage_settings', 'guloli_manage_design' ) );
+	}
+
+	/**
+	 * Removes caps that earlier builds persisted into users' own usermeta.
+	 *
+	 * WP_User::add_cap() used to be called on the current administrator during the
+	 * upgrade repair, which wrote the caps into usermeta where they outlive role
+	 * changes. Administrators and editors get both caps through their role anyway, so
+	 * the entries are redundant for them. guloli_manage_design had no per-user grant
+	 * before 1.0.0, so it is removed from every user that holds it directly.
+	 * guloli_manage_settings is kept for users that are neither administrator nor
+	 * editor, because a site admin may have granted it on purpose. Runs once.
+	 *
+	 * @return void
+	 */
+	public static function cleanup_leaked_user_caps(): void {
+		self::remove_user_caps( array( 'guloli_manage_design' ) );
+		self::remove_user_caps( array( 'guloli_manage_settings' ), array( 'administrator', 'editor' ) );
+	}
+
+	/**
+	 * Removes capabilities from the users that hold them directly in usermeta.
+	 *
+	 * @param string[]      $caps       Capability slugs to remove.
+	 * @param string[]|null $only_roles Only touch users with one of these roles; null for all users.
+	 * @return void
+	 */
+	private static function remove_user_caps( array $caps, ?array $only_roles = null ): void {
+		global $wpdb;
+
+		$meta_key = $wpdb->get_blog_prefix() . 'capabilities';
+		foreach ( $caps as $cap ) {
+			$query = new WP_User_Query(
+				array(
+					'meta_key'     => $meta_key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Rare one-time cleanup.
+					'meta_value'   => '"' . $cap . '"', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Rare one-time cleanup.
+					'meta_compare' => 'LIKE',
+					'fields'       => 'ID',
+					'number'       => -1,
+				)
+			);
+			foreach ( (array) $query->get_results() as $user_id ) {
+				$user = new WP_User( (int) $user_id );
+				if ( ! $user->exists() ) {
+					continue;
+				}
+				if ( null !== $only_roles && ! array_intersect( $only_roles, (array) $user->roles ) ) {
+					continue;
+				}
+				$user->remove_cap( $cap );
 			}
 		}
 	}

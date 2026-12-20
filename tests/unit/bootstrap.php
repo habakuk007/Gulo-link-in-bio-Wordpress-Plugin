@@ -20,3 +20,5 @@ require dirname( __DIR__, 2 ) . '/includes/class-guloli-blog.php';
 require dirname( __DIR__, 2 ) . '/includes/class-guloli-presets.php';
 require dirname( __DIR__, 2 ) . '/includes/class-guloli-social-meta.php';
 require dirname( __DIR__, 2 ) . '/includes/class-guloli-seo-compat.php';
+require dirname( __DIR__, 2 ) . '/includes/class-guloli-plugin.php';
+require __DIR__ . '/stubs-wp-users.php';
