@@ -34,12 +34,12 @@ gulo-link-in-bio/
 ├── uninstall.php                 ← Removes options and capability on plugin deletion
 ├── readme.txt                    ← WordPress.org directory listing
 ├── includes/
-│   ├── class-gulo-plugin.php      ← Bootstrap, lifecycle, capability grants
-│   ├── class-gulo-settings.php    ← Options helper & sanitizers
-│   ├── class-gulo-admin.php       ← Admin menu, settings page, cache purge
-│   └── class-gulo-frontend.php    ← Page template, assets, SEO meta, admin bar
+│   ├── class-guloli-plugin.php    ← Bootstrap, lifecycle, capability grants
+│   ├── class-guloli-settings.php  ← Options helper & sanitizers
+│   ├── class-guloli-admin.php     ← Admin menu, settings page, cache purge
+│   └── class-guloli-frontend.php  ← Page template, assets, SEO meta, admin bar
 ├── templates/
-│   ├── page-gulo-link-in-bio.php        ← Full HTML page (DOCTYPE → wp_footer)
+│   ├── page-simple-bio-links.php      ← Full HTML page (DOCTYPE → wp_footer)
 │   └── display.php               ← Profile + links + footer partial
 ├── assets/
 │   ├── css/frontend.css          ← Frontend styles
@@ -47,8 +47,10 @@ gulo-link-in-bio/
 │   └── js/admin.js               ← Admin JS (links repeater, media, colors)
 ├── languages/
 │   ├── gulo-link-in-bio.pot           ← Translation template
-│   ├── gulo-link-in-bio-de_DE.po      ← German (source)
-│   ├── gulo-link-in-bio-de_DE.mo      ← German (compiled)
+│   ├── gulo-link-in-bio-de.po         ← German, informal (source)
+│   ├── gulo-link-in-bio-de.mo         ← German, informal (compiled)
+│   ├── gulo-link-in-bio-de_DE_formal.po ← German, formal (source)
+│   ├── gulo-link-in-bio-de_DE_formal.mo ← German, formal (compiled)
 │   ├── gulo-link-in-bio-fr_FR.po      ← French (source)
 │   ├── gulo-link-in-bio-fr_FR.mo      ← French (compiled)
 │   ├── gulo-link-in-bio-es_ES.po      ← Spanish (source)
@@ -167,13 +169,13 @@ After adding or changing user-visible strings:
 # Re-extract strings
 composer run make:pot
 
-# Edit the relevant .po file (e.g. languages/gulo-link-in-bio-de_DE.po) in Poedit or a text editor
+# Edit the relevant .po file (e.g. languages/gulo-link-in-bio-de.po) in Poedit or a text editor
 
 # Recompile all .po → .mo
 composer run make:mo
 ```
 
-Shipped locales: `de_DE`, `fr_FR`, `es_ES`, `uk`.
+Shipped locales: `de` (informal, du), `de_DE_formal` (formal, Sie), `fr_FR`, `es_ES`, `uk`.
 
 ---
 

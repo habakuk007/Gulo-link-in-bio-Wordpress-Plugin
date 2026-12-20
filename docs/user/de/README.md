@@ -23,7 +23,7 @@ Gulo Link-in-Bio macht aus einer WordPress-Seite eine Link-in-Bio-Seite: dein Fo
 
 1. Installiere das Plugin: Gehe in WordPress zu **Plugins → Installieren**, suche nach „Gulo Link-in-Bio“ und klicke auf **Jetzt installieren** und **Aktivieren**. Für eine manuelle Installation lädst du die ZIP-Datei unter **Plugins → Installieren → Plugin hochladen** hoch.
 2. Lege eine Seite an: **Seiten → Erstellen**, vergib einen Titel (zum Beispiel „Links“) und veröffentliche sie. Der Inhalt der Seite wird ignoriert; das Plugin zeigt sein eigenes Layout.
-3. Öffne **Gulo Link-in-Bio** im Admin-Menü. Administratoren und Redakteure können sie öffnen; was jede Rolle ändern darf, steht unter [Wer was ändern darf](#wer-was-ändern-darf).
+3. Öffne **Gulo Link-in-Bio** im Admin-Menü. Administratoren und Redakteure können sie öffnen; was jede Rolle ändern darf, steht unter [Wer was ändern darf](#wer-was-ändern-darf). Der Link **Dokumentation** oben auf der Seite öffnet diese Anleitung.
 4. Wähle im Abschnitt **Seite für Gulo Link-in-Bio** unter **Seite** deine Seite aus. Dieses Feld können nur Administratoren ändern; Redakteure sehen die gewählte Seite in einer schreibgeschützten Übersicht.
 5. Fülle die übrigen Abschnitte aus (siehe unten) und klicke auf **Einstellungen speichern**.
 6. Klicke auf **Seite ansehen**, um das Ergebnis zu sehen. Die Seite muss veröffentlicht sein.
@@ -68,7 +68,7 @@ So sieht ein Redakteur die Seite: die Inhaltsfelder und ganz unten den geschloss
 |-------------|---------|
 | Hintergrund | **Verlauf** (zwei Farben unter Verlaufsstart und Verlaufsende), **Einfarbig** (Hintergrundfarbe) oder **Bild** (ein Bild aus der Mediathek, siehe unten). |
 | Profil-Textfarbe | Farbe von Name und Bio. Wähle eine Farbe mit genug Kontrast zum Hintergrund. |
-| Button-Stil | **Ausgefüllt** oder **Glas (milchig)**. |
+| Button-Stil | **Ausgefüllt** oder **Glas (mattiert)**. |
 | Button-Farben | Button-Hintergrund und Button-Text. |
 
 ![Screenshot: Einstellungen zum Erscheinungsbild mit ausgewähltem Bild-Hintergrund (Select Background Image, Vorschau und Hinweis zur Überlagerung), darunter Textfarbe, Button-Stil und Button-Farben (Oberfläche auf Englisch)](../images/settings-appearance.png)
@@ -90,6 +90,7 @@ Der Abschnitt **Links** enthält die Buttons deiner Seite.
 - **Link hinzufügen** fügt eine Zeile mit Titel und URL hinzu.
 - **Überschrift hinzufügen** fügt eine Textüberschrift hinzu, die Links gruppiert. Eine Überschrift wird nur angezeigt, wenn danach ein sichtbarer Link folgt.
 - Ziehe eine Zeile (am Ziehgriff), um die Reihenfolge zu ändern.
+- Mit den Pfeil-Buttons nach oben und unten in einer Zeile änderst du die Reihenfolge ohne Ziehen, zum Beispiel per Tastatur oder mit einem Screenreader.
 - Entferne das Häkchen bei **Aktiv**, um einen Link oder eine Überschrift auszublenden, ohne sie zu löschen.
 - **Entfernen** löscht eine Zeile nach einer Rückfrage.
 - **Links in einem neuen Tab öffnen** legt fest, wie sich die Buttons öffnen. Links, die in einem neuen Tab öffnen, werden Screenreadern so angesagt.
@@ -98,9 +99,9 @@ Der Abschnitt **Links** enthält die Buttons deiner Seite.
 
 ## Blogbeiträge
 
-*Redakteure können den Abschnitt ein- oder ausschalten sowie die Anzahl der Beiträge und die Überschrift festlegen. **Links zu Blogbeiträgen in neuem Tab öffnen** ist nur für Administratoren.*
+*Redakteure können den Abschnitt ein- oder ausschalten sowie die Anzahl der Beiträge und die Überschrift festlegen. **Links zu Blog-Beiträgen in einem neuen Tab öffnen** ist nur für Administratoren.*
 
-Der Abschnitt **Blog Posts** zeigt deine neuesten Blogbeiträge als Link-Buttons unter deinen Links. Neue Beiträge erscheinen automatisch.
+Der Abschnitt **Blog-Beiträge** zeigt deine neuesten Blogbeiträge als Link-Buttons unter deinen Links. Neue Beiträge erscheinen automatisch.
 
 | Einstellung | Was sie bewirkt |
 |-------------|-----------------|
@@ -133,7 +134,7 @@ Wähle unter **Plattform hinzufügen** eine Plattform und trage ihre Profil-URL 
 
 *Nur für Administratoren.*
 
-Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschutzerklärung ein. Sie erscheinen im Footer über „Powered by“. Lass ein Feld leer, um den Link auszublenden. In manchen Ländern, zum Beispiel in Deutschland, ist ein Impressum gesetzlich vorgeschrieben; lass dich bei Bedarf rechtlich beraten.
+Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschutzerklärung ein. Sie erscheinen im Footer über „Bereitgestellt von“. Lass ein Feld leer, um den Link auszublenden. In manchen Ländern, zum Beispiel in Deutschland, ist ein Impressum gesetzlich vorgeschrieben; lass dich bei Bedarf rechtlich beraten.
 
 ## SEO
 
@@ -143,7 +144,7 @@ Unter **Rechtliches** trägst du die URL deines Impressums und deiner Datenschut
 
 Standardmäßig kann die Seite in Suchergebnissen erscheinen, und das Plugin ergänzt Titel, Beschreibung und Vorschau-Tags für soziale Netzwerke (Open Graph und Twitter Card). Damit die Seite nicht bei Google und Bing erscheint, aktiviere unter **SEO** die Option **Diese Seite von Suchmaschinen ausschließen (noindex)**.
 
-Unter **Performance** verhindert **Clean mode**, dass die Styles und Skripte anderer Plugins und des Themes auf dieser Seite geladen werden; nur die Dateien dieses Plugins und die Admin-Leiste bleiben. Schalte den Modus aus, wenn Analytics oder ein Einwilligungstool nicht mehr funktioniert. Er ist standardmäßig ausgeschaltet.
+Unter **Leistung** verhindert **Clean-Modus**, dass die Styles und Skripte anderer Plugins und des Themes auf dieser Seite geladen werden; nur die Dateien dieses Plugins und die Admin-Leiste bleiben. Schalte den Modus aus, wenn Analytics oder ein Einwilligungstool nicht mehr funktioniert. Er ist standardmäßig ausgeschaltet.
 
 ## Caching, SEO-Plugins und Übersetzungen
 

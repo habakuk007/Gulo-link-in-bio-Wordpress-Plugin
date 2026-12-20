@@ -23,7 +23,7 @@ Gulo Link-in-Bio convierte una página de WordPress en una página «link in bio
 
 1. Instala el plugin: en WordPress ve a **Plugins → Añadir nuevo**, busca «Gulo Link-in-Bio» y pulsa **Instalar ahora** y **Activar**. Para una instalación manual, sube el ZIP en **Plugins → Añadir nuevo → Subir plugin**.
 2. Crea una página: **Páginas → Añadir nueva**, ponle un título (por ejemplo «Enlaces») y publícala. El contenido de la página se ignora; el plugin muestra su propio diseño.
-3. Abre **Gulo Link-in-Bio** en el menú de administración. Pueden abrirlo administradores y editores; lo que puede cambiar cada rol se describe en [Quién puede cambiar qué](#quién-puede-cambiar-qué).
+3. Abre **Gulo Link-in-Bio** en el menú de administración. Pueden abrirlo administradores y editores; lo que puede cambiar cada rol se describe en [Quién puede cambiar qué](#quién-puede-cambiar-qué). El enlace **Documentación** de la parte superior de la página abre esta guía.
 4. En la sección **Página de Gulo Link-in-Bio**, elige tu página en **Página**. Solo los administradores pueden cambiar este campo; los editores ven la página elegida en un resumen de solo lectura.
 5. Rellena las demás secciones (ver abajo) y pulsa **Guardar ajustes**.
 6. Pulsa **Ver página** para ver el resultado. La página debe estar publicada.
@@ -39,11 +39,11 @@ La página de ajustes tiene dos niveles de acceso:
 | Administrador | Todo: todas las secciones de esta guía. |
 | Editor | Editar el contenido: **Nombre**, **Bio / Descripción corta**, **URL de la imagen de perfil**, la lista de **Enlaces** y los iconos de redes sociales (activar o desactivar la fila y gestionar la lista de tus enlaces sociales). Debajo del contenido, los editores ven una sección cerrada «Design & technical settings (managed by administrators)» («Ajustes de diseño y técnicos (gestionados por los administradores)»). Al abrirla se muestran los valores actuales como texto; no hay nada que editar. Los editores pueden guardar y usar **Ver página** como siempre. |
 
-Solo los administradores pueden cambiar los ajustes de diseño y técnicos: la selección de la **Página**, el **Tipo de perfil**, todo lo de **Apariencia**, **Abrir enlaces en una pestaña nueva**, la posición, el tamaño, el estilo, el color y la opción de pestaña nueva de los iconos sociales, las URL de **Aviso legal**, **noindex** y el **Clean mode**. Las secciones solo para administradores están marcadas más abajo. Cuando un editor guarda, estos valores se quedan exactamente como los definió un administrador.
+Solo los administradores pueden cambiar los ajustes de diseño y técnicos: la selección de la **Página**, el **Tipo de perfil**, todo lo de **Apariencia**, **Abrir enlaces en una pestaña nueva**, la posición, el tamaño, el estilo, el color y la opción de pestaña nueva de los iconos sociales, las URL de **Aviso legal**, **noindex** y el **Modo limpio**. Las secciones solo para administradores están marcadas más abajo. Cuando un editor guarda, estos valores se quedan exactamente como los definió un administrador.
 
 Si un editor necesita cambiar un ajuste de diseño, pídeselo a un administrador o consulta la [guía del administrador](../../admin/es/README.md#quién-puede-cambiar-los-ajustes) para dar al rol acceso al diseño.
 
-Así ve la página un editor: los campos de contenido y, al final, la sección cerrada **Ajustes de diseño y técnicos (gestionados por administradores)** (en la interfaz en inglés: «Design & technical settings»).
+Así ve la página un editor: los campos de contenido y, al final, la sección cerrada **Ajustes de diseño y técnicos (gestionados por los administradores)** (en la interfaz en inglés: «Design & technical settings»).
 
 ![Captura de pantalla: vista del editor en la página de ajustes, con las secciones de contenido, la lista de enlaces sociales y la sección cerrada «Design & technical settings» sobre los botones «Save Settings» y «View page» (interfaz en inglés)](../images/settings-editor.png)
 
@@ -77,7 +77,7 @@ Así ve la página un editor: los campos de contenido y, al final, la sección c
 
 ![Captura: ajustes de Apariencia con los estilos predefinidos Dark, Light, Minimal, Colorful y Glass, el estilo Colorful aplicado con su mensaje de confirmación y debajo los campos de fondo, color de texto, estilo y colores de botón ya rellenados (interfaz en inglés)](../images/settings-presets.png)
 
-Fondo de **Imagen**: haz clic en **Select Background Image** para elegir una imagen de la biblioteca de medios, o en **Quitar** para quitarla. El plugin añade una capa oscura o clara sobre la imagen para que el texto del perfil siga siendo legible; la capa no se configura a mano. Si falta la imagen o ya no es válida, la página usa el color de fondo. Si el color del texto del perfil es un tono medio, ninguna capa puede mantenerlo legible en todas las imágenes y la página de ajustes muestra una advertencia; elige entonces un color de texto más claro o más oscuro.
+Fondo de **Imagen**: haz clic en **Seleccionar imagen de fondo** para elegir una imagen de la biblioteca de medios, o en **Quitar** para quitarla. El plugin añade una capa oscura o clara sobre la imagen para que el texto del perfil siga siendo legible; la capa no se configura a mano. Si falta la imagen o ya no es válida, la página usa el color de fondo. Si el color del texto del perfil es un tono medio, ninguna capa puede mantenerlo legible en todas las imágenes y la página de ajustes muestra una advertencia; elige entonces un color de texto más claro o más oscuro.
 
 Consejo: mantén un contraste de texto de al menos 4,5:1 para que todos puedan leer la página. Para más cambios de diseño, consulta la [API de estilos](../../dev/styling.md) (en inglés).
 
@@ -90,6 +90,7 @@ La sección **Enlaces** contiene los botones de tu página.
 - **Añadir enlace** añade una fila con título y URL.
 - **Añadir encabezado** añade un título que agrupa enlaces. Un encabezado solo se muestra si le sigue un enlace visible.
 - Arrastra una fila (por el asa) para cambiar el orden.
+- Usa los botones de flecha arriba y abajo de una fila como alternativa a arrastrar, accesible con teclado y lector de pantalla.
 - Desmarca **Activo** para ocultar un enlace o encabezado sin borrarlo.
 - **Quitar** elimina una fila tras una confirmación.
 - **Abrir enlaces en una pestaña nueva** define cómo se abren los botones. Los lectores de pantalla lo anuncian para esos enlaces.
@@ -98,16 +99,16 @@ La sección **Enlaces** contiene los botones de tu página.
 
 ## Entradas del blog
 
-*Los editores pueden activar o desactivar la sección y definir el número de entradas y el encabezado. **Abrir los enlaces de las entradas en una pestaña nueva** es solo para administradores.*
+*Los editores pueden activar o desactivar la sección y definir el número de entradas y el encabezado. **Abrir los enlaces de las entradas del blog en una pestaña nueva** es solo para administradores.*
 
-La sección **Blog Posts** muestra tus últimas entradas del blog como botones de enlace debajo de tus enlaces. Las entradas nuevas aparecen automáticamente.
+La sección **Entradas del blog** muestra tus últimas entradas del blog como botones de enlace debajo de tus enlaces. Las entradas nuevas aparecen automáticamente.
 
 | Ajuste | Qué hace |
 |--------|----------|
 | Blog section | Mostrar u ocultar las últimas entradas del blog. |
 | Number of posts | De 1 a 20. Las entradas más recientes van primero. |
 | Section heading | El encabezado sobre las entradas. Déjalo vacío para usar «Blog». |
-| Post links | Abrir los enlaces de las entradas en una pestaña nueva (solo administradores). |
+| Post links | Abrir los enlaces de las entradas del blog en una pestaña nueva (solo administradores). |
 
 ![Captura de pantalla: ajustes de las entradas del blog, con el interruptor, el número de entradas, el encabezado de la sección y la opción de pestaña nueva (interfaz en inglés)](../images/settings-blog.png)
 
@@ -133,7 +134,7 @@ En **Añadir una plataforma** elige una plataforma e introduce la URL de su perf
 
 *Solo para administradores.*
 
-En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de privacidad. Aparecen en el pie de página, encima de «Powered by». Deja un campo vacío para ocultar el enlace. En algunos países, como Alemania, el aviso legal es obligatorio; consulta a un profesional del derecho.
+En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de privacidad. Aparecen en el pie de página, encima de «Funciona con». Deja un campo vacío para ocultar el enlace. En algunos países, como Alemania, el aviso legal es obligatorio; consulta a un profesional del derecho.
 
 ## SEO
 
@@ -143,7 +144,7 @@ En **Legal** introduce la URL de tu aviso legal (Impressum) y de tu política de
 
 Por defecto la página puede aparecer en los resultados de búsqueda y el plugin añade título, descripción y etiquetas de vista previa social (Open Graph y Twitter Card). Para excluir la página de Google y Bing, marca **Excluir esta página de los motores de búsqueda (noindex)** en **SEO**.
 
-En **Performance**, **Clean mode** evita que se carguen los estilos y scripts de otros plugins y del tema en esta página; solo quedan los archivos de este plugin y la barra de administración. Desactívalo si una herramienta de analítica o de consentimiento deja de funcionar. Está desactivado por defecto.
+En **Rendimiento**, **Modo limpio** evita que se carguen los estilos y scripts de otros plugins y del tema en esta página; solo quedan los archivos de este plugin y la barra de administración. Desactívalo si una herramienta de analítica o de consentimiento deja de funcionar. Está desactivado por defecto.
 
 ## Caché, plugins SEO y traducciones
 

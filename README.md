@@ -9,7 +9,8 @@ select the **Gulo Link-in-Bio** page template, and your profile page is live —
 
 - **Profile section** — circular avatar, name, bio/tagline
 - **Custom links** — unlimited links, drag-to-reorder, toggle active/inactive
-- **Theming** — solid or gradient background, custom button & text colors
+- **Theming** — five one-click style presets, solid, gradient or Media Library image background, custom button & text colors
+- **Social icons and blog posts** — a row of 60+ social icons and your latest blog posts as link buttons
 - **Accessible** — WCAG 2.2 AA compliant: skip link, semantic landmarks, visible focus, `prefers-reduced-motion`
 - **i18n ready** — all strings wrapped in WordPress translation functions
 - **Standalone page template** — bypasses the active theme, no page builders or extra plugins needed
@@ -62,16 +63,16 @@ so your link-in-bio page looks the same regardless of which theme is installed.
 
 ## Access Control
 
-The plugin registers a custom WordPress capability: `guloli_manage_settings`.
+The plugin registers two custom WordPress capabilities: `guloli_manage_settings` (content) and `guloli_manage_design` (design and technical settings).
 
 | Role | Access |
 |------|--------|
-| Administrator | Full access |
-| Editor | Full access |
+| Administrator | Full access (content, design and technical settings) |
+| Editor | Content only: profile, links, social links and blog section. Design and technical settings are shown read-only |
 | Author, Contributor, Subscriber | No access |
 
-The capability is granted automatically when the plugin is activated. It persists in the
-WordPress roles table — removing it requires deactivating the plugin (which removes it cleanly).
+The capabilities are granted automatically when the plugin is activated. It persists in the
+WordPress roles table — removing them requires deactivating the plugin (which removes them cleanly).
 
 When an Administrator or Editor views the Gulo Link-in-Bio page on the frontend, an
 **Edit Gulo Link-in-Bio** shortcut appears in the WordPress admin bar.

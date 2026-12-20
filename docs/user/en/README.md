@@ -23,7 +23,7 @@ Gulo Link-in-Bio turns one WordPress page into a link-in-bio page: your photo, a
 
 1. Install the plugin: in WordPress go to **Plugins → Add New**, search for "Gulo Link-in-Bio", then click **Install Now** and **Activate**. For a manual install, upload the ZIP under **Plugins → Add New → Upload Plugin**.
 2. Create a page: **Pages → Add New**, give it a title (for example "Links") and publish it. The page content is ignored; the plugin shows its own layout.
-3. Open **Gulo Link-in-Bio** in the admin menu. Administrators and Editors can open it; what each role can change is described in [Who can change what](#who-can-change-what).
+3. Open **Gulo Link-in-Bio** in the admin menu. Administrators and Editors can open it; what each role can change is described in [Who can change what](#who-can-change-what). The **Documentation** link at the top of the page opens this guide.
 4. In the section **Gulo Link-in-Bio Page**, choose your page under **Page**. Only Administrators see this field as an input; Editors see the selected page in a read-only summary.
 5. Fill in the other sections (see below) and click **Save Settings**.
 6. Click **View page** to see the result. The page must be published.
@@ -90,6 +90,7 @@ The **Links** section holds the buttons of your page.
 - **Add Link** adds a row with a title and a URL.
 - **Add Heading** adds a text divider that groups links. A heading is only shown when a visible link follows it.
 - Drag a row (or use the drag handle) to reorder it.
+- Use the up and down arrow buttons of a row as a keyboard- and screen-reader-friendly alternative to dragging.
 - Uncheck **Active** to hide a link or heading without deleting it.
 - **Remove** deletes a row after a confirmation.
 - **Open links in a new tab** controls how the buttons open. Links that open in a new tab are announced as such to screen readers.
