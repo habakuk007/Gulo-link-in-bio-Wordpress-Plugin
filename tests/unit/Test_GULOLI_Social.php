@@ -274,6 +274,43 @@ final class Test_GULOLI_Social extends TestCase {
 		);
 		$this->assertCount( 1, $visible );
 		$this->assertSame( 'GitHub', $visible[0]['name'] );
+		$this->assertTrue( $visible[0]['rel_me'] );
+	}
+
+	/**
+	 * The rel_me flag is false only for chats, group invites, e-mail and feeds; it defaults to true.
+	 */
+	public function test_rel_me_flag(): void {
+		$platforms = GULOLI_Social::get_platforms();
+		$no_rel_me = array_keys( array_filter( $platforms, static fn( $p ) => ! $p['rel_me'] ) );
+		sort( $no_rel_me );
+
+		$this->assertSame( array( 'discord', 'email', 'rss', 'signal', 'slack', 'telegram', 'whatsapp' ), $no_rel_me );
+		$this->assertTrue( $platforms['mastodon']['rel_me'] );
+		$this->assertTrue( $platforms['website']['rel_me'] );
+		$this->assertTrue( $platforms['matrix']['rel_me'] );
+	}
+
+	/**
+	 * Platforms added through the filter default to rel_me true and may turn it off.
+	 */
+	public function test_filtered_platform_rel_me(): void {
+		Functions\when( 'apply_filters' )->alias(
+			static function ( $hook, $value ) {
+				if ( 'guloli_social_platforms' === $hook ) {
+					$value['myforum'] = array( 'name' => 'My forum' );
+					$value['mychat']  = array(
+						'name'   => 'My chat',
+						'rel_me' => false,
+					);
+				}
+				return $value;
+			}
+		);
+
+		$platforms = GULOLI_Social::get_platforms();
+		$this->assertTrue( $platforms['myforum']['rel_me'] );
+		$this->assertFalse( $platforms['mychat']['rel_me'] );
 	}
 
 	/**

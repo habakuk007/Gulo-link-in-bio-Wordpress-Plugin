@@ -162,15 +162,7 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 							<?php if ( $guloli_links_new_tab ) : ?>
 							target="_blank"
 							rel="noopener noreferrer"
-							aria-label="
-								<?php
-								printf(
-									/* translators: %s: link title */
-									esc_attr__( '%s (opens in new tab)', 'gulo-link-in-bio' ),
-									esc_attr( $guloli_link['title'] )
-								);
-								?>
-							"
+							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: link title */ __( '%s (opens in new tab)', 'gulo-link-in-bio' ), $guloli_link['title'] ) ); ?>"
 							<?php endif; ?>
 						>
 							<span class="lib-link-title"><?php echo esc_html( $guloli_link['title'] ); ?></span>

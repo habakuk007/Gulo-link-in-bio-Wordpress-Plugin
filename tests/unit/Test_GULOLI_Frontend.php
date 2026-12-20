@@ -198,18 +198,84 @@ final class Test_GULOLI_Frontend extends TestCase {
 	}
 
 	/**
-	 * The bio is only a fallback for Yoast's descriptions.
+	 * Stubs Yoast post meta of the lib page (ID 7).
+	 *
+	 * @param array<string, string> $meta Meta key => value.
 	 */
-	public function test_yoast_description_is_fallback_only(): void {
+	private function stub_yoast_meta( array $meta ): void {
+		Functions\when( 'get_post_meta' )->alias(
+			static function ( $id, $key ) use ( $meta ) {
+				return 7 === $id && isset( $meta[ $key ] ) ? $meta[ $key ] : '';
+			}
+		);
+	}
+
+	/**
+	 * The bio replaces Yoast's generated descriptions, also non-empty ones
+	 * (Yoast fills og:description from the page content).
+	 */
+	public function test_yoast_description_uses_bio_over_generated_text(): void {
 		$this->stub_page( 7, true, array( 'profile_bio' => 'Light and time' ) );
 		$frontend = new GULOLI_Frontend();
 
 		$this->assertSame( 'Light and time', $frontend->filter_yoast_description( '' ) );
-		$this->assertSame( 'Light and time', $frontend->filter_yoast_description( '  ' ) );
-		$this->assertSame( 'Set in Yoast', $frontend->filter_yoast_description( 'Set in Yoast' ) );
+		$this->assertSame( 'Light and time', $frontend->filter_yoast_description( 'Page excerpt' ) );
+		$this->assertSame( 'Light and time', $frontend->filter_yoast_og_description( 'This is a placeholder' ) );
+
+		$this->stub_page( 7, true, array( 'profile_bio' => '  ' ) );
+		$this->assertSame( 'Page excerpt', $frontend->filter_yoast_og_description( 'Page excerpt' ) );
 
 		$this->stub_page( 7, false, array( 'profile_bio' => 'Light and time' ) );
-		$this->assertSame( '', $frontend->filter_yoast_description( '' ) );
+		$this->assertSame( 'Other page', $frontend->filter_yoast_description( 'Other page' ) );
+		$this->assertSame( 'Other page', $frontend->filter_yoast_og_description( 'Other page' ) );
+	}
+
+	/**
+	 * Descriptions set for the page in Yoast win.
+	 */
+	public function test_yoast_description_set_in_yoast_wins(): void {
+		$this->stub_page( 7, true, array( 'profile_bio' => 'Light and time' ) );
+		$frontend = new GULOLI_Frontend();
+
+		$this->stub_yoast_meta( array( '_yoast_wpseo_metadesc' => 'Meta in Yoast' ) );
+		$this->assertSame( 'Meta in Yoast', $frontend->filter_yoast_description( 'Meta in Yoast' ) );
+		// Yoast's og:description falls back to the meta description.
+		$this->assertSame( 'Meta in Yoast', $frontend->filter_yoast_og_description( 'Meta in Yoast' ) );
+
+		$this->stub_yoast_meta( array( '_yoast_wpseo_opengraph-description' => 'Social in Yoast' ) );
+		$this->assertSame( 'Social in Yoast', $frontend->filter_yoast_og_description( 'Social in Yoast' ) );
+		$this->assertSame( 'Light and time', $frontend->filter_yoast_description( 'Page excerpt' ) );
+	}
+
+	/**
+	 * Reading-time labels are dropped and the last breadcrumb carries the profile name, on the lib page only.
+	 */
+	public function test_yoast_enhanced_data_and_breadcrumb(): void {
+		$crumbs = array(
+			array(
+				'url'  => 'https://example.com',
+				'text' => 'Home',
+			),
+			array(
+				'url'  => 'https://example.com/hi/',
+				'text' => 'Link-in-Bio Page',
+				'id'   => 7,
+			),
+		);
+		$data   = array( 'Est. reading time' => '1 minute' );
+
+		$this->stub_page( 7, true, array( 'profile_name' => 'Lichtzeit' ) );
+		$frontend = new GULOLI_Frontend();
+		$this->assertSame( array(), $frontend->filter_yoast_enhanced_data( $data ) );
+		$out = $frontend->filter_yoast_breadcrumb_links( $crumbs );
+		$this->assertSame( 'Home', $out[0]['text'] );
+		$this->assertSame( 'Lichtzeit', $out[1]['text'] );
+		$this->assertSame( 7, $out[1]['id'] );
+		$this->assertSame( array(), $frontend->filter_yoast_breadcrumb_links( array() ) );
+
+		$this->stub_page( 7, false, array( 'profile_name' => 'Lichtzeit' ) );
+		$this->assertSame( $data, $frontend->filter_yoast_enhanced_data( $data ) );
+		$this->assertSame( $crumbs, $frontend->filter_yoast_breadcrumb_links( $crumbs ) );
 	}
 
 	/**

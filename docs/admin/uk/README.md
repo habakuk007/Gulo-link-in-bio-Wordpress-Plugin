@@ -164,6 +164,7 @@ apply_filters( 'guloli_social_platforms', array $platforms ): array
 | `icon_file` | string | Абсолютний шлях до вашого файлу `.svg`. Використовуються лише елементи `<path>`. |
 | `protocols` | string[] | Дозволені схеми URL, за замовчуванням `http`, `https` (`mailto` для електронної пошти). `javascript`, `data` і `vbscript` завжди вилучаються. |
 | `placeholder` | string | Приклад URL у полі введення |
+| `rel_me` | bool | Чи є посилання ще одним профілем власника сторінки (типово `true`). `false` прибирає `rel="me"` і запис `sameAs`; для чатів, запрошень до груп, каналів і стрічок. |
 
 Приклади:
 
@@ -236,7 +237,7 @@ add_filter( 'guloli_social_meta_seo_plugin', fn() => 'other' );
 | `option_page_capability_<group>` | Дозволяє редакторам зберігати налаштування (перевіряє `guloli_manage_settings`) |
 | `update_option_guloli_settings` | Очищає кеш сторінки після збереження |
 | `jetpack_enable_open_graph` | Повертає `false` на вибраній сторінці |
-| `wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`, `wpseo_metadesc`, `wpseo_opengraph_desc`, `wpseo_add_opengraph_additional_images`, `wpseo_twitter_card_type` | Передають профіль у Yoast SEO, лише коли Yoast активний |
+| `wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`, `wpseo_metadesc`, `wpseo_opengraph_desc`, `wpseo_add_opengraph_additional_images`, `wpseo_twitter_card_type`, `wpseo_enhanced_slack_data`, `wpseo_breadcrumb_links` | Передають профіль у Yoast SEO, лише коли Yoast активний |
 
 На зміну налаштувань можна реагувати стандартними хуками WordPress, наприклад `update_option_guloli_settings` (аргументи: старе значення, нове значення) або `update_option_guloli_links`.
 

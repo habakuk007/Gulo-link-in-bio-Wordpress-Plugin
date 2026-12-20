@@ -4,7 +4,7 @@
  *
  * Included from templates/display.php, which sets:
  *   $guloli_settings      array  Plugin settings.
- *   $guloli_social_links  array  Visible social links [{platform, url, name, color}].
+ *   $guloli_social_links  array  Visible social links [{platform, url, name, color, rel_me}].
  *
  * The icons reference the inline sprite printed in wp_footer (#si-<platform>).
  *
@@ -28,24 +28,23 @@ $guloli_new_tab = ! empty( $guloli_settings['social_open_new_tab'] );
 			} else {
 				$guloli_label = $guloli_social['name'];
 			}
+
+			/*
+			 * rel="me" marks the link as another profile of the page owner; fediverse
+			 * verification (Mastodon etc.) looks for it. Chats, group invites, e-mail
+			 * and feeds are not profiles (rel_me false in the catalogue). noreferrer
+			 * does not affect verification, which is a server-side fetch of this page.
+			 */
+			$guloli_rel = ( ! isset( $guloli_social['rel_me'] ) || $guloli_social['rel_me'] ? 'me ' : '' ) . 'noopener' . ( $guloli_new_tab ? ' noreferrer' : '' );
 			?>
 			<li class="lib-social-item">
 				<a
 					class="lib-social-link lib-social-link--<?php echo esc_attr( $guloli_social['platform'] ); ?>"
 					href="<?php echo esc_url( $guloli_social['url'], array( 'http', 'https', 'mailto' ) ); ?>"
-					<?php
-					/*
-					 * rel="me" is always kept: fediverse profile verification (Mastodon etc.)
-					 * looks for it. noreferrer does not affect that check, which is a
-					 * server-side fetch of this page.
-					 */
-					if ( $guloli_new_tab ) :
-						?>
+					<?php if ( $guloli_new_tab ) : ?>
 						target="_blank"
-						rel="me noopener noreferrer"
-					<?php else : ?>
-						rel="me noopener"
 					<?php endif; ?>
+					rel="<?php echo esc_attr( $guloli_rel ); ?>"
 					aria-label="<?php echo esc_attr( $guloli_label ); ?>"
 				>
 					<svg class="lib-social-icon-svg" aria-hidden="true" focusable="false">
