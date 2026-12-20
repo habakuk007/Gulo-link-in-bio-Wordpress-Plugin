@@ -706,6 +706,9 @@ msgstr ""
 
 #: includes/class-guloli-admin.php
 msgid "Documentation"
+msgstr ""
+
+#: includes/class-guloli-admin.php
 msgid "Image"
 msgstr ""
 
