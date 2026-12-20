@@ -23,7 +23,7 @@ Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre
 
 1. Installez l’extension : dans WordPress, allez dans **Extensions → Ajouter**, recherchez « Gulo Link-in-Bio », puis cliquez sur **Installer** et **Activer**. Pour une installation manuelle, envoyez le ZIP via **Extensions → Ajouter → Téléverser une extension**.
 2. Créez une page : **Pages → Ajouter**, donnez-lui un titre (par exemple « Liens ») et publiez-la. Le contenu de la page est ignoré ; l’extension affiche sa propre mise en page.
-3. Ouvrez **Gulo Link-in-Bio** dans le menu d’administration. Les administrateurs et les éditeurs peuvent l’ouvrir ; ce que chaque rôle peut modifier est décrit sous [Qui peut modifier quoi](#qui-peut-modifier-quoi).
+3. Ouvrez **Gulo Link-in-Bio** dans le menu d’administration. Les administrateurs et les éditeurs peuvent l’ouvrir ; ce que chaque rôle peut modifier est décrit sous [Qui peut modifier quoi](#qui-peut-modifier-quoi). Le lien **Documentation** en haut de la page ouvre ce guide.
 4. Dans la section **Page Gulo Link-in-Bio**, choisissez votre page sous **Page**. Seuls les administrateurs peuvent modifier ce champ ; les éditeurs voient la page choisie dans un récapitulatif en lecture seule.
 5. Remplissez les autres sections (voir ci-dessous) et cliquez sur **Enregistrer les réglages**.
 6. Cliquez sur **Voir la page** pour voir le résultat. La page doit être publiée.
@@ -37,9 +37,9 @@ La page de réglages a deux niveaux d’accès :
 | Rôle | Ce que le rôle peut faire |
 |------|---------------------------|
 | Administrateur | Tout : toutes les sections de ce guide. |
-| Éditeur | Modifier le contenu : **Nom**, **Bio / Slogan**, **URL de l’image de profil**, la liste des **Liens** et les icônes de réseaux sociaux (activer ou désactiver la rangée et gérer la liste de vos liens sociaux). Sous le contenu, les éditeurs voient une section fermée « Design & technical settings (managed by administrators) » (« Réglages de design et techniques (gérés par les administrateurs) »). Son ouverture affiche les valeurs actuelles sous forme de texte ; il n’y a rien à modifier. Les éditeurs peuvent enregistrer et utiliser **Voir la page** comme d’habitude. |
+| Éditeur | Modifier le contenu : **Nom**, **Bio / Slogan**, **URL de l’image du profil**, la liste des **Liens** et les icônes de réseaux sociaux (activer ou désactiver la rangée et gérer la liste de vos liens sociaux). Sous le contenu, les éditeurs voient une section fermée « Design & technical settings (managed by administrators) » (« Réglages de design et techniques (gérés par les administrateurs) »). Son ouverture affiche les valeurs actuelles sous forme de texte ; il n’y a rien à modifier. Les éditeurs peuvent enregistrer et utiliser **Voir la page** comme d’habitude. |
 
-Seuls les administrateurs peuvent modifier les réglages de design et techniques : le choix de la **Page**, le **Type de profil**, tout ce qui se trouve sous **Apparence**, **Ouvrir les liens dans un nouvel onglet**, la position, la taille, le style, la couleur et l’option de nouvel onglet des icônes sociales, les URL de **Mentions légales**, **noindex** et le **Clean mode**. Les sections réservées aux administrateurs sont signalées plus bas. Quand un éditeur enregistre, ces valeurs restent exactement telles qu’un administrateur les a définies.
+Seuls les administrateurs peuvent modifier les réglages de design et techniques : le choix de la **Page**, le **Type de profil**, tout ce qui se trouve sous **Apparence**, **Ouvrir les liens dans un nouvel onglet**, la position, la taille, le style, la couleur et l’option de nouvel onglet des icônes sociales, les URL de **Mentions légales**, **noindex** et le **Mode épuré**. Les sections réservées aux administrateurs sont signalées plus bas. Quand un éditeur enregistre, ces valeurs restent exactement telles qu’un administrateur les a définies.
 
 Si un éditeur doit modifier un réglage de design, demandez à un administrateur ou consultez le [guide de l’administrateur](../../admin/fr/README.md#qui-peut-modifier-les-réglages) pour donner à ce rôle l’accès au design.
 
@@ -56,7 +56,7 @@ Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, 
 | Type de profil | **Personne** ou **Organisation** (association, église, entreprise, groupe …). Les moteurs de recherche et les réseaux sociaux s’en servent pour décrire la page. |
 | Nom | Affiché comme titre principal. |
 | Bio / Slogan | Un court texte sous le nom. |
-| URL de l’image de profil | **Sélectionner une image** permet de choisir une image de la médiathèque, **Supprimer** l’efface. Renseignez le texte alternatif dans la médiathèque ; la page l’utilise comme description de l’image. |
+| URL de l’image du profil | **Sélectionner une image** permet de choisir une image de la médiathèque, **Retirer** l’efface. Renseignez le texte alternatif dans la médiathèque ; la page l’utilise comme description de l’image. |
 
 ![Capture d’écran : réglages du profil, avec le choix de la page et les champs nom, bio et image (interface en anglais)](../images/settings-profile.png)
 
@@ -77,7 +77,7 @@ Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, 
 
 ![Capture : réglages d’apparence avec les styles prédéfinis Dark, Light, Minimal, Colorful et Glass, le style Colorful appliqué avec son message de confirmation, puis l’arrière-plan, la couleur du texte, le style et les couleurs des boutons remplis (interface en anglais)](../images/settings-presets.png)
 
-**Image** d’arrière-plan : cliquez sur **Select Background Image** pour choisir une image dans la médiathèque, ou sur **Supprimer** pour l’effacer. L’extension ajoute une surcouche sombre ou claire sur l’image pour que le texte du profil reste lisible ; vous ne réglez pas cette surcouche vous-même. Si l’image est absente ou n’est plus valide, la page utilise la couleur d’arrière-plan. Si la couleur du texte du profil est une teinte moyenne, aucune surcouche ne peut la garder lisible sur toutes les images et la page de réglages affiche un avertissement ; choisissez alors une couleur de texte plus claire ou plus sombre.
+**Image** d’arrière-plan : cliquez sur **Sélectionner une image d’arrière-plan** pour choisir une image dans la médiathèque, ou sur **Retirer** pour l’effacer. L’extension ajoute une surcouche sombre ou claire sur l’image pour que le texte du profil reste lisible ; vous ne réglez pas cette surcouche vous-même. Si l’image est absente ou n’est plus valide, la page utilise la couleur d’arrière-plan. Si la couleur du texte du profil est une teinte moyenne, aucune surcouche ne peut la garder lisible sur toutes les images et la page de réglages affiche un avertissement ; choisissez alors une couleur de texte plus claire ou plus sombre.
 
 Astuce : gardez un contraste du texte d’au moins 4,5:1 pour que tout le monde puisse lire la page. Pour d’autres personnalisations, voir l’[API de style](../../dev/styling.md) (en anglais).
 
@@ -90,24 +90,25 @@ La section **Liens** contient les boutons de votre page.
 - **Ajouter un lien** ajoute une ligne avec un titre et une URL.
 - **Ajouter un titre** ajoute un intertitre qui regroupe des liens. Un titre n’est affiché que si un lien visible le suit.
 - Faites glisser une ligne (par la poignée) pour changer l’ordre.
+- Utilisez les boutons fléchés vers le haut et vers le bas d’une ligne comme alternative au glisser-déposer, adaptée au clavier et aux lecteurs d’écran.
 - Décochez **Actif** pour masquer un lien ou un titre sans le supprimer.
-- **Supprimer** efface une ligne après confirmation.
+- **Retirer** efface une ligne après confirmation.
 - **Ouvrir les liens dans un nouvel onglet** détermine l’ouverture des boutons. Les lecteurs d’écran l’annoncent pour ces liens.
 
 ![Capture d’écran : réglages des liens, avec la liste des boutons et « Add Link » et « Add Heading » (interface en anglais)](../images/settings-links.png)
 
 ## Articles de blog
 
-*Les éditeurs peuvent activer ou désactiver la section et définir le nombre d’articles et le titre. **Ouvrir les liens des articles dans un nouvel onglet** est réservé aux administrateurs.*
+*Les éditeurs peuvent activer ou désactiver la section et définir le nombre d’articles et le titre. **Ouvrir les liens des articles de blog dans un nouvel onglet** est réservé aux administrateurs.*
 
-La section **Blog Posts** affiche vos derniers articles de blog sous forme de boutons de lien, sous vos liens. Les nouveaux articles apparaissent automatiquement.
+La section **Articles de blog** affiche vos derniers articles de blog sous forme de boutons de lien, sous vos liens. Les nouveaux articles apparaissent automatiquement.
 
 | Réglage | Ce qu’il fait |
 |---------|---------------|
-| Blog section | Afficher ou masquer les derniers articles de blog. |
-| Number of posts | De 1 à 20. Les articles les plus récents viennent en premier. |
-| Section heading | Le titre au-dessus des articles. Laissez vide pour utiliser « Blog ». |
-| Post links | Ouvrir les liens des articles dans un nouvel onglet (administrateurs uniquement). |
+| Section blog | Afficher ou masquer les derniers articles de blog. |
+| Nombre d’articles | De 1 à 20. Les articles les plus récents viennent en premier. |
+| Titre de la section | Le titre au-dessus des articles. Laissez vide pour utiliser « Blog ». |
+| Liens des articles | Ouvrir les liens des articles de blog dans un nouvel onglet (administrateurs uniquement). |
 
 ![Capture d’écran : réglages des articles de blog, avec l’interrupteur, le nombre d’articles, le titre de section et l’option nouvel onglet (interface en anglais)](../images/settings-blog.png)
 
@@ -133,7 +134,7 @@ Sous **Ajouter une plateforme**, choisissez une plateforme et saisissez l’URL 
 
 *Réservé aux administrateurs.*
 
-Dans la section **Mentions légales**, saisissez l’URL de vos mentions légales (Impressum) et de votre politique de confidentialité. Elles apparaissent dans le pied de page, au-dessus de « Powered by ». Laissez un champ vide pour masquer le lien. Certains pays, comme l’Allemagne, imposent des mentions légales ; renseignez-vous auprès d’un professionnel du droit.
+Dans la section **Mentions légales**, saisissez l’URL de vos mentions légales (Impressum) et de votre politique de confidentialité. Elles apparaissent dans le pied de page, au-dessus de « Propulsé par ». Laissez un champ vide pour masquer le lien. Certains pays, comme l’Allemagne, imposent des mentions légales ; renseignez-vous auprès d’un professionnel du droit.
 
 ## SEO
 
@@ -143,7 +144,7 @@ Dans la section **Mentions légales**, saisissez l’URL de vos mentions légale
 
 Par défaut, la page peut apparaître dans les résultats de recherche, et l’extension ajoute titre, description et balises d’aperçu social (Open Graph et Twitter Card). Pour exclure la page de Google et de Bing, cochez **Exclure cette page des moteurs de recherche (noindex)** sous **SEO**.
 
-Sous **Performance**, **Clean mode** empêche le chargement des styles et scripts des autres extensions et du thème sur cette page ; seuls les fichiers de cette extension et la barre d’administration restent. Désactivez-le si un outil d’analyse ou de consentement cesse de fonctionner. Il est désactivé par défaut.
+Sous **Performances**, **Mode épuré** empêche le chargement des styles et scripts des autres extensions et du thème sur cette page ; seuls les fichiers de cette extension et la barre d’administration restent. Désactivez-le si un outil d’analyse ou de consentement cesse de fonctionner. Il est désactivé par défaut.
 
 ## Cache, extensions SEO et traductions
 

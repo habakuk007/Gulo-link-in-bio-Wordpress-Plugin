@@ -29,8 +29,8 @@ msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta t
 msgstr "<strong>Funciona sin problemas con Yoast SEO</strong> — evita etiquetas meta duplicadas"
 
 #. Found in description list item.
-msgid "<strong>Legal footer</strong> — optional Imprint and Privacy Policy links for GDPR / Impressum compliance"
-msgstr "<strong>Pie de página legal</strong> — enlaces opcionales al aviso legal y a la política de privacidad para cumplir con el RGPD y la obligación del aviso legal"
+msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
+msgstr "<strong>Pie de página legal</strong> — enlaces opcionales a tu aviso legal y a tu política de privacidad en el pie de página"
 
 #. Found in faq paragraph.
 msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
@@ -38,7 +38,7 @@ msgstr "En <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Pl
 
 #. Found in faq paragraph.
 msgid "By default, yes. To exclude it, check <strong>Exclude this page from search engines (noindex)</strong> in the SEO section of the settings. This adds a <code>noindex</code> meta tag (and instructs Yoast SEO to do the same if installed)."
-msgstr "De forma predeterminada, sí. Para excluirla, marca <strong>Exclude this page from search engines (noindex)</strong> en la sección SEO de los ajustes. Esto añade una etiqueta meta <code>noindex</code> (y, si está instalado, indica a Yoast SEO que haga lo mismo)."
+msgstr "De forma predeterminada, sí. Para excluirla, marca <strong>Excluir esta página de los motores de búsqueda (noindex)</strong> en la sección SEO de los ajustes. Esto añade una etiqueta meta <code>noindex</code> (y, si está instalado, indica a Yoast SEO que haga lo mismo)."
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin calls <code>wp_head()</code> and <code>wp_footer()</code> on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally."
@@ -106,7 +106,7 @@ msgstr "Haz clic en <strong>Guardar ajustes</strong>."
 
 #. Found in installation list item.
 msgid "Add your <strong>Links</strong> (title + URL). Drag rows to reorder."
-msgstr "Añade tus <strong>enlaces</strong> (título + URL). Arrastra las filas para reordenarlas."
+msgstr "Añade tus <strong>Enlaces</strong> (título + URL). Arrastra las filas para reordenarlas."
 
 #. Found in installation list item.
 msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
@@ -114,11 +114,11 @@ msgstr "En <strong>Página de Gulo Link-in-Bio</strong>, selecciona la página d
 
 #. Found in installation list item.
 msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."
-msgstr "Elige un <strong>fondo</strong> (degradado o color sólido) y un <strong>estilo de botón</strong>."
+msgstr "Elige un <strong>Fondo</strong> (degradado o color sólido) y un <strong>Estilo de botón</strong>."
 
 #. Found in installation list item.
 msgid "Set your <strong>Name</strong>, <strong>Bio</strong>, and <strong>Profile Image</strong>."
-msgstr "Define tu <strong>nombre</strong>, tu <strong>biografía</strong> y tu <strong>imagen de perfil</strong>."
+msgstr "Define tu <strong>Nombre</strong>, tu <strong>biografía</strong> y tu <strong>imagen de perfil</strong>."
 
 #. Found in installation list item.
 msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."

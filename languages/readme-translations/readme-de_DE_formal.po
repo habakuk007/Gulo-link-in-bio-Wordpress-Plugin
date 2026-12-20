@@ -29,8 +29,8 @@ msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta t
 msgstr "<strong>Funktioniert sauber mit Yoast SEO</strong> – vermeidet doppelte Meta-Tags"
 
 #. Found in description list item.
-msgid "<strong>Legal footer</strong> — optional Imprint and Privacy Policy links for GDPR / Impressum compliance"
-msgstr "<strong>Rechtlicher Footer</strong> – optionale Links zu Impressum und Datenschutzerklärung für die Einhaltung von DSGVO und Impressumspflicht"
+msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
+msgstr "<strong>Rechtlicher Footer</strong> – optionale Links zu Ihrem Impressum und Ihrer Datenschutzerklärung im Seitenfooter"
 
 #. Found in faq paragraph.
 msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
@@ -110,7 +110,7 @@ msgstr "Fügen Sie Ihre <strong>Links</strong> hinzu (Titel + URL). Ziehen Sie Z
 
 #. Found in installation list item.
 msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
-msgstr "Wählen Sie unter <strong>Gulo Link-in-Bio Seite</strong> die WordPress-Seite aus, die das Profil anzeigen soll."
+msgstr "Wählen Sie unter <strong>Seite für Gulo Link-in-Bio</strong> die WordPress-Seite aus, die das Profil anzeigen soll."
 
 #. Found in installation list item.
 msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."
