@@ -15,6 +15,7 @@
 			<file>tests/unit/Test_GULOLI_Frontend.php</file>
 			<file>tests/unit/Test_GULOLI_Blog.php</file>
 			<file>tests/unit/Test_GULOLI_SEO_Compat.php</file>
+			<file>tests/unit/Test_GULOLI_Presets.php</file>
 			<file>tests/unit/Test_GULOLI_Plugin.php</file>
 		</testsuite>
 	</testsuites>
