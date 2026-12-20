@@ -71,7 +71,7 @@ The plugin registers two custom WordPress capabilities: `guloli_manage_settings`
 | Editor | Content only: profile, links, social links and blog section. Design and technical settings are shown read-only |
 | Author, Contributor, Subscriber | No access |
 
-The capabilities are granted automatically when the plugin is activated. It persists in the
+The capabilities are granted automatically when the plugin is activated. They persist in the
 WordPress roles table — removing them requires deactivating the plugin (which removes them cleanly).
 
 When an Administrator or Editor views the Gulo Link-in-Bio page on the frontend, an

@@ -105,10 +105,10 @@ Der Abschnitt **Blog-Beiträge** zeigt deine neuesten Blogbeiträge als Link-But
 
 | Einstellung | Was sie bewirkt |
 |-------------|-----------------|
-| Blog section | Die neuesten Blogbeiträge ein- oder ausblenden. |
-| Number of posts | Von 1 bis 20. Die neuesten Beiträge stehen oben. |
-| Section heading | Die Überschrift über den Beiträgen. Leer lassen, um „Blog“ zu verwenden. |
-| Post links | Die Beitragslinks in einem neuen Tab öffnen (nur Administratoren). |
+| Blog-Bereich | Die neuesten Blogbeiträge ein- oder ausblenden. |
+| Anzahl der Beiträge | Von 1 bis 20. Die neuesten Beiträge stehen oben. |
+| Überschrift des Bereichs | Die Überschrift über den Beiträgen. Leer lassen, um „Blog“ zu verwenden. |
+| Beitragslinks | Die Beitragslinks in einem neuen Tab öffnen (nur Administratoren). |
 
 ![Screenshot: Einstellungen für Blogbeiträge mit Schalter, Anzahl der Beiträge, Abschnittsüberschrift und Neuer-Tab-Option (Oberfläche auf Englisch)](../images/settings-blog.png)
 

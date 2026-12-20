@@ -105,10 +105,10 @@ La sección **Entradas del blog** muestra tus últimas entradas del blog como bo
 
 | Ajuste | Qué hace |
 |--------|----------|
-| Blog section | Mostrar u ocultar las últimas entradas del blog. |
-| Number of posts | De 1 a 20. Las entradas más recientes van primero. |
-| Section heading | El encabezado sobre las entradas. Déjalo vacío para usar «Blog». |
-| Post links | Abrir los enlaces de las entradas del blog en una pestaña nueva (solo administradores). |
+| Sección del blog | Mostrar u ocultar las últimas entradas del blog. |
+| Número de entradas | De 1 a 20. Las entradas más recientes van primero. |
+| Encabezado de la sección | El encabezado sobre las entradas. Déjalo vacío para usar «Blog». |
+| Enlaces de las entradas | Abrir los enlaces de las entradas del blog en una pestaña nueva (solo administradores). |
 
 ![Captura de pantalla: ajustes de las entradas del blog, con el interruptor, el número de entradas, el encabezado de la sección y la opción de pestaña nueva (interfaz en inglés)](../images/settings-blog.png)
 

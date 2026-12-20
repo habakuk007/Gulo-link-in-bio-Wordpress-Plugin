@@ -56,7 +56,7 @@ Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, 
 | Type de profil | **Personne** ou **Organisation** (association, église, entreprise, groupe …). Les moteurs de recherche et les réseaux sociaux s’en servent pour décrire la page. |
 | Nom | Affiché comme titre principal. |
 | Bio / Slogan | Un court texte sous le nom. |
-| URL de l’image du profil | **Sélectionner une image** permet de choisir une image de la médiathèque, **Supprimer** l’efface. Renseignez le texte alternatif dans la médiathèque ; la page l’utilise comme description de l’image. |
+| URL de l’image du profil | **Sélectionner une image** permet de choisir une image de la médiathèque, **Retirer** l’efface. Renseignez le texte alternatif dans la médiathèque ; la page l’utilise comme description de l’image. |
 
 ![Capture d’écran : réglages du profil, avec le choix de la page et les champs nom, bio et image (interface en anglais)](../images/settings-profile.png)
 
@@ -92,7 +92,7 @@ La section **Liens** contient les boutons de votre page.
 - Faites glisser une ligne (par la poignée) pour changer l’ordre.
 - Utilisez les boutons fléchés vers le haut et vers le bas d’une ligne comme alternative au glisser-déposer, adaptée au clavier et aux lecteurs d’écran.
 - Décochez **Actif** pour masquer un lien ou un titre sans le supprimer.
-- **Supprimer** efface une ligne après confirmation.
+- **Retirer** efface une ligne après confirmation.
 - **Ouvrir les liens dans un nouvel onglet** détermine l’ouverture des boutons. Les lecteurs d’écran l’annoncent pour ces liens.
 
 ![Capture d’écran : réglages des liens, avec la liste des boutons et « Add Link » et « Add Heading » (interface en anglais)](../images/settings-links.png)
@@ -105,10 +105,10 @@ La section **Articles de blog** affiche vos derniers articles de blog sous forme
 
 | Réglage | Ce qu’il fait |
 |---------|---------------|
-| Blog section | Afficher ou masquer les derniers articles de blog. |
-| Number of posts | De 1 à 20. Les articles les plus récents viennent en premier. |
-| Section heading | Le titre au-dessus des articles. Laissez vide pour utiliser « Blog ». |
-| Post links | Ouvrir les liens des articles de blog dans un nouvel onglet (administrateurs uniquement). |
+| Section blog | Afficher ou masquer les derniers articles de blog. |
+| Nombre d’articles | De 1 à 20. Les articles les plus récents viennent en premier. |
+| Titre de la section | Le titre au-dessus des articles. Laissez vide pour utiliser « Blog ». |
+| Liens des articles | Ouvrir les liens des articles de blog dans un nouvel onglet (administrateurs uniquement). |
 
 ![Capture d’écran : réglages des articles de blog, avec l’interrupteur, le nombre d’articles, le titre de section et l’option nouvel onglet (interface en anglais)](../images/settings-blog.png)
 
