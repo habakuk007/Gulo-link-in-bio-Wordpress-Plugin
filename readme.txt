@@ -155,6 +155,12 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
+= 1.0.1 =
+* Fixed: With Yoast SEO, the shared link preview (`og:description`) showed the text of the page itself (the placeholder) instead of the profile bio. The bio is now used unless a social or meta description is set for the page in Yoast. Yoast's reading-time label is no longer shown, and the breadcrumb names the page after the profile.
+* Fixed: Focus rings of link buttons and social icons use the profile text color, so they stay visible on light backgrounds (also in Windows high-contrast mode). Monochrome social icons follow the text color with glass buttons, and the social icon row has space to the links.
+* Fixed: Screen-reader labels of link buttons no longer contain stray whitespace.
+* Fixed: `rel="me"` and the structured-data `sameAs` list only cover profiles, not WhatsApp, Telegram, Discord, Signal or Slack links, e-mail or feeds. Platforms added with the `guloli_social_platforms` filter can set `rel_me`.
+
 = 1.0.0 =
 * Added: Editors and Administrators now have separate roles in the settings page. Editors manage the content (profile name, bio and image, links, social links, the Blog section); design and technical settings need the new `guloli_manage_design` capability, granted to Administrators only. Editors see those settings as a read-only summary.
 * Added: One-click style presets (Dark, Light, Minimal, Colorful, Glass) in Appearance. A preset fills in the background, text and button settings so you can tweak them or save as is; nothing is saved until you click Save Settings. All presets meet WCAG AA contrast. Needs the `guloli_manage_design` capability.

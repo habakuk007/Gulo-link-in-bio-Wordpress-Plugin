@@ -164,6 +164,7 @@ apply_filters( 'guloli_social_platforms', array $platforms ): array
 | `icon_file` | string | Absolute path to your own `.svg` file. Only `<path>` elements are used. |
 | `protocols` | string[] | Allowed URL schemes, default `http`, `https` (`mailto` for e-mail). `javascript`, `data` and `vbscript` are always removed. |
 | `placeholder` | string | Example URL shown in the input field |
+| `rel_me` | bool | Whether the link is another profile of the page owner (default `true`). `false` drops `rel="me"` and the `sameAs` entry; use it for chats, group invites, channels and feeds. |
 
 Examples:
 
@@ -236,7 +237,7 @@ Useful when you debug a conflict or want to unhook something.
 | `option_page_capability_<group>` | Lets Editors save the settings (checks `guloli_manage_settings`) |
 | `update_option_guloli_settings` | Clears the page cache after saving |
 | `jetpack_enable_open_graph` | Returns `false` on the selected page |
-| `wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`, `wpseo_metadesc`, `wpseo_opengraph_desc`, `wpseo_add_opengraph_additional_images`, `wpseo_twitter_card_type` | Feed the profile into Yoast SEO, only when Yoast is active |
+| `wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`, `wpseo_metadesc`, `wpseo_opengraph_desc`, `wpseo_add_opengraph_additional_images`, `wpseo_twitter_card_type`, `wpseo_enhanced_slack_data`, `wpseo_breadcrumb_links` | Feed the profile into Yoast SEO, only when Yoast is active |
 
 You can react to a settings change with the standard WordPress hooks, for example `update_option_guloli_settings` (arguments: old value, new value) or `update_option_guloli_links`.
 

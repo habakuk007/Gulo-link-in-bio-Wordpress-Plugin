@@ -58,9 +58,8 @@ Custom properties and `lib-*` class names are not renamed or removed without a n
 
 ## Accessibility guarantees
 
-The following do not depend on the custom properties above, so an override cannot remove them:
+The following does not depend on the custom properties above, so an override cannot remove it:
 
-- `:focus-visible` rings keep their fixed rings and contrast. A site owner who overrides them in Additional CSS is responsible for keeping 3:1 contrast.
 - `prefers-reduced-motion: reduce` switches off animations and `transform` effects.
 
-Keep sufficient color contrast when you change colors, keep link buttons at least 24 by 24 CSS pixels (WCAG 2.5.8) when you change `--lib-btn-radius`, `--lib-btn-padding` or `--lib-btn-font-size`, and keep the skip link visible on focus.
+Keep sufficient color contrast when you change colors, keep link buttons at least 24 by 24 CSS pixels (WCAG 2.5.8) when you change `--lib-btn-radius`, `--lib-btn-padding` or `--lib-btn-font-size`, and keep the skip link visible on focus. The `:focus-visible` rings of link buttons and social icons are a 3px outline in `--lib-text-color`, which is readable on the page background by design; when you change `--lib-text-color` or override the rings, keep at least 3:1 contrast against the background.

@@ -173,7 +173,8 @@ class GULOLI_Social_Meta {
 	/**
 	 * Returns the http(s) URLs of the visible social links, for schema.org sameAs.
 	 *
-	 * Email and other non-web links are not profiles of the entity and are left out.
+	 * Email and other non-web links are not profiles of the entity and are left
+	 * out, as are platforms without rel_me (chats, group invites, feeds).
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
 	 * @return array<int, string>
@@ -182,6 +183,9 @@ class GULOLI_Social_Meta {
 		$urls = array();
 
 		foreach ( GULOLI_Social::get_visible_links( $settings ) as $link ) {
+			if ( isset( $link['rel_me'] ) && ! $link['rel_me'] ) {
+				continue;
+			}
 			$url = trim( (string) $link['url'] );
 			if ( preg_match( '#^https?://#i', $url ) && ! in_array( $url, $urls, true ) ) {
 				$urls[] = $url;

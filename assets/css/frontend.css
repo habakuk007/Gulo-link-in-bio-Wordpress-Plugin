@@ -299,13 +299,15 @@ body.lib-page {
 	box-shadow: var(--lib-btn-shadow-hover);
 }
 
-/* WCAG 2.2 — 2.4.7 Focus Visible */
+/*
+ * WCAG 2.2 — 2.4.7 Focus Visible, 1.4.11 Non-text Contrast.
+ * The ring sits on the page background and uses the text color, which is
+ * chosen to be readable on that background, so it holds on light and dark
+ * designs alike. An outline (not a box-shadow) also stays in forced-colors mode.
+ */
 .lib-link-btn:focus-visible {
-	outline: none;
-	box-shadow:
-		0 0 0 3px var(--lib-btn-bg),
-		0 0 0 6px rgba(255 255 255 / 0.5),
-		0 2px 12px rgba(0 0 0 / 0.15);
+	outline: 3px solid var(--lib-text-color);
+	outline-offset: 3px;
 }
 
 .lib-link-btn:active {
@@ -350,13 +352,6 @@ body.lib-page {
 		inset 0 1px 0 rgba(255 255 255 / 0.15);
 }
 
-.lib-btn-glass .lib-link-btn:focus-visible {
-	box-shadow:
-		0 0 0 3px rgba(255 255 255 / 0.5),
-		0 0 0 6px rgba(255 255 255 / 0.2),
-		0 2px 12px rgba(0 0 0 / 0.15);
-}
-
 /* ── Social icon row ────────────────────────────────────────────── */
 
 .lib-social-sprite {
@@ -371,6 +366,14 @@ body.lib-page {
 	max-width: var(--lib-content-width);
 
 	--lib-social-size: 28px;
+}
+
+/* Space between the social row and the links or blog section next to it. */
+.lib-social + .lib-links,
+.lib-social + .lib-blog,
+.lib-links + .lib-social,
+.lib-blog + .lib-social {
+	margin-top: 1.5rem;
 }
 
 .lib-social-sm {
@@ -401,6 +404,15 @@ body.lib-page {
 	transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
+/*
+ * A glass button shows its color only as a faint tint; what reads as "the
+ * button color" is its text. Mono icons follow that, so white icons do not
+ * vanish on a light background.
+ */
+.lib-btn-glass .lib-social-mono .lib-social-link {
+	color: var(--lib-text-color);
+}
+
 .lib-social-custom .lib-social-link {
 	color: var(--lib-social-color, var(--lib-btn-bg));
 }
@@ -422,11 +434,10 @@ body.lib-page {
 	opacity: 0.85;
 }
 
-/* WCAG 2.2 — 2.4.7 Focus Visible */
+/* WCAG 2.2 — 2.4.7 Focus Visible; text color for contrast as on the link buttons. */
 .lib-social-link:focus-visible {
-	outline: 3px solid var(--lib-btn-bg);
+	outline: 3px solid var(--lib-text-color);
 	outline-offset: 3px;
-	box-shadow: 0 0 0 6px rgba(255 255 255 / 0.5);
 }
 
 /* ── Footer ─────────────────────────────────────────────────────── */
