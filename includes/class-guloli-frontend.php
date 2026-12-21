@@ -62,7 +62,9 @@ class GULOLI_Frontend {
 			add_filter( 'wpseo_opengraph_title', array( $this, 'filter_yoast_og_title' ) );
 			add_filter( 'wpseo_robots', array( $this, 'filter_yoast_robots' ) );
 			add_filter( 'wpseo_metadesc', array( $this, 'filter_yoast_description' ) );
-			add_filter( 'wpseo_opengraph_desc', array( $this, 'filter_yoast_description' ) );
+			add_filter( 'wpseo_opengraph_desc', array( $this, 'filter_yoast_og_description' ) );
+			add_filter( 'wpseo_enhanced_slack_data', array( $this, 'filter_yoast_enhanced_data' ) );
+			add_filter( 'wpseo_breadcrumb_links', array( $this, 'filter_yoast_breadcrumb_links' ) );
 			add_filter( 'wpseo_add_opengraph_additional_images', array( $this, 'filter_yoast_og_images' ) );
 			add_filter( 'wpseo_twitter_card_type', array( $this, 'filter_yoast_twitter_card_type' ), 10, 2 );
 		}
@@ -320,22 +322,86 @@ class GULOLI_Frontend {
 	}
 
 	/**
-	 * Uses the profile bio as Yoast's meta and og:description on the lib page,
-	 * only when Yoast has no description of its own.
+	 * Uses the profile bio as Yoast's meta description on the lib page, unless
+	 * a meta description is set for the page in Yoast.
 	 *
-	 * Hooked to wpseo_metadesc and wpseo_opengraph_desc.
+	 * The incoming value is not a reliable sign of a user-set description:
+	 * Yoast may fill it from a title/description template.
 	 *
 	 * @param string|mixed $description Yoast's description (third-party filter value).
 	 * @return string|mixed
 	 */
 	public function filter_yoast_description( $description ) {
-		if ( ! $this->is_lib_page() || ( is_string( $description ) && '' !== trim( $description ) ) ) {
+		if ( ! $this->is_lib_page() || $this->has_yoast_meta( '_yoast_wpseo_metadesc' ) ) {
 			return $description;
 		}
 
+		return $this->bio_or( $description );
+	}
+
+	/**
+	 * Uses the profile bio as Yoast's og:description on the lib page, unless a
+	 * social description or a meta description is set for the page in Yoast.
+	 *
+	 * Yoast fills og:description from the page content when nothing is set, so
+	 * the incoming value is never empty and cannot tell the two cases apart.
+	 * Without this the page placeholder text would be shared as the description.
+	 *
+	 * @param string|mixed $description Yoast's Open Graph description (third-party filter value).
+	 * @return string|mixed
+	 */
+	public function filter_yoast_og_description( $description ) {
+		if ( ! $this->is_lib_page()
+			|| $this->has_yoast_meta( '_yoast_wpseo_opengraph-description' )
+			|| $this->has_yoast_meta( '_yoast_wpseo_metadesc' ) ) {
+			return $description;
+		}
+
+		return $this->bio_or( $description );
+	}
+
+	/**
+	 * Removes Yoast's "Written by" / "Est. reading time" labels (Slack and
+	 * Twitter/X data) on the lib page; they do not describe a link page.
+	 *
+	 * @param array|mixed $data Label => value pairs (third-party filter value).
+	 * @return array|mixed
+	 */
+	public function filter_yoast_enhanced_data( $data ) {
+		return $this->is_lib_page() ? array() : $data;
+	}
+
+	/**
+	 * Names the last Yoast breadcrumb (the lib page itself, also used in the
+	 * BreadcrumbList schema) after the profile instead of the page title.
+	 *
+	 * @param array|mixed $crumbs Yoast breadcrumbs (third-party filter value).
+	 * @return array|mixed
+	 */
+	public function filter_yoast_breadcrumb_links( $crumbs ) {
+		if ( ! $this->is_lib_page() || ! is_array( $crumbs ) || array() === $crumbs ) {
+			return $crumbs;
+		}
+
+		$name = trim( (string) GULOLI_Settings::get( 'profile_name' ) );
+		$last = array_key_last( $crumbs );
+		if ( '' !== $name && is_array( $crumbs[ $last ] ) ) {
+			$crumbs[ $last ]['text'] = $name;
+		}
+
+		return $crumbs;
+	}
+
+	/**
+	 * Returns the trimmed profile bio, or the given value when the bio is empty.
+	 *
+	 * @param mixed $fallback Value to keep without a bio.
+	 * @return string|mixed
+	 */
+	private function bio_or( $fallback ) {
 		$bio = trim( (string) GULOLI_Settings::get( 'profile_bio' ) );
 
-		return '' !== $bio ? $bio : $description;
+		return '' !== $bio ? $bio : $fallback;
 	}
 
 	/**

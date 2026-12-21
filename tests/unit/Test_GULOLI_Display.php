@@ -35,6 +35,10 @@ final class Test_GULOLI_Display extends TestCase {
 				'get_bloginfo' => 'Site',
 			)
 		);
+		// Another test may have defined Polylang's function globally; report no language either way.
+		if ( function_exists( 'pll_current_language' ) ) {
+			Functions\when( 'pll_current_language' )->justReturn( '' );
+		}
 	}
 
 	/**
@@ -257,7 +261,7 @@ final class Test_GULOLI_Display extends TestCase {
 
 			$this->assertStringContainsString( 'target="_blank"', $html );
 			$this->assertStringContainsString( 'rel="noopener noreferrer"', $html );
-			$this->assertStringContainsString( 'Shop (opens in new tab)', $html );
+			$this->assertStringContainsString( 'aria-label="Shop (opens in new tab)"', $html );
 		}
 	}
 
@@ -277,10 +281,11 @@ final class Test_GULOLI_Display extends TestCase {
 	/**
 	 * Renders templates/social-links.php with one Mastodon link.
 	 *
-	 * @param bool $new_tab Value of the social_open_new_tab setting.
+	 * @param bool                 $new_tab Value of the social_open_new_tab setting.
+	 * @param array<string, mixed> $link    Overrides for the link entry.
 	 * @return string
 	 */
-	private function render_social( bool $new_tab ): string {
+	private function render_social( bool $new_tab, array $link = array() ): string {
 		$guloli_settings     = array(
 			'social_icon_size'    => 'md',
 			'social_icon_style'   => 'brand',
@@ -294,6 +299,7 @@ final class Test_GULOLI_Display extends TestCase {
 				'color'    => '6364ff',
 			),
 		);
+		$guloli_social_links = array( array_merge( $guloli_social_links[0], $link ) );
 
 		ob_start();
 		require dirname( __DIR__, 2 ) . '/templates/social-links.php';
@@ -318,6 +324,25 @@ final class Test_GULOLI_Display extends TestCase {
 
 		$this->assertStringContainsString( 'target="_blank"', $html );
 		$this->assertStringContainsString( 'rel="me noopener noreferrer"', $html );
+	}
+
+	/**
+	 * Platforms that are not profiles (rel_me false: chats, e-mail, feeds) get no rel="me".
+	 */
+	public function test_social_link_without_rel_me(): void {
+		$link = array(
+			'platform' => 'signal',
+			'url'      => 'https://signal.group/#abc',
+			'name'     => 'Signal',
+			'rel_me'   => false,
+		);
+
+		$this->assertStringContainsString( 'rel="noopener"', $this->render_social( false, $link ) );
+		$html = $this->render_social( true, $link );
+		$this->assertStringContainsString( 'rel="noopener noreferrer"', $html );
+		$this->assertStringNotContainsString( 'rel="me', $html );
+
+		$this->assertStringContainsString( 'rel="me noopener"', $this->render_social( false, array( 'rel_me' => true ) ) );
 	}
 
 	/**

@@ -3,7 +3,7 @@ Contributors: habakuk
 Tags: link in bio, linktree, bio link, instagram, landing page
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -154,6 +154,16 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 11. The live frontend profile page on a mobile screen with the social icon row and the Blog section showing the latest posts.
 
 == Changelog ==
+
+= 1.0.1 =
+* Changed: Monochrome social icons use the profile text color instead of the button color, so they stay visible on light backgrounds with any button style; the setting is now called "Monochrome (matches the text color)". A "Custom color" setting without a saved color also falls back to the text color.
+* Fixed: With Yoast SEO, the shared link preview (`og:description`) showed the text of the page itself (the placeholder) instead of the profile bio. The bio is now used unless a social or meta description is set for the page in Yoast. Yoast's reading-time label is no longer shown, and the breadcrumb names the page after the profile.
+* Fixed: Focus rings of link buttons and social icons use the profile text color, so they stay visible on light backgrounds (also in Windows high-contrast mode).
+* Fixed: The social icon row has space to the links next to it.
+* Fixed: Screen-reader labels of link buttons no longer contain stray whitespace.
+* Fixed: With an image background, the Background Color field stays visible. That color shows while the picture loads and replaces a missing picture, but could only be changed by switching to Solid color.
+* Fixed: `rel="me"` and the structured-data `sameAs` list only cover profiles, not WhatsApp, Telegram, Discord, Signal or Slack links, e-mail or feeds. Platforms added with the `guloli_social_platforms` filter can set `rel_me`.
+* Improved: The read-only design summary for Editors starts with a small preview of the page and groups the values like the Administrator's sections. It only lists values that apply: with an image background, the picture as a thumbnail, its overlay and the fallback background color instead of the gradient colors; the custom icon color only with the custom icon style.
 
 = 1.0.0 =
 * Added: Editors and Administrators now have separate roles in the settings page. Editors manage the content (profile name, bio and image, links, social links, the Blog section); design and technical settings need the new `guloli_manage_design` capability, granted to Administrators only. Editors see those settings as a read-only summary.

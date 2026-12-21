@@ -59,7 +59,7 @@ class GULOLI_Social {
 	 * not call this before `init` (WordPress 6.7+ warns about translations
 	 * loaded too early).
 	 *
-	 * @return array<string, array{name: string, group: string, color: string, icon: string, protocols: string[], placeholder: string, icon_file: string}>
+	 * @return array<string, array{name: string, group: string, color: string, icon: string, protocols: string[], placeholder: string, icon_file: string, rel_me: bool}>
 	 */
 	public static function get_platforms(): array {
 		// Loaded on every call (not cached) so the generic names in the file are
@@ -95,6 +95,7 @@ class GULOLI_Social {
 				'protocols'   => $protocols ? $protocols : array( 'http', 'https' ),
 				'placeholder' => isset( $platform['placeholder'] ) && is_string( $platform['placeholder'] ) ? $platform['placeholder'] : 'https://',
 				'icon_file'   => isset( $platform['icon_file'] ) && is_string( $platform['icon_file'] ) ? $platform['icon_file'] : '',
+				'rel_me'      => isset( $platform['rel_me'] ) ? (bool) $platform['rel_me'] : true,
 			);
 		}
 
@@ -185,7 +186,7 @@ class GULOLI_Social {
 	 * platform no longer exists (e.g. removed from the filter) are skipped.
 	 *
 	 * @param array<string, mixed> $settings Plugin settings.
-	 * @return array<int, array{platform: string, url: string, name: string, color: string}>
+	 * @return array<int, array{platform: string, url: string, name: string, color: string, rel_me: bool}>
 	 */
 	public static function get_visible_links( array $settings ): array {
 		if ( empty( $settings['social_enabled'] ) || empty( $settings['social_links'] ) || ! is_array( $settings['social_links'] ) ) {
@@ -209,6 +210,7 @@ class GULOLI_Social {
 				'url'      => (string) $entry['url'],
 				'name'     => $platforms[ $id ]['name'],
 				'color'    => $platforms[ $id ]['color'],
+				'rel_me'   => $platforms[ $id ]['rel_me'],
 			);
 		}
 

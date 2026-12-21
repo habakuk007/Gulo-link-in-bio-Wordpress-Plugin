@@ -10,6 +10,10 @@
 // Satisfy the ABSPATH guard in every plugin file.
 define( 'ABSPATH', '/' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WP core constant required by plugin guards.
 
+// Plugin constants that class constructors read; defined once so no test depends on another to set them.
+define( 'GULOLI_PLUGIN_BASENAME', 'gulo-link-in-bio/gulo-link-in-bio.php' );
+define( 'GULOLI_PLUGIN_DIR', '/plugin/' );
+
 // Composer autoloader (PHPUnit, Brain\Monkey, polyfills).
 require dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 

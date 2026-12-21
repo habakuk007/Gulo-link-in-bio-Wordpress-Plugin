@@ -37,7 +37,7 @@ La page de réglages a deux niveaux d’accès :
 | Rôle | Ce que le rôle peut faire |
 |------|---------------------------|
 | Administrateur | Tout : toutes les sections de ce guide. |
-| Éditeur | Modifier le contenu : **Nom**, **Bio / Slogan**, **URL de l’image du profil**, la liste des **Liens** et les icônes de réseaux sociaux (activer ou désactiver la rangée et gérer la liste de vos liens sociaux). Sous le contenu, les éditeurs voient une section fermée « Design & technical settings (managed by administrators) » (« Réglages de design et techniques (gérés par les administrateurs) »). Son ouverture affiche les valeurs actuelles sous forme de texte ; il n’y a rien à modifier. Les éditeurs peuvent enregistrer et utiliser **Voir la page** comme d’habitude. |
+| Éditeur | Modifier le contenu : **Nom**, **Bio / Slogan**, **URL de l’image du profil**, la liste des **Liens** et les icônes de réseaux sociaux (activer ou désactiver la rangée et gérer la liste de vos liens sociaux). Sous le contenu, les éditeurs voient une section fermée « Design & technical settings (managed by administrators) » (« Réglages de design et techniques (gérés par les administrateurs) »). Son ouverture affiche un petit aperçu de la page et les valeurs actuelles sous forme de texte, regroupées comme les sections de l’administrateur. Seules les valeurs utiles sont listées : avec une image en arrière-plan, par exemple, l’image, sa surcouche et la couleur de secours au lieu des couleurs du dégradé. Il n’y a rien à modifier. Les éditeurs peuvent enregistrer et utiliser **Voir la page** comme d’habitude. |
 
 Seuls les administrateurs peuvent modifier les réglages de design et techniques : le choix de la **Page**, le **Type de profil**, tout ce qui se trouve sous **Apparence**, **Ouvrir les liens dans un nouvel onglet**, la position, la taille, le style, la couleur et l’option de nouvel onglet des icônes sociales, les URL de **Mentions légales**, **noindex** et le **Mode épuré**. Les sections réservées aux administrateurs sont signalées plus bas. Quand un éditeur enregistre, ces valeurs restent exactement telles qu’un administrateur les a définies.
 
@@ -77,7 +77,7 @@ Voici la page telle que la voit un éditeur : les champs de contenu et, en bas, 
 
 ![Capture : réglages d’apparence avec les styles prédéfinis Dark, Light, Minimal, Colorful et Glass, le style Colorful appliqué avec son message de confirmation, puis l’arrière-plan, la couleur du texte, le style et les couleurs des boutons remplis (interface en anglais)](../images/settings-presets.png)
 
-**Image** d’arrière-plan : cliquez sur **Sélectionner une image d’arrière-plan** pour choisir une image dans la médiathèque, ou sur **Retirer** pour l’effacer. L’extension ajoute une surcouche sombre ou claire sur l’image pour que le texte du profil reste lisible ; vous ne réglez pas cette surcouche vous-même. Si l’image est absente ou n’est plus valide, la page utilise la couleur d’arrière-plan. Si la couleur du texte du profil est une teinte moyenne, aucune surcouche ne peut la garder lisible sur toutes les images et la page de réglages affiche un avertissement ; choisissez alors une couleur de texte plus claire ou plus sombre.
+**Image** d’arrière-plan : cliquez sur **Sélectionner une image d’arrière-plan** pour choisir une image dans la médiathèque, ou sur **Retirer** pour l’effacer. L’extension ajoute une surcouche sombre ou claire sur l’image pour que le texte du profil reste lisible ; vous ne réglez pas cette surcouche vous-même. Le champ **Couleur d’arrière-plan** reste visible sous l’image : cette couleur s’affiche pendant le chargement de l’image et la remplace si l’image est absente ou n’est plus valide. Si la couleur du texte du profil est une teinte moyenne, aucune surcouche ne peut la garder lisible sur toutes les images et la page de réglages affiche un avertissement ; choisissez alors une couleur de texte plus claire ou plus sombre.
 
 Astuce : gardez un contraste du texte d’au moins 4,5:1 pour que tout le monde puisse lire la page. Pour d’autres personnalisations, voir l’[API de style](../../dev/styling.md) (en anglais).
 
@@ -123,7 +123,7 @@ La section des réseaux sociaux affiche vos profils sous forme de rangée d’ic
 | Icônes sociales | Active ou désactive la rangée d’icônes. |
 | Position | **Sous la photo de profil** ou **Sous les liens principaux**. |
 | Taille des icônes | Petite, moyenne ou grande. |
-| Couleur des icônes | **Monochrome** (comme les boutons), **Couleurs de marque** ou **Couleur personnalisée**. |
+| Couleur des icônes | **Monochrome (assorti à la couleur du texte)**, **Couleurs de marque** ou **Couleur personnalisée**. |
 | Liens | Ouvrir les icônes dans un nouvel onglet ou dans le même. |
 
 ![Capture d’écran : réglages des liens sociaux, options de la rangée d’icônes et liste (interface en anglais)](../images/settings-social.png)

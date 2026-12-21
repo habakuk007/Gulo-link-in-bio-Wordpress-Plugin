@@ -164,6 +164,7 @@ apply_filters( 'guloli_social_platforms', array $platforms ): array
 | `icon_file` | string | Chemin absolu vers votre propre fichier `.svg`. Seuls les éléments `<path>` sont utilisés. |
 | `protocols` | string[] | Schémas d’URL autorisés, par défaut `http`, `https` (`mailto` pour l’e-mail). `javascript`, `data` et `vbscript` sont toujours supprimés. |
 | `placeholder` | string | URL d’exemple affichée dans le champ de saisie |
+| `rel_me` | bool | Indique si le lien est un autre profil du propriétaire de la page (par défaut `true`). `false` retire `rel="me"` et l’entrée `sameAs` ; pour les discussions, invitations de groupe, chaînes et flux. |
 
 Exemples :
 
@@ -236,7 +237,7 @@ Utile pour déboguer un conflit ou décrocher un hook.
 | `option_page_capability_<group>` | Permet aux éditeurs d’enregistrer les réglages (vérifie `guloli_manage_settings`) |
 | `update_option_guloli_settings` | Vide le cache de la page après l’enregistrement |
 | `jetpack_enable_open_graph` | Renvoie `false` sur la page choisie |
-| `wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`, `wpseo_metadesc`, `wpseo_opengraph_desc`, `wpseo_add_opengraph_additional_images`, `wpseo_twitter_card_type` | Transmettent le profil à Yoast SEO, uniquement lorsque Yoast est actif |
+| `wpseo_title`, `wpseo_opengraph_type`, `wpseo_opengraph_title`, `wpseo_robots`, `wpseo_metadesc`, `wpseo_opengraph_desc`, `wpseo_add_opengraph_additional_images`, `wpseo_twitter_card_type`, `wpseo_enhanced_slack_data`, `wpseo_breadcrumb_links` | Transmettent le profil à Yoast SEO, uniquement lorsque Yoast est actif |
 
 Vous pouvez réagir à une modification des réglages avec les hooks WordPress standard, par exemple `update_option_guloli_settings` (arguments : ancienne valeur, nouvelle valeur) ou `update_option_guloli_links`.
 

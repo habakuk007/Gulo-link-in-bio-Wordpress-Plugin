@@ -458,6 +458,28 @@ final class Test_GULOLI_Social_Meta extends TestCase {
 	}
 
 	/**
+	 * Chats, group invites and feeds (rel_me false) are not listed in sameAs.
+	 */
+	public function test_same_as_skips_non_profile_platforms(): void {
+		$this->stub_social();
+
+		$settings = $this->social_settings();
+		foreach ( array(
+			'signal'   => 'https://signal.group/#abc',
+			'whatsapp' => 'https://whatsapp.com/channel/1',
+			'rss'      => 'https://example.com/feed/',
+		) as $platform => $url ) {
+			$settings['social_links'][] = array(
+				'platform' => $platform,
+				'url'      => $url,
+				'enabled'  => true,
+			);
+		}
+
+		$this->assertSame( array( 'https://github.com/jane', 'https://mastodon.social/@jane' ), GULOLI_Social_Meta::same_as( $settings ) );
+	}
+
+	/**
 	 * The og:type is "profile" for a person (also unknown values) and "website" for an organization.
 	 */
 	public function test_og_type_follows_profile_type(): void {

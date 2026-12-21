@@ -461,8 +461,8 @@ msgid "Large"
 msgstr "Grande"
 
 #: includes/class-guloli-admin.php:855 includes/class-guloli-admin.php:1103
-msgid "Monochrome (matches the button color)"
-msgstr "Monocromo (coincide con el color del botón)"
+msgid "Monochrome (matches the text color)"
+msgstr "Monocromo (coincide con el color del texto)"
 
 #: includes/class-guloli-admin.php:856 includes/class-guloli-admin.php:1104
 msgid "Brand colors"
@@ -721,3 +721,28 @@ msgstr "Funciona con %s"
 #: templates/social-links.php:20
 msgid "Social media profiles"
 msgstr "Perfiles de redes sociales"
+
+msgid "Overlay"
+msgstr "Capa"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Dark, %d%% opacity"
+msgstr "Oscura, opacidad del %d %%"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Light, %d%% opacity"
+msgstr "Clara, opacidad del %d %%"
+
+msgid "Missing: the fallback color is shown instead."
+msgstr "Falta: se muestra el color de reserva en su lugar."
+
+msgid "Background Color (fallback)"
+msgstr "Color de fondo (reserva)"
+
+msgid "Legal and SEO"
+msgstr "Legal y SEO"
+
+msgid "Approximate preview. \"View page\" shows the real page."
+msgstr "Vista previa aproximada. «Ver página» muestra la página real."

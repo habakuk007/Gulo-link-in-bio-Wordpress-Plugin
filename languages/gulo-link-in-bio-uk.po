@@ -461,8 +461,8 @@ msgid "Large"
 msgstr "Великий"
 
 #: includes/class-guloli-admin.php:855 includes/class-guloli-admin.php:1103
-msgid "Monochrome (matches the button color)"
-msgstr "Монохромний (відповідає кольору кнопки)"
+msgid "Monochrome (matches the text color)"
+msgstr "Монохромний (відповідає кольору тексту)"
 
 #: includes/class-guloli-admin.php:856 includes/class-guloli-admin.php:1104
 msgid "Brand colors"
@@ -721,3 +721,28 @@ msgstr "Працює на %s"
 #: templates/social-links.php:20
 msgid "Social media profiles"
 msgstr "Профілі в соцмережах"
+
+msgid "Overlay"
+msgstr "Шар"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Dark, %d%% opacity"
+msgstr "Темний, непрозорість %d%%"
+
+#. translators: %d: overlay opacity in percent.
+#, php-format
+msgid "Light, %d%% opacity"
+msgstr "Світлий, непрозорість %d%%"
+
+msgid "Missing: the fallback color is shown instead."
+msgstr "Відсутнє: натомість показано резервний колір."
+
+msgid "Background Color (fallback)"
+msgstr "Колір фону (резервний)"
+
+msgid "Legal and SEO"
+msgstr "Юридичні відомості та SEO"
+
+msgid "Approximate preview. \"View page\" shows the real page."
+msgstr "Приблизний попередній перегляд. «Переглянути сторінку» показує справжню сторінку."

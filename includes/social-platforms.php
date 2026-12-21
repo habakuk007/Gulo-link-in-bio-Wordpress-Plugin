@@ -9,7 +9,10 @@
  *
  * Each entry: name, group (key of the groups array), color (brand hex, no #),
  * icon (file name in assets/images/si/ without .svg), protocols (allowed URL
- * schemes), placeholder (example URL shown in the admin).
+ * schemes), placeholder (example URL shown in the admin), and optionally
+ * rel_me (default true): false for links that are not a profile of the page
+ * owner, such as chats, group invites, channels, e-mail and feeds; they get
+ * no rel="me" and are left out of the schema.org sameAs list.
  *
  * @package GuloLinkInBio
  */
@@ -248,6 +251,7 @@ return array(
 		'icon'        => 'whatsapp',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://wa.me/491701234567',
+		'rel_me'      => false,
 	),
 	'telegram'      => array(
 		'name'        => 'Telegram',
@@ -256,6 +260,7 @@ return array(
 		'icon'        => 'telegram',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
+		'rel_me'      => false,
 	),
 	'discord'       => array(
 		'name'        => 'Discord',
@@ -264,6 +269,7 @@ return array(
 		'icon'        => 'discord',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
+		'rel_me'      => false,
 	),
 	'signal'        => array(
 		'name'        => 'Signal',
@@ -272,6 +278,7 @@ return array(
 		'icon'        => 'signal',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://signal.me/#eu/…',
+		'rel_me'      => false,
 	),
 	'matrix'        => array(
 		'name'        => 'Matrix / Element',
@@ -288,6 +295,7 @@ return array(
 		'icon'        => 'slack',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://',
+		'rel_me'      => false,
 	),
 	'patreon'       => array(
 		'name'        => 'Patreon',
@@ -546,6 +554,7 @@ return array(
 		'icon'        => 'email',
 		'protocols'   => array( 'mailto' ),
 		'placeholder' => 'name@example.com',
+		'rel_me'      => false,
 	),
 	'rss'           => array(
 		/* translators: Social platform name. */
@@ -555,6 +564,7 @@ return array(
 		'icon'        => 'rss',
 		'protocols'   => array( 'http', 'https' ),
 		'placeholder' => 'https://example.com/feed',
+		'rel_me'      => false,
 	),
 	'website'       => array(
 		/* translators: Social platform name. */
