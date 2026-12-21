@@ -65,6 +65,13 @@ When the settings schema changes (new, renamed or removed keys in `GULOLI_Settin
 
 ## Documentation
 
-`docs/` is not part of the release. The documentation is read on GitHub, on the default branch; it reaches readers with the release merge. CI checks the Markdown (markdownlint) and the relative links in `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` and `.agents/`.
+`docs/` is not part of the release ZIP. It is read on GitHub and published as a site with Zensical (`zensical.toml`, `overrides/`, `requirements-docs.txt` with exact versions, `.github/scripts/build-docs.sh`) by the workflow `.github/workflows/docs-pages.yml`:
+
+| Path | Built from | When it updates |
+|------|------------|-----------------|
+| `/` | the latest GitHub release (tag) | when a release is published (and on every other run of the workflow) |
+| `/next/` | `develop` (banner "unreleased", `noindex`) | on every push to `develop` that changes the docs or the site config |
+
+The settings page links to `/user/<language>/` and `readme.txt` to the root (`GULOLI_Admin::DOCS_BASE_URL`), so those always show the released docs. `versions.json` for the version selector is written by the workflow. Publish the release (not only the tag) to update the root, or run the workflow by hand (Actions → Docs site → Run workflow). If a release has no `zensical.toml` (releases up to 1.0.0), root is built from the tag's own files with the old script `.github/scripts/build-docs-site.mjs`; this fallback can be deleted once the first release with the Zensical config is out. CI checks the Markdown (markdownlint) and the relative links in `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` and `.agents/`. To preview the site: `pip install -r requirements-docs.txt` and `zensical serve`.
 
 Before a release, check that the user guides in `docs/user/` (English first, then the other languages) still match the settings page: new, renamed or removed settings and sections must be reflected. Translations that lag behind are noted in the release PR.

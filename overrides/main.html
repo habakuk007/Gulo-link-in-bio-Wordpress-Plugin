@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{#- Only the build of the develop branch (/next/) sets extra.channel = "next": banner and noindex. -#}
+{% block extrahead %}
+  {%- if config.extra.channel == "next" %}
+    <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
+{% endblock %}
+
+{% block announce -%}
+  {%- if config.extra.channel == "next" -%}
+    This is the <strong>unreleased</strong> documentation (develop branch).
+    <a href="{{ base_url }}/../">Show the documentation of the released version</a>
+  {%- endif -%}
+{%- endblock %}

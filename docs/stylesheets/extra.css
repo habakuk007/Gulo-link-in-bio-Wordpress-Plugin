@@ -1,0 +1,5 @@
+/* Version banner and selector of the docs site. */
+.guloli-version { margin-inline-start: .5rem; font-size: .7rem; }
+.guloli-version select { background: transparent; color: inherit; border: 1px solid currentcolor; border-radius: .2rem; padding: .1rem .3rem; font: inherit; }
+.guloli-version option { color: initial; }
+.md-banner a { color: inherit; text-decoration: underline; }

@@ -28,6 +28,10 @@ Sie können der Messung jederzeit widersprechen. Dazu können Sie das folgende F
 
 Wenn das Feld nicht angezeigt wird oder Ihr Browser Cookies von Drittanbietern blockiert, können Sie den Widerspruch auch [direkt auf dem Statistik-Server](https://statistik.trumpkin.de/index.php?module=CoreAdminHome&action=optOut&language=de) setzen.
 
+## Darstellung
+
+Die Seite lädt keine Schriften, Skripte oder Bilder von Dritten. Die Wahl zwischen hellem und dunklem Modus sowie die Suche speichern ihren Zustand im lokalen Speicher Ihres Browsers; diese Angaben verlassen Ihr Gerät nicht.
+
 ## Ihre Rechte
 
 Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch nach Art. 15 bis 21 DSGVO. Wenden Sie sich dafür an die Adresse im [Impressum](https://trumpkin.de/impressum/). Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren.
