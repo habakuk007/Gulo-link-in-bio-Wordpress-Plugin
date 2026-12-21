@@ -63,7 +63,7 @@ msgstr "<strong>Останні дописи блогу</strong> — за баж�
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen with the social icon row and the Blog section showing the latest posts."
-msgstr "Сторінка профілю на екрані мобільного пристрою з рядком соціальних значків і розділом блогу з останніми дописами."
+msgstr "Опублікована сторінка профілю на екрані мобільного пристрою з рядком соціальних значків і розділом блогу з останніми дописами."
 
 #. Screenshot description.
 msgid "The settings page as an Editor sees it: profile and links can be edited, design and technical settings are managed by administrators."
@@ -263,7 +263,7 @@ msgstr "Виберіть <strong>Фон</strong> (градієнт або суц
 
 #. Found in installation list item.
 msgid "Set your <strong>Name</strong>, <strong>Bio / Tagline</strong>, and <strong>Profile Image</strong>."
-msgstr "Задайте <strong>Ім’я</strong>, <strong>Біо / Слоган</strong> та <strong>зображення профілю</strong>."
+msgstr "Задайте <strong>Ім’я</strong>, <strong>Біо / Слоган</strong> та <strong>Зображення профілю</strong>."
 
 #. Found in installation list item.
 msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."

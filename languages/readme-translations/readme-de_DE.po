@@ -91,7 +91,7 @@ msgstr "Verfügbare Eigenschaften: <code>--lib-font</code>, <code>--lib-content-
 
 #. Found in faq paragraph.
 msgid "Use WordPress' own Additional CSS (Appearance &gt; Customize &gt; Additional CSS, or Appearance &gt; Editor &gt; Styles &gt; Additional CSS in block themes). It also loads on the link-in-bio page. Scope your rules so they only affect this page:"
-msgstr "Verwende das zusätzliche CSS von WordPress (Design &gt; Customizer &gt; Zusätzliches CSS, oder in Block-Themes Design &gt; Editor &gt; Stile &gt; Zusätzliches CSS). Es wird auch auf der Link-in-Bio-Seite geladen. Begrenze deine Regeln so, dass sie nur diese Seite betreffen:"
+msgstr "Verwende das zusätzliche CSS von WordPress (Design &gt; Customizer &gt; Zusätzliches CSS oder in Block-Themes Design &gt; Editor &gt; Stile &gt; Zusätzliches CSS). Es wird auch auf der Link-in-Bio-Seite geladen. Begrenze deine Regeln so, dass sie nur diese Seite betreffen:"
 
 #. Found in faq paragraph.
 msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
@@ -369,7 +369,7 @@ msgstr "Behoben: Die Berechtigungen <code>guloli_manage_settings</code> und <cod
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: Social icons that open in a new tab keep <code>rel=\"me\"</code>, and the generic social platform names are translatable."
-msgstr "Behoben: Social-Icons, die in einem neuen Tab öffnen, behalten <code>rel=\"me\"</code>, und die allgemeinen Namen der Social-Plattformen sind übersetzbar."
+msgstr "Behoben: Social-Icons, die sich in einem neuen Tab öffnen, behalten <code>rel=\"me\"</code>, und die allgemeinen Namen der Social-Plattformen sind übersetzbar."
 
 #. Found in changelog list item.
 #, gp-priority: low
