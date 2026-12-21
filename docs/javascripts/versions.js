@@ -33,7 +33,12 @@
 				option.selected = v.alias === current;
 				select.appendChild( option );
 			} );
-			select.addEventListener( 'change', function () {
+			select.setAttribute( 'aria-label', 'Version' );
+			var go = document.createElement( 'button' );
+			go.type = 'button';
+			go.textContent = 'Go';
+			// A button instead of navigating on change: no change of context just by arrowing through the options (WCAG 3.2.2).
+			go.addEventListener( 'click', function () {
 				var target = new URL( select.value === 'next' ? 'next/' : '', siteRoot );
 				// Same page in the other version; fall back to its start page when it does not exist there.
 				var url = new URL( page, target );
@@ -43,6 +48,7 @@
 			} );
 			label.appendChild( text );
 			label.appendChild( select );
+			label.appendChild( go );
 			title.appendChild( label );
 		} )
 		.catch( function () {} );

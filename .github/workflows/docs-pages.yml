@@ -96,6 +96,11 @@ jobs:
             node .github/scripts/build-docs-site.mjs ../_site
           fi
 
+      # After root: the build scripts remove their output folder.
+      - name: Build /next/ from develop
+        working-directory: develop
+        run: bash .github/scripts/build-docs.sh ../_site/next develop next
+
       - name: Check that both versions are present
         run: |
           test -f _site/index.html

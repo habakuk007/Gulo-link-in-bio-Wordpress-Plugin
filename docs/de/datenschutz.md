@@ -30,7 +30,7 @@ Wenn das Feld nicht angezeigt wird oder Ihr Browser Cookies von Drittanbietern b
 
 ## Darstellung
 
-Die Seite lädt keine Schriften, Skripte oder Bilder von Dritten. Die Wahl zwischen hellem und dunklem Modus sowie die Suche speichern ihren Zustand im lokalen Speicher Ihres Browsers; diese Angaben verlassen Ihr Gerät nicht.
+Außer dem oben beschriebenen, selbst betriebenen Matomo lädt die Seite keine Schriften, Skripte oder Bilder von Dritten. Die Wahl zwischen hellem und dunklem Modus sowie die Suche speichern ihren Zustand im lokalen Speicher Ihres Browsers; diese Angaben verlassen Ihr Gerät nicht.
 
 ## Ihre Rechte
 

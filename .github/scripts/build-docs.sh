@@ -19,6 +19,7 @@ if [ "$channel" = "next" ]; then
 	config="zensical.next.tmp.toml"
 	trap 'rm -f "$config"' EXIT
 	sed 's#^site_url = "\(.*\)"#site_url = "\1next/"#' zensical.toml > "$config"
+	grep -q 'next/"$' <(grep '^site_url' "$config") || { echo "::error::site_url rewrite for /next/ failed"; exit 1; }
 	printf '\n[project.extra]\nchannel = "next"\n' >> "$config"
 fi
 
@@ -30,6 +31,6 @@ if [ "$(realpath -m "$out")" != "$(realpath -m _site)" ]; then
 fi
 
 # Links to files outside docs/ (SECURITY.md, CONTRIBUTING.md, README.md) point to the repository.
-find "$out" -name '*.html' -print0 | xargs -0 sed -i -E \
+find "$out" -name '*.html' -print0 | xargs -0 -r sed -i -E \
 	"s#href=\"(\.\./)+(SECURITY|CONTRIBUTING|README)\.html(\#[^\"]*)?\"#href=\"$repo/blob/$ref/\2.md\3\"#g"
 echo "Site written to $out ($channel, links to $ref)"

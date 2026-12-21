@@ -9,7 +9,7 @@
 
 {% block announce -%}
   {%- if config.extra.channel == "next" -%}
-    This is the <strong>unreleased</strong> documentation (develop branch).
-    <a href="{{ base_url }}/../">Show the documentation of the released version</a>
+    <span lang="en">This is the <strong>unreleased</strong> documentation (develop branch).
+    <a href="{{ base_url }}/../">Show the documentation of the released version</a></span>
   {%- endif -%}
 {%- endblock %}
