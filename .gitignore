@@ -54,3 +54,7 @@ __pycache__/
 # Playground demo avatar (docs/dev/playground-demo-assets.md)
 !docs/dev/playground/demo-avatar.png
 _site/
+
+# Docs site build (zensical)
+.cache/
+zensical.next.tmp.toml

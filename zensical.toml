@@ -1,0 +1,73 @@
+# Documentation site (Zensical, https://zensical.org/). Built by .github/workflows/docs-pages.yml;
+# see docs/dev/release.md. Local preview: pip install -r requirements-docs.txt && zensical serve
+[project]
+site_name = "Gulo Link-in-Bio"
+site_description = "Documentation of the free link-in-bio plugin for WordPress"
+site_url = "https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/"
+# No repo_url: the theme would fetch stars and release from api.github.com in the visitor's browser.
+docs_dir = "docs"
+site_dir = "_site"
+# Keeps the old URLs (dev/styling.html, de/datenschutz.html); README.md becomes index.html.
+use_directory_urls = false
+
+# Scripts: the self-hosted, cookieless Matomo snippet (see docs/de/datenschutz.md) and the version selector.
+extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/matomo.js", "javascripts/versions.js"]
+
+nav = [
+  { "Start" = "README.md" },
+  { "User guide" = [
+    "user/README.md",
+    { "English" = "user/en/README.md" },
+    { "Deutsch" = "user/de/README.md" },
+    { "Français" = "user/fr/README.md" },
+    { "Español" = "user/es/README.md" },
+    { "Українська" = "user/uk/README.md" },
+  ] },
+  { "Administrator guide" = [
+    { "English" = "admin/en/README.md" },
+    { "Deutsch" = "admin/de/README.md" },
+    { "Français" = "admin/fr/README.md" },
+    { "Español" = "admin/es/README.md" },
+    { "Українська" = "admin/uk/README.md" },
+  ] },
+  { "Developer docs" = [
+    { "Architecture" = "dev/architecture.md" },
+    { "Security model" = "dev/security-model.md" },
+    { "Styling API" = "dev/styling.md" },
+    { "Social icons" = "dev/social-icons.md" },
+    { "Release process" = "dev/release.md" },
+    { "Playground demo assets" = "dev/playground-demo-assets.md" },
+  ] },
+  { "Datenschutz" = "de/datenschutz.md" },
+]
+
+[project.theme]
+variant = "modern"
+# No Google Fonts: the system font stack is used, nothing is loaded from a third party.
+font = false
+custom_dir = "overrides"
+features = [
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.footer",
+  "toc.follow",
+  "search.highlight",
+  "content.code.copy",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+# Same heading anchors as GitHub, so the links in the Markdown files work on both.
+[project.markdown_extensions.toc]
+slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }

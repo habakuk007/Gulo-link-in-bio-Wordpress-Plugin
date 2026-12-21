@@ -29,7 +29,7 @@ This page states what the plugin guarantees and what it trusts. It contains no e
 
 Besides your site, the browser contacts only servers the administrator entered: the profile image URL and the link targets. The plugin itself makes no outbound requests.
 
-The GitHub Pages documentation site is separate from the plugin. Its pages load a cookieless, self-hosted Matomo snippet (`https://statistik.trumpkin.de/`, Site ID 30) from `.github/scripts/build-docs-site.mjs`. [`docs/de/datenschutz.md`](../de/datenschutz.md) is its privacy notice with the opt-out; the Impressum links to the maintainer's site. None of this is part of the plugin or the release ZIP.
+The GitHub Pages documentation site is separate from the plugin. Its pages load no external fonts or CDN assets and a cookieless, self-hosted Matomo snippet (`https://statistik.trumpkin.de/`, Site ID 30) from `docs/javascripts/matomo.js`. [`docs/de/datenschutz.md`](../de/datenschutz.md) is its privacy notice with the opt-out; the Impressum links to the maintainer's site. None of this is part of the plugin or the release ZIP.
 
 ## Reviewing a change
 

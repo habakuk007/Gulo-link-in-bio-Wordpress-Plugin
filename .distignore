@@ -23,6 +23,11 @@ CONTRIBUTING.md
 README.md
 SECURITY.md
 docs
+overrides
+zensical.toml
+requirements-docs.txt
+_site
+.cache
 bin
 build
 opencode.json
