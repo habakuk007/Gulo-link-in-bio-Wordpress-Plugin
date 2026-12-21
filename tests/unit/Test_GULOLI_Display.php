@@ -35,6 +35,10 @@ final class Test_GULOLI_Display extends TestCase {
 				'get_bloginfo' => 'Site',
 			)
 		);
+		// Another test may have defined Polylang's function globally; report no language either way.
+		if ( function_exists( 'pll_current_language' ) ) {
+			Functions\when( 'pll_current_language' )->justReturn( '' );
+		}
 	}
 
 	/**

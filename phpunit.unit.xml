@@ -7,16 +7,7 @@
 >
 	<testsuites>
 		<testsuite name="Unit">
-			<file>tests/unit/Test_GULOLI_Settings.php</file>
-			<file>tests/unit/Test_GULOLI_Display.php</file>
-			<file>tests/unit/Test_GULOLI_Admin.php</file>
-			<file>tests/unit/Test_GULOLI_Social.php</file>
-			<file>tests/unit/Test_GULOLI_Social_Meta.php</file>
-			<file>tests/unit/Test_GULOLI_Frontend.php</file>
-			<file>tests/unit/Test_GULOLI_Blog.php</file>
-			<file>tests/unit/Test_GULOLI_SEO_Compat.php</file>
-			<file>tests/unit/Test_GULOLI_Presets.php</file>
-			<file>tests/unit/Test_GULOLI_Plugin.php</file>
+			<directory prefix="Test_" suffix=".php">tests/unit</directory>
 		</testsuite>
 	</testsuites>
 
