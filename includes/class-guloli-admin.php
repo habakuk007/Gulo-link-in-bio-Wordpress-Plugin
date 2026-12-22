@@ -386,6 +386,48 @@ class GULOLI_Admin {
 								<?php endif; ?>
 							</td>
 						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Logo link', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<?php
+								$image_links = array(
+									GULOLI_Settings::IMAGE_LINK_NONE   => __( 'No link', 'gulo-link-in-bio' ),
+									GULOLI_Settings::IMAGE_LINK_HOME   => __( 'Homepage', 'gulo-link-in-bio' ),
+									GULOLI_Settings::IMAGE_LINK_CUSTOM => __( 'Custom URL', 'gulo-link-in-bio' ),
+								);
+								?>
+								<fieldset aria-describedby="lib-image-link-desc">
+									<legend class="screen-reader-text"><?php esc_html_e( 'Logo link', 'gulo-link-in-bio' ); ?></legend>
+									<?php foreach ( $image_links as $value => $label ) : ?>
+										<label>
+											<input
+												type="radio"
+												name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_image_link]"
+												value="<?php echo esc_attr( $value ); ?>"
+												class="lib-image-link-radio"
+												<?php checked( $s['profile_image_link'], $value ); ?>
+											/>
+											<?php echo esc_html( $label ); ?>
+										</label>
+										&nbsp;&nbsp;
+									<?php endforeach; ?>
+								</fieldset>
+								<p id="lib-image-link-custom"<?php echo GULOLI_Settings::IMAGE_LINK_CUSTOM === $s['profile_image_link'] ? '' : ' class="hidden"'; ?>>
+									<label for="lib-image-link-url" class="screen-reader-text"><?php esc_html_e( 'Logo link URL', 'gulo-link-in-bio' ); ?></label>
+									<input
+										type="url"
+										id="lib-image-link-url"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_image_link_url]"
+										value="<?php echo esc_url( $s['profile_image_link_url'] ); ?>"
+										class="regular-text"
+										placeholder="https://example.com"
+									/>
+								</p>
+								<p class="description" id="lib-image-link-desc">
+									<?php esc_html_e( 'Makes the profile image a link that opens in the same tab. Without a profile image, nothing is linked.', 'gulo-link-in-bio' ); ?>
+								</p>
+							</td>
+						</tr>
 					</table>
 				</div>
 

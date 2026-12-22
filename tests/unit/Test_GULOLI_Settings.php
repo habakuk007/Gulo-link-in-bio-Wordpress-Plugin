@@ -1125,4 +1125,135 @@ public function test_editor_cannot_change_background_image(): void {
 	$this->assertSame( 'image', $out['background_type'] );
 	$this->assertSame( 7, $out['background_image'] );
 }
+
+	// ── Logo link ─────────────────────────────────────────────────────────
+
+	/**
+	 * Existing sites keep the unlinked image: the default is "none" with no URL.
+	 */
+public function test_image_link_defaults_to_none(): void {
+	Functions\when( 'get_bloginfo' )->justReturn( '' );
+
+	$defaults = GULOLI_Settings::get_defaults();
+
+	$this->assertSame( 'none', $defaults['profile_image_link'] );
+	$this->assertSame( '', $defaults['profile_image_link_url'] );
+}
+
+	/**
+	 * Each allowed choice is kept; anything else becomes "none".
+	 */
+public function test_image_link_choice_is_allow_listed(): void {
+	$this->stub_sanitizers();
+
+	foreach ( array( 'none', 'home', 'custom' ) as $choice ) {
+		$out = GULOLI_Settings::sanitize_settings(
+			array(
+				'profile_image_link'     => $choice,
+				'profile_image_link_url' => 'https://example.com/',
+			)
+		);
+		$this->assertSame( $choice, $out['profile_image_link'] );
+	}
+	foreach ( array( 'evil', 'HOME', array( 'home' ) ) as $choice ) {
+		$out = GULOLI_Settings::sanitize_settings( array( 'profile_image_link' => $choice ) );
+		$this->assertSame( 'none', $out['profile_image_link'] );
+	}
+}
+
+	/**
+	 * The URL is limited to http and https; a rejected or empty custom URL falls back to "none".
+	 */
+public function test_image_link_invalid_or_empty_custom_url_falls_back_to_none(): void {
+	$this->stub_sanitizers();
+	Functions\when( '__' )->returnArg( 1 );
+	Functions\when( 'add_settings_error' )->justReturn( null );
+	Functions\when( 'esc_url_raw' )->alias(
+		static function ( $url, $protocols = null ) {
+			$scheme = (string) parse_url( $url, PHP_URL_SCHEME ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- No WordPress in unit tests.
+			return '' === $scheme || null === $protocols || in_array( $scheme, $protocols, true ) ? $url : '';
+		}
+	);
+
+	foreach ( array( '', '   ', 'javascript:alert(1)', 'ftp://example.com/', array( 'x' ) ) as $url ) {
+		$out = GULOLI_Settings::sanitize_settings(
+			array(
+				'profile_image_link'     => 'custom',
+				'profile_image_link_url' => $url,
+			)
+		);
+		$this->assertSame( 'none', $out['profile_image_link'] );
+	}
+}
+
+	/**
+	 * A custom link without a usable URL raises a settings notice; valid choices do not.
+	 */
+public function test_image_link_rejected_custom_url_shows_a_notice(): void {
+	$this->stub_sanitizers();
+	Functions\when( '__' )->returnArg( 1 );
+	Functions\expect( 'add_settings_error' )
+		->once()
+		->with( 'guloli_settings', 'guloli_profile_image_link_url', Mockery::type( 'string' ), 'warning' );
+
+	GULOLI_Settings::sanitize_settings( array( 'profile_image_link' => 'custom' ) );
+	GULOLI_Settings::sanitize_settings( array( 'profile_image_link' => 'none' ) );
+	GULOLI_Settings::sanitize_settings( array( 'profile_image_link' => 'evil' ) );
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'profile_image_link'     => 'custom',
+			'profile_image_link_url' => 'https://example.com/',
+		)
+	);
+
+	$this->assertSame( 'custom', $out['profile_image_link'] );
+}
+
+	/**
+	 * Both keys are content settings: Editors and Administrators save them.
+	 */
+public function test_image_link_is_saved_for_editors_and_administrators(): void {
+	$this->stub_sanitizers();
+	Functions\when( 'get_option' )->justReturn( $this->stored_admin_settings() );
+	$input = array(
+		'profile_image_link'     => 'custom',
+		'profile_image_link_url' => ' https://example.com/start ',
+	);
+
+	foreach ( array( false, true ) as $can_design ) {
+		$this->can_design = $can_design;
+		$out              = GULOLI_Settings::sanitize_settings( $input );
+		$this->assertSame( 'custom', $out['profile_image_link'] );
+		$this->assertSame( 'https://example.com/start', $out['profile_image_link_url'] );
+	}
+}
+
+	/**
+	 * The link target and its accessible name per choice.
+	 */
+public function test_get_profile_image_link(): void {
+	Functions\when( 'home_url' )->justReturn( 'https://example.com/' );
+	Functions\when( '__' )->returnArg( 1 );
+
+	$this->assertNull( GULOLI_Settings::get_profile_image_link( array() ) );
+	$this->assertNull( GULOLI_Settings::get_profile_image_link( array( 'profile_image_link' => 'custom' ) ) );
+	$this->assertSame(
+		array(
+			'url'   => 'https://example.com/',
+			'label' => 'Homepage',
+		),
+		GULOLI_Settings::get_profile_image_link( array( 'profile_image_link' => 'home' ) )
+	);
+
+	$custom = array(
+		'profile_image_link'     => 'custom',
+		'profile_image_link_url' => 'https://example.org/',
+		'profile_name'           => 'Alex',
+	);
+	$this->assertSame( 'Go to Alex', GULOLI_Settings::get_profile_image_link( $custom )['label'] );
+	$this->assertSame( 'https://example.org/', GULOLI_Settings::get_profile_image_link( $custom )['url'] );
+
+	$custom['profile_name'] = '';
+	$this->assertSame( 'Go to website', GULOLI_Settings::get_profile_image_link( $custom )['label'] );
+}
 }

@@ -160,6 +160,21 @@
 		$( this ).addClass( 'hidden' );
 	} );
 
+	// ── Logo link: the URL field only for "Custom URL" ──────────────
+
+	const $imageLinkRadios = $( '.lib-image-link-radio' );
+
+	function updateImageLinkVisibility() {
+		const custom = 'custom' === $imageLinkRadios.filter( ':checked' ).val();
+		$( '#lib-image-link-custom' ).toggleClass( 'hidden', ! custom );
+		// Read-only (not disabled) keeps the value submitted, but a hidden
+		// invalid URL cannot block saving.
+		$( '#lib-image-link-url' ).prop( 'readonly', ! custom );
+	}
+
+	$imageLinkRadios.on( 'change', updateImageLinkVisibility );
+	updateImageLinkVisibility();
+
 	// ── Background image picker (stores the attachment ID) ──────────
 
 	let bgFrame;

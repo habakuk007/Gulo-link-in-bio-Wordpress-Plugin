@@ -80,8 +80,18 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 					)
 				);
 			}
+
+			// Optional logo link; always the same tab, independent of links_open_new_tab.
+			$guloli_avatar_link = GULOLI_Settings::get_profile_image_link( $guloli_settings );
 			?>
 			<div class="lib-avatar">
+				<?php if ( $guloli_avatar_link ) : ?>
+					<a
+						href="<?php echo esc_url( $guloli_avatar_link['url'] ); ?>"
+						class="lib-avatar-link"
+						aria-label="<?php echo esc_attr( $guloli_avatar_link['label'] ); ?>"
+					>
+				<?php endif; ?>
 				<?php if ( $guloli_is_amp ) : ?>
 					<amp-img
 						src="<?php echo esc_url( $guloli_settings['profile_image'] ); ?>"
@@ -103,6 +113,9 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						decoding="async"
 						fetchpriority="high"
 					/>
+				<?php endif; ?>
+				<?php if ( $guloli_avatar_link ) : ?>
+					</a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
