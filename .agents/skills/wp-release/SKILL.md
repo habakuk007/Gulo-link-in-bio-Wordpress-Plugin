@@ -113,7 +113,7 @@ Pushing the tag starts `.github/workflows/deploy.yml` (10up deploy action, envir
 gh release edit X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
 ```
 
-A release created by the workflow does not start the docs site build. Run it by hand so the released docs update:
+A release created by the workflow does not start the docs site build. Once `release-zip.yml` has finished (run earlier, it rebuilds the previous release), run it by hand so the released docs update:
 
 ```bash
 gh workflow run docs-pages.yml

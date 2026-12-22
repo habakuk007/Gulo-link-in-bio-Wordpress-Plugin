@@ -236,7 +236,7 @@ Branches: `main` is the released state, `develop` is the integration branch. A r
 8. The `deploy.yml` GitHub Actions workflow runs on the tag (after the environment approval) and deploys to WordPress.org SVN. `release-zip.yml` attaches the release ZIP to the GitHub release.
 9. Open a PR from `main` into `develop` and merge it with a merge commit (not squash), so `develop` gets the version bump and changelog.
 
-To build a ZIP for a manual upload, run `composer run package`. It runs `.github/scripts/build-release.sh`, the same script CI and the release workflow use, so the ZIP (`build/gulo-link-in-bio-{version}.zip`) holds the same files as the release; what is left out is defined in `.distignore`. The script packs the working tree, including uncommitted and untracked files, so build from a clean checkout. It needs `bash`, `rsync`, `unzip` and `zip` or Python; on Windows run it in WSL:
+To build a ZIP for a manual upload, run `composer run package`. It runs `.github/scripts/build-release.sh`, the same script CI and the release workflow use, so the ZIP (`build/gulo-link-in-bio-{version}.zip`) holds the same files as the release; what is left out is defined in `.distignore`. The script packs the working tree, including uncommitted and untracked files, so build from a fresh clone: a clean `git status` is not enough, because files ignored by git are packed too unless `.distignore` excludes them. It needs `bash`, `rsync`, `unzip` and `zip` or Python; on Windows run it in WSL:
 
 ```powershell
 wsl bash .github/scripts/build-release.sh
