@@ -170,7 +170,7 @@ body.lib-page {
 	border-radius: 50%;
 }
 
-/* The offset keeps the ring outside the avatar's 6px halo. */
+/* The offset keeps the ring outside the avatar's halo (up to 9px, see lib-ring-pulse). */
 .lib-avatar-link:focus-visible {
 	outline: 3px solid var(--lib-text-color);
 	outline-offset: 9px;
