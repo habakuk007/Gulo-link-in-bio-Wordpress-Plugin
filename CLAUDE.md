@@ -83,7 +83,7 @@ Developer documentation lives in `docs/` (index: `docs/README.md`). Keep `docs/d
 Settings keys in `guloli_settings`:
 `profile_type` (`person`/`organization`), `profile_name`, `profile_bio`, `profile_image`,
 `background_type`, `background_image`, `background_color`, `gradient_start`, `gradient_end`, `button_style`,
-`links_open_new_tab`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`,
+`links_open_new_tab`, `heading_description_align`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`,
 `seo_noindex`, `imprint_url`, `privacy_url`, `social_*` (see `docs/dev/architecture.md`)
 
 ## Translation Conventions

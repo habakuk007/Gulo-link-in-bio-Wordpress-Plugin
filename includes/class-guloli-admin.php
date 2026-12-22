@@ -142,6 +142,7 @@ class GULOLI_Admin {
 					'headingLabel'       => __( 'Heading text', 'gulo-link-in-bio' ),
 					'removeHeading'      => __( 'Remove heading', 'gulo-link-in-bio' ),
 					'headingBadge'       => __( 'Heading', 'gulo-link-in-bio' ),
+					'headingDescription' => __( 'Description (optional)', 'gulo-link-in-bio' ),
 					'dragHandle'         => __( 'Drag to reorder', 'gulo-link-in-bio' ),
 					'linkTitle'          => __( 'Link title', 'gulo-link-in-bio' ),
 					'linkUrl'            => __( 'Link URL', 'gulo-link-in-bio' ),
@@ -583,6 +584,33 @@ class GULOLI_Admin {
 							</td>
 						</tr>
 						<tr>
+							<th scope="row"><?php esc_html_e( 'Heading Descriptions', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<fieldset>
+									<legend class="screen-reader-text"><?php esc_html_e( 'Alignment of heading descriptions', 'gulo-link-in-bio' ); ?></legend>
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[heading_description_align]"
+											value="center"
+											<?php checked( $s['heading_description_align'], 'center' ); ?>
+										/>
+										<?php echo esc_html_x( 'Centered', 'text alignment', 'gulo-link-in-bio' ); ?>
+									</label>
+									&nbsp;&nbsp;
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[heading_description_align]"
+											value="left"
+											<?php checked( $s['heading_description_align'], 'left' ); ?>
+										/>
+										<?php echo esc_html_x( 'Left', 'text alignment', 'gulo-link-in-bio' ); ?>
+									</label>
+								</fieldset>
+							</td>
+						</tr>
+						<tr>
 							<th scope="row"><?php esc_html_e( 'Button Colors', 'gulo-link-in-bio' ); ?></th>
 							<td>
 								<div class="lib-color-group">
@@ -617,6 +645,7 @@ class GULOLI_Admin {
 					<p class="description">
 						<?php esc_html_e( 'Drag rows to reorder. Uncheck "Active" to hide a link or heading without deleting it.', 'gulo-link-in-bio' ); ?>
 						<?php esc_html_e( 'A heading is only shown when a visible link follows it.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'A heading can have a short description. Without a heading text, only the description is shown.', 'gulo-link-in-bio' ); ?>
 					</p>
 
 					<div
@@ -1212,6 +1241,10 @@ class GULOLI_Admin {
 		$appearance[] = array(
 			'label' => __( 'Button Style', 'gulo-link-in-bio' ),
 			'value' => 'glass' === $s['button_style'] ? __( 'Glass (frosted)', 'gulo-link-in-bio' ) : __( 'Solid', 'gulo-link-in-bio' ),
+		);
+		$appearance[] = array(
+			'label' => __( 'Heading Descriptions', 'gulo-link-in-bio' ),
+			'value' => 'left' === $s['heading_description_align'] ? _x( 'Left', 'text alignment', 'gulo-link-in-bio' ) : _x( 'Centered', 'text alignment', 'gulo-link-in-bio' ),
 		);
 		$appearance[] = array(
 			'label' => __( 'Button Background', 'gulo-link-in-bio' ),

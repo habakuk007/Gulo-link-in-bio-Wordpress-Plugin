@@ -1256,4 +1256,87 @@ public function test_get_profile_image_link(): void {
 	$custom['profile_name'] = '';
 	$this->assertSame( 'Go to website', GULOLI_Settings::get_profile_image_link( $custom )['label'] );
 }
+
+	// ── Heading descriptions ──────────────────────────────────────────────
+
+	/**
+	 * A heading keeps its description; an untitled row is kept only with one.
+	 */
+public function test_sanitize_links_keeps_heading_description(): void {
+	Functions\when( 'sanitize_text_field' )->alias( static fn( $value ) => trim( preg_replace( '/\s+/', ' ', preg_replace( '/<[^>]*>/', '', (string) $value ) ) ) );
+	Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
+
+	$decoded = json_decode(
+		GULOLI_Settings::sanitize_links(
+			json_encode( // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode
+				array(
+					array(
+						'type'        => 'heading',
+						'title'       => 'A',
+						'description' => "One\n<b>two</b>",
+					),
+					array(
+						'type'        => 'heading',
+						'title'       => '',
+						'description' => 'Only text',
+					),
+					array(
+						'type'        => 'heading',
+						'title'       => '',
+						'description' => '  ',
+					),
+				)
+			)
+		),
+		true
+	);
+
+	$this->assertCount( 2, $decoded );
+	$this->assertSame( 'One two', $decoded[0]['description'] );
+	$this->assertSame( '', $decoded[1]['title'] );
+	$this->assertSame( 'Only text', $decoded[1]['description'] );
+}
+
+	/**
+	 * Untitled rows belong to the current section; a section without a visible link shows nothing.
+	 */
+public function test_get_visible_items_keeps_untitled_rows_with_their_section(): void {
+	$heading  = static function ( string $title, string $description, bool $active = true ): array {
+		return array(
+			'type'        => 'heading',
+			'title'       => $title,
+			'description' => $description,
+			'active'      => $active,
+		);
+	};
+		$link = array(
+			'type'   => 'link',
+			'title'  => 'L',
+			'active' => true,
+		);
+
+		$items = array(
+			$heading( 'A', 'intro' ),
+			$heading( '', 'more' ),
+			$link,
+			$heading( '', 'between' ),
+			$heading( '', 'hidden', false ),
+			$link,
+			$heading( '', 'trailing of section' ),
+			$heading( 'Empty', 'no link' ),
+			$heading( '', 'no link either' ),
+		);
+
+		$visible = GULOLI_Settings::get_visible_items( $items );
+
+		$this->assertSame( array( $items[0], $items[1], $link, $items[3], $link ), $visible );
+}
+
+	/**
+	 * The alignment is a design key with a strict allow-list.
+	 */
+public function test_heading_description_align_is_a_design_key(): void {
+	$this->assertNotContains( 'heading_description_align', GULOLI_Settings::CONTENT_KEYS );
+	$this->assertSame( array( 'center', 'left' ), GULOLI_Settings::DESCRIPTION_ALIGNMENTS );
+}
 }

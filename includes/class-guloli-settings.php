@@ -47,8 +47,11 @@ class GULOLI_Settings {
 	/** Item type: a regular link button (default when `type` is absent). */
 	public const TYPE_LINK = 'link';
 
-	/** Item type: a sub-heading that structures the links (title only, no URL). */
+	/** Item type: a sub-heading that structures the links (title and optional description, no URL). */
 	public const TYPE_HEADING = 'heading';
+
+	/** Allowed values of the `heading_description_align` setting; the first is the default. */
+	public const DESCRIPTION_ALIGNMENTS = array( 'center', 'left' );
 
 	/** Profile type: a single person (schema.org Person, og:type profile). Default. */
 	public const PROFILE_PERSON = 'person';
@@ -78,38 +81,39 @@ class GULOLI_Settings {
 	 */
 	public static function get_defaults(): array {
 		return array(
-			'page_id'                => 0,
-			'profile_type'           => self::PROFILE_PERSON,
-			'profile_name'           => get_bloginfo( 'name' ),
-			'profile_bio'            => get_bloginfo( 'description' ),
-			'profile_image'          => '',
-			'profile_image_link'     => self::IMAGE_LINK_NONE,
-			'profile_image_link_url' => '',
-			'background_type'        => 'gradient',
-			'background_image'       => 0,
-			'background_color'       => '#1a1a2e',
-			'gradient_start'         => '#1a1a2e',
-			'gradient_end'           => '#16213e',
-			'button_style'           => 'filled',
-			'links_open_new_tab'     => true,
-			'button_bg_color'        => '#ffffff',
-			'button_text_color'      => '#1a1a1a',
-			'profile_text_color'     => '#ffffff',
-			'seo_noindex'            => false,
-			'clean_mode'             => false,
-			'imprint_url'            => '',
-			'privacy_url'            => '',
-			'social_enabled'         => false,
-			'social_position'        => 'below-profile',
-			'social_icon_size'       => 'md',
-			'social_icon_style'      => 'mono',
-			'social_icon_color'      => '#ffffff',
-			'social_open_new_tab'    => true,
-			'social_links'           => array(),
-			'blog_enabled'           => false,
-			'blog_count'             => 5,
-			'blog_section_label'     => '',
-			'blog_open_in_new_tab'   => false,
+			'page_id'                   => 0,
+			'profile_type'              => self::PROFILE_PERSON,
+			'profile_name'              => get_bloginfo( 'name' ),
+			'profile_bio'               => get_bloginfo( 'description' ),
+			'profile_image'             => '',
+			'profile_image_link'        => self::IMAGE_LINK_NONE,
+			'profile_image_link_url'    => '',
+			'background_type'           => 'gradient',
+			'background_image'          => 0,
+			'background_color'          => '#1a1a2e',
+			'gradient_start'            => '#1a1a2e',
+			'gradient_end'              => '#16213e',
+			'button_style'              => 'filled',
+			'links_open_new_tab'        => true,
+			'heading_description_align' => 'center',
+			'button_bg_color'           => '#ffffff',
+			'button_text_color'         => '#1a1a1a',
+			'profile_text_color'        => '#ffffff',
+			'seo_noindex'               => false,
+			'clean_mode'                => false,
+			'imprint_url'               => '',
+			'privacy_url'               => '',
+			'social_enabled'            => false,
+			'social_position'           => 'below-profile',
+			'social_icon_size'          => 'md',
+			'social_icon_style'         => 'mono',
+			'social_icon_color'         => '#ffffff',
+			'social_open_new_tab'       => true,
+			'social_links'              => array(),
+			'blog_enabled'              => false,
+			'blog_count'                => 5,
+			'blog_section_label'        => '',
+			'blog_open_in_new_tab'      => false,
 		);
 	}
 
@@ -137,7 +141,7 @@ class GULOLI_Settings {
 	 * Items saved before sub-headings existed have no `type` key; they are
 	 * returned as regular links.
 	 *
-	 * @return array<int, array{type: string, title: string, url: string, active: bool}>
+	 * @return array<int, array{type: string, title: string, url: string, active: bool, description?: string}>
 	 */
 	public static function get_links(): array {
 		$json  = get_option( self::OPTION_LINKS, '[]' );
@@ -161,27 +165,29 @@ class GULOLI_Settings {
 	 * Returns the items to display on the frontend.
 	 *
 	 * Drops inactive items, and drops headings that have no visible link below
-	 * them (before the next heading or the end of the list).
+	 * them (before the next titled heading or the end of the list). A heading
+	 * row without a title only adds its description to the current section.
 	 *
 	 * @param array<int, array<string, mixed>> $items Items from get_links().
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function get_visible_items( array $items ): array {
 		$visible = array();
-		$pending = null;
+		$pending = array();
 
 		foreach ( $items as $item ) {
 			if ( empty( $item['active'] ) ) {
 				continue;
 			}
 			if ( self::TYPE_HEADING === self::normalize_type( $item['type'] ?? null ) ) {
-				$pending = $item;
+				if ( '' !== (string) ( $item['title'] ?? '' ) ) {
+					$pending = array();
+				}
+				$pending[] = $item;
 				continue;
 			}
-			if ( null !== $pending ) {
-				$visible[] = $pending;
-				$pending   = null;
-			}
+			$visible   = array_merge( $visible, $pending );
+			$pending   = array();
 			$visible[] = $item;
 		}
 
@@ -392,6 +398,13 @@ class GULOLI_Settings {
 			}
 		}
 
+		if ( isset( $input['heading_description_align'] ) && is_string( $input['heading_description_align'] ) ) {
+			$val = sanitize_key( $input['heading_description_align'] );
+			if ( in_array( $val, self::DESCRIPTION_ALIGNMENTS, true ) ) {
+				$output['heading_description_align'] = $val;
+			}
+		}
+
 		if ( isset( $input['button_style'] ) ) {
 			$val = sanitize_key( $input['button_style'] );
 			if ( in_array( $val, array( 'filled', 'glass' ), true ) ) {
@@ -451,15 +464,20 @@ class GULOLI_Settings {
 			$type  = self::normalize_type( $link['type'] ?? null );
 			$title = sanitize_text_field( $link['title'] ?? '' );
 
-			// Headings carry a title only: no URL, and an untitled heading is dropped.
+			// Headings carry a title and an optional description, no URL. A row with neither is dropped.
 			if ( self::TYPE_HEADING === $type ) {
-				if ( '' !== $title ) {
-					$sanitized[] = array(
+				$description = sanitize_text_field( $link['description'] ?? '' );
+				if ( '' !== $title || '' !== $description ) {
+					$heading = array(
 						'type'   => self::TYPE_HEADING,
 						'title'  => $title,
 						'url'    => '',
 						'active' => (bool) ( $link['active'] ?? true ),
 					);
+					if ( '' !== $description ) {
+						$heading['description'] = $description;
+					}
+					$sanitized[] = $heading;
 				}
 				continue;
 			}
