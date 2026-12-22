@@ -61,8 +61,6 @@ gulo-link-in-bio/
 ├── SECURITY.md                   ← Security policy (report problems privately)
 ├── .distignore                   ← Files excluded from the WordPress.org release
 ├── bin/
-│   ├── build-zip.php         ← Cross-platform release ZIP builder (used by `composer run package`)
-│   ├── build-zip.sh          ← Bash/PowerShell release ZIP builder (alternative)
 │   └── install-wp-tests.sh   ← One-time integration test environment setup
 ├── tests/
 │   ├── bootstrap.php                 ← Integration test bootstrap (WP env)
@@ -238,7 +236,11 @@ Branches: `main` is the released state, `develop` is the integration branch. A r
 8. The `deploy.yml` GitHub Actions workflow runs on the tag (after the environment approval) and deploys to WordPress.org SVN. `release-zip.yml` attaches the release ZIP to the GitHub release.
 9. Open a PR from `main` into `develop` and merge it with a merge commit (not squash), so `develop` gets the version bump and changelog.
 
-`composer run package` still builds a ZIP for manual uploads: it runs `bin/build-zip.php`, which reads the version from the plugin header and produces `gulo-link-in-bio-{version}.zip` via `git archive`.
+To build a ZIP for a manual upload, run `composer run package`. It runs `.github/scripts/build-release.sh`, the same script CI and the release workflow use, so the ZIP (`build/gulo-link-in-bio-{version}.zip`) holds the same files as the release; what is left out is defined in `.distignore`. The script packs the working tree, including uncommitted and untracked files, so build from a clean checkout. It needs `bash`, `rsync`, `unzip` and `zip` or Python; on Windows run it in WSL:
+
+```powershell
+wsl bash .github/scripts/build-release.sh
+```
 
 ---
 

@@ -15,8 +15,10 @@
 *.zip   binary
 
 # ── export-ignore ─────────────────────────────────────────────────────
-# Files and directories excluded from `git archive` (i.e. the release ZIP).
-# Only production plugin files are included; all dev tooling is stripped.
+# Files and directories excluded from `git archive` and from GitHub's
+# "Source code" archives. This does NOT define the release: the WordPress.org
+# package and the release ZIP are built from .distignore
+# (see .github/scripts/build-release.sh).
 .agents/            export-ignore
 .claude/            export-ignore
 .mcp.json           export-ignore

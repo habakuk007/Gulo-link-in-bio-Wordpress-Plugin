@@ -166,7 +166,7 @@ Follow these steps in order every time the version number changes:
 3. Update `Stable tag:` in `readme.txt` to the same value.
 4. Add a new `= X.Y.Z =` entry at the top of `== Changelog ==` derived from `git log`.
 5. Add or update the `== Upgrade Notice ==` entry if the release contains breaking changes.
-6. Run `composer run package` to build `gulo-link-in-bio.zip`.
+6. Run `composer run package` (on Windows: `wsl bash .github/scripts/build-release.sh`) to build and check the release ZIP in `build/`.
 7. Commit with message `chore: release X.Y.Z` and tag the commit `X.Y.Z`.
 
 ---
