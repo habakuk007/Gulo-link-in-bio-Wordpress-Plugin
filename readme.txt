@@ -155,6 +155,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
+= 1.1.0 =
+* Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, "Logo link"). The link opens in the same tab; default is no link.
+
 = 1.0.1 =
 * Changed: Monochrome social icons use the profile text color instead of the button color, so they stay visible on light backgrounds with any button style; the setting is now called "Monochrome (matches the text color)". A "Custom color" setting without a saved color also falls back to the text color.
 * Fixed: With Yoast SEO, the shared link preview (`og:description`) showed the text of the page itself (the placeholder) instead of the profile bio. The bio is now used unless a social or meta description is set for the page in Yoast. Yoast's reading-time label is no longer shown, and the breadcrumb names the page after the profile.

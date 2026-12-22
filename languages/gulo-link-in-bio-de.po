@@ -746,3 +746,37 @@ msgstr "Rechtliches und SEO"
 
 msgid "Approximate preview. \"View page\" shows the real page."
 msgstr "Ungefähre Vorschau. „Seite ansehen“ zeigt die echte Seite."
+
+#: includes/class-guloli-admin.php:390 includes/class-guloli-admin.php:400
+msgid "Logo link"
+msgstr "Logo-Link"
+
+#: includes/class-guloli-admin.php:394
+msgid "No link"
+msgstr "Kein Link"
+
+#: includes/class-guloli-admin.php:395 includes/class-guloli-settings.php:194
+msgid "Homepage"
+msgstr "Startseite"
+
+#: includes/class-guloli-admin.php:396
+msgid "Custom URL"
+msgstr "Eigene URL"
+
+#: includes/class-guloli-admin.php:416
+msgid "Logo link URL"
+msgstr "URL des Logo-Links"
+
+#: includes/class-guloli-admin.php:427
+msgid "Makes the profile image a link that opens in the same tab. Without a profile image, nothing is linked."
+msgstr "Macht das Profilbild zu einem Link, der sich im selben Tab öffnet. Ohne Profilbild wird nichts verlinkt."
+
+#: includes/class-guloli-settings.php:208
+msgid "Go to website"
+msgstr "Zur Website"
+
+#. translators: %s: profile name
+#: includes/class-guloli-settings.php:210
+#, php-format
+msgid "Go to %s"
+msgstr "%s besuchen"
