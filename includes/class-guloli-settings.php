@@ -304,14 +304,22 @@ class GULOLI_Settings {
 			$output['profile_image_link_url'] = esc_url_raw( trim( $input['profile_image_link_url'] ), array( 'http', 'https' ) );
 		}
 
-		// Allow-list; "custom" without a usable URL means no link.
+		// Allow-list; "custom" without a usable URL means no link, and the user is told.
 		if ( isset( $input['profile_image_link'] ) ) {
 			$choice = $input['profile_image_link'];
-			if ( ! in_array( $choice, self::IMAGE_LINKS, true )
-				|| ( self::IMAGE_LINK_CUSTOM === $choice && empty( $output['profile_image_link_url'] ) ) ) {
+			if ( self::IMAGE_LINK_CUSTOM === $choice && empty( $output['profile_image_link_url'] ) ) {
+				// Not available outside wp-admin (WP-CLI, cron).
+				if ( function_exists( 'add_settings_error' ) ) {
+					add_settings_error(
+						self::OPTION_SETTINGS,
+						'guloli_profile_image_link_url',
+						__( 'The logo link was not saved. Enter a web address that starts with http:// or https://. "No link" is selected for now.', 'gulo-link-in-bio' ),
+						'warning'
+					);
+				}
 				$choice = self::IMAGE_LINK_NONE;
 			}
-			$output['profile_image_link'] = $choice;
+			$output['profile_image_link'] = in_array( $choice, self::IMAGE_LINKS, true ) ? $choice : self::IMAGE_LINK_NONE;
 		}
 
 		return $output;

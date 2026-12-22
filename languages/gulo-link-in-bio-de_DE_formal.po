@@ -780,3 +780,7 @@ msgstr "Zur Website"
 #, php-format
 msgid "Go to %s"
 msgstr "%s besuchen"
+
+#: includes/class-guloli-settings.php
+msgid "The logo link was not saved. Enter a web address that starts with http:// or https://. \"No link\" is selected for now."
+msgstr "Der Logo-Link wurde nicht gespeichert. Geben Sie eine Webadresse ein, die mit http:// oder https:// beginnt. Vorerst ist „Kein Link“ eingestellt."

@@ -1166,6 +1166,8 @@ public function test_image_link_choice_is_allow_listed(): void {
 	 */
 public function test_image_link_invalid_or_empty_custom_url_falls_back_to_none(): void {
 	$this->stub_sanitizers();
+	Functions\when( '__' )->returnArg( 1 );
+	Functions\when( 'add_settings_error' )->justReturn( null );
 	Functions\when( 'esc_url_raw' )->alias(
 		static function ( $url, $protocols = null ) {
 			$scheme = (string) parse_url( $url, PHP_URL_SCHEME ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- No WordPress in unit tests.
@@ -1182,6 +1184,29 @@ public function test_image_link_invalid_or_empty_custom_url_falls_back_to_none()
 		);
 		$this->assertSame( 'none', $out['profile_image_link'] );
 	}
+}
+
+	/**
+	 * A custom link without a usable URL raises a settings notice; valid choices do not.
+	 */
+public function test_image_link_rejected_custom_url_shows_a_notice(): void {
+	$this->stub_sanitizers();
+	Functions\when( '__' )->returnArg( 1 );
+	Functions\expect( 'add_settings_error' )
+		->once()
+		->with( 'guloli_settings', 'guloli_profile_image_link_url', Mockery::type( 'string' ), 'warning' );
+
+	GULOLI_Settings::sanitize_settings( array( 'profile_image_link' => 'custom' ) );
+	GULOLI_Settings::sanitize_settings( array( 'profile_image_link' => 'none' ) );
+	GULOLI_Settings::sanitize_settings( array( 'profile_image_link' => 'evil' ) );
+	$out = GULOLI_Settings::sanitize_settings(
+		array(
+			'profile_image_link'     => 'custom',
+			'profile_image_link_url' => 'https://example.com/',
+		)
+	);
+
+	$this->assertSame( 'custom', $out['profile_image_link'] );
 }
 
 	/**
