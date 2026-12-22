@@ -84,25 +84,17 @@ WordPress plugin releases must follow this tagging convention:
 - Tag name = `Version:` field in `gulo-link-in-bio.php` = `Stable tag:` in `readme.txt`
 - Use SemVer: `1.9`, `1.9.1`, `2.0.0`
 
-```bash
-# Create a release (tag must match plugin version)
-gh release create 1.9 \
-  --title "v1.9" \
-  --notes "$(cat <<'EOF'
-## What's Changed
-* Fixed cURL timeout handling
-* Added https:// protocol option
-EOF
-)"
+Do not create releases or upload ZIPs by hand: pushing the tag starts `.github/workflows/release-zip.yml`, which creates the GitHub release and attaches `gulo-link-in-bio-X.Y.Z.zip`. The full process is in [wp-release](../wp-release/SKILL.md).
 
+```bash
 # List releases
 gh release list
 
 # View a release
-gh release view 1.9
+gh release view X.Y.Z
 
-# Upload a zip asset to a release
-gh release upload 1.9 gulo-link-in-bio.zip
+# Set your own title or notes (after the workflow has finished)
+gh release edit X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
 ```
 
 ### Labels
