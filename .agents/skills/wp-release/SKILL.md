@@ -95,11 +95,17 @@ After the release PR is merged:
 
 ```bash
 git switch main && git pull
+bash .github/scripts/build-release.sh <tmpdir>
+```
+
+What ships is controlled by `.distignore`, not by `export-ignore` in `.gitattributes`. The script (needs `rsync`, `unzip`, and `zip` or Python; on Windows use WSL) builds the same file set as the deploy action from a clean checkout, lists it and fails on common tooling files; check the list for other files that should not ship. Then tag and push:
+
+```bash
 git tag X.Y.Z
 git push origin X.Y.Z
 ```
 
-Pushing the tag starts `.github/workflows/deploy.yml` (10up deploy action, environment `Deploy`, reviewer approval required). It publishes the plugin to WordPress.org SVN and the artwork in `.wordpress-org/` to the SVN `assets/` folder. What ships is controlled by `.distignore`, not by `export-ignore` in `.gitattributes`. Before pushing the tag, run `bash .github/scripts/build-release.sh <tmpdir>` on a clean checkout of `main` (needs `rsync`, `unzip`, and `zip` or Python; on Windows use WSL). It builds the same file set as the deploy action, lists it and fails on common tooling files; check the list for other files that should not ship.
+Pushing the tag starts `.github/workflows/deploy.yml` (10up deploy action, environment `Deploy`, reviewer approval required). It publishes the plugin to WordPress.org SVN and the artwork in `.wordpress-org/` to the SVN `assets/` folder.
 
 **Pushing the tag makes the release live on WordPress.org.** Confirm with the user before pushing it. Optionally create the GitHub release afterwards:
 
