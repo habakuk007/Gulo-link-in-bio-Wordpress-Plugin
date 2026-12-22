@@ -1,6 +1,6 @@
 # Readme translations (translate.wordpress.org)
 
-Translations of the `readme.txt` (plugin directory page). They are **not** part of the plugin: WordPress never loads a readme translation from a file, and this folder is excluded from the release (`.gitattributes` `export-ignore`). It is a subfolder of `languages/`; `composer make:mo` does not descend into it, so these files are not compiled.
+Translations of the `readme.txt` (plugin directory page). They are **not** part of the plugin: WordPress never loads a readme translation from a file, and this folder is excluded from the release (listed in `.distignore`). It is a subfolder of `languages/`; `composer make:mo` does not descend into it, so these files are not compiled.
 
 | File | Locale | Address | GlotPress page |
 |------|--------|---------|----------------|
