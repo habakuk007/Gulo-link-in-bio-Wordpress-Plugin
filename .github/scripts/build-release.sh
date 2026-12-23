@@ -80,9 +80,11 @@ done
 # yet added (local.env, coverage output), and rsync packs them all the same.
 # In WSL, git cannot read a worktree made by Git for Windows, but git.exe can.
 if [ -e "${ROOT}/.git" ]; then
-	if ! tracked="$(cd "${ROOT}" && git -c core.quotepath=off ls-files 2>/dev/null)" &&
-		! tracked="$(cd "${ROOT}" && git.exe -c core.quotepath=off ls-files 2>/dev/null)"; then
+	# The errors are kept out of the way and only shown if both calls fail.
+	if ! tracked="$(cd "${ROOT}" && git -c core.quotepath=off ls-files 2>"${WORK}/git.err")" &&
+		! tracked="$(cd "${ROOT}" && git.exe -c core.quotepath=off ls-files 2>>"${WORK}/git.err")"; then
 		echo "::error::git cannot list the tracked files of ${ROOT}."
+		cat "${WORK}/git.err"
 		exit 1
 	fi
 	untracked="$(LC_ALL=C comm -23 \
