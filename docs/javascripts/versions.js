@@ -23,7 +23,7 @@
 			var label = document.createElement( 'label' );
 			label.className = 'guloli-version';
 			var text = document.createElement( 'span' );
-			text.className = 'md-ellipsis';
+			text.className = 'guloli-version-label';
 			text.textContent = 'Version: ';
 			var select = document.createElement( 'select' );
 			versions.forEach( function ( v ) {
@@ -49,7 +49,8 @@
 			label.appendChild( text );
 			label.appendChild( select );
 			label.appendChild( go );
-			title.appendChild( label );
+			// Next to the title, not inside it: the title block fills the whole header height, so a child would wrap below the bar.
+			title.after( label );
 		} )
 		.catch( function () {} );
 }() );
