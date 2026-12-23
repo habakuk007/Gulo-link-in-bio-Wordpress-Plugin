@@ -95,7 +95,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
-      # Dispatch docs-pages.yml, nothing else.
+      # Needed to dispatch docs-pages.yml; the job does nothing else.
       actions: write
 
     steps:
