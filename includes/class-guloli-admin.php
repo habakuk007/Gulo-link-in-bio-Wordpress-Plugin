@@ -645,7 +645,8 @@ class GULOLI_Admin {
 					<p class="description">
 						<?php esc_html_e( 'Drag rows to reorder. Uncheck "Active" to hide a link or heading without deleting it.', 'gulo-link-in-bio' ); ?>
 						<?php esc_html_e( 'A heading is only shown when a visible link follows it.', 'gulo-link-in-bio' ); ?>
-						<?php esc_html_e( 'A heading can have a short description. Without a heading text, only the description is shown.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'A heading can have a description; keep it short.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'A description without heading text belongs to the heading above and is hidden if no visible link follows before the next heading.', 'gulo-link-in-bio' ); ?>
 					</p>
 
 					<div

@@ -1330,6 +1330,10 @@ public function test_get_visible_items_keeps_untitled_rows_with_their_section():
 		$visible = GULOLI_Settings::get_visible_items( $items );
 
 		$this->assertSame( array( $items[0], $items[1], $link, $items[3], $link ), $visible );
+
+		// Untitled text belongs to the section above it, so without a link there it stays hidden.
+		$items = array( $heading( '', 'top' ), $heading( 'A', '' ), $link );
+		$this->assertSame( array( $items[1], $link ), GULOLI_Settings::get_visible_items( $items ) );
 }
 
 	/**
@@ -1338,5 +1342,17 @@ public function test_get_visible_items_keeps_untitled_rows_with_their_section():
 public function test_heading_description_align_is_a_design_key(): void {
 	$this->assertNotContains( 'heading_description_align', GULOLI_Settings::CONTENT_KEYS );
 	$this->assertSame( array( 'center', 'left' ), GULOLI_Settings::DESCRIPTION_ALIGNMENTS );
+
+	$this->stub_sanitizers();
+	Functions\when( 'sanitize_key' )->returnArg();
+	Functions\when( 'get_option' )->justReturn( array( 'heading_description_align' => 'center' ) );
+	$save = static fn( string $value ) => GULOLI_Settings::sanitize_settings( array( 'heading_description_align' => $value ) );
+
+	$this->can_design = true;
+	$this->assertSame( 'left', $save( 'left' )['heading_description_align'] );
+	$this->assertNotSame( 'right', $save( 'right' )['heading_description_align'] ?? null );
+
+	$this->can_design = false;
+	$this->assertSame( 'center', $save( 'left' )['heading_description_align'] );
 }
 }

@@ -157,7 +157,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 = 1.1.0 =
 * Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, "Logo link"). The link opens in the same tab; default is no link.
-* Added: Optional short description under a heading in the link list, centered or left aligned (Appearance, administrators only).
+* Added: Optional short description under a heading in the link list. Administrators can align it centered or left (Appearance).
 
 = 1.0.1 =
 * Changed: Monochrome social icons use the profile text color instead of the button color, so they stay visible on light backgrounds with any button style; the setting is now called "Monochrome (matches the text color)". A "Custom color" setting without a saved color also falls back to the text color.

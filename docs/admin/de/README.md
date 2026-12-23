@@ -87,7 +87,7 @@ Alle Daten liegen in zwei Zeilen der Tabelle `wp_options`. Benenne sie nicht um;
 | Option | Typ | Inhalt |
 |--------|-----|--------|
 | `guloli_settings` | Array | Seiten-ID, Profil, Farben, Hintergrund, Button-Stil, URLs für Rechtliches, SEO, Social-Icon-Reihe und die Social-Media-Links |
-| `guloli_links` | JSON-String | Die Liste der Links und Überschriften: `title`, `url`, `active` (und `type` bei Überschriften) |
+| `guloli_links` | JSON-String | Die Liste der Links und Überschriften: `title`, `url`, `active` (und `type` bei Überschriften); Zwischenüberschriften können eine `description` haben |
 
 Das Plugin legt keine eigenen Tabellen und keine Post-Metadaten an und setzt weder Cookies noch Transients. Jeder Wert wird beim Speichern bereinigt und bei der Ausgabe maskiert.
 

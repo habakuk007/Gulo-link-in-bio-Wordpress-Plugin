@@ -503,7 +503,7 @@
 		}
 		const description = ( $row.find( '.lib-heading-description-field' ).val() || '' ).replace( /\s+/g, ' ' ).trim();
 		if ( description ) {
-			return description.length > 30 ? description.slice( 0, 30 ) + '…' : description;
+			return description.length > 30 ? Array.from( description ).slice( 0, 30 ).join( '' ) + '…' : description;
 		}
 		return i18n.untitledHeading || 'Untitled heading';
 	}
