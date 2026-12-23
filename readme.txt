@@ -3,7 +3,7 @@ Contributors: habakuk
 Tags: link in bio, linktree, bio link, instagram, landing page
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -157,8 +157,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 = 1.1.0 =
 * Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, "Logo link"). The link opens in the same tab; default is no link.
-* Added: Optional short description under a heading in the link list. Administrators can align it centered or left (Appearance).
+* Added: Optional short description under a heading in the link list; above the first heading it introduces the whole list. Administrators can align it centered or left (Appearance).
 * Added: Developers can give more roles the `guloli_manage_design` capability with the `guloli_design_roles` filter.
+* Changed: Updated German, French, Spanish and Ukrainian translations for the new settings.
 * Fixed: The settings page now confirms a save with the "Settings saved" notice.
 
 = 1.0.1 =
@@ -170,42 +171,6 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 * Fixed: With an image background, the Background Color field stays visible. That color shows while the picture loads and replaces a missing picture, but could only be changed by switching to Solid color.
 * Fixed: `rel="me"` and the structured-data `sameAs` list only cover profiles, not WhatsApp, Telegram, Discord, Signal or Slack links, e-mail or feeds. Platforms added with the `guloli_social_platforms` filter can set `rel_me`.
 * Improved: The read-only design summary for Editors starts with a small preview of the page and groups the values like the Administrator's sections. It only lists values that apply: with an image background, the picture as a thumbnail, its overlay and the fallback background color instead of the gradient colors; the custom icon color only with the custom icon style.
-
-= 1.0.0 =
-* Added: Editors and Administrators now have separate roles in the settings page. Editors manage the content (profile name, bio and image, links, social links, the Blog section); design and technical settings need the new `guloli_manage_design` capability, granted to Administrators only. Editors see those settings as a read-only summary.
-* Added: One-click style presets (Dark, Light, Minimal, Colorful, Glass) in Appearance. A preset fills in the background, text and button settings so you can tweak them or save as is; nothing is saved until you click Save Settings. All presets meet WCAG AA contrast. Needs the `guloli_manage_design` capability.
-* Added: Background image from the Media Library (Appearance > Background > Image). An overlay is added automatically so the profile text stays readable; it is chosen from the profile text color to reach WCAG AA contrast. Small screens get the large image size, wide screens the full size. Needs the `guloli_manage_design` capability; existing pages are unchanged.
-* Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes per language (locale, plus the Polylang or WPML language when active) and the cache is cleared for all languages when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the `guloli_manage_design` capability.
-* Added: Optional "Clean mode" (Settings > SEO > Performance). It stops other plugins' and the theme's styles and scripts from loading on the link-in-bio page. Off by default; the admin bar stays, and developers can keep more handles with the `guloli_clean_mode_keep_handles` filter.
-* Added: Move up / move down buttons for links and headings in the settings page, as a keyboard- and screen-reader-friendly alternative to drag and drop (WCAG 2.5.7). The new position is announced to screen readers.
-* Added: Setting for the profile type (person or organization): it selects the schema.org type in the structured data (Person or Organization) and the `og:type`, and an option to open link buttons in the same tab instead of a new tab (new tab stays the default for existing pages).
-* Added: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the profile name, bio and image (and the noindex setting) are passed to the SEO plugin's own filters for title, description and social tags.
-* Added: "Documentation" link on the settings page and in the readme, pointing to the user guide in your language (English, German, French, Spanish, Ukrainian). It is a plain link; the plugin makes no request to the documentation site.
-* Added: User and administrator guides in five languages, published at https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/.
-* Changed: Complete Spanish, French and Ukrainian translations, and updated German (informal and formal) translations.
-* Changed: Link previews and head tags: one viewport tag with block themes, no repeated site name in the page title and no override of a custom Yoast title, no duplicate `og:image` or description when the Yoast fields of the page are set, and the summary Twitter card for the square profile image. The structured data now lists your social links as `sameAs`.
-* Changed: The link-in-bio content is wrapped in a `main` landmark, the profile image is served in a fitting size, and the minimum font sizes are larger (accessibility).
-* Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the noindex setting is passed to that SEO plugin, so you no longer have to set noindex there yourself.
-* Fixed: Social icons that open in a new tab keep `rel="me"`, and the generic social platform names are translatable.
-* Fixed: The capabilities `guloli_manage_settings` and `guloli_manage_design` were also saved to the user profile of the Administrator who first opened the admin after an update, so they stayed after the user was demoted, the plugin deactivated or deleted. They are now kept in the roles only, and leftover entries are removed once on update (administrator request), on deactivation and on uninstall. The update cleanup removes `guloli_manage_design` from every user that holds it directly, so grant it to a role instead of a single user; `guloli_manage_settings` is only removed from administrators and editors, so a user with another role who got it directly keeps it.
-
-= 0.5.0 =
-* Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host.
-* Added: A "View page" button next to "Save Settings" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead.
-* Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty.
-* Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the link-in-bio page no longer prints its own robots, description and JSON-LD tags (no duplicates), so set "noindex" in that SEO plugin instead; the JSON-LD image URL is now absolute.
-* Added: Filter `guloli_social_meta_seo_plugin` to override the detected SEO plugin for the social meta tags.
-* Added: Link previews now include the profile image alt text (`og:image:alt`), and relative image URLs are made absolute.
-* Added: More design tokens as CSS custom properties (`--lib-font`, `--lib-btn-radius`, `--lib-gap`, `--lib-avatar-size`, `--lib-btn-shadow` and more) with the current values as defaults. They and the `lib-*` classes are a documented styling API for WordPress' Additional CSS; no visual change.
-* Changed: Jetpack and Jetpack Social no longer print their own Open Graph tags on the link-in-bio page (no duplicate, conflicting link previews).
-
-= 0.4.0 =
-* Changed: Tested up to WordPress 7.2.
-* Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged.
-* Added: The profile image now uses the alt text from the Media Library.
-* Fixed: The profile image is now shown on AMP pages (`?amp=1`).
-* Fixed: Editors can now save the settings page. Before, they could open it but saving failed with a permission error.
-* Fixed: The links list in the settings page no longer triggers a jQuery Migrate deprecation warning (prepares for jQuery 4).
 
 See `changelog.txt` for older entries.
 
