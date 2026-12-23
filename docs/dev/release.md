@@ -26,7 +26,7 @@ Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged 
 | Workflow | What it does |
 |----------|--------------|
 | `.github/workflows/deploy.yml` | Deploys to the WordPress.org SVN with the 10up action. The job waits for the approval of the environment `Deploy`, which holds the SVN secrets. **Pushing to SVN makes the release live** for all users with their next update check |
-| `.github/workflows/release-zip.yml` | Builds `gulo-link-in-bio-X.Y.Z.zip` and attaches it to the GitHub release. It needs no approval and never touches the SVN. The tagged commit must be contained in `main` |
+| `.github/workflows/release-zip.yml` | Builds `gulo-link-in-bio-X.Y.Z.zip` and attaches it to the GitHub release, then starts the docs site build (`docs-pages.yml`, see [Documentation](#documentation)). It needs no approval and never touches the SVN. The tagged commit must be contained in `main` |
 
 `.github/workflows/plugin-check.yml` runs the WordPress.org Plugin Check on the release file set for every pull request.
 
