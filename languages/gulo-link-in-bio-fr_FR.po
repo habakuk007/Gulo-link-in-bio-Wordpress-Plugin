@@ -166,7 +166,7 @@ msgstr "Réglages"
 
 #: includes/class-guloli-admin.php:223
 msgid "You do not have permission to access this page."
-msgstr "Vous n’avez pas la permission d’accéder à cette page."
+msgstr "Vous n’avez pas le droit d’accéder à cette page."
 
 #: includes/class-guloli-admin.php:240
 msgid "Documentation (opens in new tab)"
@@ -522,7 +522,7 @@ msgstr "Mode épuré : ne pas charger les styles et scripts des autres extensio
 
 #: includes/class-guloli-admin.php:856
 msgid "Only this plugin's files and the admin bar stay. Turn this off if analytics or a consent tool stops working."
-msgstr "Seuls les fichiers de cette extension et la barre d’administration sont conservés. Désactivez cette option si un outil d’analyse ou de consentement cesse de fonctionner."
+msgstr "Seuls les fichiers de cette extension et la barre d’administration sont conservés. Désactivez cette option si un outil de statistiques ou de consentement cesse de fonctionner."
 
 #: includes/class-guloli-admin.php:867
 msgid "Save Settings"

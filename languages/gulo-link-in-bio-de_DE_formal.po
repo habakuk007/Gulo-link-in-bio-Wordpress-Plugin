@@ -260,11 +260,11 @@ msgstr "Kein Link"
 #: includes/class-guloli-admin.php:396
 #: includes/class-guloli-settings.php:218
 msgid "Homepage"
-msgstr "Startseite"
+msgstr "Homepage"
 
 #: includes/class-guloli-admin.php:397
 msgid "Custom URL"
-msgstr "Eigene URL"
+msgstr "Individuelle URL"
 
 #: includes/class-guloli-admin.php:417
 msgid "Logo link URL"
@@ -319,11 +319,11 @@ msgstr "Hintergrundbild auswählen"
 
 #: includes/class-guloli-admin.php:522
 msgid "An overlay keeps the profile text readable. Without a valid image, the background color is used."
-msgstr "Eine Überlagerung sorgt dafür, dass der Profiltext gut lesbar bleibt. Ohne gültiges Bild wird die Hintergrundfarbe verwendet."
+msgstr "Ein Overlay sorgt dafür, dass der Profiltext gut lesbar bleibt. Ohne gültiges Bild wird die Hintergrundfarbe verwendet."
 
 #: includes/class-guloli-admin.php:526
 msgid "No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color."
-msgstr "Keine Überlagerung kann einen mittleren Textfarbton auf jedem Foto lesbar halten. Wählen Sie eine hellere oder dunklere Textfarbe."
+msgstr "Kein Overlay kann einen mittleren Textfarbton auf jedem Foto lesbar halten. Wählen Sie eine hellere oder dunklere Textfarbe."
 
 #: includes/class-guloli-admin.php:532
 #: includes/class-guloli-admin.php:1221
@@ -442,7 +442,7 @@ msgstr "Zeigen Sie Ihre neuesten Blog-Beiträge als Link-Buttons unter den Links
 
 #: includes/class-guloli-admin.php:705
 msgid "Blog section"
-msgstr "Blog-Bereich"
+msgstr "Blog-Abschnitt"
 
 #: includes/class-guloli-admin.php:716
 msgid "Show the latest blog posts"
@@ -458,7 +458,7 @@ msgstr "Zwischen 1 und 20. Die neuesten Beiträge stehen oben."
 
 #: includes/class-guloli-admin.php:743
 msgid "Section heading"
-msgstr "Überschrift des Bereichs"
+msgstr "Überschrift des Abschnitts"
 
 #: includes/class-guloli-admin.php:750
 msgctxt "default heading of the blog section"
@@ -571,7 +571,7 @@ msgstr "Markenfarben"
 #: includes/class-guloli-admin.php:930
 #: includes/class-guloli-admin.php:1275
 msgid "Custom color"
-msgstr "Eigene Farbe"
+msgstr "Individuelle Farbe"
 
 #: includes/class-guloli-admin.php:934
 #: includes/class-guloli-admin.php:1337
@@ -664,7 +664,7 @@ msgstr "Hintergrundbild"
 
 #: includes/class-guloli-admin.php:1198
 msgid "Overlay"
-msgstr "Überlagerung"
+msgstr "Overlay"
 
 #. translators: %d: overlay opacity in percent.
 #: includes/class-guloli-admin.php:1201

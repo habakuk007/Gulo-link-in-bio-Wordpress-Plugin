@@ -120,7 +120,7 @@ msgstr "Видалити %s"
 #: includes/class-guloli-admin.php:157
 #, php-format
 msgid "%s added to the list above."
-msgstr "%s додано до списку вище."
+msgstr "%s додано до переліку вище."
 
 #. translators: %s: social network name
 #: includes/class-guloli-admin.php:159
@@ -236,7 +236,7 @@ msgstr "Ім’я"
 
 #: includes/class-guloli-admin.php:341
 msgid "Bio / Tagline"
-msgstr "Біо / Слоган"
+msgstr "Біо / Ключова фраза"
 
 #: includes/class-guloli-admin.php:354
 msgid "Profile Image URL"
@@ -322,11 +322,11 @@ msgstr "Вибрати зображення фону"
 
 #: includes/class-guloli-admin.php:522
 msgid "An overlay keeps the profile text readable. Without a valid image, the background color is used."
-msgstr "Накладка забезпечує читабельність тексту профілю. Без дійсного зображення використовується колір фону."
+msgstr "Накладення забезпечує читабельність тексту профілю. Без дійсного зображення використовується колір фону."
 
 #: includes/class-guloli-admin.php:526
 msgid "No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color."
-msgstr "Жодна накладка не може зробити читабельним текст середнього тону на кожному фото. Виберіть світліший або темніший колір тексту."
+msgstr "Жодне накладення не може зробити читабельним текст середнього тону на кожному фото. Виберіть світліший або темніший колір тексту."
 
 #: includes/class-guloli-admin.php:532
 #: includes/class-guloli-admin.php:1221
@@ -416,7 +416,7 @@ msgstr "Опис без тексту заголовка належить до з
 
 #: includes/class-guloli-admin.php:650
 msgid "Above the first heading, it introduces the whole list."
-msgstr "Опис над першим заголовком слугує вступом до всього списку."
+msgstr "Опис над першим заголовком слугує вступом до всього переліку."
 
 #: includes/class-guloli-admin.php:657
 msgid "Manage links"
@@ -833,7 +833,7 @@ msgstr "Електронна пошта"
 #. translators: Social platform name.
 #: includes/social-platforms.php:561
 msgid "RSS / Atom feed"
-msgstr "RSS / Atom-стрічка"
+msgstr "RSS / Atom-канал"
 
 #. translators: Social platform name.
 #: includes/social-platforms.php:571
