@@ -88,6 +88,10 @@ jobs:
           if [ "$TAG" = develop ]; then
             (cd develop && bash .github/scripts/build-docs.sh ../_site develop stable)
           elif [ -f stable/zensical.toml ]; then
+            # The version selector belongs to the deployed site, not to the released docs: both versions use
+            # the files from develop, so a fix does not have to wait for the next plugin release.
+            cp develop/docs/javascripts/versions.js stable/docs/javascripts/versions.js
+            cp develop/docs/stylesheets/extra.css stable/docs/stylesheets/extra.css
             (cd stable && bash .github/scripts/build-docs.sh ../_site "$TAG" stable)
           else
             echo "::notice::$TAG has no zensical.toml: building root with the legacy script."

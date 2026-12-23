@@ -1,6 +1,15 @@
-/* Version banner and selector of the docs site. */
-.guloli-version { margin-inline-start: .5rem; font-size: .7rem; }
+/* Version banner and selector of the docs site. Also deployed with the docs of the latest release (docs-pages.yml): keep it to these two, no content styles. */
+.guloli-version { display: flex; flex: none; align-items: center; margin-inline: .5rem; font-size: .7rem; white-space: nowrap; }
+.guloli-version-label { margin-inline-end: .25rem; }
 .guloli-version select { background: transparent; color: inherit; border: 1px solid currentcolor; border-radius: .2rem; padding: .1rem .3rem; font: inherit; }
 .guloli-version button { margin-inline-start: .25rem; background: transparent; color: inherit; border: 1px solid currentcolor; border-radius: .2rem; padding: .1rem .4rem; font: inherit; cursor: pointer; }
+/* At least 24px high (WCAG 2.5.8); 1rem is 20px in this theme. */
+.guloli-version select, .guloli-version button { box-sizing: border-box; min-height: 1.2rem; }
 .guloli-version option { color: initial; }
+/* Narrow screens (below the theme's 45em breakpoint): leave room for the title; the select keeps its accessible name through aria-label. */
+@media screen and (max-width: 44.9844em) {
+	.guloli-version { margin-inline: 0; }
+	.guloli-version-label { display: none; }
+	.guloli-version select { width: 4.5rem; text-overflow: ellipsis; }
+}
 .md-banner a { color: inherit; text-decoration: underline; }
