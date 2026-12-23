@@ -10,7 +10,7 @@
 # Usage: bash .github/scripts/build-release.sh [output-dir]
 #   output-dir  default: build/ (ignored by git and excluded by .distignore)
 #
-# Needs: bash, rsync, find, unzip, and zip or python3 (or python). Run it from the
+# Needs: bash, rsync, find, unzip, git (in a git checkout), and zip or python3 (or python). Run it from the
 # repository root or from anywhere inside the checkout.
 set -euo pipefail
 
@@ -75,6 +75,29 @@ for required in gulo-link-in-bio.php readme.txt uninstall.php includes templates
 		status=1
 	fi
 done
+
+# Must be tracked by git: the working tree can hold files that are ignored or not
+# yet added (local.env, coverage output), and rsync packs them all the same.
+# In WSL, git cannot read a worktree made by Git for Windows, but git.exe can.
+if [ -e "${ROOT}/.git" ]; then
+	# The errors are kept out of the way and only shown if both calls fail.
+	if ! tracked="$(cd "${ROOT}" && git -c core.quotepath=off ls-files 2>"${WORK}/git.err")" &&
+		! tracked="$(cd "${ROOT}" && git.exe -c core.quotepath=off ls-files 2>>"${WORK}/git.err")"; then
+		echo "::error::git cannot list the tracked files of ${ROOT}."
+		cat "${WORK}/git.err"
+		exit 1
+	fi
+	untracked="$(LC_ALL=C comm -23 \
+		<(cd "${PKG}" && find . -type f | sed 's|^\./||' | LC_ALL=C sort) \
+		<(tr -d '\r' <<<"${tracked}" | LC_ALL=C sort))"
+	if [ -n "${untracked}" ]; then
+		echo "::error::Files not tracked by git are in the release file set. Remove them, or add them to git or .distignore."
+		echo "${untracked}"
+		status=1
+	fi
+else
+	echo "::warning::Not a git checkout: cannot check for untracked files."
+fi
 
 if [ "${status}" -ne 0 ]; then
 	exit "${status}"
