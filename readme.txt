@@ -113,7 +113,7 @@ Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pr
 
 = What happens when I uninstall it? =
 
-Deactivating the plugin keeps your settings. Deleting it under **Plugins** removes the saved settings (profile, colors, links and social icons) and the `guloli_manage_settings` and `guloli_manage_design` capabilities from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted.
+Deactivating the plugin keeps your settings. Deleting it under **Plugins** removes the saved settings (profile, colors, links and social icons) and the `guloli_manage_settings` and `guloli_manage_design` capabilities from all roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted.
 
 = Does it use cookies? =
 
@@ -158,6 +158,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 = 1.1.0 =
 * Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, "Logo link"). The link opens in the same tab; default is no link.
 * Added: Optional short description under a heading in the link list. Administrators can align it centered or left (Appearance).
+* Added: Developers can give more roles the `guloli_manage_design` capability with the `guloli_design_roles` filter.
 
 = 1.0.1 =
 * Changed: Monochrome social icons use the profile text color instead of the button color, so they stay visible on light backgrounds with any button style; the setting is now called "Monochrome (matches the text color)". A "Custom color" setting without a saved color also falls back to the text color.

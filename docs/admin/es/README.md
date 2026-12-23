@@ -38,9 +38,9 @@ Qué ocurre con las capacidades:
 | Evento | Qué ocurre con la capacidad |
 |--------|-----------------------------|
 | Activación | `guloli_manage_settings` se concede a los roles **Administrador** y **Editor**, `guloli_manage_design` solo a **Administrador**. |
-| Cualquier carga de página (`init`) | Ambas se conceden de nuevo a los administradores si falta alguna, por ejemplo tras actualizar desde una versión anterior. |
-| Desactivación | Ambas se quitan a Administrador y Editor. Los editores pierden el acceso hasta que se vuelva a activar el plugin. |
-| Eliminación (desinstalación) | Ambas se quitan a Administrador y Editor. |
+| Cualquier carga de página (`init`) | Ambas se conceden de nuevo a los administradores si falta alguna, por ejemplo tras actualizar desde una versión anterior. Los roles añadidos con el filtro `guloli_design_roles` reciben `guloli_manage_design`. |
+| Desactivación | Ambas se quitan a todos los roles. Los editores pierden el acceso hasta que se vuelva a activar el plugin. |
+| Eliminación (desinstalación) | Ambas se quitan a todos los roles. |
 
 Para dar el acceso a otro rol, añádele la capacidad, por ejemplo en un pequeño plugin o en el `functions.php` de un tema hijo:
 
@@ -56,7 +56,7 @@ add_action(
 );
 ```
 
-Nota: al desactivar el plugin las capacidades solo se quitan a Administrador y Editor, así que una capacidad que hayas añadido a otro rol permanece en la base de datos. Quítala con `$role->remove_cap( 'guloli_manage_settings' )` cuando ya no la necesites.
+Nota: al desactivar o eliminar el plugin ambas capacidades se quitan a todos los roles, también una que hayas añadido tú. Para quitarla a un rol mientras el plugin sigue activo, usa `$role->remove_cap( 'guloli_manage_settings' )`.
 
 Para quitar el acceso a los editores, quita la capacidad al rol `editor`. El plugin la concede de nuevo en la próxima activación, no en cada carga de página (solo se vuelve a comprobar el rol Administrador).
 
@@ -78,7 +78,21 @@ add_action(
 );
 ```
 
-`guloli_manage_design` por sí sola no abre la página de ajustes; el rol necesita también `guloli_manage_settings`. Al desactivar el plugin ambas capacidades solo se quitan a Administrador y Editor; quita una capacidad que hayas añadido a otro rol con `$role->remove_cap( 'guloli_manage_design' )` cuando ya no la necesites.
+`guloli_manage_design` por sí sola no abre la página de ajustes; el rol necesita también `guloli_manage_settings`.
+
+En lugar de añadir la capacidad tú mismo, puedes indicar los roles en el filtro `guloli_design_roles` (desde la 1.1.0). El plugin les concede entonces `guloli_manage_design`, también sin volver a activarlo:
+
+```php
+add_filter(
+    'guloli_design_roles',
+    function ( $roles ) {
+        $roles[] = 'editor';
+        return $roles;
+    }
+);
+```
+
+Añade el filtro en el nivel superior de un plugin o de `functions.php`, no dentro de un hook posterior. Los administradores siempre conservan la capacidad. La concesión se guarda en la base de datos: quitar un rol del filtro no le retira la capacidad; para eso usa `$role->remove_cap( 'guloli_manage_design' )`. Al desactivar o eliminar el plugin ambas capacidades se quitan a todos los roles.
 
 ## Datos almacenados
 

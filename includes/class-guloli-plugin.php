@@ -56,13 +56,22 @@ class GULOLI_Plugin {
 	 */
 	public function init(): void {
 		// Grant the capability if it is missing (handles plugin upgrades).
-		$role = get_role( 'administrator' );
+		$changed = false;
+		$role    = get_role( 'administrator' );
 		if (
 			$role instanceof WP_Role
 			&& ( ! $role->has_cap( 'guloli_manage_settings' ) || ! $role->has_cap( 'guloli_manage_design' ) )
 		) {
 			self::grant_settings_capability();
+			$changed = true;
+		}
 
+		// Roles added with the guloli_design_roles filter get the design cap without a re-activation.
+		if ( self::grant_design_capability() ) {
+			$changed = true;
+		}
+
+		if ( $changed ) {
 			// The role object is updated, but the already loaded current user still
 			// carries the old merged capability list. Rebuild it from the roles in
 			// memory so this request sees the new caps. get_role_caps() only sets
@@ -183,7 +192,7 @@ class GULOLI_Plugin {
 
 	/**
 	 * Grants guloli_manage_settings to administrators and editors, and
-	 * guloli_manage_design (design and technical options) to administrators only.
+	 * guloli_manage_design (design and technical options) to the design roles.
 	 *
 	 * @return void
 	 */
@@ -195,9 +204,49 @@ class GULOLI_Plugin {
 			}
 		}
 
-		$admin_role = get_role( 'administrator' );
-		if ( $admin_role instanceof WP_Role ) {
-			$admin_role->add_cap( 'guloli_manage_design' );
+		self::grant_design_capability();
+	}
+
+	/**
+	 * Grants guloli_manage_design to every design role that does not have it yet.
+	 *
+	 * Nothing is revoked here: a role that leaves the filter keeps the cap until
+	 * deactivation or uninstall, which clean all roles.
+	 *
+	 * @return bool True when a role was changed.
+	 */
+	private static function grant_design_capability(): bool {
+		$changed = false;
+		foreach ( self::get_design_roles() as $role_name ) {
+			$role = get_role( $role_name );
+			if ( $role instanceof WP_Role && ! $role->has_cap( 'guloli_manage_design' ) ) {
+				$role->add_cap( 'guloli_manage_design' );
+				$changed = true;
+			}
 		}
+		return $changed;
+	}
+
+	/**
+	 * Returns the roles that get guloli_manage_design. Administrators are always included.
+	 *
+	 * @return string[] Role slugs.
+	 */
+	private static function get_design_roles(): array {
+		/**
+		 * Filters the roles that get the guloli_manage_design capability.
+		 *
+		 * Add the filter when your plugin or theme loads, so that it is in place on
+		 * 'init' and on activation. A role also needs guloli_manage_settings to open
+		 * the settings page. Administrators cannot be removed from the list.
+		 *
+		 * @since 1.1.0
+		 *
+		 * @param string[] $roles Role slugs.
+		 */
+		$roles = (array) apply_filters( 'guloli_design_roles', array( 'administrator' ) );
+		$roles = array_filter( $roles, 'is_string' );
+
+		return array_values( array_unique( array_merge( array( 'administrator' ), $roles ) ) );
 	}
 }
