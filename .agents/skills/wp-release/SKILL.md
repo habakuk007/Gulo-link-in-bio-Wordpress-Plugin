@@ -107,10 +107,16 @@ git push origin X.Y.Z
 
 Pushing the tag starts `.github/workflows/deploy.yml` (10up deploy action, environment `Deploy`, reviewer approval required). It publishes the plugin to WordPress.org SVN and the artwork in `.wordpress-org/` to the SVN `assets/` folder.
 
-**Pushing the tag makes the release live on WordPress.org.** Confirm with the user before pushing it. Optionally create the GitHub release afterwards:
+**Pushing the tag makes the release live on WordPress.org.** Confirm with the user before pushing it. The tag also starts `.github/workflows/release-zip.yml`, which creates the GitHub release with generated notes and attaches the ZIP, so do not create it yourself. To set your own title or notes, edit it after that workflow has finished:
 
 ```bash
-gh release create X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
+gh release edit X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
+```
+
+A release created by the workflow does not start the docs site build. Once `release-zip.yml` has finished (run earlier, it rebuilds the previous release), run it by hand so the released docs update:
+
+```bash
+gh workflow run docs-pages.yml
 ```
 
 ### Step 8: Back-merge `main` into `develop`
