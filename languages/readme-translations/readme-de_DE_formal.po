@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Gulo Link-in-Bio - Stable Readme (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-07 22:42:01+0000\n"
+"PO-Revision-Date: 2026-12-22 00:01:49+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -34,8 +34,8 @@ msgid "Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters 
 msgstr "Ja. Wenn Yoast SEO aktiv ist, nutzt das Plugin die Filter von Yoast (Titel, Beschreibung, Open-Graph- und Twitter-Tags, Robots), anstatt konkurrierende HTML-Tags auszugeben. Es gibt keine doppelten Meta-Tags, und ein SEO-Titel, eine Beschreibung oder ein Social-Bild, die Sie für die Seite in Yoast festgelegt haben, haben Vorrang. Ohne Social- oder Beitragsbild auf der Seite wird das Profilbild anstelle des websiteweiten Standardbilds von Yoast verwendet."
 
 #. Found in faq paragraph.
-msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
-msgstr "Administratoren und Redakteure können die Einstellungsseite öffnen. Beide Rollen haben die Berechtigung <code>guloli_manage_settings</code> und können die Inhalte bearbeiten (Profilname, Bio und Bild, Links, Social-Links, Blog-Bereich). Design- und technische Einstellungen erfordern die Berechtigung <code>guloli_manage_design</code>, die nur Administratoren haben. Redakteure sehen diese Einstellungen als schreibgeschützte Übersicht. Autoren, Mitarbeiter und Abonnenten haben keinen Zugriff auf die Einstellungen."
+msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold by default; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
+msgstr "Administratoren und Redakteure können die Einstellungsseite öffnen. Beide Rollen haben die Berechtigung <code>guloli_manage_settings</code> und können die Inhalte bearbeiten (Profilname, Bio und Bild, Links, Social-Links, Blog-Bereich). Design- und technische Einstellungen erfordern die Berechtigung <code>guloli_manage_design</code>, die standardmäßig nur Administratoren haben. Redakteure sehen diese Einstellungen als schreibgeschützte Übersicht. Autoren, Mitarbeiter und Abonnenten haben keinen Zugriff auf die Einstellungen."
 
 #. Found in faq header.
 msgid "Where is the documentation?"
@@ -98,8 +98,8 @@ msgid "No. The plugin sets no cookies and loads nothing from another site on the
 msgstr "Nein. Das Plugin setzt keine Cookies und lädt auf der Link-in-Bio-Seite nichts von einer anderen Website: kein CDN, keine externen Schriftarten, und die Icons sind im Plugin enthalten. Ihr Webserver kann weiterhin die üblichen Zugriffsprotokolle schreiben; darauf hat das Plugin keinen Einfluss. Cookies anderer Plugins, die auf der Seite laufen, etwa eines Analyse-Plugins, bleiben davon unberührt."
 
 #. Found in faq paragraph.
-msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
-msgstr "Beim Deaktivieren des Plugins bleiben Ihre Einstellungen erhalten. Beim Löschen unter <strong>Plugins</strong> werden die gespeicherten Einstellungen (Profil, Farben, Links und Social-Icons) sowie die Berechtigungen <code>guloli_manage_settings</code> und <code>guloli_manage_design</code> aus den Rollen Administrator und Redakteur entfernt. Hochgeladene Bilder bleiben in Ihrer Mediathek, und die von Ihnen erstellte WordPress-Seite wird nicht gelöscht."
+msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from all roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
+msgstr "Beim Deaktivieren des Plugins bleiben Ihre Einstellungen erhalten. Beim Löschen unter <strong>Plugins</strong> werden die gespeicherten Einstellungen (Profil, Farben, Links und Social-Icons) sowie die Berechtigungen <code>guloli_manage_settings</code> und <code>guloli_manage_design</code> aus allen Rollen entfernt. Hochgeladene Bilder bleiben in Ihrer Mediathek, und die von Ihnen erstellte WordPress-Seite wird nicht gelöscht."
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
@@ -363,83 +363,28 @@ msgstr "Die Live-Profilseite im Frontend aus Sicht eines Besuchers (Desktop-Ansi
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Fixed: The capabilities <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> were also saved to the user profile of the Administrator who first opened the admin after an update, so they stayed after the user was demoted, the plugin deactivated or deleted. They are now kept in the roles only, and leftover entries are removed once on update (administrator request), on deactivation and on uninstall. The update cleanup removes <code>guloli_manage_design</code> from every user that holds it directly, so grant it to a role instead of a single user; <code>guloli_manage_settings</code> is only removed from administrators and editors, so a user with another role who got it directly keeps it."
-msgstr "Behoben: Die Berechtigungen <code>guloli_manage_settings</code> und <code>guloli_manage_design</code> wurden zusätzlich im Benutzerprofil des Administrators gespeichert, der nach einer Aktualisierung als Erster den Adminbereich öffnete. Sie blieben daher erhalten, wenn der Benutzer herabgestuft oder das Plugin deaktiviert oder gelöscht wurde. Jetzt werden sie nur noch in den Rollen gespeichert, und übrig gebliebene Einträge werden einmalig bei der Aktualisierung (Aufruf durch einen Administrator), beim Deaktivieren und beim Deinstallieren entfernt. Die Bereinigung bei der Aktualisierung entzieht <code>guloli_manage_design</code> jedem Benutzer, der die Berechtigung direkt hat. Vergeben Sie sie deshalb an eine Rolle statt an einzelne Benutzer. <code>guloli_manage_settings</code> wird nur bei Administratoren und Redakteuren entfernt, sodass ein Benutzer mit einer anderen Rolle, der sie direkt erhalten hat, sie behält."
+msgid "Fixed: The settings page now confirms a save with the \"Settings saved\" notice."
+msgstr "Behoben: Die Einstellungsseite bestätigt das Speichern jetzt mit dem Hinweis „Einstellungen gespeichert“."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Fixed: Social icons that open in a new tab keep <code>rel=\"me\"</code>, and the generic social platform names are translatable."
-msgstr "Behoben: Social-Icons, die sich in einem neuen Tab öffnen, behalten <code>rel=\"me\"</code>, und die allgemeinen Namen der Social-Plattformen sind übersetzbar."
+msgid "Changed: Updated German, French, Spanish and Ukrainian translations for the new settings."
+msgstr "Geändert: Deutsche, französische, spanische und ukrainische Übersetzungen für die neuen Einstellungen aktualisiert."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the noindex setting is passed to that SEO plugin, so you no longer have to set noindex there yourself."
-msgstr "Geändert: Wenn Rank Math, AIOSEO, SEOPress oder The SEO Framework aktiv ist, wird die noindex-Einstellung an dieses SEO-Plugin übergeben, sodass Sie noindex dort nicht mehr selbst setzen müssen."
+msgid "Added: Developers can give more roles the <code>guloli_manage_design</code> capability with the <code>guloli_design_roles</code> filter."
+msgstr "Hinzugefügt: Entwickler können die Berechtigung <code>guloli_manage_design</code> mit dem Filter <code>guloli_design_roles</code> weiteren Rollen geben."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Changed: The link-in-bio content is wrapped in a <code>main</code> landmark, the profile image is served in a fitting size, and the minimum font sizes are larger (accessibility)."
-msgstr "Geändert: Der Link-in-Bio-Inhalt ist in eine <code>main</code>-Landmarke eingebettet, das Profilbild wird in passender Größe ausgeliefert, und die Mindestschriftgrößen sind größer (Barrierefreiheit)."
+msgid "Added: Optional short description under a heading in the link list; above the first heading it introduces the whole list. Administrators can align it centered or left (Appearance)."
+msgstr "Hinzugefügt: Optionale kurze Beschreibung unter einer Zwischenüberschrift in der Linkliste; über der ersten Zwischenüberschrift leitet sie die ganze Liste ein. Administratoren können sie zentriert oder linksbündig ausrichten (Erscheinungsbild)."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Changed: Link previews and head tags: one viewport tag with block themes, no repeated site name in the page title and no override of a custom Yoast title, no duplicate <code>og:image</code> or description when the Yoast fields of the page are set, and the summary Twitter card for the square profile image. The structured data now lists your social links as <code>sameAs</code>."
-msgstr "Geändert: Link-Vorschauen und Head-Tags: ein Viewport-Tag bei Block-Themes, kein doppelter Website-Name im Seitentitel und kein Überschreiben eines individuellen Yoast-Titels, kein doppeltes <code>og:image</code> und keine doppelte Beschreibung, wenn die Yoast-Felder der Seite ausgefüllt sind, sowie die Twitter-Card „summary“ für das quadratische Profilbild. Die strukturierten Daten führen Ihre Social-Links jetzt als <code>sameAs</code> auf."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: Complete Spanish, French and Ukrainian translations, and updated German (informal and formal) translations."
-msgstr "Geändert: Vollständige spanische, französische und ukrainische Übersetzungen sowie aktualisierte deutsche Übersetzungen (du und Sie)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: User and administrator guides in five languages, published at https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/."
-msgstr "Hinzugefügt: Anleitungen für Benutzer und Administratoren in fünf Sprachen, veröffentlicht unter https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: \"Documentation\" link on the settings page and in the readme, pointing to the user guide in your language (English, German, French, Spanish, Ukrainian). It is a plain link; the plugin makes no request to the documentation site."
-msgstr "Hinzugefügt: Link „Dokumentation“ auf der Einstellungsseite und in der Readme, der zur Benutzeranleitung in Ihrer Sprache führt (Englisch, Deutsch, Französisch, Spanisch, Ukrainisch). Es ist ein einfacher Link; das Plugin sendet keine Anfrage an die Dokumentationsseite."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the profile name, bio and image (and the noindex setting) are passed to the SEO plugin's own filters for title, description and social tags."
-msgstr "Hinzugefügt: Wenn Rank Math, AIOSEO, SEOPress oder The SEO Framework aktiv ist, werden Profilname, Bio und Bild (und die noindex-Einstellung) für Titel, Beschreibung und Social-Tags an die Filter des SEO-Plugins übergeben."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Setting for the profile type (person or organization): it selects the schema.org type in the structured data (Person or Organization) and the <code>og:type</code>, and an option to open link buttons in the same tab instead of a new tab (new tab stays the default for existing pages)."
-msgstr "Hinzugefügt: Einstellung für den Profiltyp (Person oder Organisation), die den schema.org-Typ in den strukturierten Daten (Person oder Organization) und den <code>og:type</code> bestimmt, sowie eine Option, Link-Buttons im selben statt in einem neuen Tab zu öffnen (für bestehende Seiten bleibt der neue Tab Standard)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Move up / move down buttons for links and headings in the settings page, as a keyboard- and screen-reader-friendly alternative to drag and drop (WCAG 2.5.7). The new position is announced to screen readers."
-msgstr "Hinzugefügt: Buttons zum Verschieben von Links und Überschriften nach oben oder unten auf der Einstellungsseite, als tastatur- und screenreaderfreundliche Alternative zum Drag-and-drop (WCAG 2.5.7). Die neue Position wird für Screenreader angesagt."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Optional \"Clean mode\" (Settings &gt; SEO &gt; Performance). It stops other plugins' and the theme's styles and scripts from loading on the link-in-bio page. Off by default; the admin bar stays, and developers can keep more handles with the <code>guloli_clean_mode_keep_handles</code> filter."
-msgstr "Hinzugefügt: Optionaler „Clean-Modus“ (Einstellungen &gt; SEO &gt; Leistung). Er verhindert, dass Styles und Skripte anderer Plugins und des Themes auf der Link-in-Bio-Seite geladen werden. Standardmäßig deaktiviert; die Adminleiste bleibt erhalten, und Entwickler können mit dem Filter <code>guloli_clean_mode_keep_handles</code> weitere Handles behalten."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes per language (locale, plus the Polylang or WPML language when active) and the cache is cleared for all languages when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the <code>guloli_manage_design</code> capability."
-msgstr "Hinzugefügt: Optionaler Blog-Bereich. Zeigen Sie Ihre neuesten Blog-Beiträge (1–20, neueste zuerst) als Link-Buttons unter Ihren Links an, mit eigener Abschnittsüberschrift. Die Beiträge werden 5 Minuten lang je Sprache zwischengespeichert (Locale, zusätzlich die Polylang- oder WPML-Sprache, falls aktiv), und der Cache wird für alle Sprachen geleert, wenn ein Beitrag gespeichert oder gelöscht wird. Redakteure können den Bereich einschalten und Anzahl und Überschrift festlegen; die Option, Beitragslinks in einem neuen Tab zu öffnen, erfordert die Berechtigung <code>guloli_manage_design</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Background image from the Media Library (Appearance &gt; Background &gt; Image). An overlay is added automatically so the profile text stays readable; it is chosen from the profile text color to reach WCAG AA contrast. Small screens get the large image size, wide screens the full size. Needs the <code>guloli_manage_design</code> capability; existing pages are unchanged."
-msgstr "Hinzugefügt: Hintergrundbild aus der Mediathek (Erscheinungsbild &gt; Hintergrund &gt; Bild). Automatisch wird eine Überlagerung ergänzt, damit der Profiltext lesbar bleibt; sie wird anhand der Profiltextfarbe so gewählt, dass der Kontrast WCAG AA erreicht. Kleine Bildschirme erhalten die große Bildgröße, breite Bildschirme die volle Größe. Erfordert die Berechtigung <code>guloli_manage_design</code>; bestehende Seiten bleiben unverändert."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: One-click style presets (Dark, Light, Minimal, Colorful, Glass) in Appearance. A preset fills in the background, text and button settings so you can tweak them or save as is; nothing is saved until you click Save Settings. All presets meet WCAG AA contrast. Needs the <code>guloli_manage_design</code> capability."
-msgstr "Hinzugefügt: Stil-Vorlagen mit einem Klick (Dunkel, Hell, Minimal, Farbenfroh, Glas) unter „Erscheinungsbild“. Eine Vorlage füllt die Einstellungen für Hintergrund, Text und Buttons aus, sodass Sie sie anpassen oder unverändert speichern können. Gespeichert wird erst, wenn Sie auf „Einstellungen speichern“ klicken. Alle Vorlagen erfüllen den Kontrast nach WCAG AA. Erfordert die Berechtigung <code>guloli_manage_design</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Editors and Administrators now have separate roles in the settings page. Editors manage the content (profile name, bio and image, links, social links, the Blog section); design and technical settings need the new <code>guloli_manage_design</code> capability, granted to Administrators only. Editors see those settings as a read-only summary."
-msgstr "Hinzugefügt: Redakteure und Administratoren haben auf der Einstellungsseite jetzt getrennte Rollen. Redakteure verwalten die Inhalte (Profilname, Bio und Bild, Links, Social-Links, Blog-Bereich); Design- und technische Einstellungen erfordern die neue Berechtigung <code>guloli_manage_design</code>, die nur Administratoren erhalten. Redakteure sehen diese Einstellungen als schreibgeschützte Übersicht."
+msgid "Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, \"Logo link\"). The link opens in the same tab; default is no link."
+msgstr "Hinzugefügt: Das Profilbild (Logo) kann auf Ihre Startseite oder eine eigene URL verlinken (Abschnitt „Profil“, „Logo-Link“). Der Link öffnet im selben Tab; standardmäßig ist kein Link gesetzt."
 
 #. Found in changelog list item.
 #, gp-priority: low
@@ -480,76 +425,6 @@ msgstr "Behoben: Mit Yoast SEO zeigte die Link-Vorschau beim Teilen (<code>og:de
 #, gp-priority: low
 msgid "Changed: Monochrome social icons use the profile text color instead of the button color, so they stay visible on light backgrounds with any button style; the setting is now called \"Monochrome (matches the text color)\". A \"Custom color\" setting without a saved color also falls back to the text color."
 msgstr "Geändert: Einfarbige Social-Icons verwenden die Profiltextfarbe anstelle der Button-Farbe, sodass sie bei jedem Button-Stil auf hellen Hintergründen sichtbar bleiben; die Einstellung heißt jetzt „Einfarbig (passend zur Textfarbe)“. Auch die Einstellung „Eigene Farbe“ ohne gespeicherte Farbe greift auf die Textfarbe zurück."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: Jetpack and Jetpack Social no longer print their own Open Graph tags on the link-in-bio page (no duplicate, conflicting link previews)."
-msgstr "Geändert: Jetpack und Jetpack Social geben auf der Link-in-Bio-Seite keine eigenen Open-Graph-Tags mehr aus (keine doppelten, widersprüchlichen Link-Vorschauen)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: More design tokens as CSS custom properties (<code>--lib-font</code>, <code>--lib-btn-radius</code>, <code>--lib-gap</code>, <code>--lib-avatar-size</code>, <code>--lib-btn-shadow</code> and more) with the current values as defaults. They and the <code>lib-*</code> classes are a documented styling API for WordPress' Additional CSS; no visual change."
-msgstr "Hinzugefügt: Weitere Design-Tokens als CSS Custom Properties (<code>--lib-font</code>, <code>--lib-btn-radius</code>, <code>--lib-gap</code>, <code>--lib-avatar-size</code>, <code>--lib-btn-shadow</code> und weitere) mit den bisherigen Werten als Standard. Sie und die <code>lib-*</code>-Klassen sind eine dokumentierte Styling-API für das zusätzliche CSS von WordPress; keine optische Änderung."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Link previews now include the profile image alt text (<code>og:image:alt</code>), and relative image URLs are made absolute."
-msgstr "Hinzugefügt: Link-Vorschauen enthalten jetzt den Alternativtext des Profilbilds (<code>og:image:alt</code>), und relative Bild-URLs werden in absolute umgewandelt."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Filter <code>guloli_social_meta_seo_plugin</code> to override the detected SEO plugin for the social meta tags."
-msgstr "Hinzugefügt: Filter <code>guloli_social_meta_seo_plugin</code>, um das für die Social-Meta-Tags erkannte SEO-Plugin zu überschreiben."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the link-in-bio page no longer prints its own robots, description and JSON-LD tags (no duplicates), so set \"noindex\" in that SEO plugin instead; the JSON-LD image URL is now absolute."
-msgstr "Geändert: Wenn Rank Math, AIOSEO, SEOPress oder The SEO Framework aktiv ist, gibt die Link-in-Bio-Seite keine eigenen Robots-, Beschreibungs- und JSON-LD-Tags mehr aus (keine Dubletten). Setzen Sie „noindex“ daher in diesem SEO-Plugin. Die Bild-URL im JSON-LD ist jetzt absolut."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty."
-msgstr "Geändert: Keine doppelten Open-Graph- und Twitter-Card-Tags, wenn Rank Math, AIOSEO, SEOPress oder The SEO Framework aktiv ist; bei leerem Profil werden keine Social-Tags ausgegeben."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: A \"View page\" button next to \"Save Settings\" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead."
-msgstr "Hinzugefügt: Ein Button „Seite ansehen“ neben „Einstellungen speichern“ öffnet die gespeicherte Link-in-Bio-Seite in einem neuen Tab. Ohne veröffentlichte Seite erklärt ein Hinweis, was stattdessen zu tun ist."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host."
-msgstr "Hinzugefügt: Social-Icon-Reihe. Wählen Sie aus mehr als 60 Plattformen (einschließlich Mastodon, Pixelfed, PeerTube, Lemmy und anderen Fediverse-Diensten), geben Sie eine Profil-URL ein und sortieren Sie die Icons per Drag-and-drop. Zeigen Sie die Reihe unter dem Profil oder unter den Links an, in drei Größen und drei Farbmodi (einfarbig, Markenfarben, individuell). Die Icons sind enthalten; nichts wird von externen Servern geladen."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fixed: The links list in the settings page no longer triggers a jQuery Migrate deprecation warning (prepares for jQuery 4)."
-msgstr "Behoben: Die Linkliste auf der Einstellungsseite löst keine Veraltet-Warnung von jQuery Migrate mehr aus (Vorbereitung auf jQuery 4)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fixed: Editors can now save the settings page. Before, they could open it but saving failed with a permission error."
-msgstr "Behoben: Redakteure können die Einstellungsseite jetzt speichern. Bisher konnten sie sie öffnen, das Speichern schlug aber mit einem Berechtigungsfehler fehl."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fixed: The profile image is now shown on AMP pages (<code>?amp=1</code>)."
-msgstr "Behoben: Das Profilbild wird jetzt auf AMP-Seiten (<code>?amp=1</code>) angezeigt."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: The profile image now uses the alt text from the Media Library."
-msgstr "Hinzugefügt: Das Profilbild verwendet jetzt den Alternativtext aus der Mediathek."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged."
-msgstr "Hinzugefügt: Zwischenüberschriften. Fügen Sie in der Linkliste Überschriften zwischen Links ein, um sie in Abschnitte zu gliedern; bestehende Links bleiben unverändert."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: Tested up to WordPress 7.2."
-msgstr "Geändert: Getestet bis WordPress 7.2."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
