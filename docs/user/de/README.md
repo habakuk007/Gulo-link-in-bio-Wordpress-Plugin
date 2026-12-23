@@ -155,7 +155,7 @@ Unter **Leistung** verhindert **Clean-Modus**, dass die Styles und Skripte ander
 
 ## Für Administratoren
 
-Rollen und Berechtigung, gespeicherte Daten, Backup, Caching, Umgang mit SEO-Plugins und die Filter (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`, `guloli_design_roles`) stehen im [Administrator-Handbuch](../../admin/de/README.md).
+Rollen und Berechtigung, gespeicherte Daten, Backup, Caching, Umgang mit SEO-Plugins und Filter wie `guloli_social_platforms`, `guloli_social_meta_seo_plugin` und `guloli_design_roles` stehen im [Administrator-Handbuch](../../admin/de/README.md).
 
 ## FAQ und Support
 

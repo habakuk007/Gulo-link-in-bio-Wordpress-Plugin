@@ -155,7 +155,7 @@ En **Rendimiento**, **Modo limpio** evita que se carguen los estilos y scripts d
 
 ## Para administradores
 
-Roles y capacidad, datos guardados, copia de seguridad, caché, gestión de plugins SEO y los filtros (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`, `guloli_design_roles`) están en la [guía del administrador](../../admin/es/README.md).
+Roles y capacidad, datos guardados, copia de seguridad, caché, gestión de plugins SEO y filtros como `guloli_social_platforms`, `guloli_social_meta_seo_plugin` y `guloli_design_roles` están en la [guía del administrador](../../admin/es/README.md).
 
 ## Preguntas frecuentes y ayuda
 

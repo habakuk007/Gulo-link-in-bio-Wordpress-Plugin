@@ -155,7 +155,7 @@ Under **Performance**, **Clean mode** stops other plugins' and the theme's style
 
 ## For administrators
 
-Roles and capability, stored data, backup, caching, SEO plugin handling and the filters (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`, `guloli_design_roles`) are in the [administrator guide](../../admin/en/README.md).
+Roles and capability, stored data, backup, caching, SEO plugin handling and filters such as `guloli_social_platforms`, `guloli_social_meta_seo_plugin` and `guloli_design_roles` are in the [administrator guide](../../admin/en/README.md).
 
 ## FAQ and support
 
