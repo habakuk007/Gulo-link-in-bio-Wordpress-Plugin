@@ -476,4 +476,18 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 		$this->go_to( get_permalink( $other_page ) );
 		$this->assertTrue( apply_filters( 'jetpack_enable_open_graph', true ) );
 	}
+
+	/**
+	 * Tests that the settings page prints the core "Settings saved" notice, filed under "general".
+	 */
+	public function test_settings_page_prints_general_notices(): void {
+		require_once ABSPATH . 'wp-admin/includes/template.php';
+		$this->act_as( 'administrator' );
+		add_settings_error( 'general', 'settings_updated', 'Saved marker.', 'success' );
+
+		ob_start();
+		( new GULOLI_Admin() )->render_page();
+
+		$this->assertStringContainsString( 'Saved marker.', (string) ob_get_clean() );
+	}
 }
