@@ -98,7 +98,7 @@ git switch main && git pull
 bash .github/scripts/build-release.sh <tmpdir>
 ```
 
-What ships is controlled by `.distignore`, not by `export-ignore` in `.gitattributes`. The script (needs `rsync`, `unzip`, and `zip` or Python; on Windows use WSL) builds the same file set as the deploy action from a clean checkout, lists it and fails on common tooling files; check the list for other files that should not ship. Then tag and push:
+What ships is controlled by `.distignore`, not by `export-ignore` in `.gitattributes`. The script (needs `rsync`, `unzip`, and `zip` or Python; on Windows use WSL) builds the same file set as the deploy action from a clean checkout, lists it and fails on common tooling files and on files git does not track; check the list for other files that should not ship. Then tag and push:
 
 ```bash
 git tag X.Y.Z
