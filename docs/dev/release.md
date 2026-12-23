@@ -26,13 +26,13 @@ Urgent security fixes may go to `main` first (branch `hotfix/*`) and are merged 
 | Workflow | What it does |
 |----------|--------------|
 | `.github/workflows/deploy.yml` | Deploys to the WordPress.org SVN with the 10up action. The job waits for the approval of the environment `Deploy`, which holds the SVN secrets. **Pushing to SVN makes the release live** for all users with their next update check |
-| `.github/workflows/release-zip.yml` | Builds `gulo-link-in-bio-X.Y.Z.zip` and attaches it to the GitHub release. It needs no approval and never touches the SVN. The tagged commit must be contained in `main` |
+| `.github/workflows/release-zip.yml` | Builds `gulo-link-in-bio-X.Y.Z.zip` and attaches it to the GitHub release, then starts the docs site build (`docs-pages.yml`, see [Documentation](#documentation)). It needs no approval and never touches the SVN. The tagged commit must be contained in `main` |
 
 `.github/workflows/plugin-check.yml` runs the WordPress.org Plugin Check on the release file set for every pull request.
 
 ## What is shipped
 
-The package contains the plugin code, `includes/`, `templates/`, `assets/`, `languages/` (`.po` and `.mo`), `readme.txt`, `changelog.txt` and `LICENSE`. Everything in `.distignore` is excluded: tests, tooling, AI and editor files, `.github`, `docs/`, `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, the readme translations and the `.pot` template. CI checks the file set on every pull request (`.github/scripts/build-release.sh`; it needs `rsync`, `unzip` and `zip` or Python, on Windows use WSL). Screenshots, banner and icon come from `.wordpress-org/` and go to the SVN `assets/` folder, not into the plugin. `composer run package` still builds a ZIP for manual uploads.
+The package contains the plugin code, `includes/`, `templates/`, `assets/`, `languages/` (`.po` and `.mo`), `readme.txt`, `changelog.txt` and `LICENSE`. Everything in `.distignore` is excluded: tests, tooling, AI and editor files, `.github`, `docs/`, `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, the readme translations and the `.pot` template. CI checks the file set on every pull request (`.github/scripts/build-release.sh`; it needs `rsync`, `unzip` and `zip` or Python, on Windows use WSL). Screenshots, banner and icon come from `.wordpress-org/` and go to the SVN `assets/` folder, not into the plugin. For a manual upload, `composer run package` runs the same script and writes `build/gulo-link-in-bio-X.Y.Z.zip`; it packs the working tree, uncommitted changes included, and fails if the file set holds a file git does not track. Outside a git checkout it only warns, so build from a clone.
 
 ## Playground blueprint (Live Preview)
 
@@ -65,6 +65,13 @@ When the settings schema changes (new, renamed or removed keys in `GULOLI_Settin
 
 ## Documentation
 
-`docs/` is not part of the release. The documentation is read on GitHub, on the default branch; it reaches readers with the release merge. CI checks the Markdown (markdownlint) and the relative links in `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` and `.agents/`.
+`docs/` is not part of the release ZIP. It is read on GitHub and published as a site with Zensical (`zensical.toml`, `overrides/`, `requirements-docs.txt` with exact versions, `.github/scripts/build-docs.sh`) by the workflow `.github/workflows/docs-pages.yml`:
+
+| Path | Built from | When it updates |
+|------|------------|-----------------|
+| `/` | the latest GitHub release (tag) | on every run of the workflow |
+| `/next/` | `develop` (banner "unreleased", `noindex`) | on every push to `develop` that changes the docs or the site config |
+
+The settings page links to `/user/<language>/` and `readme.txt` to the root (`GULOLI_Admin::DOCS_BASE_URL`), so those always show the released docs. `versions.json` for the version selector is written by the workflow. A release created with the `GITHUB_TOKEN` starts no `release: published` run (GitHub starts almost no workflows for events caused by that token), so after attaching the ZIP, `release-zip.yml` dispatches this workflow itself (job `docs`, the only one with `actions: write`). If that job fails, or for a tag whose `release-zip.yml` predates it, run it by hand to update the root (Actions → Docs site → Run workflow). If a release has no `zensical.toml` (releases before the Zensical setup), root is built from the tag's own files with the old script `.github/scripts/build-docs-site.mjs`; this fallback can be deleted once the first release with the Zensical config is out. CI checks the Markdown (markdownlint) and the relative links in `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md` and `.agents/`. To preview the site: `pip install -r requirements-docs.txt` and `zensical serve`.
 
 Before a release, check that the user guides in `docs/user/` (English first, then the other languages) still match the settings page: new, renamed or removed settings and sections must be reflected. Translations that lag behind are noted in the release PR.

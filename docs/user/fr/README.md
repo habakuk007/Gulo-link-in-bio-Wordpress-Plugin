@@ -155,7 +155,7 @@ Sous **Performances**, **Mode épuré** empêche le chargement des styles et scr
 
 ## Pour les administrateurs
 
-Rôles et capacité, données enregistrées, sauvegarde, cache, gestion des extensions SEO et les deux filtres (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) sont décrits dans le [guide de l’administrateur](../../admin/fr/README.md).
+Rôles et capacité, données enregistrées, sauvegarde, cache, gestion des extensions SEO et des filtres tels que `guloli_social_platforms`, `guloli_social_meta_seo_plugin` et `guloli_design_roles` sont décrits dans le [guide de l’administrateur](../../admin/fr/README.md).
 
 ## FAQ et assistance
 

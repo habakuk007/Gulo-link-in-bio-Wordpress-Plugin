@@ -1,10 +1,9 @@
 {
   "name": "gulo-link-in-bio",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A link-in-bio page WordPress plugin",
   "private": true,
   "scripts": {
-    "build:zip": "bash bin/build-zip.sh",
     "lint:js": "eslint assets/js/",
     "lint:css": "stylelint \"assets/css/**/*.css\"",
     "lint": "npm run lint:js && npm run lint:css"

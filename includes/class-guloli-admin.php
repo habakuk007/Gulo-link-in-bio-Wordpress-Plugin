@@ -142,6 +142,7 @@ class GULOLI_Admin {
 					'headingLabel'       => __( 'Heading text', 'gulo-link-in-bio' ),
 					'removeHeading'      => __( 'Remove heading', 'gulo-link-in-bio' ),
 					'headingBadge'       => __( 'Heading', 'gulo-link-in-bio' ),
+					'headingDescription' => __( 'Description (optional)', 'gulo-link-in-bio' ),
 					'dragHandle'         => __( 'Drag to reorder', 'gulo-link-in-bio' ),
 					'linkTitle'          => __( 'Link title', 'gulo-link-in-bio' ),
 					'linkUrl'            => __( 'Link URL', 'gulo-link-in-bio' ),
@@ -229,7 +230,7 @@ class GULOLI_Admin {
 		<div class="wrap lib-admin-wrap">
 			<h1><?php esc_html_e( 'Gulo Link-in-Bio', 'gulo-link-in-bio' ); ?></h1>
 
-			<?php settings_errors( GULOLI_Settings::OPTION_SETTINGS ); ?>
+			<?php settings_errors(); ?>
 
 			<p class="lib-docs-link">
 				<a
@@ -384,6 +385,48 @@ class GULOLI_Admin {
 										<img id="lib-image-preview" src="" alt="<?php esc_attr_e( 'Profile image preview', 'gulo-link-in-bio' ); ?>" width="80" height="80" />
 									</div>
 								<?php endif; ?>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Logo link', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<?php
+								$image_links = array(
+									GULOLI_Settings::IMAGE_LINK_NONE   => __( 'No link', 'gulo-link-in-bio' ),
+									GULOLI_Settings::IMAGE_LINK_HOME   => __( 'Homepage', 'gulo-link-in-bio' ),
+									GULOLI_Settings::IMAGE_LINK_CUSTOM => __( 'Custom URL', 'gulo-link-in-bio' ),
+								);
+								?>
+								<fieldset aria-describedby="lib-image-link-desc">
+									<legend class="screen-reader-text"><?php esc_html_e( 'Logo link', 'gulo-link-in-bio' ); ?></legend>
+									<?php foreach ( $image_links as $value => $label ) : ?>
+										<label>
+											<input
+												type="radio"
+												name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_image_link]"
+												value="<?php echo esc_attr( $value ); ?>"
+												class="lib-image-link-radio"
+												<?php checked( $s['profile_image_link'], $value ); ?>
+											/>
+											<?php echo esc_html( $label ); ?>
+										</label>
+										&nbsp;&nbsp;
+									<?php endforeach; ?>
+								</fieldset>
+								<p id="lib-image-link-custom"<?php echo GULOLI_Settings::IMAGE_LINK_CUSTOM === $s['profile_image_link'] ? '' : ' class="hidden"'; ?>>
+									<label for="lib-image-link-url" class="screen-reader-text"><?php esc_html_e( 'Logo link URL', 'gulo-link-in-bio' ); ?></label>
+									<input
+										type="url"
+										id="lib-image-link-url"
+										name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[profile_image_link_url]"
+										value="<?php echo esc_url( $s['profile_image_link_url'] ); ?>"
+										class="regular-text"
+										placeholder="https://example.com"
+									/>
+								</p>
+								<p class="description" id="lib-image-link-desc">
+									<?php esc_html_e( 'Makes the profile image a link that opens in the same tab. Without a profile image, nothing is linked.', 'gulo-link-in-bio' ); ?>
+								</p>
 							</td>
 						</tr>
 					</table>
@@ -541,6 +584,33 @@ class GULOLI_Admin {
 							</td>
 						</tr>
 						<tr>
+							<th scope="row"><?php esc_html_e( 'Heading Descriptions', 'gulo-link-in-bio' ); ?></th>
+							<td>
+								<fieldset>
+									<legend class="screen-reader-text"><?php esc_html_e( 'Alignment of heading descriptions', 'gulo-link-in-bio' ); ?></legend>
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[heading_description_align]"
+											value="center"
+											<?php checked( $s['heading_description_align'], 'center' ); ?>
+										/>
+										<?php echo esc_html_x( 'Centered', 'text alignment', 'gulo-link-in-bio' ); ?>
+									</label>
+									&nbsp;&nbsp;
+									<label>
+										<input
+											type="radio"
+											name="<?php echo esc_attr( GULOLI_Settings::OPTION_SETTINGS ); ?>[heading_description_align]"
+											value="left"
+											<?php checked( $s['heading_description_align'], 'left' ); ?>
+										/>
+										<?php echo esc_html_x( 'Left', 'text alignment', 'gulo-link-in-bio' ); ?>
+									</label>
+								</fieldset>
+							</td>
+						</tr>
+						<tr>
 							<th scope="row"><?php esc_html_e( 'Button Colors', 'gulo-link-in-bio' ); ?></th>
 							<td>
 								<div class="lib-color-group">
@@ -575,6 +645,9 @@ class GULOLI_Admin {
 					<p class="description">
 						<?php esc_html_e( 'Drag rows to reorder. Uncheck "Active" to hide a link or heading without deleting it.', 'gulo-link-in-bio' ); ?>
 						<?php esc_html_e( 'A heading is only shown when a visible link follows it.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'A heading can have a description; keep it short.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'A description without heading text belongs to the heading above and is hidden if no visible link follows before the next heading.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'Above the first heading, it introduces the whole list.', 'gulo-link-in-bio' ); ?>
 					</p>
 
 					<div
@@ -1170,6 +1243,10 @@ class GULOLI_Admin {
 		$appearance[] = array(
 			'label' => __( 'Button Style', 'gulo-link-in-bio' ),
 			'value' => 'glass' === $s['button_style'] ? __( 'Glass (frosted)', 'gulo-link-in-bio' ) : __( 'Solid', 'gulo-link-in-bio' ),
+		);
+		$appearance[] = array(
+			'label' => __( 'Heading Descriptions', 'gulo-link-in-bio' ),
+			'value' => 'left' === $s['heading_description_align'] ? _x( 'Left', 'text alignment', 'gulo-link-in-bio' ) : _x( 'Centered', 'text alignment', 'gulo-link-in-bio' ),
 		);
 		$appearance[] = array(
 			'label' => __( 'Button Background', 'gulo-link-in-bio' ),

@@ -36,6 +36,10 @@ bash .github/scripts/build-release.sh
 npx markdownlint-cli2
 node .github/scripts/check-doc-links.mjs
 
+# Docs site (Zensical; pip install -r requirements-docs.txt)
+bash .github/scripts/build-docs.sh _site
+zensical serve
+
 # Check that the .github copies match .agents/
 bash .agents/scripts/sync-github-copies.sh --check
 
@@ -54,6 +58,7 @@ readme.txt                        <- WordPress.org directory listing
 SECURITY.md                       <- Security policy (private reporting, response goals)
 .distignore                       <- Files excluded from the WordPress.org release
 docs/                             <- Developer docs: dev/architecture, dev/security-model, dev/release (not shipped)
+zensical.toml                     <- Docs site config (Zensical); overrides/, requirements-docs.txt, .github/scripts/build-docs.sh (not shipped)
 .github/scripts/                  <- build-release.sh (release file set + ZIP), check-doc-links.mjs
 .github/workflows/                <- ci, deploy, release-zip (ZIP on tag), plugin-check, codacy
 .github/CODEOWNERS, pull_request_template.md, ISSUE_TEMPLATE/   <- review rules and templates

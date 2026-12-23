@@ -1,18 +1,27 @@
 name: Docs site
 
-# Builds docs/ into a static site and publishes it on GitHub Pages:
+# Builds docs/ with Zensical and publishes it on GitHub Pages:
 # https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/
 #
-# One-time setup by the maintainer: Settings > Pages > Source: "GitHub Actions".
-# The site shows the state of the develop branch. The build needs no secrets.
+#   /       docs of the latest release (tag); linked from WordPress (GULOLI_Admin::DOCS_BASE_URL) and readme.txt
+#   /next/  docs of the develop branch (unreleased): banner + noindex
+#
+# Both versions are built in one run and deployed as one Pages artifact; versions.json feeds the version
+# selector (docs/javascripts/versions.js). See docs/dev/release.md.
+# One-time setup by the maintainer: Settings > Pages > Source: "GitHub Actions". The build needs no secrets.
 on:
   push:
     branches:
       - develop
     paths:
       - 'docs/**'
-      - '.github/scripts/build-docs-site.mjs'
+      - 'overrides/**'
+      - 'zensical.toml'
+      - 'requirements-docs.txt'
+      - '.github/scripts/build-docs.sh'
       - '.github/workflows/docs-pages.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -27,22 +36,90 @@ jobs:
     name: Build the docs site
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout develop (unreleased docs, build tools)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: develop
+          path: develop
           persist-credentials: false
+
+      # The latest published, non-prerelease release. Without one, root falls back to develop.
+      - name: Find the latest release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name 2>/dev/null || true)
+          if [ -z "$tag" ]; then
+            echo "::warning::No release found: root is built from develop."
+            tag=develop
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the release
+        if: steps.release.outputs.tag != 'develop'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          path: stable
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
 
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
 
-      # "marked" is only a build tool: pinned, no install scripts, outside the project's package.json.
-      - name: Install the Markdown renderer
-        run: npm install --no-save --no-package-lock --ignore-scripts marked@18.4.1
+      # One pinned toolchain (from develop) builds both versions.
+      - name: Install Zensical
+        run: python -m pip install --no-cache-dir -r develop/requirements-docs.txt
 
-      - name: Build the site
-        run: node .github/scripts/build-docs-site.mjs _site
+      # Bootstrap: releases from before this setup (no zensical.toml) were built by the old script
+      # (marked). Until a release contains the Zensical config, root is built that way from the tag's own
+      # files, so it keeps showing the released docs and never unreleased ones. Afterwards this branch is dead code.
+      - name: Build root from the release
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if [ "$TAG" = develop ]; then
+            (cd develop && bash .github/scripts/build-docs.sh ../_site develop stable)
+          elif [ -f stable/zensical.toml ]; then
+            (cd stable && bash .github/scripts/build-docs.sh ../_site "$TAG" stable)
+          else
+            echo "::notice::$TAG has no zensical.toml: building root with the legacy script."
+            cd stable
+            npm install --no-save --no-package-lock --ignore-scripts marked@18.4.1
+            node .github/scripts/build-docs-site.mjs ../_site
+          fi
+
+      # After root: the build scripts remove their output folder.
+      - name: Build /next/ from develop
+        working-directory: develop
+        run: bash .github/scripts/build-docs.sh ../_site/next develop next
+
+      - name: Check that both versions are present
+        run: |
+          test -f _site/index.html
+          test -f _site/next/index.html
+
+      - name: Write versions.json
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          python - <<'PY'
+          import json, os
+          tag = os.environ["TAG"]
+          stable = "Latest" if tag == "develop" else tag + " (released)"
+          versions = [
+              {"version": tag, "title": stable, "alias": "stable"},
+              {"version": "next", "title": "Next (unreleased)", "alias": "next"},
+          ]
+          json.dump(versions, open("_site/versions.json", "w"), indent=2)
+          PY
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

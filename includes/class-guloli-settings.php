@@ -31,13 +31,27 @@ class GULOLI_Settings {
 	 * Setting keys that need only CAP_CONTENT. Every other key is design or technical
 	 * and needs CAP_DESIGN.
 	 */
-	public const CONTENT_KEYS = array( 'profile_name', 'profile_bio', 'profile_image', 'social_enabled', 'social_links', 'blog_enabled', 'blog_count', 'blog_section_label' );
+	public const CONTENT_KEYS = array(
+		'profile_name',
+		'profile_bio',
+		'profile_image',
+		'profile_image_link',
+		'profile_image_link_url',
+		'social_enabled',
+		'social_links',
+		'blog_enabled',
+		'blog_count',
+		'blog_section_label',
+	);
 
 	/** Item type: a regular link button (default when `type` is absent). */
 	public const TYPE_LINK = 'link';
 
-	/** Item type: a sub-heading that structures the links (title only, no URL). */
+	/** Item type: a sub-heading that structures the links (title and optional description, no URL). */
 	public const TYPE_HEADING = 'heading';
+
+	/** Allowed values of the `heading_description_align` setting; the first is the default. */
+	public const DESCRIPTION_ALIGNMENTS = array( 'center', 'left' );
 
 	/** Profile type: a single person (schema.org Person, og:type profile). Default. */
 	public const PROFILE_PERSON = 'person';
@@ -48,6 +62,18 @@ class GULOLI_Settings {
 	/** Allowed values of the `profile_type` setting. */
 	public const PROFILE_TYPES = array( self::PROFILE_PERSON, self::PROFILE_ORGANIZATION );
 
+	/** Logo link: the profile image is not a link. Default. */
+	public const IMAGE_LINK_NONE = 'none';
+
+	/** Logo link: the profile image links to the site's homepage. */
+	public const IMAGE_LINK_HOME = 'home';
+
+	/** Logo link: the profile image links to `profile_image_link_url`. */
+	public const IMAGE_LINK_CUSTOM = 'custom';
+
+	/** Allowed values of the `profile_image_link` setting. */
+	public const IMAGE_LINKS = array( self::IMAGE_LINK_NONE, self::IMAGE_LINK_HOME, self::IMAGE_LINK_CUSTOM );
+
 	/**
 	 * Returns default settings values.
 	 *
@@ -55,36 +81,39 @@ class GULOLI_Settings {
 	 */
 	public static function get_defaults(): array {
 		return array(
-			'page_id'              => 0,
-			'profile_type'         => self::PROFILE_PERSON,
-			'profile_name'         => get_bloginfo( 'name' ),
-			'profile_bio'          => get_bloginfo( 'description' ),
-			'profile_image'        => '',
-			'background_type'      => 'gradient',
-			'background_image'     => 0,
-			'background_color'     => '#1a1a2e',
-			'gradient_start'       => '#1a1a2e',
-			'gradient_end'         => '#16213e',
-			'button_style'         => 'filled',
-			'links_open_new_tab'   => true,
-			'button_bg_color'      => '#ffffff',
-			'button_text_color'    => '#1a1a1a',
-			'profile_text_color'   => '#ffffff',
-			'seo_noindex'          => false,
-			'clean_mode'           => false,
-			'imprint_url'          => '',
-			'privacy_url'          => '',
-			'social_enabled'       => false,
-			'social_position'      => 'below-profile',
-			'social_icon_size'     => 'md',
-			'social_icon_style'    => 'mono',
-			'social_icon_color'    => '#ffffff',
-			'social_open_new_tab'  => true,
-			'social_links'         => array(),
-			'blog_enabled'         => false,
-			'blog_count'           => 5,
-			'blog_section_label'   => '',
-			'blog_open_in_new_tab' => false,
+			'page_id'                   => 0,
+			'profile_type'              => self::PROFILE_PERSON,
+			'profile_name'              => get_bloginfo( 'name' ),
+			'profile_bio'               => get_bloginfo( 'description' ),
+			'profile_image'             => '',
+			'profile_image_link'        => self::IMAGE_LINK_NONE,
+			'profile_image_link_url'    => '',
+			'background_type'           => 'gradient',
+			'background_image'          => 0,
+			'background_color'          => '#1a1a2e',
+			'gradient_start'            => '#1a1a2e',
+			'gradient_end'              => '#16213e',
+			'button_style'              => 'filled',
+			'links_open_new_tab'        => true,
+			'heading_description_align' => 'center',
+			'button_bg_color'           => '#ffffff',
+			'button_text_color'         => '#1a1a1a',
+			'profile_text_color'        => '#ffffff',
+			'seo_noindex'               => false,
+			'clean_mode'                => false,
+			'imprint_url'               => '',
+			'privacy_url'               => '',
+			'social_enabled'            => false,
+			'social_position'           => 'below-profile',
+			'social_icon_size'          => 'md',
+			'social_icon_style'         => 'mono',
+			'social_icon_color'         => '#ffffff',
+			'social_open_new_tab'       => true,
+			'social_links'              => array(),
+			'blog_enabled'              => false,
+			'blog_count'                => 5,
+			'blog_section_label'        => '',
+			'blog_open_in_new_tab'      => false,
 		);
 	}
 
@@ -112,7 +141,7 @@ class GULOLI_Settings {
 	 * Items saved before sub-headings existed have no `type` key; they are
 	 * returned as regular links.
 	 *
-	 * @return array<int, array{type: string, title: string, url: string, active: bool}>
+	 * @return array<int, array{type: string, title: string, url: string, active: bool, description?: string}>
 	 */
 	public static function get_links(): array {
 		$json  = get_option( self::OPTION_LINKS, '[]' );
@@ -136,31 +165,74 @@ class GULOLI_Settings {
 	 * Returns the items to display on the frontend.
 	 *
 	 * Drops inactive items, and drops headings that have no visible link below
-	 * them (before the next heading or the end of the list).
+	 * them (before the next titled heading or the end of the list). A heading
+	 * row without a title only adds its description to the current section; above
+	 * the first titled heading it introduces the whole list.
 	 *
 	 * @param array<int, array<string, mixed>> $items Items from get_links().
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function get_visible_items( array $items ): array {
 		$visible = array();
-		$pending = null;
+		$pending = array();
+		$intro   = array();
+		$titled  = false;
 
 		foreach ( $items as $item ) {
 			if ( empty( $item['active'] ) ) {
 				continue;
 			}
 			if ( self::TYPE_HEADING === self::normalize_type( $item['type'] ?? null ) ) {
-				$pending = $item;
+				if ( '' !== (string) ( $item['title'] ?? '' ) ) {
+					// Rows above the first titled heading belong to the list, not to a section.
+					$intro   = $titled ? $intro : $pending;
+					$titled  = true;
+					$pending = array();
+				}
+				$pending[] = $item;
 				continue;
 			}
-			if ( null !== $pending ) {
-				$visible[] = $pending;
-				$pending   = null;
-			}
+			$visible   = array_merge( $visible, $intro, $pending );
+			$intro     = array();
+			$pending   = array();
 			$visible[] = $item;
 		}
 
 		return $visible;
+	}
+
+	/**
+	 * Returns where the profile image links to, and the accessible name of that link.
+	 *
+	 * The image alt text may be empty (decorative), so the link carries its own name.
+	 *
+	 * @param array<string, mixed> $settings Plugin settings.
+	 * @return array{url: string, label: string}|null Null when the image is not a link.
+	 */
+	public static function get_profile_image_link( array $settings ): ?array {
+		$choice = $settings['profile_image_link'] ?? self::IMAGE_LINK_NONE;
+
+		if ( self::IMAGE_LINK_HOME === $choice ) {
+			return array(
+				'url'   => home_url( '/' ),
+				'label' => __( 'Homepage', 'gulo-link-in-bio' ),
+			);
+		}
+
+		$url = (string) ( $settings['profile_image_link_url'] ?? '' );
+		if ( self::IMAGE_LINK_CUSTOM !== $choice || '' === $url ) {
+			return null;
+		}
+
+		$name = (string) ( $settings['profile_name'] ?? '' );
+
+		return array(
+			'url'   => $url,
+			'label' => '' === $name
+				? __( 'Go to website', 'gulo-link-in-bio' )
+				/* translators: %s: profile name */
+				: sprintf( __( 'Go to %s', 'gulo-link-in-bio' ), $name ),
+		);
 	}
 
 	/**
@@ -241,6 +313,28 @@ class GULOLI_Settings {
 			$output['profile_image'] = esc_url_raw( trim( $input['profile_image'] ) );
 		}
 
+		if ( isset( $input['profile_image_link_url'] ) && is_string( $input['profile_image_link_url'] ) ) {
+			$output['profile_image_link_url'] = esc_url_raw( trim( $input['profile_image_link_url'] ), array( 'http', 'https' ) );
+		}
+
+		// Allow-list; "custom" without a usable URL means no link, and the user is told.
+		if ( isset( $input['profile_image_link'] ) ) {
+			$choice = $input['profile_image_link'];
+			if ( self::IMAGE_LINK_CUSTOM === $choice && empty( $output['profile_image_link_url'] ) ) {
+				// Not available outside wp-admin (WP-CLI, cron).
+				if ( function_exists( 'add_settings_error' ) ) {
+					add_settings_error(
+						self::OPTION_SETTINGS,
+						'guloli_profile_image_link_url',
+						__( 'The logo link was not saved. Enter a web address that starts with http:// or https://. "No link" is selected for now.', 'gulo-link-in-bio' ),
+						'warning'
+					);
+				}
+				$choice = self::IMAGE_LINK_NONE;
+			}
+			$output['profile_image_link'] = in_array( $choice, self::IMAGE_LINKS, true ) ? $choice : self::IMAGE_LINK_NONE;
+		}
+
 		return $output;
 	}
 
@@ -311,6 +405,13 @@ class GULOLI_Settings {
 			}
 		}
 
+		if ( isset( $input['heading_description_align'] ) && is_string( $input['heading_description_align'] ) ) {
+			$val = sanitize_key( $input['heading_description_align'] );
+			if ( in_array( $val, self::DESCRIPTION_ALIGNMENTS, true ) ) {
+				$output['heading_description_align'] = $val;
+			}
+		}
+
 		if ( isset( $input['button_style'] ) ) {
 			$val = sanitize_key( $input['button_style'] );
 			if ( in_array( $val, array( 'filled', 'glass' ), true ) ) {
@@ -370,15 +471,20 @@ class GULOLI_Settings {
 			$type  = self::normalize_type( $link['type'] ?? null );
 			$title = sanitize_text_field( $link['title'] ?? '' );
 
-			// Headings carry a title only: no URL, and an untitled heading is dropped.
+			// Headings carry a title and an optional description, no URL. A row with neither is dropped.
 			if ( self::TYPE_HEADING === $type ) {
-				if ( '' !== $title ) {
-					$sanitized[] = array(
+				$description = sanitize_text_field( $link['description'] ?? '' );
+				if ( '' !== $title || '' !== $description ) {
+					$heading = array(
 						'type'   => self::TYPE_HEADING,
 						'title'  => $title,
 						'url'    => '',
 						'active' => (bool) ( $link['active'] ?? true ),
 					);
+					if ( '' !== $description ) {
+						$heading['description'] = $description;
+					}
+					$sanitized[] = $heading;
 				}
 				continue;
 			}

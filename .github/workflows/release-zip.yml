@@ -5,6 +5,9 @@ name: Release ZIP
 # It does not need the approval of the "Deploy" environment: it only writes to
 # GitHub and never touches the WordPress.org SVN.
 #
+# A release created with the GITHUB_TOKEN starts no "release: published" run, so
+# a second job starts the docs site build (docs-pages.yml) itself.
+#
 # Manual run: builds the ZIP and keeps it as a workflow artifact only.
 on:
   push:
@@ -85,3 +88,20 @@ jobs:
           else
             gh release create "${GITHUB_REF_NAME}" "${ZIP}" --verify-tag --title "${GITHUB_REF_NAME}" --generate-notes
           fi
+
+  docs:
+    name: Start the docs site build
+    needs: release-zip
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      # Dispatch docs-pages.yml, nothing else.
+      actions: write
+
+    steps:
+      # workflow_dispatch is one of the few events the GITHUB_TOKEN may trigger.
+      # Runs on develop, like the other docs builds.
+      - name: Run the docs workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run docs-pages.yml --repo "${GITHUB_REPOSITORY}" --ref develop

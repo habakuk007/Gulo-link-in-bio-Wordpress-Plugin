@@ -95,16 +95,28 @@ After the release PR is merged:
 
 ```bash
 git switch main && git pull
+bash .github/scripts/build-release.sh <tmpdir>
+```
+
+What ships is controlled by `.distignore`, not by `export-ignore` in `.gitattributes`. The script (needs `rsync`, `unzip`, and `zip` or Python; on Windows use WSL) builds the same file set as the deploy action from a clean checkout, lists it and fails on common tooling files and on files git does not track; check the list for other files that should not ship. Then tag and push:
+
+```bash
 git tag X.Y.Z
 git push origin X.Y.Z
 ```
 
-Pushing the tag starts `.github/workflows/deploy.yml` (10up deploy action, environment `Deploy`, reviewer approval required). It publishes the plugin to WordPress.org SVN and the artwork in `.wordpress-org/` to the SVN `assets/` folder. What ships is controlled by `export-ignore` in `.gitattributes`; verify with `git archive --format=zip HEAD -o <tmpdir>/check.zip` that no dev or AI files (`.agents/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `opencode.json`, `tests/`) are included.
+Pushing the tag starts `.github/workflows/deploy.yml` (10up deploy action, environment `Deploy`, reviewer approval required). It publishes the plugin to WordPress.org SVN and the artwork in `.wordpress-org/` to the SVN `assets/` folder.
 
-**Pushing the tag makes the release live on WordPress.org.** Confirm with the user before pushing it. Optionally create the GitHub release afterwards:
+**Pushing the tag makes the release live on WordPress.org.** Confirm with the user before pushing it. The tag also starts `.github/workflows/release-zip.yml`, which creates the GitHub release with generated notes and attaches the ZIP, so do not create it yourself. To set your own title or notes, edit it after that workflow has finished:
 
 ```bash
-gh release create X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
+gh release edit X.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
+```
+
+After attaching the ZIP, `release-zip.yml` also starts the docs site build, so the released docs update on their own. Check that a `workflow_dispatch` run of "Docs site" appeared and succeeded (`gh run list --workflow docs-pages.yml`). If it is missing or failed, run it by hand once `release-zip.yml` has finished:
+
+```bash
+gh workflow run docs-pages.yml
 ```
 
 ### Step 8: Back-merge `main` into `develop`

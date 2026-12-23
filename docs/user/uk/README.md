@@ -155,7 +155,7 @@ Gulo Link-in-Bio перетворює сторінку WordPress на сторі
 
 ## Для адміністраторів
 
-Ролі та права, збережені дані, резервні копії, кешування, робота з SEO-плагінами та два фільтри (`guloli_social_platforms`, `guloli_social_meta_seo_plugin`) описані в [посібнику адміністратора](../../admin/uk/README.md).
+Ролі та права, збережені дані, резервні копії, кешування, робота з SEO-плагінами та фільтри, як-от `guloli_social_platforms`, `guloli_social_meta_seo_plugin` та `guloli_design_roles` описані в [посібнику адміністратора](../../admin/uk/README.md).
 
 ## Поширені запитання та підтримка
 

@@ -98,6 +98,8 @@ update_option( 'guloli_settings', array_merge(
 | `profile_name` | string | Display name |
 | `profile_bio` | string | Tagline or short bio |
 | `profile_image` | string (URL) | Avatar image URL |
+| `profile_image_link` | `none` \| `home` \| `custom` | Link on the avatar (default `none`) |
+| `profile_image_link_url` | string (URL) | Target for `custom` |
 | `background_type` | `gradient` \| `solid` | Background style |
 | `gradient_start` | hex color | Gradient top color |
 | `gradient_end` | hex color | Gradient bottom color |

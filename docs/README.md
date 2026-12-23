@@ -1,6 +1,6 @@
 # Documentation: Gulo Link-in-Bio
 
-This documentation belongs to the WordPress plugin "Gulo Link-in-Bio". It describes the state of the current development branch; the released version is on [WordPress.org](https://wordpress.org/plugins/gulo-link-in-bio/). Questions about using the plugin are answered in the [support forum](https://wordpress.org/support/plugin/gulo-link-in-bio/).
+This documentation belongs to the WordPress plugin "Gulo Link-in-Bio". The site shows the docs of the latest release; the unreleased docs of the development branch are under [/next/](https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/next/). The plugin itself is on [WordPress.org](https://wordpress.org/plugins/gulo-link-in-bio/). Questions about using the plugin are answered in the [support forum](https://wordpress.org/support/plugin/gulo-link-in-bio/).
 
 A short description is also in the [README](../README.md) and in `readme.txt` (the plugin page on WordPress.org).
 
@@ -29,7 +29,7 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 
 How to contribute and run the tests is described in [CONTRIBUTING.md](../CONTRIBUTING.md). Please report security problems as described in [SECURITY.md](../SECURITY.md).
 
-Statistics on this documentation site are described in the [privacy notice](de/datenschutz.md) (German).
+The site is built with Zensical (see the [release process](dev/release.md#documentation)). Statistics on this documentation site are described in the [privacy notice](de/datenschutz.md) (German).
 
 ## Other sources
 

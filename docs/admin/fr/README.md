@@ -38,9 +38,9 @@ Ce qui arrive aux capacités :
 | Événement | Ce qui arrive à la capacité |
 |-----------|-----------------------------|
 | Activation | `guloli_manage_settings` est accordée aux rôles **Administrateur** et **Éditeur**, `guloli_manage_design` uniquement à **Administrateur**. |
-| Chaque chargement de page (`init`) | Les deux sont accordées de nouveau aux administrateurs si l’une manque, par exemple après une mise à jour depuis une ancienne version. |
-| Désactivation | Les deux sont retirées aux administrateurs et aux éditeurs. Les éditeurs perdent l’accès jusqu’à la prochaine activation de l’extension. |
-| Suppression (désinstallation) | Les deux sont retirées aux administrateurs et aux éditeurs. |
+| Chaque chargement de page (`init`) | Les deux sont accordées de nouveau aux administrateurs si l’une manque, par exemple après une mise à jour depuis une ancienne version. Les rôles ajoutés avec le filtre `guloli_design_roles` reçoivent `guloli_manage_design`. |
+| Désactivation | Les deux sont retirées à tous les rôles. Les éditeurs perdent l’accès jusqu’à la prochaine activation de l’extension. |
+| Suppression (désinstallation) | Les deux sont retirées à tous les rôles. |
 
 Pour donner l’accès à un autre rôle, ajoutez-lui la capacité, par exemple dans une petite extension ou dans le `functions.php` d’un thème enfant :
 
@@ -56,9 +56,9 @@ add_action(
 );
 ```
 
-Remarque : la désactivation de l’extension ne retire les deux capacités qu’aux administrateurs et aux éditeurs ; une capacité que vous avez ajoutée à un autre rôle reste donc dans la base de données. Supprimez-la avec `$role->remove_cap( 'guloli_manage_settings' )` quand vous n’en avez plus besoin.
+Remarque : la désactivation ou la suppression de l’extension retire les deux capacités à tous les rôles, y compris une capacité que vous avez ajoutée vous-même. Pour la retirer à un rôle tant que l’extension reste active, utilisez `$role->remove_cap( 'guloli_manage_settings' )`.
 
-Pour retirer l’accès aux éditeurs, supprimez la capacité du rôle `editor`. L’extension la rétablit à la prochaine activation, et non à chaque chargement de page (seul le rôle Administrateur est revérifié).
+Pour retirer l’accès aux éditeurs, supprimez la capacité du rôle `editor`. L’extension la rétablit à la prochaine activation, et non à chaque chargement de page (au chargement d’une page, `guloli_manage_settings` n’est revérifiée que pour les administrateurs).
 
 Les éditeurs peuvent modifier le contenu de la page link in bio (nom du profil, bio, image, liens et icônes sociales), mais pas son design. La page elle-même (état de publication, modèle, suppression) est une page WordPress ordinaire et suit les autorisations habituelles des pages.
 
@@ -78,7 +78,21 @@ add_action(
 );
 ```
 
-`guloli_manage_design` seule n’ouvre pas la page de réglages ; le rôle a aussi besoin de `guloli_manage_settings`. La désactivation de l’extension ne retire les deux capacités qu’aux administrateurs et aux éditeurs : supprimez une capacité ajoutée à un autre rôle avec `$role->remove_cap( 'guloli_manage_design' )` quand vous n’en avez plus besoin.
+`guloli_manage_design` seule n’ouvre pas la page de réglages ; le rôle a aussi besoin de `guloli_manage_settings`.
+
+Au lieu d’ajouter la capacité vous-même, vous pouvez nommer les rôles dans le filtre `guloli_design_roles` (depuis la 1.1.0). L’extension leur accorde alors `guloli_manage_design`, sans nouvelle activation :
+
+```php
+add_filter(
+    'guloli_design_roles',
+    function ( $roles ) {
+        $roles[] = 'editor';
+        return $roles;
+    }
+);
+```
+
+Ajoutez le filtre au premier niveau d’une extension ou de `functions.php`, pas à l’intérieur d’un hook plus tardif. Les administrateurs gardent toujours la capacité. L’attribution est enregistrée dans la base de données : retirer un rôle du filtre ne lui enlève pas la capacité, utilisez pour cela `$role->remove_cap( 'guloli_manage_design' )`. La désactivation ou la suppression de l’extension retire les deux capacités à tous les rôles.
 
 ## Données stockées
 
@@ -87,7 +101,7 @@ Toutes les données se trouvent dans deux lignes de la table `wp_options`. Ne le
 | Option | Type | Contenu |
 |--------|------|---------|
 | `guloli_settings` | tableau | ID de la page, profil, couleurs, arrière-plan, style des boutons, URL légales, SEO, rangée d’icônes sociales et liens sociaux |
-| `guloli_links` | chaîne JSON | La liste des liens et des titres : `title`, `url`, `active` (et `type` pour les titres) |
+| `guloli_links` | chaîne JSON | La liste des liens et des titres : `title`, `url`, `active` (et `type` pour les titres); les intertitres peuvent avoir une `description` |
 
 L’extension ne crée ni table personnalisée ni métadonnée d’article, et ne dépose ni cookie ni transient. Chaque valeur est assainie à l’enregistrement et échappée à l’affichage.
 
@@ -143,7 +157,7 @@ Pour une extension SEO que la détection ne connaît pas (par exemple Slim SEO o
 
 ## Filtres fournis par l’extension
 
-L’extension fournit deux filtres. Elle ne fournit aucune action personnalisée.
+L’extension ne fournit aucune action personnalisée. Les filtres dont la plupart des sites ont besoin sont décrits ici.
 
 ### `guloli_social_platforms`
 
@@ -220,6 +234,16 @@ Toute autre valeur est ignorée et la valeur détectée est utilisée.
 // Slim SEO ou SmartCrawl affiche les balises : évitez les doublons.
 add_filter( 'guloli_social_meta_seo_plugin', fn() => 'other' );
 ```
+
+### `guloli_design_roles`
+
+Filtre les rôles qui reçoivent `guloli_manage_design` (depuis la 1.1.0). `$roles` est une liste d’identifiants de rôles, par défaut `array( 'administrator' )`.
+
+```php
+apply_filters( 'guloli_design_roles', array $roles ): array
+```
+
+Voir un exemple dans [Donner à un rôle l’accès au design](#donner-à-un-rôle-laccès-au-design).
 
 ## Hooks WordPress et tiers utilisés par l’extension
 

@@ -55,9 +55,11 @@ docs/                             Developer docs (README.md index, dev/architect
 .github/pull_request_template.md  PR checklist incl. security checklist
 .github/ISSUE_TEMPLATE/           Bug report + feature request forms (security reports go to private advisories)
 .github/scripts/                  build-release.sh (release file set + ZIP), check-doc-links.mjs (relative links), check-blueprints.mjs (Playground blueprint seed check)
+.github/scripts/build-docs.sh         Builds the docs site with Zensical (used by docs-pages.yml and locally)
+zensical.toml                     Docs site config (nav, theme, Matomo); overrides/ = theme overrides, requirements-docs.txt = pinned build deps
 .github/workflows/plugin-check.yml  WordPress.org Plugin Check on the release file set
 .github/workflows/release-zip.yml   Builds the release ZIP and attaches it to the GitHub release on a tag
-.github/workflows/docs-pages.yml     Builds docs/ into a static site (build-docs-site.mjs) and deploys it to GitHub Pages
+.github/workflows/docs-pages.yml     Builds docs/ with Zensical: root from the latest release, /next/ from develop; deploys to GitHub Pages
 .agents/                          SINGLE SOURCE OF TRUTH for AI config (see ai-tool-sync.instructions.md)
 .agents/instructions/             Instruction files (WP, WPCS, CSS, a11y, readme.txt, translations, AI sync)
 .agents/agents/                   Agent definitions (code-review, wp-security-review, refine-issue)
@@ -81,7 +83,7 @@ Developer documentation lives in `docs/` (index: `docs/README.md`). Keep `docs/d
 Settings keys in `guloli_settings`:
 `profile_type` (`person`/`organization`), `profile_name`, `profile_bio`, `profile_image`,
 `background_type`, `background_image`, `background_color`, `gradient_start`, `gradient_end`, `button_style`,
-`links_open_new_tab`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`,
+`links_open_new_tab`, `heading_description_align`, `button_bg_color`, `button_text_color`, `profile_text_color`, `page_id`,
 `seo_noindex`, `imprint_url`, `privacy_url`, `social_*` (see `docs/dev/architecture.md`)
 
 ## Translation Conventions
@@ -156,6 +158,10 @@ bash .github/scripts/build-release.sh
 # Docs: markdownlint and relative links
 npx markdownlint-cli2
 node .github/scripts/check-doc-links.mjs
+
+# Docs site: build with Zensical (pip install -r requirements-docs.txt), or preview with live reload
+bash .github/scripts/build-docs.sh _site
+zensical serve
 ```
 
 ## Agents

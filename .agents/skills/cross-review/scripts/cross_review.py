@@ -42,7 +42,8 @@ TMP_RE = re.compile(r"^cross-review-[0-9a-f]{12}$")
 MAX_REVIEW_BYTES = 20 * 1024
 MAX_TEXT_BYTES = 20 * 1024
 # OpenCode starts `--agent X` as the default agent (which may edit) when X is not a primary agent,
-# so its reviewer is a primary agent with every change tool denied (.opencode/agents/cross-reviewer.md).
+# so its reviewer is a primary agent that denies everything except read, grep and glob
+# (.opencode/agents/cross-reviewer.md). That allowlist lives only there; `run` passes no tool limits.
 # Claude Code gets the read-only agent .claude/agents/cross-reviewer.md on top of a hard tool allowlist.
 AGENTS = {"opencode": "cross-reviewer", "claude": "cross-reviewer"}
 FALLBACK_RE = re.compile(r"Falling back to default agent")

@@ -50,7 +50,7 @@ The colors from the settings page are also custom properties: `--lib-bg`, `--lib
 
 ## Class names
 
-The `lib-*` classes are part of the API too: `lib-page`, `lib-container`, `lib-profile`, `lib-avatar`, `lib-name`, `lib-bio`, `lib-links`, `lib-links-list`, `lib-link-item`, `lib-link-btn`, `lib-link-title`, `lib-heading`, `lib-social`, `lib-footer` and the variants `lib-btn-glass`, `lib-social-sm`, `lib-social-lg`.
+The `lib-*` classes are part of the API too: `lib-page`, `lib-container`, `lib-profile`, `lib-avatar`, `lib-avatar-link`, `lib-heading-description`, `lib-heading-item-text`, `lib-name`, `lib-bio`, `lib-links`, `lib-links-list`, `lib-link-item`, `lib-link-btn`, `lib-link-title`, `lib-heading`, `lib-social`, `lib-footer` and the variants `lib-btn-glass`, `lib-social-sm`, `lib-social-lg`, `lib-desc-left`.
 
 ## Stability
 

@@ -1,11 +1,21 @@
 ---
-description: Headless reviewer of the skill cross-review. A primary agent, because `opencode run --agent` starts the default agent (which may edit) when the named agent is a subagent. Cannot edit, run commands or reach the web.
+description: Headless reviewer of the skill cross-review. A primary agent, because `opencode run --agent` starts the default agent (which may edit) when the named agent is a subagent. Can only read and search files.
 mode: primary
+# An allowlist: everything not named here is denied, also `execute` (Code Mode), web search and MCP tools.
+# The last matching rule wins, so the "*" deny stays first.
 permission:
-  edit: deny
-  bash: deny
-  webfetch: deny
-  task: deny
+  "*": deny
+  read:
+    "*": allow
+    "*.env": deny
+    "*.env.*": deny
+    "*.env.example": allow
+  grep: allow
+  glob: allow
+  # Outside the repository only the input folders made by `cross_review.py prepare`.
+  external_directory:
+    "*": deny
+    "*cross-review-????????????/*": allow
 ---
 
 You review a pull request of the WordPress plugin Gulo Link-in-Bio in a fresh context for the skill `cross-review` (`.agents/skills/cross-review/SKILL.md`).

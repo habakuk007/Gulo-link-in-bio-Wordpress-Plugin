@@ -6,6 +6,7 @@
  */
 
 use Brain\Monkey;
+use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase;
 
@@ -201,6 +202,88 @@ final class Test_GULOLI_Plugin extends TestCase {
 		$this->assertFalse( $editor->has_cap( 'guloli_manage_settings' ) );
 		$this->assertFalse( $author->has_cap( 'guloli_manage_design' ) );
 		$this->assertSame( array( 'remove_cap:3:guloli_manage_settings' ), WP_User::$calls );
+	}
+
+	/**
+	 * Stubs get_role() with one empty role per name; unknown names return null.
+	 *
+	 * @return array<string,WP_Role>
+	 */
+	private function stub_roles(): array {
+		$roles = array(
+			'administrator' => new WP_Role(),
+			'editor'        => new WP_Role(),
+			'author'        => new WP_Role(),
+		);
+		Functions\when( 'get_role' )->alias(
+			static function ( $name ) use ( $roles ) {
+				return $roles[ $name ] ?? null;
+			}
+		);
+		return $roles;
+	}
+
+	/**
+	 * Stubs what activate() needs besides the roles.
+	 */
+	private function stub_activation(): void {
+		Functions\when( 'get_option' )->justReturn( '1' ); // Options already exist.
+		Functions\when( 'get_theme_root' )->justReturn( '/themes' );
+		Functions\when( 'get_stylesheet' )->justReturn( 'theme' );
+		Functions\when( 'wp_cache_delete' )->justReturn( true );
+	}
+
+	/**
+	 * Without the filter, only administrators get the design cap on activation.
+	 */
+	public function test_activate_grants_design_cap_to_administrators_by_default(): void {
+		$roles = $this->stub_roles();
+		$this->stub_activation();
+
+		GULOLI_Plugin::activate();
+
+		$this->assertTrue( $roles['administrator']->has_cap( 'guloli_manage_design' ) );
+		$this->assertFalse( $roles['editor']->has_cap( 'guloli_manage_design' ) );
+		$this->assertFalse( $roles['author']->has_cap( 'guloli_manage_design' ) );
+		$this->assertTrue( $roles['editor']->has_cap( 'guloli_manage_settings' ) );
+	}
+
+	/**
+	 * Filtered roles get the design cap on activation; unknown and non-string entries are ignored.
+	 */
+	public function test_activate_grants_design_cap_to_filtered_roles(): void {
+		$roles = $this->stub_roles();
+		$this->stub_activation();
+		Filters\expectApplied( 'guloli_design_roles' )
+			->with( array( 'administrator' ) )
+			->andReturn( array( 'editor', 'missing', 42 ) );
+
+		GULOLI_Plugin::activate();
+
+		$this->assertTrue( $roles['administrator']->has_cap( 'guloli_manage_design' ) );
+		$this->assertTrue( $roles['editor']->has_cap( 'guloli_manage_design' ) );
+		$this->assertFalse( $roles['author']->has_cap( 'guloli_manage_design' ) );
+		$this->assertFalse( $roles['author']->has_cap( 'guloli_manage_settings' ) );
+	}
+
+	/**
+	 * A role added by the filter after activation is granted on init, without
+	 * giving guloli_manage_settings back to a role it was taken from.
+	 */
+	public function test_init_grants_design_cap_to_filtered_role(): void {
+		$roles = $this->stub_roles();
+		$roles['administrator']->add_cap( 'guloli_manage_settings' );
+		$roles['administrator']->add_cap( 'guloli_manage_design' );
+		Functions\when( 'get_option' )->justReturn( '1' );
+		$this->stub_boot();
+		$this->stubClasses();
+		Filters\expectApplied( 'guloli_design_roles' )->andReturn( array( 'administrator', 'editor' ) );
+
+		$this->plugin()->init();
+
+		$this->assertTrue( $roles['editor']->has_cap( 'guloli_manage_design' ) );
+		$this->assertFalse( $roles['editor']->has_cap( 'guloli_manage_settings' ) );
+		$this->assertSame( array( 'get_role_caps:7' ), WP_User::$calls );
 	}
 
 	/**

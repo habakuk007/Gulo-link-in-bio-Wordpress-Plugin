@@ -14,9 +14,9 @@ The guides are plain Markdown, one folder per language, and are not shipped in t
 
 ## Publishing on GitHub Pages
 
-The guides are published as a static site at `https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/`. No separate site repository is needed: the workflow `.github/workflows/docs-pages.yml` builds `docs/` with `.github/scripts/build-docs-site.mjs` on every push to `develop` that changes `docs/` and deploys it with GitHub Pages. The site has a language switcher and no external fonts or CDNs. It uses cookieless, self-hosted Matomo statistics; see the [privacy notice](../de/datenschutz.md) (German).
+The guides are published as a static site at `https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/`. No separate site repository is needed: the workflow `.github/workflows/docs-pages.yml` builds `docs/` with [Zensical](https://zensical.org/) (`zensical.toml`) and deploys it with GitHub Pages. The root of the site shows the docs of the latest release; `/next/` shows the unreleased docs of the `develop` branch, with a banner, and a version selector switches between them. The site has a sidebar, search, a table of contents and a light and dark mode, and no external fonts or CDNs. It uses cookieless, self-hosted Matomo statistics; see the [privacy notice](../de/datenschutz.md) (German).
 
-One-time setup by the maintainer: **Settings → Pages → Build and deployment → Source: GitHub Actions**. To build locally: `npm install --no-save marked` and `node .github/scripts/build-docs-site.mjs _site` (`_site` is generated; do not commit it).
+One-time setup by the maintainer: **Settings → Pages → Build and deployment → Source: GitHub Actions**. To build locally: `pip install -r requirements-docs.txt` and `bash .github/scripts/build-docs.sh _site` (`_site` is generated; do not commit it); `zensical serve` starts a preview with live reload. Details: [Release process](../dev/release.md#documentation).
 
 ## Contributing a language or a fix
 

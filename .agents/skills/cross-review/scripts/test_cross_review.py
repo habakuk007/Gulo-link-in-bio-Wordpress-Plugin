@@ -177,6 +177,29 @@ class ArgumentTest(unittest.TestCase):
                 cr.reviewer_command("claude", "repo", d, "7", "bad model;")
 
 
+class OpenCodeAgentTest(unittest.TestCase):
+    def test_the_reviewer_agent_is_an_allowlist(self):
+        agent = Path(__file__).resolve().parents[4] / ".opencode" / "agents" / "cross-reviewer.md"
+        frontmatter = agent.read_text(encoding="utf-8").split("---")[1]
+        lines = [line for line in frontmatter.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+        self.assertIn("mode: primary", lines)
+        # The whole block: the last matching rule wins, so the order matters and nothing may be added.
+        self.assertEqual(lines[lines.index("permission:"):], [
+            "permission:",
+            '  "*": deny',
+            "  read:",
+            '    "*": allow',
+            '    "*.env": deny',
+            '    "*.env.*": deny',
+            '    "*.env.example": allow',
+            "  grep: allow",
+            "  glob: allow",
+            "  external_directory:",
+            '    "*": deny',
+            '    "*cross-review-????????????/*": allow',
+        ])
+
+
 class ReviewerEnvTest(unittest.TestCase):
     def test_service_tokens_and_secrets_are_not_passed_on(self):
         env = cr.reviewer_env({

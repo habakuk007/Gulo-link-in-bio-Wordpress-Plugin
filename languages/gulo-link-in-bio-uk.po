@@ -5,19 +5,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gulo Link-in-Bio 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gulo-link-in-bio\n"
-"POT-Creation-Date: 2026-12-20T02:33:24+00:00\n"
-"PO-Revision-Date: 2026-12-20T02:35:45+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Ukrainian (Українська)\n"
-"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-20T02:33:24+00:00\n"
+"PO-Revision-Date: 2026-12-23T01:36:59+00:00\n"
+"Language: uk\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Claude Code\n"
 
 #. Plugin Name of the plugin
-#: gulo-link-in-bio.php:3 includes/class-guloli-admin.php:69 includes/class-guloli-admin.php:230
+#: gulo-link-in-bio.php:3
+#: includes/class-guloli-admin.php:69
+#: includes/class-guloli-admin.php:231
 msgid "Gulo Link-in-Bio"
 msgstr "Gulo Link-in-Bio"
 
@@ -57,7 +59,8 @@ msgstr "Використати це зображення"
 msgid "Remove this link?"
 msgstr "Видалити це посилання?"
 
-#: includes/class-guloli-admin.php:141 includes/class-guloli-admin.php:142
+#: includes/class-guloli-admin.php:141
+#: includes/class-guloli-admin.php:142
 msgid "Heading text"
 msgstr "Текст заголовка"
 
@@ -70,525 +73,668 @@ msgid "Heading"
 msgstr "Заголовок"
 
 #: includes/class-guloli-admin.php:145
+msgid "Description (optional)"
+msgstr "Опис (необов’язково)"
+
+#: includes/class-guloli-admin.php:146
 msgid "Drag to reorder"
 msgstr "Перетягніть, щоб змінити порядок"
 
-#: includes/class-guloli-admin.php:146
+#: includes/class-guloli-admin.php:147
 msgid "Link title"
 msgstr "Назва посилання"
 
-#: includes/class-guloli-admin.php:147
+#: includes/class-guloli-admin.php:148
 msgid "Link URL"
 msgstr "URL посилання"
 
-#: includes/class-guloli-admin.php:148
+#: includes/class-guloli-admin.php:149
 msgid "Active"
 msgstr "Активне"
 
-#: includes/class-guloli-admin.php:149 includes/class-guloli-admin.php:369 includes/class-guloli-admin.php:485
+#: includes/class-guloli-admin.php:150
+#: includes/class-guloli-admin.php:370
+#: includes/class-guloli-admin.php:516
 msgid "Remove"
 msgstr "Видалити"
 
-#: includes/class-guloli-admin.php:150
+#: includes/class-guloli-admin.php:151
 msgid "Remove link"
 msgstr "Видалити посилання"
 
-#: includes/class-guloli-admin.php:151
+#: includes/class-guloli-admin.php:152
 msgid "Profile URL"
 msgstr "URL профілю"
 
-#: includes/class-guloli-admin.php:152
+#: includes/class-guloli-admin.php:153
 msgid "Show"
 msgstr "Показувати"
 
 #. translators: %s: social network name
-#: includes/class-guloli-admin.php:154
+#: includes/class-guloli-admin.php:155
 #, php-format
 msgid "Remove %s"
 msgstr "Видалити %s"
 
 #. translators: %s: social network name
-#: includes/class-guloli-admin.php:156
+#: includes/class-guloli-admin.php:157
 #, php-format
 msgid "%s added to the list above."
 msgstr "%s додано до списку вище."
 
 #. translators: %s: social network name
-#: includes/class-guloli-admin.php:158
+#: includes/class-guloli-admin.php:159
 #, php-format
 msgid "Move %s up"
 msgstr "Перемістити %s вгору"
 
 #. translators: %s: social network name
-#: includes/class-guloli-admin.php:160
+#: includes/class-guloli-admin.php:161
 #, php-format
 msgid "Move %s down"
 msgstr "Перемістити %s вниз"
 
 #. translators: 1: social network name, 2: new position in the list
-#: includes/class-guloli-admin.php:162
+#: includes/class-guloli-admin.php:163
 #, php-format
 msgid "%1$s moved to position %2$d."
 msgstr "%1$s переміщено на позицію %2$d."
 
 #. translators: %s: social network name
-#: includes/class-guloli-admin.php:164
+#: includes/class-guloli-admin.php:165
 #, php-format
 msgid "%s removed."
 msgstr "%s видалено."
 
-#: includes/class-guloli-admin.php:165
+#: includes/class-guloli-admin.php:166
 msgid "Untitled link"
 msgstr "Посилання без назви"
 
-#: includes/class-guloli-admin.php:166
+#: includes/class-guloli-admin.php:167
 msgid "Untitled heading"
 msgstr "Заголовок без тексту"
 
 #. translators: %s: style preset name, e.g. Dark
-#: includes/class-guloli-admin.php:168
+#: includes/class-guloli-admin.php:169
 #, php-format
 msgid "%s preset applied. Nothing is saved until you click Save Settings."
 msgstr "Стиль «%s» застосовано. Нічого не збережено, доки ви не натиснете «Зберегти налаштування»."
 
-#: includes/class-guloli-admin.php:191
+#: includes/class-guloli-admin.php:192
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/class-guloli-admin.php:222
+#: includes/class-guloli-admin.php:223
 msgid "You do not have permission to access this page."
 msgstr "У вас немає дозволу для доступу до цієї сторінки."
 
-#: includes/class-guloli-admin.php:239
+#: includes/class-guloli-admin.php:240
 msgid "Documentation (opens in new tab)"
 msgstr "Документація (відкривається у новій вкладці)"
 
-#: includes/class-guloli-admin.php:240
+#: includes/class-guloli-admin.php:241
 msgid "Documentation"
 msgstr "Документація"
 
-#: includes/class-guloli-admin.php:246
+#: includes/class-guloli-admin.php:247
 msgid "Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically."
 msgstr "Створіть будь-яку сторінку WordPress, потім виберіть її нижче — плагін автоматично покаже компонування Gulo Link-in-Bio для цієї сторінки."
 
-#: includes/class-guloli-admin.php:248
+#: includes/class-guloli-admin.php:249
 msgid "Edit your profile, links and social links here. Design and technical settings are managed by administrators."
 msgstr "Редагуйте тут свій профіль, посилання та посилання на соцмережі. Налаштуваннями дизайну й технічними налаштуваннями керують адміністратори."
 
-#: includes/class-guloli-admin.php:259
+#: includes/class-guloli-admin.php:260
+#: includes/class-guloli-admin.php:1305
 msgid "Gulo Link-in-Bio Page"
 msgstr "Сторінка Gulo Link-in-Bio"
 
-#: includes/class-guloli-admin.php:263 includes/class-guloli-admin.php:1121
+#: includes/class-guloli-admin.php:264
+#: includes/class-guloli-admin.php:1308
 msgid "Page"
 msgstr "Сторінка"
 
-#: includes/class-guloli-admin.php:272
+#: includes/class-guloli-admin.php:273
 msgid "— Select a page —"
 msgstr "— Вибрати сторінку —"
 
-#: includes/class-guloli-admin.php:278
+#: includes/class-guloli-admin.php:279
 msgid "The selected page will display the Gulo Link-in-Bio profile layout, bypassing the active theme."
 msgstr "Вибрана сторінка відображатиме компонування профілю Gulo Link-in-Bio, обходячи активну тему."
 
-#: includes/class-guloli-admin.php:288 templates/display.php:51
+#: includes/class-guloli-admin.php:289
+#: templates/display.php:54
 msgid "Profile"
 msgstr "Профіль"
 
-#: includes/class-guloli-admin.php:293 includes/class-guloli-admin.php:1122
+#: includes/class-guloli-admin.php:294
+#: includes/class-guloli-admin.php:1312
 msgid "Profile Type"
 msgstr "Тип профілю"
 
-#: includes/class-guloli-admin.php:296
+#: includes/class-guloli-admin.php:297
 msgid "Profile type"
 msgstr "Тип профілю"
 
-#: includes/class-guloli-admin.php:304 includes/class-guloli-admin.php:1124
+#: includes/class-guloli-admin.php:305
+#: includes/class-guloli-admin.php:1315
 msgid "Person"
 msgstr "Особа"
 
-#: includes/class-guloli-admin.php:314 includes/class-guloli-admin.php:1123
+#: includes/class-guloli-admin.php:315
+#: includes/class-guloli-admin.php:1314
 msgid "Organization (club, church, company, band …)"
 msgstr "Організація (клуб, церква, компанія, гурт …)"
 
-#: includes/class-guloli-admin.php:318
+#: includes/class-guloli-admin.php:319
 msgid "Tells search engines and social networks whether this page is about a person or an organization."
 msgstr "Повідомляє пошуковим системам і соціальним мережам, чи ця сторінка про особу, чи про організацію."
 
-#: includes/class-guloli-admin.php:325
+#: includes/class-guloli-admin.php:326
 msgid "Name"
 msgstr "Ім’я"
 
-#: includes/class-guloli-admin.php:340
+#: includes/class-guloli-admin.php:341
 msgid "Bio / Tagline"
 msgstr "Біо / Слоган"
 
-#: includes/class-guloli-admin.php:353
+#: includes/class-guloli-admin.php:354
 msgid "Profile Image URL"
 msgstr "URL зображення профілю"
 
-#: includes/class-guloli-admin.php:366
+#: includes/class-guloli-admin.php:367
 msgid "Select Image"
 msgstr "Вибрати зображення"
 
-#: includes/class-guloli-admin.php:377 includes/class-guloli-admin.php:384
+#: includes/class-guloli-admin.php:378
+#: includes/class-guloli-admin.php:385
 msgid "Profile image preview"
 msgstr "Попередній перегляд зображення профілю"
 
+#: includes/class-guloli-admin.php:391
+#: includes/class-guloli-admin.php:401
+msgid "Logo link"
+msgstr "Посилання логотипа"
+
 #: includes/class-guloli-admin.php:395
+msgid "No link"
+msgstr "Без посилання"
+
+#: includes/class-guloli-admin.php:396
+#: includes/class-guloli-settings.php:218
+msgid "Homepage"
+msgstr "Головна сторінка"
+
+#: includes/class-guloli-admin.php:397
+msgid "Custom URL"
+msgstr "Власна URL-адреса"
+
+#: includes/class-guloli-admin.php:417
+msgid "Logo link URL"
+msgstr "URL посилання логотипа"
+
+#: includes/class-guloli-admin.php:428
+msgid "Makes the profile image a link that opens in the same tab. Without a profile image, nothing is linked."
+msgstr "Робить зображення профілю посиланням, що відкривається в тій самій вкладці. Без зображення профілю посилання не створюється."
+
+#: includes/class-guloli-admin.php:438
+#: includes/class-guloli-admin.php:1320
 msgid "Appearance"
 msgstr "Вигляд"
 
-#: includes/class-guloli-admin.php:399 includes/class-guloli-admin.php:1125
+#: includes/class-guloli-admin.php:442
+#: includes/class-guloli-admin.php:1180
 msgid "Background"
 msgstr "Фон"
 
-#: includes/class-guloli-admin.php:402
+#: includes/class-guloli-admin.php:445
 msgid "Background type"
 msgstr "Тип фону"
 
-#: includes/class-guloli-admin.php:411 includes/class-guloli-admin.php:1114
+#: includes/class-guloli-admin.php:454
+#: includes/class-guloli-admin.php:1173
 msgid "Gradient"
 msgstr "Градієнт"
 
-#: includes/class-guloli-admin.php:422 includes/class-guloli-admin.php:1115
+#: includes/class-guloli-admin.php:465
+#: includes/class-guloli-admin.php:1174
 msgid "Solid color"
 msgstr "Суцільний колір"
 
-#: includes/class-guloli-admin.php:433 includes/class-guloli-admin.php:1116
+#: includes/class-guloli-admin.php:476
+#: includes/class-guloli-admin.php:1175
 msgid "Image"
 msgstr "Зображення"
 
-#: includes/class-guloli-admin.php:438 includes/class-guloli-admin.php:1141
+#: includes/class-guloli-admin.php:481
+#: includes/class-guloli-admin.php:1227
 msgid "Gradient Start"
 msgstr "Початок градієнта"
 
-#: includes/class-guloli-admin.php:447 includes/class-guloli-admin.php:1142
+#: includes/class-guloli-admin.php:490
+#: includes/class-guloli-admin.php:1232
 msgid "Gradient End"
 msgstr "Кінець градієнта"
 
-#: includes/class-guloli-admin.php:459 includes/class-guloli-admin.php:1143
-msgid "Background Color"
-msgstr "Колір фону"
-
-#: includes/class-guloli-admin.php:482
+#: includes/class-guloli-admin.php:513
 msgid "Select Background Image"
 msgstr "Вибрати зображення фону"
 
-#: includes/class-guloli-admin.php:491
+#: includes/class-guloli-admin.php:522
 msgid "An overlay keeps the profile text readable. Without a valid image, the background color is used."
 msgstr "Накладка забезпечує читабельність тексту профілю. Без дійсного зображення використовується колір фону."
 
-#: includes/class-guloli-admin.php:495
+#: includes/class-guloli-admin.php:526
 msgid "No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color."
 msgstr "Жодна накладка не може зробити читабельним текст середнього тону на кожному фото. Виберіть світліший або темніший колір тексту."
 
-#: includes/class-guloli-admin.php:503 includes/class-guloli-admin.php:1144
+#: includes/class-guloli-admin.php:532
+#: includes/class-guloli-admin.php:1221
+msgid "Background Color"
+msgstr "Колір фону"
+
+#: includes/class-guloli-admin.php:546
+#: includes/class-guloli-admin.php:1239
 msgid "Profile Text Color"
 msgstr "Колір тексту профілю"
 
-#: includes/class-guloli-admin.php:517 includes/class-guloli-admin.php:1127
+#: includes/class-guloli-admin.php:560
+#: includes/class-guloli-admin.php:1244
 msgid "Button Style"
 msgstr "Стиль кнопок"
 
-#: includes/class-guloli-admin.php:520
+#: includes/class-guloli-admin.php:563
 msgid "Button style"
 msgstr "Стиль кнопок"
 
-#: includes/class-guloli-admin.php:528 includes/class-guloli-admin.php:1127
+#: includes/class-guloli-admin.php:571
+#: includes/class-guloli-admin.php:1245
 msgid "Solid"
 msgstr "Суцільний"
 
-#: includes/class-guloli-admin.php:538 includes/class-guloli-admin.php:1127
+#: includes/class-guloli-admin.php:581
+#: includes/class-guloli-admin.php:1245
 msgid "Glass (frosted)"
 msgstr "Скло (матове)"
 
-#: includes/class-guloli-admin.php:544
+#: includes/class-guloli-admin.php:587
+#: includes/class-guloli-admin.php:1248
+msgid "Heading Descriptions"
+msgstr "Описи заголовків"
+
+#: includes/class-guloli-admin.php:590
+msgid "Alignment of heading descriptions"
+msgstr "Вирівнювання описів заголовків"
+
+#: includes/class-guloli-admin.php:598
+#: includes/class-guloli-admin.php:1249
+msgctxt "text alignment"
+msgid "Centered"
+msgstr "По центру"
+
+#: includes/class-guloli-admin.php:608
+#: includes/class-guloli-admin.php:1249
+msgctxt "text alignment"
+msgid "Left"
+msgstr "Ліворуч"
+
+#: includes/class-guloli-admin.php:614
 msgid "Button Colors"
 msgstr "Кольори кнопок"
 
-#: includes/class-guloli-admin.php:547 includes/class-guloli-admin.php:1145
+#: includes/class-guloli-admin.php:617
+#: includes/class-guloli-admin.php:1252
 msgid "Button Background"
 msgstr "Фон кнопки"
 
-#: includes/class-guloli-admin.php:556 includes/class-guloli-admin.php:1146
+#: includes/class-guloli-admin.php:626
+#: includes/class-guloli-admin.php:1257
 msgid "Button Text"
 msgstr "Текст кнопки"
 
-#: includes/class-guloli-admin.php:574 includes/class-guloli-admin.php:959
+#: includes/class-guloli-admin.php:644
+#: includes/class-guloli-admin.php:1032
+#: includes/class-guloli-admin.php:1324
 msgid "Links"
 msgstr "Посилання"
 
-#: includes/class-guloli-admin.php:576
+#: includes/class-guloli-admin.php:646
 msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
 msgstr "Перетягуйте рядки для зміни порядку. Зніміть позначку «Активне», щоб приховати посилання або заголовок без видалення."
 
-#: includes/class-guloli-admin.php:577
+#: includes/class-guloli-admin.php:647
 msgid "A heading is only shown when a visible link follows it."
 msgstr "Заголовок відображається, лише якщо після нього йде видиме посилання."
 
-#: includes/class-guloli-admin.php:584
+#: includes/class-guloli-admin.php:648
+msgid "A heading can have a description; keep it short."
+msgstr "Заголовок може мати опис; зробіть його коротким."
+
+#: includes/class-guloli-admin.php:649
+msgid "A description without heading text belongs to the heading above and is hidden if no visible link follows before the next heading."
+msgstr "Опис без тексту заголовка належить до заголовка вище й приховується, якщо перед наступним заголовком після нього немає видимих посилань."
+
+#: includes/class-guloli-admin.php:650
+msgid "Above the first heading, it introduces the whole list."
+msgstr "Опис над першим заголовком слугує вступом до всього списку."
+
+#: includes/class-guloli-admin.php:657
 msgid "Manage links"
 msgstr "Керувати посиланнями"
 
-#: includes/class-guloli-admin.php:592
+#: includes/class-guloli-admin.php:665
 msgid "Add Link"
 msgstr "Додати посилання"
 
-#: includes/class-guloli-admin.php:597
+#: includes/class-guloli-admin.php:670
 msgid "Add Heading"
 msgstr "Додати заголовок"
 
-#: includes/class-guloli-admin.php:609 includes/class-guloli-admin.php:1128
+#: includes/class-guloli-admin.php:682
+#: includes/class-guloli-admin.php:1327
 msgid "Open links in a new tab"
 msgstr "Відкривати посилання у новій вкладці"
 
-#: includes/class-guloli-admin.php:625
+#: includes/class-guloli-admin.php:698
 msgid "Blog Posts"
 msgstr "Дописи блогу"
 
-#: includes/class-guloli-admin.php:627
+#: includes/class-guloli-admin.php:700
 msgid "Show your latest blog posts as link buttons below the links. New posts appear automatically."
 msgstr "Показуйте останні дописи блогу як кнопки-посилання під посиланнями. Нові дописи з’являються автоматично."
 
-#: includes/class-guloli-admin.php:632
+#: includes/class-guloli-admin.php:705
 msgid "Blog section"
 msgstr "Розділ блогу"
 
-#: includes/class-guloli-admin.php:643
+#: includes/class-guloli-admin.php:716
 msgid "Show the latest blog posts"
 msgstr "Показувати останні дописи блогу"
 
-#: includes/class-guloli-admin.php:653
+#: includes/class-guloli-admin.php:726
 msgid "Number of posts"
 msgstr "Кількість дописів"
 
-#: includes/class-guloli-admin.php:665
+#: includes/class-guloli-admin.php:738
 msgid "Between 1 and 20. The newest posts come first."
 msgstr "Від 1 до 20. Найновіші дописи йдуть першими."
 
-#: includes/class-guloli-admin.php:670
+#: includes/class-guloli-admin.php:743
 msgid "Section heading"
 msgstr "Заголовок розділу"
 
-#: includes/class-guloli-admin.php:677
+#: includes/class-guloli-admin.php:750
 msgctxt "default heading of the blog section"
 msgid "Blog"
 msgstr "Блог"
 
-#: includes/class-guloli-admin.php:685
+#: includes/class-guloli-admin.php:758
 msgid "Post links"
 msgstr "Посилання на дописи"
 
-#: includes/class-guloli-admin.php:694 includes/class-guloli-admin.php:1129
+#: includes/class-guloli-admin.php:767
+#: includes/class-guloli-admin.php:1331
 msgid "Open blog post links in a new tab"
 msgstr "Відкривати посилання на дописи блогу у новій вкладці"
 
-#: includes/class-guloli-admin.php:709
+#: includes/class-guloli-admin.php:782
 msgid "Legal"
 msgstr "Юридичні відомості"
 
-#: includes/class-guloli-admin.php:711
+#: includes/class-guloli-admin.php:784
 msgid "Optional links shown in the page footer above \"Powered by\". Leave blank to hide."
 msgstr "Необов’язкові посилання у футері сторінки над «Працює на». Залиште порожнім, щоб приховати."
 
-#: includes/class-guloli-admin.php:716 includes/class-guloli-admin.php:1134
+#: includes/class-guloli-admin.php:789
+#: includes/class-guloli-admin.php:1344
 msgid "Imprint URL (Impressum)"
 msgstr "URL вихідних даних (Impressum)"
 
-#: includes/class-guloli-admin.php:732 includes/class-guloli-admin.php:1135
+#: includes/class-guloli-admin.php:805
+#: includes/class-guloli-admin.php:1348
 msgid "Privacy Policy URL (Datenschutzerklärung)"
 msgstr "URL політики конфіденційності"
 
-#: includes/class-guloli-admin.php:751
+#: includes/class-guloli-admin.php:824
 msgid "SEO"
 msgstr "SEO"
 
-#: includes/class-guloli-admin.php:754
+#: includes/class-guloli-admin.php:827
 msgid "Search Engines"
 msgstr "Пошукові системи"
 
-#: includes/class-guloli-admin.php:763 includes/class-guloli-admin.php:1136
+#: includes/class-guloli-admin.php:836
+#: includes/class-guloli-admin.php:1352
 msgid "Exclude this page from search engines (noindex)"
 msgstr "Виключити цю сторінку з пошукових систем (noindex)"
 
-#: includes/class-guloli-admin.php:766
+#: includes/class-guloli-admin.php:839
 msgid "Adds a noindex tag to the page. Use this if you prefer the page not to appear in Google or Bing results."
 msgstr "Додає тег noindex до сторінки. Використовуйте це, якщо ви не хочете, щоб сторінка з'являлася в результатах Google або Bing."
 
-#: includes/class-guloli-admin.php:771
+#: includes/class-guloli-admin.php:844
 msgid "Performance"
 msgstr "Продуктивність"
 
-#: includes/class-guloli-admin.php:780
+#: includes/class-guloli-admin.php:853
 msgid "Clean mode: do not load other plugins' and the theme's styles and scripts on this page"
 msgstr "Чистий режим: не завантажувати стилі та скрипти інших плагінів і теми на цій сторінці"
 
-#: includes/class-guloli-admin.php:783
+#: includes/class-guloli-admin.php:856
 msgid "Only this plugin's files and the admin bar stay. Turn this off if analytics or a consent tool stops working."
 msgstr "Залишаються лише файли цього плагіна та панель адміністратора. Вимкніть цю опцію, якщо аналітика або інструмент згоди перестане працювати."
 
-#: includes/class-guloli-admin.php:794
+#: includes/class-guloli-admin.php:867
 msgid "Save Settings"
 msgstr "Зберегти налаштування"
 
-#: includes/class-guloli-admin.php:804
+#: includes/class-guloli-admin.php:877
 msgid "Buy me a coffee (opens in new tab)"
 msgstr "Купіть мені каву (відкривається у новій вкладці)"
 
-#: includes/class-guloli-admin.php:805
+#: includes/class-guloli-admin.php:878
 msgid "Buy me a coffee"
 msgstr "Купіть мені каву"
 
-#: includes/class-guloli-admin.php:846 includes/class-guloli-admin.php:1094
+#: includes/class-guloli-admin.php:919
+#: includes/class-guloli-admin.php:1264
 msgid "Below profile photo"
 msgstr "Під фото профілю"
 
-#: includes/class-guloli-admin.php:847 includes/class-guloli-admin.php:1095
+#: includes/class-guloli-admin.php:920
+#: includes/class-guloli-admin.php:1265
 msgid "Below main links"
 msgstr "Під основними посиланнями"
 
-#: includes/class-guloli-admin.php:850 includes/class-guloli-admin.php:1098
+#: includes/class-guloli-admin.php:923
+#: includes/class-guloli-admin.php:1268
 msgid "Small"
 msgstr "Малий"
 
-#: includes/class-guloli-admin.php:851 includes/class-guloli-admin.php:1099
+#: includes/class-guloli-admin.php:924
+#: includes/class-guloli-admin.php:1269
 msgid "Medium"
 msgstr "Середній"
 
-#: includes/class-guloli-admin.php:852 includes/class-guloli-admin.php:1100
+#: includes/class-guloli-admin.php:925
+#: includes/class-guloli-admin.php:1270
 msgid "Large"
 msgstr "Великий"
 
-#: includes/class-guloli-admin.php:855 includes/class-guloli-admin.php:1103
+#: includes/class-guloli-admin.php:928
+#: includes/class-guloli-admin.php:1273
 msgid "Monochrome (matches the text color)"
 msgstr "Монохромний (відповідає кольору тексту)"
 
-#: includes/class-guloli-admin.php:856 includes/class-guloli-admin.php:1104
+#: includes/class-guloli-admin.php:929
+#: includes/class-guloli-admin.php:1274
 msgid "Brand colors"
 msgstr "Кольори брендів"
 
-#: includes/class-guloli-admin.php:857 includes/class-guloli-admin.php:1105
+#: includes/class-guloli-admin.php:930
+#: includes/class-guloli-admin.php:1275
 msgid "Custom color"
 msgstr "Власний колір"
 
-#: includes/class-guloli-admin.php:861
+#: includes/class-guloli-admin.php:934
+#: includes/class-guloli-admin.php:1337
 msgid "Social Links"
 msgstr "Посилання на соцмережі"
 
-#: includes/class-guloli-admin.php:863
+#: includes/class-guloli-admin.php:936
 msgid "Show your social profiles as a compact row of icons. Only platforms with a URL are shown."
 msgstr "Показуйте свої профілі в соцмережах у вигляді компактного ряду іконок. Відображаються лише платформи з URL."
 
-#: includes/class-guloli-admin.php:868
+#: includes/class-guloli-admin.php:941
 msgid "Social icons"
 msgstr "Іконки соцмереж"
 
-#: includes/class-guloli-admin.php:878
+#: includes/class-guloli-admin.php:951
 msgid "Show the social icon row"
 msgstr "Показувати ряд іконок соцмереж"
 
-#: includes/class-guloli-admin.php:888 includes/class-guloli-admin.php:891 includes/class-guloli-admin.php:1130
+#: includes/class-guloli-admin.php:961
+#: includes/class-guloli-admin.php:964
+#: includes/class-guloli-admin.php:1279
 msgid "Position"
 msgstr "Позиція"
 
-#: includes/class-guloli-admin.php:908 includes/class-guloli-admin.php:911 includes/class-guloli-admin.php:1131
+#: includes/class-guloli-admin.php:981
+#: includes/class-guloli-admin.php:984
+#: includes/class-guloli-admin.php:1283
 msgid "Icon size"
 msgstr "Розмір іконок"
 
-#: includes/class-guloli-admin.php:928 includes/class-guloli-admin.php:931 includes/class-guloli-admin.php:1132
+#: includes/class-guloli-admin.php:1001
+#: includes/class-guloli-admin.php:1004
+#: includes/class-guloli-admin.php:1287
 msgid "Icon color"
 msgstr "Колір іконок"
 
-#: includes/class-guloli-admin.php:946 includes/class-guloli-admin.php:1147
+#: includes/class-guloli-admin.php:1019
+#: includes/class-guloli-admin.php:1293
 msgid "Custom icon color"
 msgstr "Власний колір іконок"
 
-#: includes/class-guloli-admin.php:968
+#: includes/class-guloli-admin.php:1041
 msgid "Open in a new tab"
 msgstr "Відкривати у новій вкладці"
 
-#: includes/class-guloli-admin.php:975
+#: includes/class-guloli-admin.php:1048
 msgid "Your social links"
 msgstr "Ваші посилання на соцмережі"
 
-#: includes/class-guloli-admin.php:977
+#: includes/class-guloli-admin.php:1050
 msgid "Drag rows to reorder the icons. Uncheck \"Show\" to hide an icon without deleting it. Rows without a URL are not saved."
 msgstr "Перетягуйте рядки, щоб змінити порядок іконок. Зніміть позначку «Показувати», щоб приховати іконку без видалення. Рядки без URL не зберігаються."
 
-#: includes/class-guloli-admin.php:979
+#: includes/class-guloli-admin.php:1052
 msgid "Social links"
 msgstr "Посилання на соцмережі"
 
-#: includes/class-guloli-admin.php:980
+#: includes/class-guloli-admin.php:1053
 msgid "No social links yet. Add a platform below."
 msgstr "Посилань на соцмережі ще немає. Додайте платформу нижче."
 
-#: includes/class-guloli-admin.php:983
+#: includes/class-guloli-admin.php:1056
 msgid "Add a platform"
 msgstr "Додати платформу"
 
-#: includes/class-guloli-admin.php:1040
+#: includes/class-guloli-admin.php:1113
 msgid "Style presets"
 msgstr "Готові стилі"
 
-#: includes/class-guloli-admin.php:1043
+#: includes/class-guloli-admin.php:1116
 msgid "Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings."
 msgstr "Виберіть готовий стиль, щоб заповнити налаштування фону, тексту та кнопок нижче. Потім можна змінити кожне значення, а збереження відбудеться лише після натискання «Зберегти налаштування»."
 
-#: includes/class-guloli-admin.php:1090
+#: includes/class-guloli-admin.php:1164
 msgid "Yes"
 msgstr "Так"
 
-#: includes/class-guloli-admin.php:1091
+#: includes/class-guloli-admin.php:1165
 msgid "No"
 msgstr "Ні"
 
-#: includes/class-guloli-admin.php:1092
+#: includes/class-guloli-admin.php:1166
 msgid "Not set"
 msgstr "Не задано"
 
-#: includes/class-guloli-admin.php:1126
+#: includes/class-guloli-admin.php:1193
+#: includes/class-guloli-admin.php:1208
 msgid "Background image"
 msgstr "Зображення фону"
 
-#: includes/class-guloli-admin.php:1133
+#: includes/class-guloli-admin.php:1198
+msgid "Overlay"
+msgstr "Шар"
+
+#. translators: %d: overlay opacity in percent.
+#: includes/class-guloli-admin.php:1201
+#, php-format
+msgid "Dark, %d%% opacity"
+msgstr "Темний, непрозорість %d%%"
+
+#. translators: %d: overlay opacity in percent.
+#: includes/class-guloli-admin.php:1203
+#, php-format
+msgid "Light, %d%% opacity"
+msgstr "Світлий, непрозорість %d%%"
+
+#: includes/class-guloli-admin.php:1210
+msgid "Missing: the fallback color is shown instead."
+msgstr "Відсутнє: натомість показано резервний колір."
+
+#: includes/class-guloli-admin.php:1215
+msgid "Background Color (fallback)"
+msgstr "Колір фону (резервний)"
+
+#: includes/class-guloli-admin.php:1299
 msgid "Open social links in a new tab"
 msgstr "Відкривати посилання на соцмережі у новій вкладці"
 
-#: includes/class-guloli-admin.php:1137
+#: includes/class-guloli-admin.php:1341
+msgid "Legal and SEO"
+msgstr "Юридичні відомості та SEO"
+
+#: includes/class-guloli-admin.php:1356
 msgid "Clean mode"
 msgstr "Чистий режим"
 
-#: includes/class-guloli-admin.php:1151
+#: includes/class-guloli-admin.php:1503
+#: includes/class-guloli-admin.php:1505
 msgid "Design & technical settings (managed by administrators)"
 msgstr "Налаштування дизайну й технічні налаштування (керують адміністратори)"
 
-#: includes/class-guloli-admin.php:1153
+#: includes/class-guloli-admin.php:1507
 msgid "These settings can only be changed by administrators. You see the current values here for reference."
 msgstr "Ці налаштування можуть змінювати лише адміністратори. Тут ви бачите поточні значення для ознайомлення."
 
-#: includes/class-guloli-admin.php:1210
+#: includes/class-guloli-admin.php:1512
+msgid "Approximate preview. \"View page\" shows the real page."
+msgstr "Приблизний попередній перегляд. «Переглянути сторінку» показує справжню сторінку."
+
+#: includes/class-guloli-admin.php:1576
 msgid "View page (opens in new tab)"
 msgstr "Переглянути сторінку (відкривається у новій вкладці)"
 
-#: includes/class-guloli-admin.php:1211
+#: includes/class-guloli-admin.php:1577
 msgid "View page"
 msgstr "Переглянути сторінку"
 
-#: includes/class-guloli-admin.php:1219
+#: includes/class-guloli-admin.php:1585
 msgid "Select a page above and save the settings to view it."
 msgstr "Виберіть сторінку вище та збережіть налаштування, щоб переглянути її."
 
-#: includes/class-guloli-admin.php:1221
+#: includes/class-guloli-admin.php:1587
 msgid "The selected page no longer exists. Select another page and save the settings."
 msgstr "Вибраної сторінки більше не існує. Виберіть іншу сторінку та збережіть налаштування."
 
-#: includes/class-guloli-admin.php:1223
+#: includes/class-guloli-admin.php:1589
 msgid "Publish the selected page to view it."
 msgstr "Опублікуйте вибрану сторінку, щоб переглянути її."
 
-#: includes/class-guloli-frontend.php:464
+#: includes/class-guloli-frontend.php:530
 msgid "Edit Gulo Link-in-Bio"
 msgstr "Редагувати Gulo Link-in-Bio"
 
@@ -611,6 +757,20 @@ msgstr "Кольорова"
 #: includes/class-guloli-presets.php:91
 msgid "Glass"
 msgstr "Скло"
+
+#: includes/class-guloli-settings.php:232
+msgid "Go to website"
+msgstr "Перейти на вебсайт"
+
+#. translators: %s: profile name
+#: includes/class-guloli-settings.php:234
+#, php-format
+msgid "Go to %s"
+msgstr "Перейти на %s"
+
+#: includes/class-guloli-settings.php:329
+msgid "The logo link was not saved. Enter a web address that starts with http:// or https://. \"No link\" is selected for now."
+msgstr "Посилання логотипа не збережено. Введіть вебадресу, що починається з http:// або https://. Наразі вибрано «Без посилання»."
 
 #: includes/class-guloli-social.php:39
 msgid "Mainstream social"
@@ -661,22 +821,22 @@ msgid "Other"
 msgstr "Інше"
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:534
+#: includes/social-platforms.php:542
 msgid "Amazon storefront"
 msgstr "Магазин Amazon"
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:543
+#: includes/social-platforms.php:551
 msgid "E-mail"
 msgstr "Електронна пошта"
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:552
+#: includes/social-platforms.php:561
 msgid "RSS / Atom feed"
 msgstr "RSS / Atom-стрічка"
 
 #. translators: Social platform name.
-#: includes/social-platforms.php:561
+#: includes/social-platforms.php:571
 msgid "Website"
 msgstr "Вебсайт"
 
@@ -684,36 +844,38 @@ msgstr "Вебсайт"
 msgid "Blog"
 msgstr "Блог"
 
-#: templates/display.php:43
+#: templates/display.php:46
 msgid "Skip to links"
 msgstr "Перейти до посилань"
 
-#: templates/display.php:133
+#: templates/display.php:149
 msgid "Profile links"
 msgstr "Посилання профілю"
 
 #. translators: %s: link title
 #. translators: %s: blog post title
 #. translators: %s: social network name
-#: templates/display.php:169 templates/display.php:221 templates/social-links.php:27
+#: templates/display.php:188
+#: templates/display.php:236
+#: templates/social-links.php:27
 #, php-format
 msgid "%s (opens in new tab)"
 msgstr "%s (відкривається у новій вкладці)"
 
-#: templates/display.php:207
+#: templates/display.php:222
 msgid "Blog posts"
 msgstr "Дописи блогу"
 
-#: templates/display.php:264
+#: templates/display.php:279
 msgid "Imprint"
 msgstr "Вихідні дані"
 
-#: templates/display.php:273
+#: templates/display.php:288
 msgid "Privacy Policy"
 msgstr "Політика конфіденційності"
 
 #. translators: %s: site name as a link
-#: templates/display.php:282
+#: templates/display.php:297
 #, php-format
 msgid "Powered by %s"
 msgstr "Працює на %s"
@@ -721,28 +883,3 @@ msgstr "Працює на %s"
 #: templates/social-links.php:20
 msgid "Social media profiles"
 msgstr "Профілі в соцмережах"
-
-msgid "Overlay"
-msgstr "Шар"
-
-#. translators: %d: overlay opacity in percent.
-#, php-format
-msgid "Dark, %d%% opacity"
-msgstr "Темний, непрозорість %d%%"
-
-#. translators: %d: overlay opacity in percent.
-#, php-format
-msgid "Light, %d%% opacity"
-msgstr "Світлий, непрозорість %d%%"
-
-msgid "Missing: the fallback color is shown instead."
-msgstr "Відсутнє: натомість показано резервний колір."
-
-msgid "Background Color (fallback)"
-msgstr "Колір фону (резервний)"
-
-msgid "Legal and SEO"
-msgstr "Юридичні відомості та SEO"
-
-msgid "Approximate preview. \"View page\" shows the real page."
-msgstr "Приблизний попередній перегляд. «Переглянути сторінку» показує справжню сторінку."

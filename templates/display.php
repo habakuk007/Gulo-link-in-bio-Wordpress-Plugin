@@ -4,7 +4,7 @@
  *
  * Included from templates/page-simple-bio-links.php, which sets:
  *   $guloli_settings   array   Plugin settings (profile, colors, etc.)
- *   $guloli_links      array   All link items [{type, title, url, active}] (type: link|heading)
+ *   $guloli_links      array   All link items [{type, title, url, active}] (type: link|heading; headings may have a description)
  *
  * @package GuloLinkInBio
  */
@@ -34,6 +34,9 @@ $guloli_blog_new_tab = ! empty( $guloli_settings['blog_open_in_new_tab'] );
 
 // CSS class added to container when glass button style is selected.
 $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-btn-glass' : '';
+if ( 'left' === ( $guloli_settings['heading_description_align'] ?? '' ) ) {
+	$guloli_container_class .= ' lib-desc-left';
+}
 ?>
 <div class="lib-container<?php echo esc_attr( $guloli_container_class ); ?>">
 
@@ -80,8 +83,18 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 					)
 				);
 			}
+
+			// Optional logo link; always the same tab, independent of links_open_new_tab.
+			$guloli_avatar_link = GULOLI_Settings::get_profile_image_link( $guloli_settings );
 			?>
 			<div class="lib-avatar">
+				<?php if ( $guloli_avatar_link ) : ?>
+					<a
+						href="<?php echo esc_url( $guloli_avatar_link['url'] ); ?>"
+						class="lib-avatar-link"
+						aria-label="<?php echo esc_attr( $guloli_avatar_link['label'] ); ?>"
+					>
+				<?php endif; ?>
 				<?php if ( $guloli_is_amp ) : ?>
 					<amp-img
 						src="<?php echo esc_url( $guloli_settings['profile_image'] ); ?>"
@@ -103,6 +116,9 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 						decoding="async"
 						fetchpriority="high"
 					/>
+				<?php endif; ?>
+				<?php if ( $guloli_avatar_link ) : ?>
+					</a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
@@ -138,13 +154,20 @@ $guloli_container_class = 'glass' === $guloli_settings['button_style'] ? ' lib-b
 				$guloli_index = 0;
 				foreach ( $guloli_items as $guloli_link ) :
 					if ( GULOLI_Settings::TYPE_HEADING === ( $guloli_link['type'] ?? '' ) ) :
+						$guloli_heading     = (string) ( $guloli_link['title'] ?? '' );
+						$guloli_description = (string) ( $guloli_link['description'] ?? '' );
 						?>
 						<li
-							class="lib-heading-item"
+							class="lib-heading-item<?php echo '' === $guloli_heading ? ' lib-heading-item-text' : ''; ?>"
 							role="listitem"
 							style="--lib-item-index:<?php echo esc_attr( (string) $guloli_index ); ?>"
 						>
-							<h2 class="lib-heading"><?php echo esc_html( $guloli_link['title'] ); ?></h2>
+							<?php if ( '' !== $guloli_heading ) : ?>
+							<h2 class="lib-heading"><?php echo esc_html( $guloli_heading ); ?></h2>
+							<?php endif; ?>
+							<?php if ( '' !== $guloli_description ) : ?>
+							<p class="lib-heading-description"><?php echo esc_html( $guloli_description ); ?></p>
+							<?php endif; ?>
 						</li>
 						<?php
 						++$guloli_index;

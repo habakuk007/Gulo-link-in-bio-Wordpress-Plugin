@@ -38,9 +38,9 @@ What happens to the capabilities:
 | Event | What happens to the capability |
 |-------|--------------------------------|
 | Activation | `guloli_manage_settings` is granted to the roles **Administrator** and **Editor**, `guloli_manage_design` to **Administrator** only. |
-| Any page load (`init`) | Both are granted again to Administrators if one is missing, for example after an upgrade from an older version. |
-| Deactivation | Both are removed from Administrator and Editor. Editors lose access until the plugin is activated again. |
-| Deletion (uninstall) | Both are removed from Administrator and Editor. |
+| Any page load (`init`) | Both are granted again to Administrators if one is missing, for example after an upgrade from an older version. Roles added with the `guloli_design_roles` filter get `guloli_manage_design`. |
+| Deactivation | Both are removed from all roles. Editors lose access until the plugin is activated again. |
+| Deletion (uninstall) | Both are removed from all roles. |
 
 To give the access to another role, add the capability to it, for example in a small plugin or `functions.php` of a child theme:
 
@@ -56,9 +56,9 @@ add_action(
 );
 ```
 
-Note: deactivating the plugin removes both capabilities only from Administrator and Editor, so a capability you added to another role stays in the database. Remove it with `$role->remove_cap( 'guloli_manage_settings' )` when you no longer need it.
+Note: deactivating or deleting the plugin removes both capabilities from all roles, including a capability you added yourself. To take it away from a role while the plugin stays active, use `$role->remove_cap( 'guloli_manage_settings' )`.
 
-To take the access away from Editors, remove the capability from the role `editor`. The plugin grants it again on the next activation, not on every page load (only the Administrator role is re-checked).
+To take the access away from Editors, remove the capability from the role `editor`. The plugin grants it again on the next activation, not on every page load (on page load `guloli_manage_settings` is only re-checked for Administrators).
 
 Editors can edit the content of the link-in-bio page (profile name, bio, image, links and social icons) but not its design. The page itself (publish state, template, delete) is a normal WordPress page and follows the usual page permissions.
 
@@ -78,7 +78,21 @@ add_action(
 );
 ```
 
-`guloli_manage_design` alone does not open the settings page; the role needs `guloli_manage_settings` too. Deactivating the plugin removes both capabilities from Administrator and Editor only, so remove a capability you added to another role with `$role->remove_cap( 'guloli_manage_design' )` when you no longer need it.
+`guloli_manage_design` alone does not open the settings page; the role needs `guloli_manage_settings` too.
+
+Instead of adding the capability yourself, you can name the roles in the `guloli_design_roles` filter (since 1.1.0). The plugin then grants `guloli_manage_design` to them, also without re-activation:
+
+```php
+add_filter(
+    'guloli_design_roles',
+    function ( $roles ) {
+        $roles[] = 'editor';
+        return $roles;
+    }
+);
+```
+
+Add the filter at the top level of a plugin or `functions.php`, not inside a later hook. Administrators always keep the capability. The grant is stored in the database: removing a role from the filter does not take the capability away, use `$role->remove_cap( 'guloli_manage_design' )` for that. Deactivating or deleting the plugin removes both capabilities from all roles.
 
 ## Stored data
 
@@ -87,7 +101,7 @@ All data is in two rows of the `wp_options` table. Do not rename them; renaming 
 | Option | Type | Content |
 |--------|------|---------|
 | `guloli_settings` | array | Page ID, profile, colors, background, button style, legal URLs, SEO, social icon row and the social links |
-| `guloli_links` | JSON string | The list of links and headings: `title`, `url`, `active` (and `type` for headings) |
+| `guloli_links` | JSON string | The list of links and headings: `title`, `url`, `active` (and `type` for headings); headings can have a `description` |
 
 The plugin creates no custom tables and no post meta, and sets no cookies or transients. Every value is sanitized when it is saved and escaped when it is printed.
 
@@ -143,7 +157,7 @@ For an SEO plugin the detection does not know (for example Slim SEO or SmartCraw
 
 ## Filters provided by the plugin
 
-The plugin has two filters. It has no custom actions.
+The plugin has no custom actions. The filters most sites need are described here.
 
 ### `guloli_social_platforms`
 
@@ -220,6 +234,16 @@ Any other value is ignored and the detected value is used.
 // Slim SEO or SmartCrawl prints the tags: stop the duplicates.
 add_filter( 'guloli_social_meta_seo_plugin', fn() => 'other' );
 ```
+
+### `guloli_design_roles`
+
+Filters the roles that get `guloli_manage_design` (since 1.1.0). `$roles` is a list of role slugs, default `array( 'administrator' )`.
+
+```php
+apply_filters( 'guloli_design_roles', array $roles ): array
+```
+
+See [Give a role design access](#give-a-role-design-access) for an example.
 
 ## WordPress and third-party hooks the plugin uses
 
