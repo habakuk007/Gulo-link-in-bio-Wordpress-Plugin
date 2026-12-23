@@ -166,7 +166,8 @@ class GULOLI_Settings {
 	 *
 	 * Drops inactive items, and drops headings that have no visible link below
 	 * them (before the next titled heading or the end of the list). A heading
-	 * row without a title only adds its description to the current section.
+	 * row without a title only adds its description to the current section; above
+	 * the first titled heading it introduces the whole list.
 	 *
 	 * @param array<int, array<string, mixed>> $items Items from get_links().
 	 * @return array<int, array<string, mixed>>
@@ -174,6 +175,8 @@ class GULOLI_Settings {
 	public static function get_visible_items( array $items ): array {
 		$visible = array();
 		$pending = array();
+		$intro   = array();
+		$titled  = false;
 
 		foreach ( $items as $item ) {
 			if ( empty( $item['active'] ) ) {
@@ -181,12 +184,16 @@ class GULOLI_Settings {
 			}
 			if ( self::TYPE_HEADING === self::normalize_type( $item['type'] ?? null ) ) {
 				if ( '' !== (string) ( $item['title'] ?? '' ) ) {
+					// Rows above the first titled heading belong to the list, not to a section.
+					$intro   = $titled ? $intro : $pending;
+					$titled  = true;
 					$pending = array();
 				}
 				$pending[] = $item;
 				continue;
 			}
-			$visible   = array_merge( $visible, $pending );
+			$visible   = array_merge( $visible, $intro, $pending );
+			$intro     = array();
 			$pending   = array();
 			$visible[] = $item;
 		}

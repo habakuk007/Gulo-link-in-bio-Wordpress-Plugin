@@ -1331,9 +1331,10 @@ public function test_get_visible_items_keeps_untitled_rows_with_their_section():
 
 		$this->assertSame( array( $items[0], $items[1], $link, $items[3], $link ), $visible );
 
-		// Untitled text belongs to the section above it, so without a link there it stays hidden.
-		$items = array( $heading( '', 'top' ), $heading( 'A', '' ), $link );
-		$this->assertSame( array( $items[1], $link ), GULOLI_Settings::get_visible_items( $items ) );
+		// Text above the first titled heading introduces the list; it still needs a visible link.
+		$items = array( $heading( '', 'top' ), $heading( 'A', '' ), $heading( 'B', '' ), $link );
+		$this->assertSame( array( $items[0], $items[2], $link ), GULOLI_Settings::get_visible_items( $items ) );
+		$this->assertSame( array(), GULOLI_Settings::get_visible_items( array( $items[0], $items[1] ) ) );
 }
 
 	/**

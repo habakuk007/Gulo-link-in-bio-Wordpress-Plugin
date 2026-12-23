@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T00:09:10+00:00\n"
+"POT-Creation-Date: 2026-12-23T00:19:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gulo-link-in-bio\n"
@@ -183,12 +183,12 @@ msgid "Edit your profile, links and social links here. Design and technical sett
 msgstr ""
 
 #: includes/class-guloli-admin.php:260
-#: includes/class-guloli-admin.php:1304
+#: includes/class-guloli-admin.php:1305
 msgid "Gulo Link-in-Bio Page"
 msgstr ""
 
 #: includes/class-guloli-admin.php:264
-#: includes/class-guloli-admin.php:1307
+#: includes/class-guloli-admin.php:1308
 msgid "Page"
 msgstr ""
 
@@ -206,7 +206,7 @@ msgid "Profile"
 msgstr ""
 
 #: includes/class-guloli-admin.php:294
-#: includes/class-guloli-admin.php:1311
+#: includes/class-guloli-admin.php:1312
 msgid "Profile Type"
 msgstr ""
 
@@ -215,12 +215,12 @@ msgid "Profile type"
 msgstr ""
 
 #: includes/class-guloli-admin.php:305
-#: includes/class-guloli-admin.php:1314
+#: includes/class-guloli-admin.php:1315
 msgid "Person"
 msgstr ""
 
 #: includes/class-guloli-admin.php:315
-#: includes/class-guloli-admin.php:1313
+#: includes/class-guloli-admin.php:1314
 msgid "Organization (club, church, company, band …)"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgid "No link"
 msgstr ""
 
 #: includes/class-guloli-admin.php:396
-#: includes/class-guloli-settings.php:211
+#: includes/class-guloli-settings.php:218
 msgid "Homepage"
 msgstr ""
 
@@ -276,12 +276,12 @@ msgid "Makes the profile image a link that opens in the same tab. Without a prof
 msgstr ""
 
 #: includes/class-guloli-admin.php:438
-#: includes/class-guloli-admin.php:1319
+#: includes/class-guloli-admin.php:1320
 msgid "Appearance"
 msgstr ""
 
 #: includes/class-guloli-admin.php:442
-#: includes/class-guloli-admin.php:1179
+#: includes/class-guloli-admin.php:1180
 msgid "Background"
 msgstr ""
 
@@ -290,27 +290,27 @@ msgid "Background type"
 msgstr ""
 
 #: includes/class-guloli-admin.php:454
-#: includes/class-guloli-admin.php:1172
+#: includes/class-guloli-admin.php:1173
 msgid "Gradient"
 msgstr ""
 
 #: includes/class-guloli-admin.php:465
-#: includes/class-guloli-admin.php:1173
+#: includes/class-guloli-admin.php:1174
 msgid "Solid color"
 msgstr ""
 
 #: includes/class-guloli-admin.php:476
-#: includes/class-guloli-admin.php:1174
+#: includes/class-guloli-admin.php:1175
 msgid "Image"
 msgstr ""
 
 #: includes/class-guloli-admin.php:481
-#: includes/class-guloli-admin.php:1226
+#: includes/class-guloli-admin.php:1227
 msgid "Gradient Start"
 msgstr ""
 
 #: includes/class-guloli-admin.php:490
-#: includes/class-guloli-admin.php:1231
+#: includes/class-guloli-admin.php:1232
 msgid "Gradient End"
 msgstr ""
 
@@ -327,17 +327,17 @@ msgid "No overlay can keep a mid-tone text color readable on every photo. Choose
 msgstr ""
 
 #: includes/class-guloli-admin.php:532
-#: includes/class-guloli-admin.php:1220
+#: includes/class-guloli-admin.php:1221
 msgid "Background Color"
 msgstr ""
 
 #: includes/class-guloli-admin.php:546
-#: includes/class-guloli-admin.php:1238
+#: includes/class-guloli-admin.php:1239
 msgid "Profile Text Color"
 msgstr ""
 
 #: includes/class-guloli-admin.php:560
-#: includes/class-guloli-admin.php:1243
+#: includes/class-guloli-admin.php:1244
 msgid "Button Style"
 msgstr ""
 
@@ -346,17 +346,17 @@ msgid "Button style"
 msgstr ""
 
 #: includes/class-guloli-admin.php:571
-#: includes/class-guloli-admin.php:1244
+#: includes/class-guloli-admin.php:1245
 msgid "Solid"
 msgstr ""
 
 #: includes/class-guloli-admin.php:581
-#: includes/class-guloli-admin.php:1244
+#: includes/class-guloli-admin.php:1245
 msgid "Glass (frosted)"
 msgstr ""
 
 #: includes/class-guloli-admin.php:587
-#: includes/class-guloli-admin.php:1247
+#: includes/class-guloli-admin.php:1248
 msgid "Heading Descriptions"
 msgstr ""
 
@@ -365,13 +365,13 @@ msgid "Alignment of heading descriptions"
 msgstr ""
 
 #: includes/class-guloli-admin.php:598
-#: includes/class-guloli-admin.php:1248
+#: includes/class-guloli-admin.php:1249
 msgctxt "text alignment"
 msgid "Centered"
 msgstr ""
 
 #: includes/class-guloli-admin.php:608
-#: includes/class-guloli-admin.php:1248
+#: includes/class-guloli-admin.php:1249
 msgctxt "text alignment"
 msgid "Left"
 msgstr ""
@@ -381,18 +381,18 @@ msgid "Button Colors"
 msgstr ""
 
 #: includes/class-guloli-admin.php:617
-#: includes/class-guloli-admin.php:1251
+#: includes/class-guloli-admin.php:1252
 msgid "Button Background"
 msgstr ""
 
 #: includes/class-guloli-admin.php:626
-#: includes/class-guloli-admin.php:1256
+#: includes/class-guloli-admin.php:1257
 msgid "Button Text"
 msgstr ""
 
 #: includes/class-guloli-admin.php:644
-#: includes/class-guloli-admin.php:1031
-#: includes/class-guloli-admin.php:1323
+#: includes/class-guloli-admin.php:1032
+#: includes/class-guloli-admin.php:1324
 msgid "Links"
 msgstr ""
 
@@ -412,319 +412,323 @@ msgstr ""
 msgid "A description without heading text belongs to the heading above and is hidden if no visible link follows before the next heading."
 msgstr ""
 
-#: includes/class-guloli-admin.php:656
+#: includes/class-guloli-admin.php:650
+msgid "Above the first heading, it introduces the whole list."
+msgstr ""
+
+#: includes/class-guloli-admin.php:657
 msgid "Manage links"
 msgstr ""
 
-#: includes/class-guloli-admin.php:664
+#: includes/class-guloli-admin.php:665
 msgid "Add Link"
 msgstr ""
 
-#: includes/class-guloli-admin.php:669
+#: includes/class-guloli-admin.php:670
 msgid "Add Heading"
 msgstr ""
 
-#: includes/class-guloli-admin.php:681
-#: includes/class-guloli-admin.php:1326
+#: includes/class-guloli-admin.php:682
+#: includes/class-guloli-admin.php:1327
 msgid "Open links in a new tab"
 msgstr ""
 
-#: includes/class-guloli-admin.php:697
+#: includes/class-guloli-admin.php:698
 msgid "Blog Posts"
 msgstr ""
 
-#: includes/class-guloli-admin.php:699
+#: includes/class-guloli-admin.php:700
 msgid "Show your latest blog posts as link buttons below the links. New posts appear automatically."
 msgstr ""
 
-#: includes/class-guloli-admin.php:704
+#: includes/class-guloli-admin.php:705
 msgid "Blog section"
 msgstr ""
 
-#: includes/class-guloli-admin.php:715
+#: includes/class-guloli-admin.php:716
 msgid "Show the latest blog posts"
 msgstr ""
 
-#: includes/class-guloli-admin.php:725
+#: includes/class-guloli-admin.php:726
 msgid "Number of posts"
 msgstr ""
 
-#: includes/class-guloli-admin.php:737
+#: includes/class-guloli-admin.php:738
 msgid "Between 1 and 20. The newest posts come first."
 msgstr ""
 
-#: includes/class-guloli-admin.php:742
+#: includes/class-guloli-admin.php:743
 msgid "Section heading"
 msgstr ""
 
-#: includes/class-guloli-admin.php:749
+#: includes/class-guloli-admin.php:750
 msgctxt "default heading of the blog section"
 msgid "Blog"
 msgstr ""
 
-#: includes/class-guloli-admin.php:757
+#: includes/class-guloli-admin.php:758
 msgid "Post links"
 msgstr ""
 
-#: includes/class-guloli-admin.php:766
-#: includes/class-guloli-admin.php:1330
+#: includes/class-guloli-admin.php:767
+#: includes/class-guloli-admin.php:1331
 msgid "Open blog post links in a new tab"
 msgstr ""
 
-#: includes/class-guloli-admin.php:781
+#: includes/class-guloli-admin.php:782
 msgid "Legal"
 msgstr ""
 
-#: includes/class-guloli-admin.php:783
+#: includes/class-guloli-admin.php:784
 msgid "Optional links shown in the page footer above \"Powered by\". Leave blank to hide."
 msgstr ""
 
-#: includes/class-guloli-admin.php:788
-#: includes/class-guloli-admin.php:1343
+#: includes/class-guloli-admin.php:789
+#: includes/class-guloli-admin.php:1344
 msgid "Imprint URL (Impressum)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:804
-#: includes/class-guloli-admin.php:1347
+#: includes/class-guloli-admin.php:805
+#: includes/class-guloli-admin.php:1348
 msgid "Privacy Policy URL (Datenschutzerklärung)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:823
+#: includes/class-guloli-admin.php:824
 msgid "SEO"
 msgstr ""
 
-#: includes/class-guloli-admin.php:826
+#: includes/class-guloli-admin.php:827
 msgid "Search Engines"
 msgstr ""
 
-#: includes/class-guloli-admin.php:835
-#: includes/class-guloli-admin.php:1351
+#: includes/class-guloli-admin.php:836
+#: includes/class-guloli-admin.php:1352
 msgid "Exclude this page from search engines (noindex)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:838
+#: includes/class-guloli-admin.php:839
 msgid "Adds a noindex tag to the page. Use this if you prefer the page not to appear in Google or Bing results."
 msgstr ""
 
-#: includes/class-guloli-admin.php:843
+#: includes/class-guloli-admin.php:844
 msgid "Performance"
 msgstr ""
 
-#: includes/class-guloli-admin.php:852
+#: includes/class-guloli-admin.php:853
 msgid "Clean mode: do not load other plugins' and the theme's styles and scripts on this page"
 msgstr ""
 
-#: includes/class-guloli-admin.php:855
+#: includes/class-guloli-admin.php:856
 msgid "Only this plugin's files and the admin bar stay. Turn this off if analytics or a consent tool stops working."
 msgstr ""
 
-#: includes/class-guloli-admin.php:866
+#: includes/class-guloli-admin.php:867
 msgid "Save Settings"
 msgstr ""
 
-#: includes/class-guloli-admin.php:876
+#: includes/class-guloli-admin.php:877
 msgid "Buy me a coffee (opens in new tab)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:877
+#: includes/class-guloli-admin.php:878
 msgid "Buy me a coffee"
-msgstr ""
-
-#: includes/class-guloli-admin.php:918
-#: includes/class-guloli-admin.php:1263
-msgid "Below profile photo"
 msgstr ""
 
 #: includes/class-guloli-admin.php:919
 #: includes/class-guloli-admin.php:1264
-msgid "Below main links"
+msgid "Below profile photo"
 msgstr ""
 
-#: includes/class-guloli-admin.php:922
-#: includes/class-guloli-admin.php:1267
-msgid "Small"
+#: includes/class-guloli-admin.php:920
+#: includes/class-guloli-admin.php:1265
+msgid "Below main links"
 msgstr ""
 
 #: includes/class-guloli-admin.php:923
 #: includes/class-guloli-admin.php:1268
-msgid "Medium"
+msgid "Small"
 msgstr ""
 
 #: includes/class-guloli-admin.php:924
 #: includes/class-guloli-admin.php:1269
-msgid "Large"
+msgid "Medium"
 msgstr ""
 
-#: includes/class-guloli-admin.php:927
-#: includes/class-guloli-admin.php:1272
-msgid "Monochrome (matches the text color)"
+#: includes/class-guloli-admin.php:925
+#: includes/class-guloli-admin.php:1270
+msgid "Large"
 msgstr ""
 
 #: includes/class-guloli-admin.php:928
 #: includes/class-guloli-admin.php:1273
-msgid "Brand colors"
+msgid "Monochrome (matches the text color)"
 msgstr ""
 
 #: includes/class-guloli-admin.php:929
 #: includes/class-guloli-admin.php:1274
+msgid "Brand colors"
+msgstr ""
+
+#: includes/class-guloli-admin.php:930
+#: includes/class-guloli-admin.php:1275
 msgid "Custom color"
 msgstr ""
 
-#: includes/class-guloli-admin.php:933
-#: includes/class-guloli-admin.php:1336
+#: includes/class-guloli-admin.php:934
+#: includes/class-guloli-admin.php:1337
 msgid "Social Links"
 msgstr ""
 
-#: includes/class-guloli-admin.php:935
+#: includes/class-guloli-admin.php:936
 msgid "Show your social profiles as a compact row of icons. Only platforms with a URL are shown."
 msgstr ""
 
-#: includes/class-guloli-admin.php:940
+#: includes/class-guloli-admin.php:941
 msgid "Social icons"
 msgstr ""
 
-#: includes/class-guloli-admin.php:950
+#: includes/class-guloli-admin.php:951
 msgid "Show the social icon row"
 msgstr ""
 
-#: includes/class-guloli-admin.php:960
-#: includes/class-guloli-admin.php:963
-#: includes/class-guloli-admin.php:1278
+#: includes/class-guloli-admin.php:961
+#: includes/class-guloli-admin.php:964
+#: includes/class-guloli-admin.php:1279
 msgid "Position"
 msgstr ""
 
-#: includes/class-guloli-admin.php:980
-#: includes/class-guloli-admin.php:983
-#: includes/class-guloli-admin.php:1282
+#: includes/class-guloli-admin.php:981
+#: includes/class-guloli-admin.php:984
+#: includes/class-guloli-admin.php:1283
 msgid "Icon size"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1000
-#: includes/class-guloli-admin.php:1003
-#: includes/class-guloli-admin.php:1286
+#: includes/class-guloli-admin.php:1001
+#: includes/class-guloli-admin.php:1004
+#: includes/class-guloli-admin.php:1287
 msgid "Icon color"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1018
-#: includes/class-guloli-admin.php:1292
+#: includes/class-guloli-admin.php:1019
+#: includes/class-guloli-admin.php:1293
 msgid "Custom icon color"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1040
+#: includes/class-guloli-admin.php:1041
 msgid "Open in a new tab"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1047
+#: includes/class-guloli-admin.php:1048
 msgid "Your social links"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1049
+#: includes/class-guloli-admin.php:1050
 msgid "Drag rows to reorder the icons. Uncheck \"Show\" to hide an icon without deleting it. Rows without a URL are not saved."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1051
+#: includes/class-guloli-admin.php:1052
 msgid "Social links"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1052
+#: includes/class-guloli-admin.php:1053
 msgid "No social links yet. Add a platform below."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1055
+#: includes/class-guloli-admin.php:1056
 msgid "Add a platform"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1112
+#: includes/class-guloli-admin.php:1113
 msgid "Style presets"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1115
+#: includes/class-guloli-admin.php:1116
 msgid "Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1163
+#: includes/class-guloli-admin.php:1164
 msgid "Yes"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1164
+#: includes/class-guloli-admin.php:1165
 msgid "No"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1165
+#: includes/class-guloli-admin.php:1166
 msgid "Not set"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1192
-#: includes/class-guloli-admin.php:1207
+#: includes/class-guloli-admin.php:1193
+#: includes/class-guloli-admin.php:1208
 msgid "Background image"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1197
+#: includes/class-guloli-admin.php:1198
 msgid "Overlay"
 msgstr ""
 
 #. translators: %d: overlay opacity in percent.
-#: includes/class-guloli-admin.php:1200
+#: includes/class-guloli-admin.php:1201
 #, php-format
 msgid "Dark, %d%% opacity"
 msgstr ""
 
 #. translators: %d: overlay opacity in percent.
-#: includes/class-guloli-admin.php:1202
+#: includes/class-guloli-admin.php:1203
 #, php-format
 msgid "Light, %d%% opacity"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1209
+#: includes/class-guloli-admin.php:1210
 msgid "Missing: the fallback color is shown instead."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1214
+#: includes/class-guloli-admin.php:1215
 msgid "Background Color (fallback)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1298
+#: includes/class-guloli-admin.php:1299
 msgid "Open social links in a new tab"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1340
+#: includes/class-guloli-admin.php:1341
 msgid "Legal and SEO"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1355
+#: includes/class-guloli-admin.php:1356
 msgid "Clean mode"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1502
-#: includes/class-guloli-admin.php:1504
+#: includes/class-guloli-admin.php:1503
+#: includes/class-guloli-admin.php:1505
 msgid "Design & technical settings (managed by administrators)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1506
+#: includes/class-guloli-admin.php:1507
 msgid "These settings can only be changed by administrators. You see the current values here for reference."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1511
+#: includes/class-guloli-admin.php:1512
 msgid "Approximate preview. \"View page\" shows the real page."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1575
+#: includes/class-guloli-admin.php:1576
 msgid "View page (opens in new tab)"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1576
+#: includes/class-guloli-admin.php:1577
 msgid "View page"
 msgstr ""
 
-#: includes/class-guloli-admin.php:1584
+#: includes/class-guloli-admin.php:1585
 msgid "Select a page above and save the settings to view it."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1586
+#: includes/class-guloli-admin.php:1587
 msgid "The selected page no longer exists. Select another page and save the settings."
 msgstr ""
 
-#: includes/class-guloli-admin.php:1588
+#: includes/class-guloli-admin.php:1589
 msgid "Publish the selected page to view it."
 msgstr ""
 
@@ -752,17 +756,17 @@ msgstr ""
 msgid "Glass"
 msgstr ""
 
-#: includes/class-guloli-settings.php:225
+#: includes/class-guloli-settings.php:232
 msgid "Go to website"
 msgstr ""
 
 #. translators: %s: profile name
-#: includes/class-guloli-settings.php:227
+#: includes/class-guloli-settings.php:234
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: includes/class-guloli-settings.php:322
+#: includes/class-guloli-settings.php:329
 msgid "The logo link was not saved. Enter a web address that starts with http:// or https://. \"No link\" is selected for now."
 msgstr ""
 

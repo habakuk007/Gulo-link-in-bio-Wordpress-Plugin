@@ -647,6 +647,7 @@ class GULOLI_Admin {
 						<?php esc_html_e( 'A heading is only shown when a visible link follows it.', 'gulo-link-in-bio' ); ?>
 						<?php esc_html_e( 'A heading can have a description; keep it short.', 'gulo-link-in-bio' ); ?>
 						<?php esc_html_e( 'A description without heading text belongs to the heading above and is hidden if no visible link follows before the next heading.', 'gulo-link-in-bio' ); ?>
+						<?php esc_html_e( 'Above the first heading, it introduces the whole list.', 'gulo-link-in-bio' ); ?>
 					</p>
 
 					<div
