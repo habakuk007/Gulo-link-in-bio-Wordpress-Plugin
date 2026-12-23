@@ -230,7 +230,7 @@ class GULOLI_Admin {
 		<div class="wrap lib-admin-wrap">
 			<h1><?php esc_html_e( 'Gulo Link-in-Bio', 'gulo-link-in-bio' ); ?></h1>
 
-			<?php settings_errors( GULOLI_Settings::OPTION_SETTINGS ); ?>
+			<?php settings_errors(); ?>
 
 			<p class="lib-docs-link">
 				<a
