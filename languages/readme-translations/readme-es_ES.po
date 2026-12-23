@@ -35,7 +35,7 @@ msgstr "Sí. Cuando Yoast SEO está activo, el plugin se conecta a los filtros d
 
 #. Found in faq paragraph.
 msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold by default; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
-msgstr "Los administradores y editores pueden abrir la página de ajustes. Ambos perfiles tienen la capacidad <code>guloli_manage_settings</code> y pueden editar el contenido (nombre del perfil, bio e imagen, enlaces, enlaces sociales y sección del blog). Los ajustes de diseño y técnicos requieren la capacidad <code>guloli_manage_design</code>, que por defecto solo tienen los administradores; los editores los ven como un resumen de solo lectura. Los autores, colaboradores y suscriptores no pueden acceder a los ajustes."
+msgstr "Los administradores y editores pueden abrir la página de ajustes. Ambos roles tienen la capacidad <code>guloli_manage_settings</code> y pueden editar el contenido (nombre del perfil, bio e imagen, enlaces, enlaces sociales y sección del blog). Los ajustes de diseño y técnicos requieren la capacidad <code>guloli_manage_design</code>, que por defecto solo tienen los administradores; los editores los ven como un resumen de solo lectura. Los autores, colaboradores y suscriptores no pueden acceder a los ajustes."
 
 #. Found in faq header.
 msgid "Where is the documentation?"
@@ -99,7 +99,7 @@ msgstr "No. El plugin no establece cookies y no carga nada de otro sitio en la p
 
 #. Found in faq paragraph.
 msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from all roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
-msgstr "Al desactivar el plugin se conservan tus ajustes. Al borrarlo en <strong>Plugins</strong> se eliminan los ajustes guardados (perfil, colores, enlaces e iconos sociales) y las capacidades <code>guloli_manage_settings</code> y <code>guloli_manage_design</code> de todos los perfiles. Las imágenes que hayas subido permanecen en tu biblioteca de medios, y la página de WordPress que creaste no se borra."
+msgstr "Al desactivar el plugin se conservan tus ajustes. Al borrarlo en <strong>Plugins</strong> se eliminan los ajustes guardados (perfil, colores, enlaces e iconos sociales) y las capacidades <code>guloli_manage_settings</code> y <code>guloli_manage_design</code> de todos los roles. Las imágenes que hayas subido permanecen en tu biblioteca de medios, y la página de WordPress que creaste no se borra."
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
@@ -374,7 +374,7 @@ msgstr "Cambiado: actualizadas las traducciones al alemán, francés, español y
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Added: Developers can give more roles the <code>guloli_manage_design</code> capability with the <code>guloli_design_roles</code> filter."
-msgstr "Añadido: los desarrolladores pueden dar la capacidad <code>guloli_manage_design</code> a más perfiles con el filtro <code>guloli_design_roles</code>."
+msgstr "Añadido: los desarrolladores pueden dar la capacidad <code>guloli_manage_design</code> a más roles con el filtro <code>guloli_design_roles</code>."
 
 #. Found in changelog list item.
 #, gp-priority: low

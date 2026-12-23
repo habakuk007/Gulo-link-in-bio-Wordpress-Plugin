@@ -35,7 +35,7 @@ msgstr "Ja. Wenn Yoast SEO aktiv ist, nutzt das Plugin die Filter von Yoast (Tit
 
 #. Found in faq paragraph.
 msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold by default; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
-msgstr "Administratoren und Redakteure können die Einstellungsseite öffnen. Beide Rollen haben die Berechtigung <code>guloli_manage_settings</code> und können die Inhalte bearbeiten (Profilname, Bio und Bild, Links, Social-Links, Blog-Bereich). Design- und technische Einstellungen erfordern die Berechtigung <code>guloli_manage_design</code>, die standardmäßig nur Administratoren haben. Redakteure sehen diese Einstellungen als schreibgeschützte Übersicht. Autoren, Mitarbeiter und Abonnenten haben keinen Zugriff auf die Einstellungen."
+msgstr "Administratoren und Redakteure können die Einstellungsseite öffnen. Beide Rollen haben die Berechtigung <code>guloli_manage_settings</code> und können die Inhalte bearbeiten (Profilname, Bio und Bild, Links, Social-Links, Blog-Abschnitt). Design- und technische Einstellungen erfordern die Berechtigung <code>guloli_manage_design</code>, die standardmäßig nur Administratoren haben. Redakteure sehen diese Einstellungen als schreibgeschützte Übersicht. Autoren, Mitarbeiter und Abonnenten haben keinen Zugriff auf die Einstellungen."
 
 #. Found in faq header.
 msgid "Where is the documentation?"
@@ -384,7 +384,7 @@ msgstr "Hinzugefügt: Optionale kurze Beschreibung unter einer Zwischenüberschr
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, \"Logo link\"). The link opens in the same tab; default is no link."
-msgstr "Hinzugefügt: Das Profilbild (Logo) kann auf Ihre Startseite oder eine eigene URL verlinken (Abschnitt „Profil“, „Logo-Link“). Der Link öffnet im selben Tab; standardmäßig ist kein Link gesetzt."
+msgstr "Hinzugefügt: Das Profilbild (Logo) kann auf Ihre Homepage oder eine individuelle URL verlinken (Abschnitt „Profil“, „Logo-Link“). Der Link öffnet im selben Tab; standardmäßig ist kein Link gesetzt."
 
 #. Found in changelog list item.
 #, gp-priority: low

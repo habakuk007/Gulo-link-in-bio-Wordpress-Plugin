@@ -14,7 +14,7 @@ msgstr ""
 #. Short description.
 #, gp-priority: high
 msgid "A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes."
-msgstr "Une page link-in-bio auto-hébergée pour WordPress : votre domaine, sans abonnement ni suivi tiers. Attribuez le modèle à n’importe quelle page. Sans shortcodes."
+msgstr "Une page link-in-bio auto-hébergée pour WordPress : votre domaine, sans abonnement ni suivi tiers. Attribuez le modèle à n’importe quelle page. Sans codes courts."
 
 #. Plugin name.
 #, gp-priority: high
@@ -95,7 +95,7 @@ msgstr "Utilisez le CSS additionnel de WordPress (Apparence &gt; Personnaliser &
 
 #. Found in faq paragraph.
 msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
-msgstr "Non. L’extension ne dépose aucun cookie et ne charge rien depuis un autre site sur la page link-in-bio : ni CDN, ni polices externes, et les icônes sont intégrées. Votre serveur web peut toujours écrire ses journaux d’accès habituels ; cela échappe au contrôle de l’extension. Les cookies d’autres extensions qui s’exécutent sur la page, comme une extension d’analyse, ne sont pas concernés."
+msgstr "Non. L’extension ne dépose aucun cookie et ne charge rien depuis un autre site sur la page link-in-bio : ni CDN, ni polices externes, et les icônes sont intégrées. Votre serveur web peut toujours écrire ses journaux d’accès habituels ; cela échappe au contrôle de l’extension. Les cookies d’autres extensions qui s’exécutent sur la page, comme une extension de statistiques, ne sont pas concernés."
 
 #. Found in faq paragraph.
 msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from all roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
@@ -147,7 +147,7 @@ msgstr "<strong>Sans limites</strong> — liens illimités, sous-titres, plus de
 
 #. Found in description list item.
 msgid "<strong>Your own domain</strong> — the page lives on your WordPress site, under your address, with your own SEO and analytics tools."
-msgstr "<strong>Votre propre domaine</strong> — la page vit sur votre site WordPress, à votre adresse, avec vos propres outils SEO et d’analyse."
+msgstr "<strong>Votre propre domaine</strong> — la page vit sur votre site WordPress, à votre adresse, avec vos propres outils SEO et de statistiques."
 
 #. Found in description list item.
 msgid "<strong>Privacy</strong> — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin."
@@ -219,7 +219,7 @@ msgstr "La page apparaît-elle dans les résultats de recherche ?"
 
 #. Found in faq header.
 msgid "Does it work with Matomo / other analytics?"
-msgstr "Fonctionne-t-elle avec Matomo ou d’autres outils d’analyse ?"
+msgstr "Fonctionne-t-elle avec Matomo ou d’autres outils de statistiques ?"
 
 #. Found in faq header.
 msgid "Does it work with caching plugins?"
@@ -231,7 +231,7 @@ msgstr "Fonctionne-t-elle avec Yoast SEO ?"
 
 #. Found in faq header.
 msgid "Which user roles can edit the settings?"
-msgstr "Quels rôles d’utilisateur peuvent modifier les réglages ?"
+msgstr "Quels rôles de compte peuvent modifier les réglages ?"
 
 #. Found in faq header.
 msgid "Can I use it on more than one page?"
@@ -364,7 +364,7 @@ msgstr "La page de profil réelle sur le site, telle que la voit un visiteur (af
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: The settings page now confirms a save with the \"Settings saved\" notice."
-msgstr "Correction : la page de réglages confirme désormais l’enregistrement avec le message « Réglages enregistrés »."
+msgstr "Correction : la page de réglages confirme désormais l’enregistrement avec la notification « Réglages enregistrés »."
 
 #. Found in changelog list item.
 #, gp-priority: low
