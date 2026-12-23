@@ -58,7 +58,7 @@ add_action(
 
 Nota: al desactivar o eliminar el plugin ambas capacidades se quitan a todos los roles, también una que hayas añadido tú. Para quitarla a un rol mientras el plugin sigue activo, usa `$role->remove_cap( 'guloli_manage_settings' )`.
 
-Para quitar el acceso a los editores, quita la capacidad al rol `editor`. El plugin la concede de nuevo en la próxima activación, no en cada carga de página (solo se vuelve a comprobar el rol Administrador).
+Para quitar el acceso a los editores, quita la capacidad al rol `editor`. El plugin la concede de nuevo en la próxima activación, no en cada carga de página (en la carga de página `guloli_manage_settings` solo se vuelve a comprobar para los administradores).
 
 Los editores pueden editar el contenido de la página link in bio (nombre del perfil, bio, imagen, enlaces e iconos sociales), pero no su diseño. La página en sí (estado de publicación, plantilla, eliminación) es una página normal de WordPress y sigue los permisos habituales de las páginas.
 
@@ -157,7 +157,7 @@ Para un plugin SEO que la detección no conozca (por ejemplo Slim SEO o SmartCra
 
 ## Filtros que ofrece el plugin
 
-El plugin tiene dos filtros. No tiene acciones propias.
+El plugin no tiene acciones propias. Aquí se describen los filtros que necesitan la mayoría de los sitios.
 
 ### `guloli_social_platforms`
 
@@ -234,6 +234,16 @@ Cualquier otro valor se ignora y se usa el valor detectado.
 // Slim SEO o SmartCrawl imprimen las etiquetas: evita los duplicados.
 add_filter( 'guloli_social_meta_seo_plugin', fn() => 'other' );
 ```
+
+### `guloli_design_roles`
+
+Filtra los roles que reciben `guloli_manage_design` (desde la 1.1.0). `$roles` es una lista de slugs de rol, por defecto `array( 'administrator' )`.
+
+```php
+apply_filters( 'guloli_design_roles', array $roles ): array
+```
+
+Hay un ejemplo en [Dar acceso al diseño a un rol](#dar-acceso-al-diseño-a-un-rol).
 
 ## Hooks de WordPress y de terceros que usa el plugin
 

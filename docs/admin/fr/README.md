@@ -58,7 +58,7 @@ add_action(
 
 Remarque : la désactivation ou la suppression de l’extension retire les deux capacités à tous les rôles, y compris une capacité que vous avez ajoutée vous-même. Pour la retirer à un rôle tant que l’extension reste active, utilisez `$role->remove_cap( 'guloli_manage_settings' )`.
 
-Pour retirer l’accès aux éditeurs, supprimez la capacité du rôle `editor`. L’extension la rétablit à la prochaine activation, et non à chaque chargement de page (seul le rôle Administrateur est revérifié).
+Pour retirer l’accès aux éditeurs, supprimez la capacité du rôle `editor`. L’extension la rétablit à la prochaine activation, et non à chaque chargement de page (au chargement d’une page, `guloli_manage_settings` n’est revérifiée que pour les administrateurs).
 
 Les éditeurs peuvent modifier le contenu de la page link in bio (nom du profil, bio, image, liens et icônes sociales), mais pas son design. La page elle-même (état de publication, modèle, suppression) est une page WordPress ordinaire et suit les autorisations habituelles des pages.
 
@@ -157,7 +157,7 @@ Pour une extension SEO que la détection ne connaît pas (par exemple Slim SEO o
 
 ## Filtres fournis par l’extension
 
-L’extension fournit deux filtres. Elle ne fournit aucune action personnalisée.
+L’extension ne fournit aucune action personnalisée. Les filtres dont la plupart des sites ont besoin sont décrits ici.
 
 ### `guloli_social_platforms`
 
@@ -234,6 +234,16 @@ Toute autre valeur est ignorée et la valeur détectée est utilisée.
 // Slim SEO ou SmartCrawl affiche les balises : évitez les doublons.
 add_filter( 'guloli_social_meta_seo_plugin', fn() => 'other' );
 ```
+
+### `guloli_design_roles`
+
+Filtre les rôles qui reçoivent `guloli_manage_design` (depuis la 1.1.0). `$roles` est une liste d’identifiants de rôles, par défaut `array( 'administrator' )`.
+
+```php
+apply_filters( 'guloli_design_roles', array $roles ): array
+```
+
+Voir un exemple dans [Donner à un rôle l’accès au design](#donner-à-un-rôle-laccès-au-design).
 
 ## Hooks WordPress et tiers utilisés par l’extension
 

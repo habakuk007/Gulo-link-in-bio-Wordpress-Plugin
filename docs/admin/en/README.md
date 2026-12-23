@@ -58,7 +58,7 @@ add_action(
 
 Note: deactivating or deleting the plugin removes both capabilities from all roles, including a capability you added yourself. To take it away from a role while the plugin stays active, use `$role->remove_cap( 'guloli_manage_settings' )`.
 
-To take the access away from Editors, remove the capability from the role `editor`. The plugin grants it again on the next activation, not on every page load (only the Administrator role is re-checked).
+To take the access away from Editors, remove the capability from the role `editor`. The plugin grants it again on the next activation, not on every page load (on page load `guloli_manage_settings` is only re-checked for Administrators).
 
 Editors can edit the content of the link-in-bio page (profile name, bio, image, links and social icons) but not its design. The page itself (publish state, template, delete) is a normal WordPress page and follows the usual page permissions.
 
@@ -157,7 +157,7 @@ For an SEO plugin the detection does not know (for example Slim SEO or SmartCraw
 
 ## Filters provided by the plugin
 
-The plugin has two filters. It has no custom actions.
+The plugin has no custom actions. The filters most sites need are described here.
 
 ### `guloli_social_platforms`
 
@@ -234,6 +234,16 @@ Any other value is ignored and the detected value is used.
 // Slim SEO or SmartCrawl prints the tags: stop the duplicates.
 add_filter( 'guloli_social_meta_seo_plugin', fn() => 'other' );
 ```
+
+### `guloli_design_roles`
+
+Filters the roles that get `guloli_manage_design` (since 1.1.0). `$roles` is a list of role slugs, default `array( 'administrator' )`.
+
+```php
+apply_filters( 'guloli_design_roles', array $roles ): array
+```
+
+See [Give a role design access](#give-a-role-design-access) for an example.
 
 ## WordPress and third-party hooks the plugin uses
 

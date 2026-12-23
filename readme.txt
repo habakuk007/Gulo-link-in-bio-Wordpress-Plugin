@@ -89,7 +89,7 @@ Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the pa
 
 = Which user roles can edit the settings? =
 
-Administrators and Editors can open the settings page. Both roles hold the `guloli_manage_settings` capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the `guloli_manage_design` capability, which only Administrators hold; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings.
+Administrators and Editors can open the settings page. Both roles hold the `guloli_manage_settings` capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the `guloli_manage_design` capability, which only Administrators hold by default; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings.
 
 = Does it work with Yoast SEO? =
 

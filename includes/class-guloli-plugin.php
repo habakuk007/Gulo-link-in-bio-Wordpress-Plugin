@@ -239,6 +239,8 @@ class GULOLI_Plugin {
 		 * Add the filter when your plugin or theme loads, so that it is in place on
 		 * 'init' and on activation. A role also needs guloli_manage_settings to open
 		 * the settings page. Administrators cannot be removed from the list.
+		 * The grant is stored in the roles table and stays when a role leaves the
+		 * list, so do not make the result depend on the current user or request.
 		 *
 		 * @since 1.1.0
 		 *
