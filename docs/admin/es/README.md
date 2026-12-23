@@ -87,7 +87,7 @@ Todos los datos están en dos filas de la tabla `wp_options`. No les cambies el 
 | Opción | Tipo | Contenido |
 |--------|------|-----------|
 | `guloli_settings` | array | ID de la página, perfil, colores, fondo, estilo de botón, URL legales, SEO, fila de iconos sociales y los enlaces sociales |
-| `guloli_links` | cadena JSON | La lista de enlaces y encabezados: `title`, `url`, `active` (y `type` para los encabezados) |
+| `guloli_links` | cadena JSON | La lista de enlaces y encabezados: `title`, `url`, `active` (y `type` para los encabezados); los encabezados pueden tener una `description` |
 
 El plugin no crea tablas propias ni metadatos de entradas, y no establece cookies ni transients. Cada valor se sanea al guardarse y se escapa al imprimirse.
 

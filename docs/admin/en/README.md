@@ -87,7 +87,7 @@ All data is in two rows of the `wp_options` table. Do not rename them; renaming 
 | Option | Type | Content |
 |--------|------|---------|
 | `guloli_settings` | array | Page ID, profile, colors, background, button style, legal URLs, SEO, social icon row and the social links |
-| `guloli_links` | JSON string | The list of links and headings: `title`, `url`, `active` (and `type` for headings) |
+| `guloli_links` | JSON string | The list of links and headings: `title`, `url`, `active` (and `type` for headings); headings can have a `description` |
 
 The plugin creates no custom tables and no post meta, and sets no cookies or transients. Every value is sanitized when it is saved and escaped when it is printed.
 

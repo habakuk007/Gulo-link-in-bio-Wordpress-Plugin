@@ -87,7 +87,7 @@ Toutes les données se trouvent dans deux lignes de la table `wp_options`. Ne le
 | Option | Type | Contenu |
 |--------|------|---------|
 | `guloli_settings` | tableau | ID de la page, profil, couleurs, arrière-plan, style des boutons, URL légales, SEO, rangée d’icônes sociales et liens sociaux |
-| `guloli_links` | chaîne JSON | La liste des liens et des titres : `title`, `url`, `active` (et `type` pour les titres) |
+| `guloli_links` | chaîne JSON | La liste des liens et des titres : `title`, `url`, `active` (et `type` pour les titres); les intertitres peuvent avoir une `description` |
 
 L’extension ne crée ni table personnalisée ni métadonnée d’article, et ne dépose ni cookie ni transient. Chaque valeur est assainie à l’enregistrement et échappée à l’affichage.
 

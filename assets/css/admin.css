@@ -154,6 +154,17 @@
 	white-space: nowrap;
 }
 
+.lib-link-fields label.lib-heading-description-label {
+	flex-basis: 100%;
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.lib-heading-description-field {
+	width: 100%;
+	font-size: 0.875rem;
+}
+
 .lib-remove-link {
 	flex-shrink: 0;
 	padding: 0.25rem 0.5rem !important;

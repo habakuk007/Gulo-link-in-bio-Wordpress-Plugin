@@ -392,13 +392,14 @@
 	}
 
 	/**
-	 * Builds a heading-row jQuery element (title only, no URL).
+	 * Builds a heading-row jQuery element (title and optional description, no URL).
 	 *
-	 * @param {string}  title  Heading text.
-	 * @param {boolean} active Whether the heading is shown.
+	 * @param {string}  title       Heading text.
+	 * @param {boolean} active      Whether the heading is shown.
+	 * @param {string}  description Optional text under the heading.
 	 * @return {jQuery} The constructed row element.
 	 */
-	function buildHeadingRow( title, active ) {
+	function buildHeadingRow( title, active, description ) {
 		const $row = buildLinkRow( title, '', active );
 		const $fields = $row.find( '.lib-link-fields' );
 
@@ -413,6 +414,16 @@
 				class: 'lib-heading-badge',
 				text: i18n.headingBadge || 'Heading',
 			} )
+		);
+		const $description = $( '<textarea>', {
+			class: 'lib-heading-description-field',
+			rows: 2,
+		} ).val( description || '' );
+		$fields.find( '.lib-link-title' ).after(
+			$( '<label>', { class: 'lib-heading-description-label' } ).append(
+				$( '<span>', { text: i18n.headingDescription || 'Description (optional)' } ),
+				$description
+			)
 		);
 		$row.find( '.lib-remove-link' ).attr(
 			'aria-label',
@@ -429,7 +440,7 @@
 	 */
 	function buildRow( item ) {
 		if ( 'heading' === item.type ) {
-			return buildHeadingRow( item.title, item.active );
+			return buildHeadingRow( item.title, item.active, item.description );
 		}
 		return buildLinkRow( item.title, item.url, item.active );
 	}
@@ -454,7 +465,7 @@
 	// ── Add heading ─────────────────────────────────────────────────
 
 	$addHeadingBtn.on( 'click', function() {
-		const $row = buildHeadingRow( '', true );
+		const $row = buildHeadingRow( '', true, '' );
 		$linksList.append( $row );
 		refreshLinkMoves();
 		$row.find( '.lib-link-title' ).trigger( 'focus' );
@@ -487,9 +498,14 @@
 		if ( title ) {
 			return title;
 		}
-		return 'heading' === $row.attr( 'data-type' )
-			? i18n.untitledHeading || 'Untitled heading'
-			: i18n.untitledLink || 'Untitled link';
+		if ( 'heading' !== $row.attr( 'data-type' ) ) {
+			return i18n.untitledLink || 'Untitled link';
+		}
+		const description = ( $row.find( '.lib-heading-description-field' ).val() || '' ).replace( /\s+/g, ' ' ).trim();
+		if ( description ) {
+			return description.length > 30 ? Array.from( description ).slice( 0, 30 ).join( '' ) + '…' : description;
+		}
+		return i18n.untitledHeading || 'Untitled heading';
 	}
 
 	const refreshLinkMoves = initMovable(
@@ -498,7 +514,7 @@
 		getLinkName,
 		$linksStatus
 	);
-	$linksList.on( 'input', '.lib-link-title', function() {
+	$linksList.on( 'input', '.lib-link-title, .lib-heading-description-field', function() {
 		const $row = $( this ).closest( '.lib-link-row' );
 		refreshMoveButtons( $row, getLinkName( $row ) );
 	} );
@@ -515,6 +531,7 @@
 				links.push( {
 					type: 'heading',
 					title: $r.find( '.lib-link-title' ).val().trim(),
+					description: $r.find( '.lib-heading-description-field' ).val().trim(),
 					active: $r.find( '.lib-link-active' ).is( ':checked' ),
 				} );
 				return;
