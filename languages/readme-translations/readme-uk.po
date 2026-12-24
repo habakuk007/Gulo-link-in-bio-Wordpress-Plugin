@@ -14,7 +14,7 @@ msgstr ""
 #. Short description.
 #, gp-priority: high
 msgid "A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes."
-msgstr "Самостійно розміщувана сторінка link-in-bio для WordPress: ваш домен, без підписки та стороннього відстеження. Призначте шаблон будь-якій сторінці. Без шорткодів."
+msgstr "Сторінка link-in-bio для WordPress на власному хостингу: ваш домен, без підписки та стороннього відстеження. Призначте шаблон будь-якій сторінці. Без шорткодів."
 
 #. Plugin name.
 #, gp-priority: high
@@ -34,8 +34,8 @@ msgid "Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters 
 msgstr "Так. Коли Yoast SEO активний, плагін під’єднується до фільтрів самого Yoast (заголовок, опис, теги Open Graph і Twitter, robots), а не виводить конкуруючі HTML-теги. Дублікатів метатегів немає, а SEO-заголовок, опис чи зображення для соцмереж, задані для сторінки в Yoast, мають перевагу. Якщо на сторінці немає такого зображення чи головного зображення, замість стандартного зображення Yoast для всього сайту використовується зображення профілю."
 
 #. Found in faq paragraph.
-msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
-msgstr "Сторінку налаштувань можуть відкривати адміністратори та редактори. Обидві ролі мають дозвіл <code>guloli_manage_settings</code> і можуть редагувати вміст (ім’я профілю, біо та зображення, посилання, соціальні посилання, розділ блогу). Для налаштувань дизайну та технічних налаштувань потрібен дозвіл <code>guloli_manage_design</code>, який мають лише адміністратори; редактори бачать їх як зведення лише для читання. Автори, учасники та підписники не мають доступу до налаштувань."
+msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold by default; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
+msgstr "Сторінку налаштувань можуть відкривати адміністратори та редактори. Обидві ролі мають дозвіл <code>guloli_manage_settings</code> і можуть редагувати вміст (ім’я профілю, біо та зображення, посилання, соціальні посилання, розділ блогу). Для налаштувань дизайну та технічних налаштувань потрібен дозвіл <code>guloli_manage_design</code>, який типово мають лише адміністратори; редактори бачать їх як зведення лише для читання. Автори, учасники та підписники не мають доступу до налаштувань."
 
 #. Found in faq header.
 msgid "Where is the documentation?"
@@ -63,7 +63,7 @@ msgstr "<strong>Останні дописи блогу</strong> — за баж�
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen with the social icon row and the Blog section showing the latest posts."
-msgstr "Опублікована сторінка профілю на екрані мобільного пристрою з рядком соціальних значків і розділом блогу з останніми дописами."
+msgstr "Опублікована сторінка профілю на екрані мобільного пристрою з рядком соціальних іконок і розділом блогу з останніми дописами."
 
 #. Screenshot description.
 msgid "The settings page as an Editor sees it: profile and links can be edited, design and technical settings are managed by administrators."
@@ -79,7 +79,7 @@ msgstr "Менеджер посилань із перемикачами акти
 
 #. Screenshot description.
 msgid "The Appearance settings — one-click style presets (Dark, Light, Minimal, Colorful, Glass), background type (gradient, solid color or Media Library image), and button style and colors."
-msgstr "Налаштування вигляду — готові стилі в один клік (Темна, Світла, Мінімалістична, Кольорова, Скло), тип фону (градієнт, суцільний колір або зображення з медіатеки), стиль і кольори кнопок."
+msgstr "Налаштування вигляду — готові стилі в один клік (Темна, Світла, Мінімалістична, Кольорова, Скло), тип фону (градієнт, суцільний колір або зображення з бібліотеки медіа), стиль і кольори кнопок."
 
 #. Screenshot description.
 msgid "The Gulo Link-in-Bio settings page — Documentation link, Page selection and Profile section."
@@ -95,11 +95,11 @@ msgstr "Скористайтеся власними додатковими ст�
 
 #. Found in faq paragraph.
 msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
-msgstr "Ні. Плагін не встановлює cookie і не завантажує нічого з іншого сайту на сторінці link-in-bio: ні CDN, ні зовнішніх шрифтів, а значки входять до складу плагіна. Ваш вебсервер усе ж може вести звичайні журнали доступу; це поза контролем плагіна. Cookie інших плагінів, що працюють на сторінці, наприклад плагіна аналітики, це не стосується."
+msgstr "Ні. Плагін не встановлює cookie і не завантажує нічого з іншого сайту на сторінці link-in-bio: ні CDN, ні зовнішніх шрифтів, а іконки входять до складу плагіна. Ваш вебсервер усе ж може вести звичайні журнали доступу; це поза контролем плагіна. Cookie інших плагінів, що працюють на сторінці, наприклад плагіна аналітики, це не стосується."
 
 #. Found in faq paragraph.
-msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from the Administrator and Editor roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
-msgstr "Деактивація плагіна зберігає ваші налаштування. Видалення в розділі <strong>Плагіни</strong> прибирає збережені налаштування (профіль, кольори, посилання та соціальні значки) і дозволи <code>guloli_manage_settings</code> та <code>guloli_manage_design</code> з ролей «Адміністратор» і «Редактор». Завантажені вами зображення залишаються в медіатеці, а створена вами сторінка WordPress не видаляється."
+msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from all roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
+msgstr "Деактивація плагіна зберігає ваші налаштування. Видалення в розділі <strong>Плагіни</strong> прибирає збережені налаштування (профіль, кольори, посилання та соціальні іконки) і дозволи <code>guloli_manage_settings</code> та <code>guloli_manage_design</code> з усіх ролей. Завантажені вами зображення залишаються в бібліотеці медіа, а створена вами сторінка WordPress не видаляється."
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
@@ -139,11 +139,11 @@ msgstr "<strong>Дружній до кешу</strong> — очищає стор�
 
 #. Found in description list item.
 msgid "<strong>Social icon row</strong> — 60+ platforms (including the Fediverse) as a compact row of icons, reorderable, in three sizes and color modes"
-msgstr "<strong>Рядок соціальних значків</strong> — понад 60 платформ (зокрема Федіверсу) у компактному рядку значків зі зміною порядку, трьома розмірами та режимами кольору"
+msgstr "<strong>Рядок соціальних іконок</strong> — понад 60 платформ (зокрема Федіверсу) у компактному рядку іконок зі зміною порядку, трьома розмірами та режимами кольору"
 
 #. Found in description list item.
 msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors."
-msgstr "<strong>Без обмежень</strong> — необмежена кількість посилань, підзаголовки, понад 60 значків соцмереж і ваші власні кольори."
+msgstr "<strong>Без обмежень</strong> — необмежена кількість посилань, підзаголовки, понад 60 іконок соцмереж і ваші власні кольори."
 
 #. Found in description list item.
 msgid "<strong>Your own domain</strong> — the page lives on your WordPress site, under your address, with your own SEO and analytics tools."
@@ -151,7 +151,7 @@ msgstr "<strong>Ваш власний домен</strong> — сторінка �
 
 #. Found in description list item.
 msgid "<strong>Privacy</strong> — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin."
-msgstr "<strong>Конфіденційність</strong> — не потрібно створювати обліковий запис, немає cookie, і нічого не завантажується із зовнішнього хоста: значки та стилі входять до складу плагіна."
+msgstr "<strong>Конфіденційність</strong> — не потрібно створювати обліковий запис, немає cookie, і нічого не завантажується із зовнішнього хоста: іконки та стилі входять до складу плагіна."
 
 #. Found in description list item.
 msgid "<strong>Cost</strong> — free, with no paid tier. Every feature is included and the number of links is not limited."
@@ -163,11 +163,11 @@ msgstr "Чому Gulo, а не Linktree?"
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen with the social icon row below the profile photo."
-msgstr "Сторінка профілю на сайті на екрані мобільного пристрою з рядком значків соцмереж під фото профілю."
+msgstr "Сторінка профілю на сайті на екрані мобільного пристрою з рядком іконок соцмереж під фото профілю."
 
 #. Screenshot description.
 msgid "The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles."
-msgstr "Налаштування соціальних посилань — параметри рядка значків (розташування, розмір, колір) і список профілів соцмереж із сортуванням."
+msgstr "Налаштування соціальних посилань — параметри рядка іконок (розташування, розмір, колір) і перелік профілів соцмереж із сортуванням."
 
 #. Found in description list item.
 msgid "<strong>Sub-headings</strong> — add headings between links to group them into sections"
@@ -243,7 +243,7 @@ msgstr "Чи замінює це мою тему?"
 
 #. Found in installation list item.
 msgid "Visit the selected page — it will display the Gulo Link-in-Bio layout."
-msgstr "Відкрийте вибрану сторінку — вона відображатиме макет Gulo Link-in-Bio."
+msgstr "Відкрийте вибрану сторінку — вона відображатиме компонування Gulo Link-in-Bio."
 
 #. Found in installation list item.
 msgid "Click <strong>Save Settings</strong>."
@@ -263,7 +263,7 @@ msgstr "Виберіть <strong>Фон</strong> (градієнт або суц
 
 #. Found in installation list item.
 msgid "Set your <strong>Name</strong>, <strong>Bio / Tagline</strong>, and <strong>Profile Image</strong>."
-msgstr "Задайте <strong>Ім’я</strong>, <strong>Біо / Слоган</strong> та <strong>Зображення профілю</strong>."
+msgstr "Задайте <strong>Ім’я</strong>, <strong>Біо / Ключова фраза</strong> та <strong>Зображення профілю</strong>."
 
 #. Found in installation list item.
 msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."
@@ -311,7 +311,7 @@ msgstr "Плагін подає окрему HTML-сторінку (повніс
 
 #. Found in description paragraph.
 msgid "<strong>Gulo Link-in-Bio</strong> turns a WordPress Page into a dedicated social landing page, without touching your active theme. It is a self-hosted alternative to Linktree and is ideal for social media bios, creator profiles, and landing pages that collect all your important links in one place."
-msgstr "<strong>Gulo Link-in-Bio</strong> перетворює сторінку WordPress на окрему соціальну посадкову сторінку, не чіпаючи вашу активну тему. Це самостійно розміщувана альтернатива Linktree, ідеальна для біографій у соцмережах, профілів авторів і посадкових сторінок, що збирають усі ваші важливі посилання в одному місці."
+msgstr "<strong>Gulo Link-in-Bio</strong> перетворює сторінку WordPress на окрему соціальну посадкову сторінку, не чіпаючи вашу активну тему. Це альтернатива Linktree на власному хостингу, ідеальна для біографій у соцмережах, профілів авторів і посадкових сторінок, що збирають усі ваші важливі посилання в одному місці."
 
 #. Found in description list item.
 msgid "<strong>No third-party tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
@@ -327,7 +327,7 @@ msgstr "<strong>Необмежена кількість посилань</strong
 
 #. Found in description list item.
 msgid "<strong>Profile section</strong> — circular avatar, name, and bio/tagline"
-msgstr "<strong>Розділ профілю</strong> — круглий аватар, ім’я та біографія/слоган"
+msgstr "<strong>Розділ профілю</strong> — круглий аватар, ім’я та біографія/ключова фраза"
 
 #. Found in description list item.
 msgid "Create any WordPress Page, select it in the settings, then publish it."
@@ -363,93 +363,38 @@ msgstr "Сторінка профілю на сайті очима відвід�
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Fixed: The capabilities <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> were also saved to the user profile of the Administrator who first opened the admin after an update, so they stayed after the user was demoted, the plugin deactivated or deleted. They are now kept in the roles only, and leftover entries are removed once on update (administrator request), on deactivation and on uninstall. The update cleanup removes <code>guloli_manage_design</code> from every user that holds it directly, so grant it to a role instead of a single user; <code>guloli_manage_settings</code> is only removed from administrators and editors, so a user with another role who got it directly keeps it."
-msgstr "Виправлено: дозволи <code>guloli_manage_settings</code> і <code>guloli_manage_design</code> також зберігалися в профілі користувача того адміністратора, який першим відкривав панель керування після оновлення, тому залишалися після пониження ролі користувача чи деактивації або видалення плагіна. Тепер вони зберігаються лише в ролях, а залишкові записи видаляються один раз під час оновлення (запит адміністратора), під час деактивації та видалення. Очищення під час оновлення прибирає <code>guloli_manage_design</code> у кожного користувача, який має його безпосередньо, тож надавайте його ролі, а не окремому користувачу; <code>guloli_manage_settings</code> прибирається лише в адміністраторів і редакторів, тому користувач з іншою роллю, який отримав його безпосередньо, його зберігає."
+msgid "Fixed: The settings page now confirms a save with the \"Settings saved\" notice."
+msgstr "Виправлено: сторінка налаштувань тепер підтверджує збереження сповіщенням «Налаштування збережено»."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Fixed: Social icons that open in a new tab keep <code>rel=\"me\"</code>, and the generic social platform names are translatable."
-msgstr "Виправлено: соціальні значки, що відкриваються в новій вкладці, зберігають <code>rel=\"me\"</code>, а загальні назви соціальних платформ можна перекладати."
+msgid "Changed: Updated German, French, Spanish and Ukrainian translations for the new settings."
+msgstr "Змінено: оновлено німецький, французький, іспанський та український переклади для нових налаштувань."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the noindex setting is passed to that SEO plugin, so you no longer have to set noindex there yourself."
-msgstr "Змінено: коли активний Rank Math, AIOSEO, SEOPress або The SEO Framework, налаштування noindex передається цьому SEO-плагіну, тож вмикати noindex там самостійно більше не потрібно."
+msgid "Added: Developers can give more roles the <code>guloli_manage_design</code> capability with the <code>guloli_design_roles</code> filter."
+msgstr "Додано: розробники можуть надати дозвіл <code>guloli_manage_design</code> іншим ролям за допомогою фільтра <code>guloli_design_roles</code>."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Changed: The link-in-bio content is wrapped in a <code>main</code> landmark, the profile image is served in a fitting size, and the minimum font sizes are larger (accessibility)."
-msgstr "Змінено: вміст Link-in-Bio обгорнуто в орієнтир <code>main</code>, зображення профілю віддається у відповідному розмірі, а мінімальні розміри шрифтів збільшено (доступність)."
+msgid "Added: Optional short description under a heading in the link list; above the first heading it introduces the whole list. Administrators can align it centered or left (Appearance)."
+msgstr "Додано: необов’язковий короткий опис під заголовком у переліку посилань; над першим заголовком він представляє весь перелік. Адміністратори можуть вирівняти його по центру або ліворуч (Вигляд)."
 
 #. Found in changelog list item.
 #, gp-priority: low
-msgid "Changed: Link previews and head tags: one viewport tag with block themes, no repeated site name in the page title and no override of a custom Yoast title, no duplicate <code>og:image</code> or description when the Yoast fields of the page are set, and the summary Twitter card for the square profile image. The structured data now lists your social links as <code>sameAs</code>."
-msgstr "Змінено: попередні перегляди посилань і теги head: один тег viewport у блокових темах, без повторення назви сайту в заголовку сторінки та без заміни власного заголовка Yoast, без дублікатів <code>og:image</code> чи опису, коли поля Yoast для сторінки заповнені, і картка Twitter «summary» для квадратного зображення профілю. Структуровані дані тепер містять ваші соціальні посилання як <code>sameAs</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: Complete Spanish, French and Ukrainian translations, and updated German (informal and formal) translations."
-msgstr "Змінено: повні іспанський, французький та український переклади й оновлені німецькі переклади (неформальний і формальний)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: User and administrator guides in five languages, published at https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/."
-msgstr "Додано: посібники користувача та адміністратора п’ятьма мовами, опубліковані на https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: \"Documentation\" link on the settings page and in the readme, pointing to the user guide in your language (English, German, French, Spanish, Ukrainian). It is a plain link; the plugin makes no request to the documentation site."
-msgstr "Додано: посилання «Документація» на сторінці налаштувань і в readme, що веде до посібника користувача вашою мовою (англійською, німецькою, французькою, іспанською, українською). Це звичайне посилання; плагін не надсилає запитів на сайт документації."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the profile name, bio and image (and the noindex setting) are passed to the SEO plugin's own filters for title, description and social tags."
-msgstr "Додано: коли активний Rank Math, AIOSEO, SEOPress або The SEO Framework, ім’я профілю, біо та зображення (а також налаштування noindex) передаються у фільтри SEO-плагіна для заголовка, опису та соціальних тегів."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Setting for the profile type (person or organization): it selects the schema.org type in the structured data (Person or Organization) and the <code>og:type</code>, and an option to open link buttons in the same tab instead of a new tab (new tab stays the default for existing pages)."
-msgstr "Додано: налаштування типу профілю (особа або організація), яке визначає тип schema.org у структурованих даних (Person або Organization) і <code>og:type</code>, а також параметр, щоб кнопки-посилання відкривалися в тій самій вкладці замість нової (для наявних сторінок нова вкладка залишається типовою)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Move up / move down buttons for links and headings in the settings page, as a keyboard- and screen-reader-friendly alternative to drag and drop (WCAG 2.5.7). The new position is announced to screen readers."
-msgstr "Додано: кнопки переміщення посилань і заголовків угору та вниз на сторінці налаштувань як доступна з клавіатури та для екранних читачів альтернатива перетягуванню (WCAG 2.5.7). Нова позиція озвучується екранними читачами."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Optional \"Clean mode\" (Settings &gt; SEO &gt; Performance). It stops other plugins' and the theme's styles and scripts from loading on the link-in-bio page. Off by default; the admin bar stays, and developers can keep more handles with the <code>guloli_clean_mode_keep_handles</code> filter."
-msgstr "Додано: необов’язковий «Чистий режим» (Налаштування &gt; SEO &gt; Продуктивність). Він не дає стилям і скриптам інших плагінів і теми завантажуватися на сторінці Link-in-Bio. Типово вимкнений; панель адміністратора залишається, а розробники можуть зберегти інші дескриптори за допомогою фільтра <code>guloli_clean_mode_keep_handles</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Optional Blog section. Show your latest blog posts (1-20, newest first) as link buttons below your links, with your own section heading. Posts are cached for 5 minutes per language (locale, plus the Polylang or WPML language when active) and the cache is cleared for all languages when a post is saved or deleted. Editors can switch the section on and set the count and heading; the option to open post links in a new tab needs the <code>guloli_manage_design</code> capability."
-msgstr "Додано: необов’язковий розділ блогу. Показуйте останні дописи (1-20, спочатку найновіші) як кнопки-посилання під вашими посиланнями з власним заголовком розділу. Дописи кешуються на 5 хвилин для кожної мови (локаль, а також мова Polylang чи WPML, якщо активні), а кеш очищується для всіх мов, коли допис зберігають або видаляють. Редактори можуть увімкнути розділ і задати кількість та заголовок; параметр відкриття посилань на дописи в новій вкладці потребує дозволу <code>guloli_manage_design</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Background image from the Media Library (Appearance &gt; Background &gt; Image). An overlay is added automatically so the profile text stays readable; it is chosen from the profile text color to reach WCAG AA contrast. Small screens get the large image size, wide screens the full size. Needs the <code>guloli_manage_design</code> capability; existing pages are unchanged."
-msgstr "Додано: фонове зображення з медіатеки (Вигляд &gt; Фон &gt; Зображення). Автоматично додається накладка, щоб текст профілю залишався читабельним; її обирають за кольором тексту профілю, щоб досягти контрасту WCAG AA. Малі екрани отримують великий розмір зображення, широкі — повний. Потрібен дозвіл <code>guloli_manage_design</code>; наявні сторінки не змінюються."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: One-click style presets (Dark, Light, Minimal, Colorful, Glass) in Appearance. A preset fills in the background, text and button settings so you can tweak them or save as is; nothing is saved until you click Save Settings. All presets meet WCAG AA contrast. Needs the <code>guloli_manage_design</code> capability."
-msgstr "Додано: готові стилі в один клік (Темна, Світла, Мінімалістична, Кольорова, Скло) у розділі «Вигляд». Стиль заповнює налаштування фону, тексту та кнопок, щоб ви могли їх підправити або зберегти як є; нічого не зберігається, доки ви не натиснете «Зберегти налаштування». Усі стилі відповідають контрасту WCAG AA. Потрібен дозвіл <code>guloli_manage_design</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Editors and Administrators now have separate roles in the settings page. Editors manage the content (profile name, bio and image, links, social links, the Blog section); design and technical settings need the new <code>guloli_manage_design</code> capability, granted to Administrators only. Editors see those settings as a read-only summary."
-msgstr "Додано: редактори та адміністратори тепер мають окремі ролі на сторінці налаштувань. Редактори керують вмістом (ім’я профілю, біо та зображення, посилання, соціальні посилання, розділ блогу); налаштування дизайну та технічні налаштування потребують нового дозволу <code>guloli_manage_design</code>, наданого лише адміністраторам. Редактори бачать ці налаштування як зведення лише для читання."
+msgid "Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, \"Logo link\"). The link opens in the same tab; default is no link."
+msgstr "Додано: зображення профілю (логотип) може вести на вашу головну сторінку або власну URL-адресу (розділ «Профіль», «Посилання логотипа»). Посилання відкривається в тій самій вкладці; типово посилання немає."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Improved: The read-only design summary for Editors starts with a small preview of the page and groups the values like the Administrator's sections. It only lists values that apply: with an image background, the picture as a thumbnail, its overlay and the fallback background color instead of the gradient colors; the custom icon color only with the custom icon style."
-msgstr "Покращено: зведення дизайну лише для читання для редакторів починається з невеликого попереднього перегляду сторінки та групує значення так само, як розділи адміністратора. Воно показує лише застосовні значення: для фонового зображення — його мініатюру, накладку та запасний колір фону замість кольорів градієнта; власний колір значків — лише для власного стилю значків."
+msgstr "Покращено: зведення дизайну лише для читання для редакторів починається з невеликого попереднього перегляду сторінки та групує значення так само, як розділи адміністратора. Воно показує лише застосовні значення: для фонового зображення — його мініатюру, накладення та запасний колір фону замість кольорів градієнта; власний колір іконок — лише для власного стилю іконок."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: <code>rel=\"me\"</code> and the structured-data <code>sameAs</code> list only cover profiles, not WhatsApp, Telegram, Discord, Signal or Slack links, e-mail or feeds. Platforms added with the <code>guloli_social_platforms</code> filter can set <code>rel_me</code>."
-msgstr "Виправлено: <code>rel=\"me\"</code> і список <code>sameAs</code> у структурованих даних охоплюють лише профілі, а не посилання WhatsApp, Telegram, Discord, Signal чи Slack, електронну пошту або стрічки. Платформи, додані фільтром <code>guloli_social_platforms</code>, можуть задати <code>rel_me</code>."
+msgstr "Виправлено: <code>rel=\"me\"</code> і перелік <code>sameAs</code> у структурованих даних охоплюють лише профілі, а не посилання WhatsApp, Telegram, Discord, Signal чи Slack, електронну пошту або канали. Платформи, додані фільтром <code>guloli_social_platforms</code>, можуть задати <code>rel_me</code>."
 
 #. Found in changelog list item.
 #, gp-priority: low
@@ -464,12 +409,12 @@ msgstr "Виправлено: підписи кнопок-посилань дл�
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: The social icon row has space to the links next to it."
-msgstr "Виправлено: рядок соціальних значків має відступ від сусідніх посилань."
+msgstr "Виправлено: рядок соціальних іконок має відступ від сусідніх посилань."
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: Focus rings of link buttons and social icons use the profile text color, so they stay visible on light backgrounds (also in Windows high-contrast mode)."
-msgstr "Виправлено: рамки фокуса кнопок-посилань і соціальних значків використовують колір тексту профілю, тому залишаються видимими на світлих фонах (також у режимі високої контрастності Windows)."
+msgstr "Виправлено: рамки фокуса кнопок-посилань і соціальних іконок використовують колір тексту профілю, тому залишаються видимими на світлих фонах (також у режимі високої контрастності Windows)."
 
 #. Found in changelog list item.
 #, gp-priority: low
@@ -479,77 +424,7 @@ msgstr "Виправлено: з Yoast SEO попередній перегляд
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Changed: Monochrome social icons use the profile text color instead of the button color, so they stay visible on light backgrounds with any button style; the setting is now called \"Monochrome (matches the text color)\". A \"Custom color\" setting without a saved color also falls back to the text color."
-msgstr "Змінено: монохромні соціальні значки використовують колір тексту профілю замість кольору кнопок, тому залишаються видимими на світлих фонах з будь-яким стилем кнопок; налаштування тепер називається «Монохромний (відповідає кольору тексту)». Налаштування «Власний колір» без збереженого кольору також повертається до кольору тексту."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: Jetpack and Jetpack Social no longer print their own Open Graph tags on the link-in-bio page (no duplicate, conflicting link previews)."
-msgstr "Змінено: Jetpack і Jetpack Social більше не виводять власні теги Open Graph на сторінці Link-in-Bio (без дубльованих і суперечливих попередніх переглядів посилань)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: More design tokens as CSS custom properties (<code>--lib-font</code>, <code>--lib-btn-radius</code>, <code>--lib-gap</code>, <code>--lib-avatar-size</code>, <code>--lib-btn-shadow</code> and more) with the current values as defaults. They and the <code>lib-*</code> classes are a documented styling API for WordPress' Additional CSS; no visual change."
-msgstr "Додано: більше токенів дизайну як користувацькі властивості CSS (<code>--lib-font</code>, <code>--lib-btn-radius</code>, <code>--lib-gap</code>, <code>--lib-avatar-size</code>, <code>--lib-btn-shadow</code> та інші) з поточними значеннями за замовчуванням. Разом із класами <code>lib-*</code> це задокументований API стилізації для додаткових стилів WordPress; візуальних змін немає."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Link previews now include the profile image alt text (<code>og:image:alt</code>), and relative image URLs are made absolute."
-msgstr "Додано: попередні перегляди посилань тепер містять альтернативний текст зображення профілю (<code>og:image:alt</code>), а відносні URL зображень стають абсолютними."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Filter <code>guloli_social_meta_seo_plugin</code> to override the detected SEO plugin for the social meta tags."
-msgstr "Додано: фільтр <code>guloli_social_meta_seo_plugin</code>, щоб перевизначити виявлений SEO-плагін для соціальних метатегів."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: With Rank Math, AIOSEO, SEOPress or The SEO Framework active, the link-in-bio page no longer prints its own robots, description and JSON-LD tags (no duplicates), so set \"noindex\" in that SEO plugin instead; the JSON-LD image URL is now absolute."
-msgstr "Змінено: коли активний Rank Math, AIOSEO, SEOPress або The SEO Framework, сторінка Link-in-Bio більше не виводить власні теги robots, опису та JSON-LD (без дублікатів), тож увімкніть «noindex» у тому SEO-плагіні; URL зображення в JSON-LD тепер абсолютний."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: No duplicate Open Graph and Twitter Card tags when Rank Math, AIOSEO, SEOPress or The SEO Framework is active; no social tags are output when the profile is empty."
-msgstr "Змінено: без дубльованих тегів Open Graph і Twitter Card, коли активний Rank Math, AIOSEO, SEOPress або The SEO Framework; якщо профіль порожній, соціальні теги не виводяться."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: A \"View page\" button next to \"Save Settings\" opens the saved link-in-bio page in a new tab. Without a published page, a hint explains what to do instead."
-msgstr "Додано: кнопка «Переглянути сторінку» поруч із «Зберегти налаштування» відкриває збережену сторінку Link-in-Bio в новій вкладці. Якщо опублікованої сторінки немає, підказка пояснює, що робити."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Social icon row. Choose from 60+ platforms (including Mastodon, Pixelfed, PeerTube, Lemmy and other Fediverse services), enter a profile URL, and reorder the icons by drag and drop. Show the row below the profile or below the links, in three sizes and three color modes (monochrome, brand, custom). The icons are bundled; nothing is loaded from an external host."
-msgstr "Додано: рядок соціальних значків. Обирайте з понад 60 платформ (зокрема Mastodon, Pixelfed, PeerTube, Lemmy та інших сервісів Федіверсу), вводьте URL профілю та змінюйте порядок значків перетягуванням. Показуйте рядок під профілем або під посиланнями, у трьох розмірах і трьох режимах кольору (монохромний, фірмовий, власний). Значки вбудовані; нічого не завантажується із зовнішнього сервера."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fixed: The links list in the settings page no longer triggers a jQuery Migrate deprecation warning (prepares for jQuery 4)."
-msgstr "Виправлено: список посилань на сторінці налаштувань більше не спричиняє попередження jQuery Migrate про застарілий код (підготовка до jQuery 4)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fixed: Editors can now save the settings page. Before, they could open it but saving failed with a permission error."
-msgstr "Виправлено: редактори тепер можуть зберігати сторінку налаштувань. Раніше вони могли її відкрити, але збереження завершувалося помилкою дозволів."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fixed: The profile image is now shown on AMP pages (<code>?amp=1</code>)."
-msgstr "Виправлено: зображення профілю тепер показується на сторінках AMP (<code>?amp=1</code>)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: The profile image now uses the alt text from the Media Library."
-msgstr "Додано: зображення профілю тепер використовує альтернативний текст із медіатеки."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: Sub-headings. Add heading items between links in the Links list to structure them into sections; existing links are unchanged."
-msgstr "Додано: підзаголовки. Додавайте заголовки між посиланнями у списку посилань, щоб поділити їх на розділи; наявні посилання не змінюються."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: Tested up to WordPress 7.2."
-msgstr "Змінено: протестовано до WordPress 7.2."
+msgstr "Змінено: монохромні соціальні іконки використовують колір тексту профілю замість кольору кнопок, тому залишаються видимими на світлих фонах з будь-яким стилем кнопок; налаштування тепер називається «Монохромний (відповідає кольору тексту)». Налаштування «Власний колір» без збереженого кольору також повертається до кольору тексту."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
