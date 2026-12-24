@@ -806,7 +806,7 @@ msgstr "Escritura y boletines"
 
 #: includes/class-guloli-social.php:47
 msgid "Visual & portfolio"
-msgstr "Imagen y portafolio"
+msgstr "Imagen y porfolio"
 
 #: includes/class-guloli-social.php:48
 msgid "Shopping"
@@ -846,7 +846,7 @@ msgstr "Blog"
 
 #: templates/display.php:46
 msgid "Skip to links"
-msgstr "Ir a los enlaces"
+msgstr "Saltar a los enlaces"
 
 #: templates/display.php:149
 msgid "Profile links"
