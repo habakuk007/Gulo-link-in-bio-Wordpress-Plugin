@@ -155,6 +155,9 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 == Changelog ==
 
+= 1.1.1 =
+* Changed: The description under a heading in the link list has the same font size as the bio (16 px instead of 13 px), so it is easier to read.
+
 = 1.1.0 =
 * Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, "Logo link"). The link opens in the same tab; default is no link.
 * Added: Optional short description under a heading in the link list; above the first heading it introduces the whole list. Administrators can align it centered or left (Appearance).
