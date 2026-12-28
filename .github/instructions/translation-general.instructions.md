@@ -127,7 +127,7 @@ Key rules that differ from English conventions or from each other — consult th
 
 ### zh_CN (Chinese — Simplified)
 
-- **Voice**: informal **你** throughout; formal 您 is only for zh_TW
+- **Voice**: informal **你** throughout; formal 您 is only for zh_TW and zh_HK
 - Quotation marks: “ ” (full-width); full-width punctuation （）。、：；
 - Core UI terms: **插件** (plugin), **设置** (settings), **主题** (theme), **页面** (page), **链接** (link), **过滤器** (filter), **媒体库** (media library), **菜单** (menu), **清洁模式** (clean mode)
 - Brand strings stay English: "Gulo Link-in-Bio", author name, URLs, code identifiers

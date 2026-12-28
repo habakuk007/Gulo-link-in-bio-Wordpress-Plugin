@@ -17,7 +17,7 @@ Gulo Link-in-Bio 把一个 WordPress 页面变成 Link-in-Bio 页面：你的照
 - [SEO](#seo)
 - [缓存、SEO 插件与翻译](#缓存seo-插件与翻译)
 - [给管理员](#给管理员)
-- [常问问题与支持](#常问问题与支持)
+- [常见问题与支持](#常见问题与支持)
 
 ## 快速上手
 
@@ -157,7 +157,7 @@ Gulo Link-in-Bio 把一个 WordPress 页面变成 Link-in-Bio 页面：你的照
 
 角色与权限、存储的数据、备份、缓存、SEO 插件处理，以及 `guloli_social_platforms`、`guloli_social_meta_seo_plugin` 和 `guloli_design_roles` 等过滤器，见[管理员指南](../../admin/zh-cn/README.md)。
 
-## 常问问题与支持
+## 常见问题与支持
 
 **它会取代我的主题吗？**只在所选的那一个页面上。所有其他页面仍使用你的主题。
 

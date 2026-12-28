@@ -50,7 +50,7 @@ msgstr "<strong>編輯權限</strong>——編輯可以管理個人資料和連�
 
 #. Found in description list item.
 msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
-msgstr "<strong>法律頁腳</strong>——在頁面頁腳中可選地連結到您的法律資訊和隱私權政策"
+msgstr "<strong>法律頁尾</strong>——在頁面頁尾中可選地連結到您的法律資訊和隱私權政策"
 
 #. Found in description list item.
 msgid "<strong>Theming</strong> — five one-click style presets, gradient or solid background, custom button colors (solid or glass/frosted style), custom text color"
@@ -62,7 +62,7 @@ msgstr "<strong>最新部落格文章</strong>——可選擇將最新文章以�
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen with the social icon row and the Blog section showing the latest posts."
-msgstr "行動裝置螢幕上的前端個人資料頁面，顯示社交圖示行和展示最新文章的部落格區段。"
+msgstr "行動裝置螢幕上的前端個人資料頁面，顯示社交圖示列和展示最新文章的部落格區段。"
 
 #. Screenshot description.
 msgid "The settings page as an Editor sees it: profile and links can be edited, design and technical settings are managed by administrators."
@@ -102,7 +102,7 @@ msgstr "停用外掛會保留您的設定。在<strong>外掛</strong>下刪除�
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
-msgstr "是的。外掛 100% 免費，採用 GPL-2.0-or-later 授權。沒有 Pro 版本，沒有付費層級，沒有廣告，也沒有功能被鎖定。如果您喜歡它，可以通過本頁的贊助連結支持其開發。"
+msgstr "是的。外掛 100% 免費，採用 GPL-2.0-or-later 授權。沒有 Pro 版本，沒有付費層級，沒有廣告，也沒有功能被鎖定。如果您喜歡它，可以透過本頁的贊助連結支持其開發。"
 
 #. Found in faq header.
 msgid "How do I change fonts, button corners or spacing?"
@@ -138,7 +138,7 @@ msgstr "<strong>快取友好</strong>——儲存時從常用快取外掛中清�
 
 #. Found in description list item.
 msgid "<strong>Social icon row</strong> — 60+ platforms (including the Fediverse) as a compact row of icons, reorderable, in three sizes and color modes"
-msgstr "<strong>社交圖示行</strong>——60 多個平臺（包括 Fediverse）以緊湊的圖示行呈現，可重新排序，有三種尺寸和色彩模式"
+msgstr "<strong>社交圖示列</strong>——60 多個平台（包括 Fediverse）以緊湊的圖示列呈現，可重新排序，有三種尺寸和色彩模式"
 
 #. Found in description list item.
 msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors."
@@ -162,11 +162,11 @@ msgstr "為什麼選用 Gulo 而不是 Linktree？"
 
 #. Screenshot description.
 msgid "The live frontend profile page on a mobile screen with the social icon row below the profile photo."
-msgstr "行動裝置螢幕上的前端個人資料頁面，個人資料照片下方是社交圖示行。"
+msgstr "行動裝置螢幕上的前端個人資料頁面，個人資料照片下方是社交圖示列。"
 
 #. Screenshot description.
 msgid "The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles."
-msgstr "社交連結設定——圖示行選項（位置、大小、色彩）和可排序的社交個人資料列表。"
+msgstr "社交連結設定——圖示列選項（位置、大小、色彩）和可排序的社交個人資料清單。"
 
 #. Found in description list item.
 msgid "<strong>Sub-headings</strong> — add headings between links to group them into sections"
@@ -194,11 +194,11 @@ msgstr "預設情況下，會。要排除它，請在設定的 SEO 區段勾選<
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin calls <code>wp_head()</code> and <code>wp_footer()</code> on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally."
-msgstr "可以。外掛會在頁面上調用 <code>wp_head()</code> 和 <code>wp_footer()</code>，因此任何掛接到這些動作的追蹤代碼（通過 Connect Matomo 的 Matomo、Google Site Kit 等）都能正常載入。"
+msgstr "可以。外掛會在頁面上呼叫 <code>wp_head()</code> 和 <code>wp_footer()</code>，因此任何掛接到這些動作的追蹤代碼（透過 Connect Matomo 的 Matomo、Google Site Kit 等）都能正常載入。"
 
 #. Found in faq paragraph.
 msgid "Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-in-Bio page from the following caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler. It also calls <code>clean_post_cache()</code> for WordPress's built-in object cache. If you use a different caching plugin, purge the page manually after saving settings."
-msgstr "可以。每次儲存設定時，外掛都會自動從以下快取中清除 Gulo Link-in-Bio 頁面：WP Super Cache、WP Rocket、W3 Total Cache、WP Fastest Cache、LiteSpeed Cache 和 Cache Enabler。它還會為 WordPress 內建的物件快取調用 <code>clean_post_cache()</code>。如果您使用其他快取外掛，請在儲存設定後手動清除該頁面。"
+msgstr "可以。每次儲存設定時，外掛都會自動從以下快取中清除 Gulo Link-in-Bio 頁面：WP Super Cache、WP Rocket、W3 Total Cache、WP Fastest Cache、LiteSpeed Cache 和 Cache Enabler。它還會為 WordPress 內建的物件快取呼叫 <code>clean_post_cache()</code>。如果您使用其他快取外掛，請在儲存設定後手動清除該頁面。"
 
 #. Found in faq paragraph.
 msgid "Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the page under <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Page</strong> in the settings."
@@ -373,17 +373,17 @@ msgstr "變更：更新了德語、法語、西班牙語和烏克蘭語翻譯以
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Added: Developers can give more roles the <code>guloli_manage_design</code> capability with the <code>guloli_design_roles</code> filter."
-msgstr "新增：開發者可以通過 <code>guloli_design_roles</code> 篩選器將 <code>guloli_manage_design</code> 權限授予更多角色。"
+msgstr "新增：開發者可以透過 <code>guloli_design_roles</code> 篩選器將 <code>guloli_manage_design</code> 權限授予更多角色。"
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Added: Optional short description under a heading in the link list; above the first heading it introduces the whole list. Administrators can align it centered or left (Appearance)."
-msgstr "新增：連結列表中可在標題下添加可選的簡短描述；在第一個標題上方，它介紹整個列表。管理員可以將其居中對齊或左對齊（外觀）。"
+msgstr "新增：連結清單中可在標題下添加可選的簡短描述；在第一個標題上方，它介紹整個清單。管理員可以將其居中對齊或左對齊（外觀）。"
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, \"Logo link\"). The link opens in the same tab; default is no link."
-msgstr "新增：個人資料圖片（標誌）可以連結到您的主頁或自訂 URL（個人資料區段，「標誌連結」）。連結在同一視窗中開啟；預設為無連結。"
+msgstr "新增：個人資料圖片（標誌）可以連結到您的主頁或自訂網址（個人資料區段，「標誌連結」）。連結在同一視窗中開啟；預設為無連結。"
 
 #. Found in changelog list item.
 #, gp-priority: low
@@ -393,12 +393,12 @@ msgstr "改進：編輯的只讀設計摘要以頁面小預覽開始，並按管
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: <code>rel=\"me\"</code> and the structured-data <code>sameAs</code> list only cover profiles, not WhatsApp, Telegram, Discord, Signal or Slack links, e-mail or feeds. Platforms added with the <code>guloli_social_platforms</code> filter can set <code>rel_me</code>."
-msgstr "修復：<code>rel=\"me\"</code> 和結構化資料 <code>sameAs</code> 列表只涵蓋個人資料，不涵蓋 WhatsApp、Telegram、Discord、Signal 或 Slack 連結、電子郵件或 Feed。通過 <code>guloli_social_platforms</code> 篩選器添加的平臺可以設定 <code>rel_me</code>。"
+msgstr "修復：<code>rel=\"me\"</code> 和結構化資料 <code>sameAs</code> 清單只涵蓋個人資料，不涵蓋 WhatsApp、Telegram、Discord、Signal 或 Slack 連結、電子郵件或 Feed。透過 <code>guloli_social_platforms</code> 篩選器添加的平台可以設定 <code>rel_me</code>。"
 
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: With an image background, the Background Color field stays visible. That color shows while the picture loads and replaces a missing picture, but could only be changed by switching to Solid color."
-msgstr "修復：使用圖片背景時，「背景色彩」欄位保持可見。該色彩在圖片載入時顯示，並在圖片缺失時代替圖片，但之前只能通過切換到實色來更改。"
+msgstr "修復：使用圖片背景時，「背景色彩」欄位保持可見。該色彩在圖片載入時顯示，並在圖片缺失時代替圖片，但之前只能透過切換到實色來更改。"
 
 #. Found in changelog list item.
 #, gp-priority: low
@@ -408,7 +408,7 @@ msgstr "修復：連結按鈕的螢幕閱讀器標籤不再包含多餘的空白
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fixed: The social icon row has space to the links next to it."
-msgstr "修復：社交圖示行與旁邊的連結之間有間距。"
+msgstr "修復：社交圖示列與旁邊的連結之間有間距。"
 
 #. Found in changelog list item.
 #, gp-priority: low
