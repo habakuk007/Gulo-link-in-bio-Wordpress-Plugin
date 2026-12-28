@@ -151,7 +151,7 @@ Under **Performance**, **Clean mode** stops other plugins' and the theme's style
 - **Caching plugins:** when you save, the plugin clears the page from WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache and Cache Enabler. With another caching plugin, clear the cache for the page by hand after saving.
 - **Yoast SEO:** the plugin uses Yoast's own filters, so there are no duplicate tags. A title, description or social image set in Yoast for the page wins.
 - **Other SEO plugins** (Rank Math, AIOSEO, SEOPress, The SEO Framework): the plugin does not print its own robots, description and structured data then. Set "noindex" in that plugin instead.
-- **Translations:** the plugin is available in English, German (informal and formal), French, Spanish and Ukrainian. It follows the site language under **Settings → General**. Help with translating at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+- **Translations:** the plugin is available in English, German (informal and formal), French, Spanish, Ukrainian and Chinese (Simplified and Traditional). It follows the site language under **Settings → General**. Help with translating at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
 
 ## For administrators
 

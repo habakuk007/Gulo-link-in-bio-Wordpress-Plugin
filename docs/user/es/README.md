@@ -151,7 +151,7 @@ En **Rendimiento**, **Modo limpio** evita que se carguen los estilos y scripts d
 - **Plugins de caché:** al guardar, el plugin vacía la página en WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache y Cache Enabler. Con otro plugin de caché, vacía tú mismo la caché de la página tras guardar.
 - **Yoast SEO:** el plugin usa los filtros de Yoast, así que no hay etiquetas duplicadas. Un título, descripción o imagen social definidos en Yoast para la página tienen prioridad.
 - **Otros plugins SEO** (Rank Math, AIOSEO, SEOPress, The SEO Framework): el plugin no imprime entonces sus propias etiquetas robots, descripción ni datos estructurados. Define «noindex» en ese plugin.
-- **Traducciones:** el plugin está disponible en inglés, alemán (informal y formal), francés, español y ucraniano. Sigue el idioma del sitio en **Ajustes → Generales**. Ayuda a traducir en [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+- **Traducciones:** el plugin está disponible en inglés, alemán (informal y formal), francés, español, ucraniano y chino (simplificado y tradicional). Sigue el idioma del sitio en **Ajustes → Generales**. Ayuda a traducir en [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
 
 ## Para administradores
 

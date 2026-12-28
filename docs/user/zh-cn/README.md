@@ -151,7 +151,7 @@ Gulo Link-in-Bio 把一个 WordPress 页面变成 Link-in-Bio 页面：你的照
 - **缓存插件：**保存时，插件会从 WP Super Cache、WP Rocket、W3 Total Cache、WP Fastest Cache、LiteSpeed Cache 和 Cache Enabler 中清除该页面的缓存。如果使用其他缓存插件，请在保存后手动清除该页面的缓存。
 - **Yoast SEO：**插件使用 Yoast 自己的过滤器，因此不会出现重复标签。你在 Yoast 中为该页面设置的标题、描述或社交图片优先生效。
 - **其他 SEO 插件**（Rank Math、All in One SEO、SEOPress、The SEO Framework）：此时插件不会输出自己的 robots、描述和结构化数据。请改为在该插件中设置 "noindex"。
-- **翻译：**插件提供英语、德语（非正式和正式）、法语、西班牙语和乌克兰语版本。它遵循“设置 → 常规”下的站点语言。欢迎在 [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/) 参与翻译。
+- **翻译：**插件提供英语、德语（非正式和正式）、法语、西班牙语、乌克兰语和中文（简体和繁体）版本。它遵循“设置 → 常规”下的站点语言。欢迎在 [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/) 参与翻译。
 
 ## 给管理员
 

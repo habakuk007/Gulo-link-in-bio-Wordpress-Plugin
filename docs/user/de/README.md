@@ -151,7 +151,7 @@ Unter **Leistung** verhindert **Clean-Modus**, dass die Styles und Skripte ander
 - **Caching-Plugins:** Beim Speichern leert das Plugin die Seite in WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache und Cache Enabler. Bei einem anderen Caching-Plugin leerst du den Cache der Seite nach dem Speichern selbst.
 - **Yoast SEO:** Das Plugin nutzt die eigenen Filter von Yoast, es entstehen keine doppelten Tags. Ein in Yoast für die Seite gesetzter Titel, eine Beschreibung oder ein Social-Bild haben Vorrang.
 - **Andere SEO-Plugins** (Rank Math, AIOSEO, SEOPress, The SEO Framework): Das Plugin gibt dann keine eigenen Robots-, Beschreibungs- und Structured-Data-Tags aus. Setze „noindex“ stattdessen in diesem Plugin.
-- **Übersetzungen:** Das Plugin gibt es auf Englisch, Deutsch (du und Sie), Französisch, Spanisch und Ukrainisch. Es folgt der Website-Sprache unter **Einstellungen → Allgemein**. Hilf bei der Übersetzung auf [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+- **Übersetzungen:** Das Plugin gibt es auf Englisch, Deutsch (du und Sie), Französisch, Spanisch, Ukrainisch und Chinesisch (vereinfacht und traditionell). Es folgt der Website-Sprache unter **Einstellungen → Allgemein**. Hilf bei der Übersetzung auf [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
 
 ## Für Administratoren
 

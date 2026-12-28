@@ -151,7 +151,7 @@ Gulo Link-in-Bio 將一個 WordPress 頁面變成 link-in-bio 頁面：您的照
 - **快取外掛：**儲存時，外掛會清除 WP Super Cache、WP Rocket、W3 Total Cache、WP Fastest Cache、LiteSpeed Cache 與 Cache Enabler 中該頁面的快取。使用其他快取外掛時，請在儲存後自行手動清除該頁面的快取。
 - **Yoast SEO：**外掛使用的是 Yoast 自身的篩選器，因此不會產生重複的標籤。在 Yoast 中為頁面設定的標題、描述或社交圖片會優先生效。
 - **其他 SEO 外掛**（Rank Math、AIOSEO、SEOPress、The SEO Framework）：此時外掛不會輸出自己的 robots、描述與結構化資料。請改為在該外掛中設定「noindex」。
-- **翻譯：**此外掛提供英文、德文（口語與正式）、法文、西班牙文與烏克蘭文版本。它會跟隨「**設定 → 一般**」中的網站語言。歡迎在 [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/) 協助翻譯。
+- **翻譯：**此外掛提供英文、德文（口語與正式）、法文、西班牙文、烏克蘭文與中文（簡體與繁體）版本。它會跟隨「**設定 → 一般**」中的網站語言。歡迎在 [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/) 協助翻譯。
 
 ## 給管理員
 
