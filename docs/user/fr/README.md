@@ -1,6 +1,6 @@
 # Gulo Link-in-Bio : guide de l’utilisateur
 
-[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md) · [简体中文](../zh-cn/README.md) · [繁體中文](../zh-tw/README.md)
 
 Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre photo, un court texte, une liste de boutons et une rangée d’icônes de réseaux sociaux. L’extension est gratuite, sans suivi, et ne charge rien depuis des serveurs externes.
 
@@ -151,7 +151,7 @@ Sous **Performances**, **Mode épuré** empêche le chargement des styles et scr
 - **Extensions de cache :** à l’enregistrement, l’extension vide la page dans WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache et Cache Enabler. Avec une autre extension de cache, videz vous-même le cache de la page après l’enregistrement.
 - **Yoast SEO :** l’extension utilise les filtres de Yoast ; il n’y a donc pas de balises en double. Un titre, une description ou une image sociale définis dans Yoast pour la page ont la priorité.
 - **Autres extensions SEO** (Rank Math, AIOSEO, SEOPress, The SEO Framework) : l’extension n’affiche alors ni ses balises robots et description, ni ses données structurées. Définissez « noindex » dans cette extension.
-- **Traductions :** l’extension existe en anglais, allemand (tutoiement et vouvoiement), français, espagnol et ukrainien. Elle suit la langue du site sous **Réglages → Général**. Aidez à traduire sur [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+- **Traductions :** l’extension existe en anglais, allemand (tutoiement et vouvoiement), français, espagnol, ukrainien et chinois (simplifié et traditionnel). Elle suit la langue du site sous **Réglages → Général**. Aidez à traduire sur [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
 
 ## Pour les administrateurs
 

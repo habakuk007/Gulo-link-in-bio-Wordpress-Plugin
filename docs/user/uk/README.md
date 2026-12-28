@@ -1,6 +1,6 @@
 # Gulo Link-in-Bio: посібник користувача
 
-[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md) · [简体中文](../zh-cn/README.md) · [繁體中文](../zh-tw/README.md)
 
 Gulo Link-in-Bio перетворює сторінку WordPress на сторінку «link in bio»: ваше фото, короткий текст, список кнопок і ряд іконок соціальних мереж. Плагін безкоштовний, не відстежує користувачів і нічого не завантажує із зовнішніх серверів.
 
@@ -151,7 +151,7 @@ Gulo Link-in-Bio перетворює сторінку WordPress на сторі
 - **Плагіни кешування:** під час збереження плагін очищає сторінку в WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache і Cache Enabler. З іншим плагіном кешування очистьте кеш сторінки вручну після збереження.
 - **Yoast SEO:** плагін використовує власні фільтри Yoast, тому дублікатів тегів немає. Заголовок, опис чи зображення для соцмереж, задані в Yoast для сторінки, мають пріоритет.
 - **Інші SEO-плагіни** (Rank Math, AIOSEO, SEOPress, The SEO Framework): тоді плагін не виводить власні теги robots, опису та структуровані дані. Установіть «noindex» у цьому плагіні.
-- **Переклади:** плагін доступний англійською, німецькою (неформальною та офіційною), французькою, іспанською та українською. Він використовує мову сайту з **Налаштування → Загальні**. Допоможіть із перекладом на [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
+- **Переклади:** плагін доступний англійською, німецькою (неформальною та офіційною), французькою, іспанською, українською та китайською (спрощеною і традиційною). Він використовує мову сайту з **Налаштування → Загальні**. Допоможіть із перекладом на [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/).
 
 ## Для адміністраторів
 

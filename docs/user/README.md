@@ -9,6 +9,8 @@ End-user guide for Gulo Link-in-Bio. English is the base and the fallback langua
 | Français | [fr/README.md](fr/README.md) |
 | Español | [es/README.md](es/README.md) |
 | Українська | [uk/README.md](uk/README.md) |
+| 简体中文 | [zh-cn/README.md](zh-cn/README.md) |
+| 繁體中文 | [zh-tw/README.md](zh-tw/README.md) |
 
 The guides are plain Markdown, one folder per language, and are not shipped in the WordPress.org release (`docs/` is in `.distignore`). Every page starts with the same language switcher line.
 

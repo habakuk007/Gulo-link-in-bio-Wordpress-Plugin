@@ -1,6 +1,6 @@
 # Guía del administrador
 
-[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md) · [简体中文](../zh-cn/README.md) · [繁體中文](../zh-tw/README.md)
 
 Para administradores de sitios que instalan, protegen y amplían Gulo Link-in-Bio. Los ajustes del día a día están en la [guía del usuario](../../user/es/README.md); los cambios de CSS, en la [API de estilos](../../dev/styling.md) (en inglés).
 

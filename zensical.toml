@@ -23,6 +23,8 @@ nav = [
     { "Français" = "user/fr/README.md" },
     { "Español" = "user/es/README.md" },
     { "Українська" = "user/uk/README.md" },
+    { "简体中文" = "user/zh-cn/README.md" },
+    { "繁體中文" = "user/zh-tw/README.md" },
   ] },
   { "Administrator guide" = [
     { "English" = "admin/en/README.md" },
@@ -30,6 +32,8 @@ nav = [
     { "Français" = "admin/fr/README.md" },
     { "Español" = "admin/es/README.md" },
     { "Українська" = "admin/uk/README.md" },
+    { "简体中文" = "admin/zh-cn/README.md" },
+    { "繁體中文" = "admin/zh-tw/README.md" },
   ] },
   { "Developer docs" = [
     { "Architecture" = "dev/architecture.md" },

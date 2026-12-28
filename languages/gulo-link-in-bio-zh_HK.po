@@ -1,0 +1,885 @@
+# Translation of Gulo Link-in-Bio in Chinese (港澳繁體)
+# Copyright (C) 2026 Stefan Wagner
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gulo Link-in-Bio 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gulo-link-in-bio\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Chinese (港澳繁體)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-23T00:19:48+00:00\n"
+"PO-Revision-Date: 2026-12-28T00:00:00+00:00\n"
+"Language: zh_HK\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: OpenCode\n"
+
+#. Plugin Name of the plugin
+#: gulo-link-in-bio.php:3
+#: includes/class-guloli-admin.php:69
+#: includes/class-guloli-admin.php:231
+msgid "Gulo Link-in-Bio"
+msgstr "Gulo Link-in-Bio"
+
+#. Plugin URI of the plugin
+#: gulo-link-in-bio.php:4
+msgid "https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin"
+msgstr "https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin"
+
+#. Description of the plugin
+#: gulo-link-in-bio.php:5
+msgid "Create a dedicated social landing page inside WordPress without changing your theme. Fully free and GPL licensed, with no Pro version or upsells."
+msgstr "在 WordPress 中建立專屬的社交到達網頁，無需變更佈景主題。完全免費，採用 GPL 授權，沒有 Pro 版本，也沒有追加銷售。"
+
+#. Author of the plugin
+#: gulo-link-in-bio.php:9
+msgid "Stefan Wagner"
+msgstr "Stefan Wagner"
+
+#. Author URI of the plugin
+#: gulo-link-in-bio.php:10
+msgid "https://trumpkin.de/"
+msgstr "https://trumpkin.de/"
+
+#: includes/class-guloli-admin.php:68
+msgid "Gulo Link-in-Bio Settings"
+msgstr "Gulo Link-in-Bio 設定"
+
+#: includes/class-guloli-admin.php:137
+msgid "Select Profile Image"
+msgstr "選取個人資料圖片"
+
+#: includes/class-guloli-admin.php:138
+msgid "Use this image"
+msgstr "使用此圖片"
+
+#: includes/class-guloli-admin.php:139
+msgid "Remove this link?"
+msgstr "要移除這個連結嗎？"
+
+#: includes/class-guloli-admin.php:141
+#: includes/class-guloli-admin.php:142
+msgid "Heading text"
+msgstr "標題文字"
+
+#: includes/class-guloli-admin.php:143
+msgid "Remove heading"
+msgstr "移除標題"
+
+#: includes/class-guloli-admin.php:144
+msgid "Heading"
+msgstr "標題"
+
+#: includes/class-guloli-admin.php:145
+msgid "Description (optional)"
+msgstr "描述（選填）"
+
+#: includes/class-guloli-admin.php:146
+msgid "Drag to reorder"
+msgstr "拖曳以重新排序"
+
+#: includes/class-guloli-admin.php:147
+msgid "Link title"
+msgstr "連結標題"
+
+#: includes/class-guloli-admin.php:148
+msgid "Link URL"
+msgstr "連結網址"
+
+#: includes/class-guloli-admin.php:149
+msgid "Active"
+msgstr "啟用"
+
+#: includes/class-guloli-admin.php:150
+#: includes/class-guloli-admin.php:370
+#: includes/class-guloli-admin.php:516
+msgid "Remove"
+msgstr "移除"
+
+#: includes/class-guloli-admin.php:151
+msgid "Remove link"
+msgstr "移除連結"
+
+#: includes/class-guloli-admin.php:152
+msgid "Profile URL"
+msgstr "個人資料網址"
+
+#: includes/class-guloli-admin.php:153
+msgid "Show"
+msgstr "顯示"
+
+#. translators: %s: social network name
+#: includes/class-guloli-admin.php:155
+#, php-format
+msgid "Remove %s"
+msgstr "移除%s"
+
+#. translators: %s: social network name
+#: includes/class-guloli-admin.php:157
+#, php-format
+msgid "%s added to the list above."
+msgstr "已將%s新增至上面的清單中。"
+
+#. translators: %s: social network name
+#: includes/class-guloli-admin.php:159
+#, php-format
+msgid "Move %s up"
+msgstr "將%s上移"
+
+#. translators: %s: social network name
+#: includes/class-guloli-admin.php:161
+#, php-format
+msgid "Move %s down"
+msgstr "將%s下移"
+
+#. translators: 1: social network name, 2: new position in the list
+#: includes/class-guloli-admin.php:163
+#, php-format
+msgid "%1$s moved to position %2$d."
+msgstr "%1$s已移動到位置%2$d。"
+
+#. translators: %s: social network name
+#: includes/class-guloli-admin.php:165
+#, php-format
+msgid "%s removed."
+msgstr "已移除%s。"
+
+#: includes/class-guloli-admin.php:166
+msgid "Untitled link"
+msgstr "未命名連結"
+
+#: includes/class-guloli-admin.php:167
+msgid "Untitled heading"
+msgstr "未命名標題"
+
+#. translators: %s: style preset name, e.g. Dark
+#: includes/class-guloli-admin.php:169
+#, php-format
+msgid "%s preset applied. Nothing is saved until you click Save Settings."
+msgstr "已套用%s預設。在您按一下「儲存設定」之前不會儲存任何內容。"
+
+#: includes/class-guloli-admin.php:192
+msgid "Settings"
+msgstr "設定"
+
+#: includes/class-guloli-admin.php:223
+msgid "You do not have permission to access this page."
+msgstr "您沒有權限存取這個頁面。"
+
+#: includes/class-guloli-admin.php:240
+msgid "Documentation (opens in new tab)"
+msgstr "文件（在新視窗中開啟）"
+
+#: includes/class-guloli-admin.php:241
+msgid "Documentation"
+msgstr "文件"
+
+#: includes/class-guloli-admin.php:247
+msgid "Create any WordPress Page, then select it below — the plugin will serve the Gulo Link-in-Bio layout for that page automatically."
+msgstr "建立任意 WordPress 頁面，然後在下方選取它——外掛會自動為該頁面套用 Gulo Link-in-Bio 版面配置。"
+
+#: includes/class-guloli-admin.php:249
+msgid "Edit your profile, links and social links here. Design and technical settings are managed by administrators."
+msgstr "在這裡編輯您的個人資料、連結和社交連結。設計和技術設定由管理員管理。"
+
+#: includes/class-guloli-admin.php:260
+#: includes/class-guloli-admin.php:1305
+msgid "Gulo Link-in-Bio Page"
+msgstr "Gulo Link-in-Bio 頁面"
+
+#: includes/class-guloli-admin.php:264
+#: includes/class-guloli-admin.php:1308
+msgid "Page"
+msgstr "頁面"
+
+#: includes/class-guloli-admin.php:273
+msgid "— Select a page —"
+msgstr "— 選取頁面 —"
+
+#: includes/class-guloli-admin.php:279
+msgid "The selected page will display the Gulo Link-in-Bio profile layout, bypassing the active theme."
+msgstr "所選頁面將顯示 Gulo Link-in-Bio 個人資料版面配置，繞過目前啟用的佈景主題。"
+
+#: includes/class-guloli-admin.php:289
+#: templates/display.php:54
+msgid "Profile"
+msgstr "個人資料"
+
+#: includes/class-guloli-admin.php:294
+#: includes/class-guloli-admin.php:1312
+msgid "Profile Type"
+msgstr "個人資料類型"
+
+#: includes/class-guloli-admin.php:297
+msgid "Profile type"
+msgstr "個人資料類型"
+
+#: includes/class-guloli-admin.php:305
+#: includes/class-guloli-admin.php:1315
+msgid "Person"
+msgstr "個人"
+
+#: includes/class-guloli-admin.php:315
+#: includes/class-guloli-admin.php:1314
+msgid "Organization (club, church, company, band …)"
+msgstr "組織（俱樂部、教會、公司、樂團……）"
+
+#: includes/class-guloli-admin.php:319
+msgid "Tells search engines and social networks whether this page is about a person or an organization."
+msgstr "告知搜尋引擎和社交網路，這個頁面是關於個人還是組織。"
+
+#: includes/class-guloli-admin.php:326
+msgid "Name"
+msgstr "名稱"
+
+#: includes/class-guloli-admin.php:341
+msgid "Bio / Tagline"
+msgstr "簡介 / 網站說明"
+
+#: includes/class-guloli-admin.php:354
+msgid "Profile Image URL"
+msgstr "個人資料圖片網址"
+
+#: includes/class-guloli-admin.php:367
+msgid "Select Image"
+msgstr "選取圖片"
+
+#: includes/class-guloli-admin.php:378
+#: includes/class-guloli-admin.php:385
+msgid "Profile image preview"
+msgstr "個人資料圖片預覽"
+
+#: includes/class-guloli-admin.php:391
+#: includes/class-guloli-admin.php:401
+msgid "Logo link"
+msgstr "標誌連結"
+
+#: includes/class-guloli-admin.php:395
+msgid "No link"
+msgstr "無連結"
+
+#: includes/class-guloli-admin.php:396
+#: includes/class-guloli-settings.php:218
+msgid "Homepage"
+msgstr "首頁"
+
+#: includes/class-guloli-admin.php:397
+msgid "Custom URL"
+msgstr "自訂網址"
+
+#: includes/class-guloli-admin.php:417
+msgid "Logo link URL"
+msgstr "標誌連結網址"
+
+#: includes/class-guloli-admin.php:428
+msgid "Makes the profile image a link that opens in the same tab. Without a profile image, nothing is linked."
+msgstr "將個人資料圖片變成連結，並在同一視窗中開啟。沒有個人資料圖片時，不會連結任何內容。"
+
+#: includes/class-guloli-admin.php:438
+#: includes/class-guloli-admin.php:1320
+msgid "Appearance"
+msgstr "外觀"
+
+#: includes/class-guloli-admin.php:442
+#: includes/class-guloli-admin.php:1180
+msgid "Background"
+msgstr "背景"
+
+#: includes/class-guloli-admin.php:445
+msgid "Background type"
+msgstr "背景類型"
+
+#: includes/class-guloli-admin.php:454
+#: includes/class-guloli-admin.php:1173
+msgid "Gradient"
+msgstr "漸層"
+
+#: includes/class-guloli-admin.php:465
+#: includes/class-guloli-admin.php:1174
+msgid "Solid color"
+msgstr "實色"
+
+#: includes/class-guloli-admin.php:476
+#: includes/class-guloli-admin.php:1175
+msgid "Image"
+msgstr "圖片"
+
+#: includes/class-guloli-admin.php:481
+#: includes/class-guloli-admin.php:1227
+msgid "Gradient Start"
+msgstr "漸層起點"
+
+#: includes/class-guloli-admin.php:490
+#: includes/class-guloli-admin.php:1232
+msgid "Gradient End"
+msgstr "漸層終點"
+
+#: includes/class-guloli-admin.php:513
+msgid "Select Background Image"
+msgstr "選取背景圖片"
+
+#: includes/class-guloli-admin.php:522
+msgid "An overlay keeps the profile text readable. Without a valid image, the background color is used."
+msgstr "覆疊讓個人資料文字保持易讀。沒有有效圖片時，將使用背景色彩。"
+
+#: includes/class-guloli-admin.php:526
+msgid "No overlay can keep a mid-tone text color readable on every photo. Choose a lighter or darker text color."
+msgstr "任何覆疊都無法保證中間色調的文字色彩在每張照片上都易讀。請選擇更淺或更深的文字色彩。"
+
+#: includes/class-guloli-admin.php:532
+#: includes/class-guloli-admin.php:1221
+msgid "Background Color"
+msgstr "背景色彩"
+
+#: includes/class-guloli-admin.php:546
+#: includes/class-guloli-admin.php:1239
+msgid "Profile Text Color"
+msgstr "個人資料文字色彩"
+
+#: includes/class-guloli-admin.php:560
+#: includes/class-guloli-admin.php:1244
+msgid "Button Style"
+msgstr "按鈕樣式"
+
+#: includes/class-guloli-admin.php:563
+msgid "Button style"
+msgstr "按鈕樣式"
+
+#: includes/class-guloli-admin.php:571
+#: includes/class-guloli-admin.php:1245
+msgid "Solid"
+msgstr "實心"
+
+#: includes/class-guloli-admin.php:581
+#: includes/class-guloli-admin.php:1245
+msgid "Glass (frosted)"
+msgstr "玻璃（磨砂）"
+
+#: includes/class-guloli-admin.php:587
+#: includes/class-guloli-admin.php:1248
+msgid "Heading Descriptions"
+msgstr "標題描述"
+
+#: includes/class-guloli-admin.php:590
+msgid "Alignment of heading descriptions"
+msgstr "標題描述對齊方式"
+
+#: includes/class-guloli-admin.php:598
+#: includes/class-guloli-admin.php:1249
+msgctxt "text alignment"
+msgid "Centered"
+msgstr "置中"
+
+#: includes/class-guloli-admin.php:608
+#: includes/class-guloli-admin.php:1249
+msgctxt "text alignment"
+msgid "Left"
+msgstr "靠左"
+
+#: includes/class-guloli-admin.php:614
+msgid "Button Colors"
+msgstr "按鈕色彩"
+
+#: includes/class-guloli-admin.php:617
+#: includes/class-guloli-admin.php:1252
+msgid "Button Background"
+msgstr "按鈕背景"
+
+#: includes/class-guloli-admin.php:626
+#: includes/class-guloli-admin.php:1257
+msgid "Button Text"
+msgstr "按鈕文字"
+
+#: includes/class-guloli-admin.php:644
+#: includes/class-guloli-admin.php:1032
+#: includes/class-guloli-admin.php:1324
+msgid "Links"
+msgstr "連結"
+
+#: includes/class-guloli-admin.php:646
+msgid "Drag rows to reorder. Uncheck \"Active\" to hide a link or heading without deleting it."
+msgstr "拖曳各列以重新排序。取消勾選「啟用」可隱藏連結或標題，而不將其刪除。"
+
+#: includes/class-guloli-admin.php:647
+msgid "A heading is only shown when a visible link follows it."
+msgstr "只有當標題後跟著可見連結時，標題才會顯示。"
+
+#: includes/class-guloli-admin.php:648
+msgid "A heading can have a description; keep it short."
+msgstr "標題可以有描述；請保持簡短。"
+
+#: includes/class-guloli-admin.php:649
+msgid "A description without heading text belongs to the heading above and is hidden if no visible link follows before the next heading."
+msgstr "沒有標題文字的描述屬於上方的標題；如果直到下一個標題之前都沒有可見連結，它將被隱藏。"
+
+#: includes/class-guloli-admin.php:650
+msgid "Above the first heading, it introduces the whole list."
+msgstr "在第一個標題上方，它用於介紹整個清單。"
+
+#: includes/class-guloli-admin.php:657
+msgid "Manage links"
+msgstr "管理連結"
+
+#: includes/class-guloli-admin.php:665
+msgid "Add Link"
+msgstr "新增連結"
+
+#: includes/class-guloli-admin.php:670
+msgid "Add Heading"
+msgstr "新增標題"
+
+#: includes/class-guloli-admin.php:682
+#: includes/class-guloli-admin.php:1327
+msgid "Open links in a new tab"
+msgstr "在新視窗開啟連結"
+
+#: includes/class-guloli-admin.php:698
+msgid "Blog Posts"
+msgstr "部落格文章"
+
+#: includes/class-guloli-admin.php:700
+msgid "Show your latest blog posts as link buttons below the links. New posts appear automatically."
+msgstr "將最新的部落格文章以連結按鈕的形式顯示在連結下方。新文章會自動出現。"
+
+#: includes/class-guloli-admin.php:705
+msgid "Blog section"
+msgstr "部落格區段"
+
+#: includes/class-guloli-admin.php:716
+msgid "Show the latest blog posts"
+msgstr "顯示最新的部落格文章"
+
+#: includes/class-guloli-admin.php:726
+msgid "Number of posts"
+msgstr "文章數量"
+
+#: includes/class-guloli-admin.php:738
+msgid "Between 1 and 20. The newest posts come first."
+msgstr "1 到 20 之間。最新文章排在最前。"
+
+#: includes/class-guloli-admin.php:743
+msgid "Section heading"
+msgstr "區段標題"
+
+#: includes/class-guloli-admin.php:750
+msgctxt "default heading of the blog section"
+msgid "Blog"
+msgstr "部落格"
+
+#: includes/class-guloli-admin.php:758
+msgid "Post links"
+msgstr "文章連結"
+
+#: includes/class-guloli-admin.php:767
+#: includes/class-guloli-admin.php:1331
+msgid "Open blog post links in a new tab"
+msgstr "在新視窗開啟部落格文章連結"
+
+#: includes/class-guloli-admin.php:782
+msgid "Legal"
+msgstr "法律資訊"
+
+#: includes/class-guloli-admin.php:784
+msgid "Optional links shown in the page footer above \"Powered by\". Leave blank to hide."
+msgstr "選填連結，顯示在頁面頁尾中「Powered by」的上方。留空則隱藏。"
+
+#: includes/class-guloli-admin.php:789
+#: includes/class-guloli-admin.php:1344
+msgid "Imprint URL (Impressum)"
+msgstr "法律資訊網址（Impressum）"
+
+#: includes/class-guloli-admin.php:805
+#: includes/class-guloli-admin.php:1348
+msgid "Privacy Policy URL (Datenschutzerklärung)"
+msgstr "隱私權政策網址（Datenschutzerklärung）"
+
+#: includes/class-guloli-admin.php:824
+msgid "SEO"
+msgstr "SEO"
+
+#: includes/class-guloli-admin.php:827
+msgid "Search Engines"
+msgstr "搜尋引擎"
+
+#: includes/class-guloli-admin.php:836
+#: includes/class-guloli-admin.php:1352
+msgid "Exclude this page from search engines (noindex)"
+msgstr "將此頁面排除在搜尋引擎之外（noindex）"
+
+#: includes/class-guloli-admin.php:839
+msgid "Adds a noindex tag to the page. Use this if you prefer the page not to appear in Google or Bing results."
+msgstr "向頁面新增 noindex 標籤。如果您希望該頁面不出現在 Google 或 Bing 的結果中，請使用此選項。"
+
+#: includes/class-guloli-admin.php:844
+msgid "Performance"
+msgstr "效能"
+
+#: includes/class-guloli-admin.php:853
+msgid "Clean mode: do not load other plugins' and the theme's styles and scripts on this page"
+msgstr "清潔模式：在此頁面不載入其他外掛和佈景主題的樣式與指令碼"
+
+#: includes/class-guloli-admin.php:856
+msgid "Only this plugin's files and the admin bar stay. Turn this off if analytics or a consent tool stops working."
+msgstr "僅保留此外掛的檔案和工具列。如果分析工具或同意工具停止運作，請關閉此選項。"
+
+#: includes/class-guloli-admin.php:867
+msgid "Save Settings"
+msgstr "儲存設定"
+
+#: includes/class-guloli-admin.php:877
+msgid "Buy me a coffee (opens in new tab)"
+msgstr "請我喝杯咖啡（在新視窗中開啟）"
+
+#: includes/class-guloli-admin.php:878
+msgid "Buy me a coffee"
+msgstr "請我喝杯咖啡"
+
+#: includes/class-guloli-admin.php:919
+#: includes/class-guloli-admin.php:1264
+msgid "Below profile photo"
+msgstr "個人資料照片下方"
+
+#: includes/class-guloli-admin.php:920
+#: includes/class-guloli-admin.php:1265
+msgid "Below main links"
+msgstr "主連結下方"
+
+#: includes/class-guloli-admin.php:923
+#: includes/class-guloli-admin.php:1268
+msgid "Small"
+msgstr "小"
+
+#: includes/class-guloli-admin.php:924
+#: includes/class-guloli-admin.php:1269
+msgid "Medium"
+msgstr "中"
+
+#: includes/class-guloli-admin.php:925
+#: includes/class-guloli-admin.php:1270
+msgid "Large"
+msgstr "大"
+
+#: includes/class-guloli-admin.php:928
+#: includes/class-guloli-admin.php:1273
+msgid "Monochrome (matches the text color)"
+msgstr "單色（與文字色彩一致）"
+
+#: includes/class-guloli-admin.php:929
+#: includes/class-guloli-admin.php:1274
+msgid "Brand colors"
+msgstr "品牌色彩"
+
+#: includes/class-guloli-admin.php:930
+#: includes/class-guloli-admin.php:1275
+msgid "Custom color"
+msgstr "自訂色彩"
+
+#: includes/class-guloli-admin.php:934
+#: includes/class-guloli-admin.php:1337
+msgid "Social Links"
+msgstr "社交連結"
+
+#: includes/class-guloli-admin.php:936
+msgid "Show your social profiles as a compact row of icons. Only platforms with a URL are shown."
+msgstr "將您的社交個人資料顯示為緊湊的一排圖示。僅顯示設有網址的平台。"
+
+#: includes/class-guloli-admin.php:941
+msgid "Social icons"
+msgstr "社交圖示"
+
+#: includes/class-guloli-admin.php:951
+msgid "Show the social icon row"
+msgstr "顯示社交圖示列"
+
+#: includes/class-guloli-admin.php:961
+#: includes/class-guloli-admin.php:964
+#: includes/class-guloli-admin.php:1279
+msgid "Position"
+msgstr "位置"
+
+#: includes/class-guloli-admin.php:981
+#: includes/class-guloli-admin.php:984
+#: includes/class-guloli-admin.php:1283
+msgid "Icon size"
+msgstr "圖示大小"
+
+#: includes/class-guloli-admin.php:1001
+#: includes/class-guloli-admin.php:1004
+#: includes/class-guloli-admin.php:1287
+msgid "Icon color"
+msgstr "圖示色彩"
+
+#: includes/class-guloli-admin.php:1019
+#: includes/class-guloli-admin.php:1293
+msgid "Custom icon color"
+msgstr "自訂圖示色彩"
+
+#: includes/class-guloli-admin.php:1041
+msgid "Open in a new tab"
+msgstr "在新視窗開啟"
+
+#: includes/class-guloli-admin.php:1048
+msgid "Your social links"
+msgstr "您的社交連結"
+
+#: includes/class-guloli-admin.php:1050
+msgid "Drag rows to reorder the icons. Uncheck \"Show\" to hide an icon without deleting it. Rows without a URL are not saved."
+msgstr "拖曳各列以重新排列圖示。取消勾選「顯示」可隱藏圖示而不刪除它。沒有網址的列不會儲存。"
+
+#: includes/class-guloli-admin.php:1052
+msgid "Social links"
+msgstr "社交連結"
+
+#: includes/class-guloli-admin.php:1053
+msgid "No social links yet. Add a platform below."
+msgstr "還沒有社交連結。請在下方新增平台。"
+
+#: includes/class-guloli-admin.php:1056
+msgid "Add a platform"
+msgstr "新增平台"
+
+#: includes/class-guloli-admin.php:1113
+msgid "Style presets"
+msgstr "樣式預設"
+
+#: includes/class-guloli-admin.php:1116
+msgid "Pick a preset to fill in the background, text and button settings below. You can still change every value afterwards, and nothing is saved until you click Save Settings."
+msgstr "選取一個預設，以填入下方的背景、文字和按鈕設定。您之後仍然可以變更每個值，並且在您按一下「儲存設定」之前不會儲存任何內容。"
+
+#: includes/class-guloli-admin.php:1164
+msgid "Yes"
+msgstr "是"
+
+#: includes/class-guloli-admin.php:1165
+msgid "No"
+msgstr "否"
+
+#: includes/class-guloli-admin.php:1166
+msgid "Not set"
+msgstr "未設定"
+
+#: includes/class-guloli-admin.php:1193
+#: includes/class-guloli-admin.php:1208
+msgid "Background image"
+msgstr "背景圖片"
+
+#: includes/class-guloli-admin.php:1198
+msgid "Overlay"
+msgstr "覆疊"
+
+#. translators: %d: overlay opacity in percent.
+#: includes/class-guloli-admin.php:1201
+#, php-format
+msgid "Dark, %d%% opacity"
+msgstr "深色，%d%% 不透明度"
+
+#. translators: %d: overlay opacity in percent.
+#: includes/class-guloli-admin.php:1203
+#, php-format
+msgid "Light, %d%% opacity"
+msgstr "淺色，%d%% 不透明度"
+
+#: includes/class-guloli-admin.php:1210
+msgid "Missing: the fallback color is shown instead."
+msgstr "缺少：將改為顯示後援色彩。"
+
+#: includes/class-guloli-admin.php:1215
+msgid "Background Color (fallback)"
+msgstr "背景色彩（後援）"
+
+#: includes/class-guloli-admin.php:1299
+msgid "Open social links in a new tab"
+msgstr "在新視窗開啟社交連結"
+
+#: includes/class-guloli-admin.php:1341
+msgid "Legal and SEO"
+msgstr "法律資訊與 SEO"
+
+#: includes/class-guloli-admin.php:1356
+msgid "Clean mode"
+msgstr "清潔模式"
+
+#: includes/class-guloli-admin.php:1503
+#: includes/class-guloli-admin.php:1505
+msgid "Design & technical settings (managed by administrators)"
+msgstr "設計和技術設定（由管理員管理）"
+
+#: includes/class-guloli-admin.php:1507
+msgid "These settings can only be changed by administrators. You see the current values here for reference."
+msgstr "這些設定只能由管理員變更。您在此處看到的目前值僅供參考。"
+
+#: includes/class-guloli-admin.php:1512
+msgid "Approximate preview. \"View page\" shows the real page."
+msgstr "近似預覽。「檢視頁面」顯示的是真實頁面。"
+
+#: includes/class-guloli-admin.php:1576
+msgid "View page (opens in new tab)"
+msgstr "檢視頁面（在新視窗中開啟）"
+
+#: includes/class-guloli-admin.php:1577
+msgid "View page"
+msgstr "檢視頁面"
+
+#: includes/class-guloli-admin.php:1585
+msgid "Select a page above and save the settings to view it."
+msgstr "在上方選取頁面並儲存設定，以檢視它。"
+
+#: includes/class-guloli-admin.php:1587
+msgid "The selected page no longer exists. Select another page and save the settings."
+msgstr "所選頁面已不存在。請選取其他頁面並儲存設定。"
+
+#: includes/class-guloli-admin.php:1589
+msgid "Publish the selected page to view it."
+msgstr "發佈所選頁面以檢視它。"
+
+#: includes/class-guloli-frontend.php:530
+msgid "Edit Gulo Link-in-Bio"
+msgstr "編輯 Gulo Link-in-Bio"
+
+#: includes/class-guloli-presets.php:87
+msgid "Dark"
+msgstr "深色"
+
+#: includes/class-guloli-presets.php:88
+msgid "Light"
+msgstr "淺色"
+
+#: includes/class-guloli-presets.php:89
+msgid "Minimal"
+msgstr "極簡"
+
+#: includes/class-guloli-presets.php:90
+msgid "Colorful"
+msgstr "繽紛"
+
+#: includes/class-guloli-presets.php:91
+msgid "Glass"
+msgstr "玻璃"
+
+#: includes/class-guloli-settings.php:232
+msgid "Go to website"
+msgstr "前往網站"
+
+#. translators: %s: profile name
+#: includes/class-guloli-settings.php:234
+#, php-format
+msgid "Go to %s"
+msgstr "前往%s"
+
+#: includes/class-guloli-settings.php:329
+msgid "The logo link was not saved. Enter a web address that starts with http:// or https://. \"No link\" is selected for now."
+msgstr "標誌連結未儲存。請輸入以 http:// 或 https:// 開頭的網址。目前選取的是「無連結」。"
+
+#: includes/class-guloli-social.php:39
+msgid "Mainstream social"
+msgstr "主流社交"
+
+#: includes/class-guloli-social.php:40
+msgid "Video & streaming"
+msgstr "視訊與串流"
+
+#: includes/class-guloli-social.php:41
+msgid "Fediverse"
+msgstr "Fediverse"
+
+#: includes/class-guloli-social.php:42
+msgid "Messaging & community"
+msgstr "通訊與社群"
+
+#: includes/class-guloli-social.php:43
+msgid "Creator & monetization"
+msgstr "創作者與變現"
+
+#: includes/class-guloli-social.php:44
+msgid "Developer"
+msgstr "開發者"
+
+#: includes/class-guloli-social.php:45
+msgid "Music, podcast & audio"
+msgstr "音樂、podcast 與音訊"
+
+#: includes/class-guloli-social.php:46
+msgid "Writing & newsletters"
+msgstr "寫作與電子報"
+
+#: includes/class-guloli-social.php:47
+msgid "Visual & portfolio"
+msgstr "視覺與作品集"
+
+#: includes/class-guloli-social.php:48
+msgid "Shopping"
+msgstr "購物"
+
+#: includes/class-guloli-social.php:49
+msgid "Universal"
+msgstr "通用"
+
+#: includes/class-guloli-social.php:50
+msgid "Other"
+msgstr "其他"
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:542
+msgid "Amazon storefront"
+msgstr "Amazon 店面"
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:551
+msgid "E-mail"
+msgstr "電子郵件"
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:561
+msgid "RSS / Atom feed"
+msgstr "RSS / Atom 資訊提供"
+
+#. translators: Social platform name.
+#: includes/social-platforms.php:571
+msgid "Website"
+msgstr "網站"
+
+#: templates/display.php:31
+msgid "Blog"
+msgstr "部落格"
+
+#: templates/display.php:46
+msgid "Skip to links"
+msgstr "跳到連結"
+
+#: templates/display.php:149
+msgid "Profile links"
+msgstr "個人資料連結"
+
+#. translators: %s: link title
+#. translators: %s: blog post title
+#. translators: %s: social network name
+#: templates/display.php:188
+#: templates/display.php:236
+#: templates/social-links.php:27
+#, php-format
+msgid "%s (opens in new tab)"
+msgstr "%s（在新視窗中開啟）"
+
+#: templates/display.php:222
+msgid "Blog posts"
+msgstr "部落格文章"
+
+#: templates/display.php:279
+msgid "Imprint"
+msgstr "法律資訊"
+
+#: templates/display.php:288
+msgid "Privacy Policy"
+msgstr "隱私權政策"
+
+#. translators: %s: site name as a link
+#: templates/display.php:297
+#, php-format
+msgid "Powered by %s"
+msgstr "由 %s 驅動"
+
+#: templates/social-links.php:20
+msgid "Social media profiles"
+msgstr "社交媒體個人資料"
