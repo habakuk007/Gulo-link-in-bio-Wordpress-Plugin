@@ -13,7 +13,7 @@ msgstr ""
 #. Short description.
 #, gp-priority: high
 msgid "A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes."
-msgstr "自主代管的 WordPress link-in-bio 頁面：你的網域，無訂閱，無第三方追蹤。將範本分配給任意頁面。不使用短代碼。"
+msgstr "自主代管的 WordPress link-in-bio 頁面：您的網域，無訂閱，無第三方追蹤。將範本分配給任意頁面。不使用短代碼。"
 
 #. Plugin name.
 #, gp-priority: high
@@ -22,7 +22,7 @@ msgstr "Gulo Link-in-Bio"
 
 #. Found in faq paragraph.
 msgid "In the <a href=\"https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/\">user and administrator guides</a> (English, German, French, Spanish, Ukrainian). The settings page has a \"Documentation\" link to the guide in your language. The plugin does not load anything from that site."
-msgstr "在<a href=\"https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/\">使用者和管理員指南</a>中（英語、德語、法語、西班牙語、烏克蘭語）。設定頁面有一個「文件」連結，指向你語言的指南。外掛不會從該網站載入任何內容。"
+msgstr "在<a href=\"https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/\">使用者和管理員指南</a>中（英語、德語、法語、西班牙語、烏克蘭語）。設定頁面有一個「文件」連結，指向您語言的指南。外掛不會從該網站載入任何內容。"
 
 #. Found in faq paragraph.
 msgid "Yes for Rank Math, All in One SEO, SEOPress and The SEO Framework. The plugin prints no social tags of its own there; it hands the profile name, bio and image (and noindex, if set) to the plugin's own filters, so each tag appears once and describes the profile instead of the WordPress page. The profile values replace the page's own title, description and image on this page. For other plugins, use the filter <code>guloli_social_meta_seo_plugin</code> and return <code>other</code> to stop the plugin printing social tags (return an empty string to stop the hand-over to the four plugins above). Jetpack and Jetpack Social are switched off on the link-in-bio page automatically."
@@ -30,7 +30,7 @@ msgstr "對於 Rank Math、All in One SEO、SEOPress 和 The SEO Framework，可
 
 #. Found in faq paragraph.
 msgid "Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (title, description, Open Graph and Twitter tags, robots) instead of emitting competing HTML tags. There are no duplicate meta tags, and an SEO title, description or social image you set for the page in Yoast wins. Without a social or featured image on the page, the profile image is used instead of Yoast's site-wide default image."
-msgstr "可以。啟用 Yoast SEO 時，外掛會接入 Yoast 自己的篩選器（標題、描述、Open Graph 和 Twitter 標籤、robots），而不是輸出互相衝突的 HTML 標籤。不會出現重複的 meta 標籤，你在 Yoast 中為頁面設定的 SEO 標題、描述或社交圖片優先生效。如果頁面上沒有社交圖片或精選圖片，則使用個人資料圖片代替 Yoast 的全站預設圖片。"
+msgstr "可以。啟用 Yoast SEO 時，外掛會接入 Yoast 自己的篩選器（標題、描述、Open Graph 和 Twitter 標籤、robots），而不是輸出互相衝突的 HTML 標籤。不會出現重複的 meta 標籤，您在 Yoast 中為頁面設定的 SEO 標題、描述或社交圖片優先生效。如果頁面上沒有社交圖片或精選圖片，則使用個人資料圖片代替 Yoast 的全站預設圖片。"
 
 #. Found in faq paragraph.
 msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold by default; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
@@ -50,7 +50,7 @@ msgstr "<strong>編輯權限</strong>——編輯可以管理個人資料和連�
 
 #. Found in description list item.
 msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
-msgstr "<strong>法律頁腳</strong>——在頁面頁腳中可選地連結到你的法律資訊和隱私權政策"
+msgstr "<strong>法律頁腳</strong>——在頁面頁腳中可選地連結到您的法律資訊和隱私權政策"
 
 #. Found in description list item.
 msgid "<strong>Theming</strong> — five one-click style presets, gradient or solid background, custom button colors (solid or glass/frosted style), custom text color"
@@ -90,19 +90,19 @@ msgstr "可用屬性：<code>--lib-font</code>、<code>--lib-content-width</code
 
 #. Found in faq paragraph.
 msgid "Use WordPress' own Additional CSS (Appearance &gt; Customize &gt; Additional CSS, or Appearance &gt; Editor &gt; Styles &gt; Additional CSS in block themes). It also loads on the link-in-bio page. Scope your rules so they only affect this page:"
-msgstr "使用 WordPress 自己的附加 CSS（外觀 &gt; 自訂 &gt; 附加 CSS，或者在區塊佈景主題中：外觀 &gt; 編輯器 &gt; 樣式 &gt; 附加 CSS）。它也會在 link-in-bio 頁面上載入。請限定你的規則，使它們只影響這個頁面："
+msgstr "使用 WordPress 自己的附加 CSS（外觀 &gt; 自訂 &gt; 附加 CSS，或者在區塊佈景主題中：外觀 &gt; 編輯器 &gt; 樣式 &gt; 附加 CSS）。它也會在 link-in-bio 頁面上載入。請限定您的規則，使它們只影響這個頁面："
 
 #. Found in faq paragraph.
 msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
-msgstr "不會。外掛不設定 Cookie，也不會在 link-in-bio 頁面上從其他網站載入任何內容：沒有 CDN，沒有外部字型，圖示都隨外掛打包。你的網頁伺服器仍可能寫入通常的存取記錄；這不受外掛控制。頁面上運行的其他外掛（例如分析外掛）設定的 Cookie 不受影響。"
+msgstr "不會。外掛不設定 Cookie，也不會在 link-in-bio 頁面上從其他網站載入任何內容：沒有 CDN，沒有外部字型，圖示都隨外掛打包。您的網頁伺服器仍可能寫入通常的存取記錄；這不受外掛控制。頁面上運行的其他外掛（例如分析外掛）設定的 Cookie 不受影響。"
 
 #. Found in faq paragraph.
 msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from all roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
-msgstr "停用外掛會保留你的設定。在<strong>外掛</strong>下刪除外掛會移除已儲存的設定（個人資料、色彩、連結和社交圖示），並從所有角色移除 <code>guloli_manage_settings</code> 和 <code>guloli_manage_design</code> 權限。你上傳的圖片仍留在媒體庫中，你建立的 WordPress 頁面不會被刪除。"
+msgstr "停用外掛會保留您的設定。在<strong>外掛</strong>下刪除外掛會移除已儲存的設定（個人資料、色彩、連結和社交圖示），並從所有角色移除 <code>guloli_manage_settings</code> 和 <code>guloli_manage_design</code> 權限。您上傳的圖片仍留在媒體庫中，您建立的 WordPress 頁面不會被刪除。"
 
 #. Found in faq paragraph.
 msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
-msgstr "是的。外掛 100% 免費，採用 GPL-2.0-or-later 授權。沒有 Pro 版本，沒有付費層級，沒有廣告，也沒有功能被鎖定。如果你喜歡它，可以通過本頁的贊助連結支持其開發。"
+msgstr "是的。外掛 100% 免費，採用 GPL-2.0-or-later 授權。沒有 Pro 版本，沒有付費層級，沒有廣告，也沒有功能被鎖定。如果您喜歡它，可以通過本頁的贊助連結支持其開發。"
 
 #. Found in faq header.
 msgid "How do I change fonts, button corners or spacing?"
@@ -130,7 +130,7 @@ msgstr "<strong>無需帳號。無需訂閱。無第三方追蹤。</strong>此�
 
 #. Found in description paragraph.
 msgid "<strong>Your link in bio belongs to you:</strong> your domain, no subscription, and all the traffic stays with you."
-msgstr "<strong>你的 link in bio 屬於你：</strong>你的網域，無訂閱，所有流量都留在你這裡。"
+msgstr "<strong>您的 link in bio 屬於您：</strong>您的網域，無訂閱，所有流量都留在您這裡。"
 
 #. Found in description list item.
 msgid "<strong>Cache friendly</strong> — purges the page from popular caching plugins when you save"
@@ -142,11 +142,11 @@ msgstr "<strong>社交圖示行</strong>——60 多個平臺（包括 Fediverse
 
 #. Found in description list item.
 msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors."
-msgstr "<strong>沒有限制</strong>——無限數量的連結、子標題、60 多個社交圖示和你自己的色彩。"
+msgstr "<strong>沒有限制</strong>——無限數量的連結、子標題、60 多個社交圖示和您自己的色彩。"
 
 #. Found in description list item.
 msgid "<strong>Your own domain</strong> — the page lives on your WordPress site, under your address, with your own SEO and analytics tools."
-msgstr "<strong>你自己的網域</strong>——頁面位於你的 WordPress 網站上，在你的地址下，配有你自己的 SEO 和分析工具。"
+msgstr "<strong>您自己的網域</strong>——頁面位於您的 WordPress 網站上，在您的地址下，配有您自己的 SEO 和分析工具。"
 
 #. Found in description list item.
 msgid "<strong>Privacy</strong> — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin."
@@ -198,7 +198,7 @@ msgstr "可以。外掛會在頁面上調用 <code>wp_head()</code> 和 <code>wp
 
 #. Found in faq paragraph.
 msgid "Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-in-Bio page from the following caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler. It also calls <code>clean_post_cache()</code> for WordPress's built-in object cache. If you use a different caching plugin, purge the page manually after saving settings."
-msgstr "可以。每次儲存設定時，外掛都會自動從以下快取中清除 Gulo Link-in-Bio 頁面：WP Super Cache、WP Rocket、W3 Total Cache、WP Fastest Cache、LiteSpeed Cache 和 Cache Enabler。它還會為 WordPress 內建的物件快取調用 <code>clean_post_cache()</code>。如果你使用其他快取外掛，請在儲存設定後手動清除該頁面。"
+msgstr "可以。每次儲存設定時，外掛都會自動從以下快取中清除 Gulo Link-in-Bio 頁面：WP Super Cache、WP Rocket、W3 Total Cache、WP Fastest Cache、LiteSpeed Cache 和 Cache Enabler。它還會為 WordPress 內建的物件快取調用 <code>clean_post_cache()</code>。如果您使用其他快取外掛，請在儲存設定後手動清除該頁面。"
 
 #. Found in faq paragraph.
 msgid "Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the page under <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Page</strong> in the settings."
@@ -206,7 +206,7 @@ msgstr "目前外掛一次只支持一個 Gulo Link-in-Bio 頁面。在設定中
 
 #. Found in faq paragraph.
 msgid "No. The plugin only affects the single WordPress Page you designate in settings. All other pages continue to use your active theme normally. The Gulo Link-in-Bio page is served as a completely standalone HTML document."
-msgstr "不會。外掛只影響你在設定中指定的那個 WordPress 頁面。所有其他頁面仍正常使用你啟用的佈景主題。Gulo Link-in-Bio 頁面作為完全獨立的 HTML 文件提供。"
+msgstr "不會。外掛只影響您在設定中指定的那個 WordPress 頁面。所有其他頁面仍正常使用您啟用的佈景主題。Gulo Link-in-Bio 頁面作為完全獨立的 HTML 文件提供。"
 
 #. Found in faq header.
 msgid "Where can I report a bug or request a feature?"
@@ -250,7 +250,7 @@ msgstr "按一下<strong>儲存設定</strong>。"
 
 #. Found in installation list item.
 msgid "Add your <strong>Links</strong> (title + URL). Drag rows to reorder."
-msgstr "添加你的<strong>連結</strong>（標題 + URL）。拖曳行以重新排序。"
+msgstr "添加您的<strong>連結</strong>（標題 + URL）。拖曳行以重新排序。"
 
 #. Found in installation list item.
 msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
@@ -262,7 +262,7 @@ msgstr "選取<strong>背景</strong>（漸層或實色）和<strong>按鈕樣�
 
 #. Found in installation list item.
 msgid "Set your <strong>Name</strong>, <strong>Bio / Tagline</strong>, and <strong>Profile Image</strong>."
-msgstr "設定你的<strong>名稱</strong>、<strong>簡介 / 網站說明</strong>和<strong>個人資料圖片</strong>。"
+msgstr "設定您的<strong>名稱</strong>、<strong>簡介 / 網站說明</strong>和<strong>個人資料圖片</strong>。"
 
 #. Found in installation list item.
 msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."
@@ -306,11 +306,11 @@ msgstr "從 WordPress 外掛目錄"
 
 #. Found in description paragraph.
 msgid "The plugin serves a standalone HTML page (bypasses the active theme entirely), so your link-in-bio page looks identical no matter which theme is installed."
-msgstr "外掛提供一個獨立的 HTML 頁面（完全繞過啟用的佈景主題），因此無論安裝哪個佈景主題，你的 link-in-bio 頁面看起來都一樣。"
+msgstr "外掛提供一個獨立的 HTML 頁面（完全繞過啟用的佈景主題），因此無論安裝哪個佈景主題，您的 link-in-bio 頁面看起來都一樣。"
 
 #. Found in description paragraph.
 msgid "<strong>Gulo Link-in-Bio</strong> turns a WordPress Page into a dedicated social landing page, without touching your active theme. It is a self-hosted alternative to Linktree and is ideal for social media bios, creator profiles, and landing pages that collect all your important links in one place."
-msgstr "<strong>Gulo Link-in-Bio</strong> 將一個 WordPress 頁面變成專屬的社交到達網頁，無需改動你啟用的佈景主題。它是 Linktree 的自主代管替代品，非常適合社交媒體簡介、創作者個人資料，以及把你所有重要連結集中在一處的到達網頁。"
+msgstr "<strong>Gulo Link-in-Bio</strong> 將一個 WordPress 頁面變成專屬的社交到達網頁，無需改動您啟用的佈景主題。它是 Linktree 的自主代管替代品，非常適合社交媒體簡介、創作者個人資料，以及把您所有重要連結集中在一處的到達網頁。"
 
 #. Found in description list item.
 msgid "<strong>No third-party tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
@@ -334,7 +334,7 @@ msgstr "建立任意 WordPress 頁面，在設定中選取它，然後發佈。"
 
 #. Found in description list item.
 msgid "Go to <strong>Gulo Link-in-Bio</strong> in the admin menu and configure your profile."
-msgstr "在管理選單中前往 <strong>Gulo Link-in-Bio</strong> 並配置你的個人資料。"
+msgstr "在管理選單中前往 <strong>Gulo Link-in-Bio</strong> 並配置您的個人資料。"
 
 #. Found in description list item.
 msgid "Install and activate the plugin."
@@ -383,7 +383,7 @@ msgstr "新增：連結列表中可在標題下添加可選的簡短描述；在
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, \"Logo link\"). The link opens in the same tab; default is no link."
-msgstr "新增：個人資料圖片（標誌）可以連結到你的主頁或自訂 URL（個人資料區段，「標誌連結」）。連結在同一視窗中開啟；預設為無連結。"
+msgstr "新增：個人資料圖片（標誌）可以連結到您的主頁或自訂 URL（個人資料區段，「標誌連結」）。連結在同一視窗中開啟；預設為無連結。"
 
 #. Found in changelog list item.
 #, gp-priority: low

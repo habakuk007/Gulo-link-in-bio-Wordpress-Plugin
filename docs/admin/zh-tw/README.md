@@ -288,7 +288,7 @@ apply_filters( 'guloli_design_roles', array $roles ): array
 | 訪客看不到變更 | WordPress 外部的快取提供了舊頁面；請參見[快取](#快取)。 |
 | 頁面原始碼中有重複的標籤 | 其他外掛輸出了 Open Graph 標籤。使用篩選器 `guloli_social_meta_seo_plugin` 傳回 `other`，或在其他外掛中關閉這些標籤。 |
 | 缺少某個社交平台 | 該平台不在目錄中。請選取「**網站**」，或以篩選器 `guloli_social_platforms` 新增它。 |
-| 圖示缺失或空白 | SVG 没有 `<path>` 資料（例如它使用 `<circle>` 或筆觸）。請將其轉換為填滿的路徑。 |
+| 圖示缺失或空白 | SVG 沒有 `<path>` 資料（例如它使用 `<circle>` 或筆觸）。請將其轉換為填滿的路徑。 |
 | 重新安裝後設定遺失 | 刪除外掛會移除這些選項。請改為停用，並保留備份（見上文）。 |
 
 更多支援：[支援論壇](https://wordpress.org/support/plugin/gulo-link-in-bio/)與 [GitHub issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues)。
