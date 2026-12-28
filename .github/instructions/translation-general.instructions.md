@@ -125,6 +125,25 @@ Key rules that differ from English conventions or from each other — consult th
 - **"theme"**: **тема**
 - Glossary: https://translate.wordpress.org/locale/uk/default/glossary/
 
+### zh_CN (Chinese — Simplified)
+
+- **Voice**: informal **你** throughout; formal 您 is only for zh_TW
+- Quotation marks: “ ” (full-width); full-width punctuation （）。、：；
+- Core UI terms: **插件** (plugin), **设置** (settings), **主题** (theme), **页面** (page), **链接** (link), **过滤器** (filter), **媒体库** (media library), **菜单** (menu), **清洁模式** (clean mode)
+- Brand strings stay English: "Gulo Link-in-Bio", author name, URLs, code identifiers
+- `Plural-Forms: nplurals=1; plural=0;`
+- Glossary: https://translate.wordpress.org/locale/zh-cn/default/glossary/
+
+### zh_TW (Chinese — Traditional), zh_HK (Chinese — Hong Kong)
+
+- **Voice**: formal **您** throughout
+- Quotation marks: 「」；full-width punctuation （）。、：；
+- Core UI terms: **外掛** (plugin), **設定** (settings), **佈景主題** (theme), **頁面** (page), **連結** (link), **篩選器** (filter), **媒體庫** (media library), **選單** (menu), **清潔模式** (clean mode)
+- zh_TW follows the zh-tw locale glossary (e.g. **存取**, **範本**, **效能**, **帳號**, **內建**); zh_HK reuses the zh_TW translation because the zh-hk glossary terms have no overlap with the plugin strings
+- Never leave simplified-only characters in these locales (設 not 设, 佈 not 布, 臺/台 per glossary)
+- `Plural-Forms: nplurals=1; plural=0;`
+- Glossary: https://translate.wordpress.org/locale/zh-tw/default/glossary/ · https://translate.wordpress.org/locale/zh-hk/default/glossary/
+
 ## Compliance Checklist
 
 - [ ] All placeholder tokens are preserved and untranslated

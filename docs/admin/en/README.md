@@ -1,6 +1,6 @@
 # Administrator guide
 
-[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md) · [简体中文](../zh-cn/README.md) · [繁體中文](../zh-tw/README.md)
 
 For site administrators who install, secure and extend Gulo Link-in-Bio. Everyday settings are in the [user guide](../../user/en/README.md); CSS changes are in the [Styling API](../../dev/styling.md).
 

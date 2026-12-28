@@ -9,12 +9,17 @@ Translations of the `readme.txt` (plugin directory page). They are **not** part 
 | `readme-es_ES.po` | Spanish (Spain) (`es`) | – | https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/stable-readme/es/default/ |
 | `readme-fr_FR.po` | French (France) (`fr`) | – | https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/stable-readme/fr/default/ |
 | `readme-uk.po` | Ukrainian (`uk`) | – | https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/stable-readme/uk/default/ |
+| `readme-zh_CN.po` | Chinese (China) (`zh_CN`) | informal (你) | https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/stable-readme/zh-cn/default/ |
+| `readme-zh_TW.po` | Chinese (Taiwan) (`zh_TW`) | formal (您) | https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/stable-readme/zh-tw/default/ |
+| `readme-zh_HK.po` | Chinese (Hong Kong) (`zh_HK`) | formal (您) | https://translate.wordpress.org/projects/wp-plugins/gulo-link-in-bio/stable-readme/zh-hk/default/ |
 
 Each file is an export of the project "Stable Readme (latest release)" with the `msgstr` filled in. Keep the `msgid`s and the GlotPress header unchanged.
 
 Only `.po` files are kept here. The import accepts PO and MO, but a `.mo` carries no comments or context and can be generated from the `.po` at any time, so there is no reason to store one.
 
 The `es_ES`, `fr_FR` and `uk` files were derived from the German export (same `msgid`s, translated with the plugin UI terms of `languages/gulo-link-in-bio-<locale>.po`). Before importing, re-export the "all current" strings of the locale and merge, so that strings that changed on translate.wordpress.org are not overwritten.
+
+The `zh_CN`, `zh_TW` and `zh_HK` files follow the same pattern: `zh_CN` is translated directly with the plugin UI terms of `languages/gulo-link-in-bio-zh_CN.po`; `zh_TW` is derived from `zh_CN` (OpenCC s2t + GlotPress zh-tw glossary overrides, 「」 quotes, 您) and `zh_HK` is a copy of `zh_TW` with an adjusted header (HK glossary terms have no overlap with the plugin strings). They are AI drafts and need a native-speaker review before import.
 
 The GlotPress pages exist only once the plugin is listed on WordPress.org and the readme has been parsed.
 

@@ -1,6 +1,6 @@
 # Посібник адміністратора
 
-[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md) · [简体中文](../zh-cn/README.md) · [繁體中文](../zh-tw/README.md)
 
 Для адміністраторів сайтів, які встановлюють, захищають і розширюють Gulo Link-in-Bio. Повсякденні налаштування описано в [посібнику користувача](../../user/uk/README.md); зміни CSS — в [API стилів](../../dev/styling.md) (англійською).
 

@@ -1,6 +1,6 @@
 # Gulo Link-in-Bio : guide de l’utilisateur
 
-[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md)
+[English](../en/README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Українська](../uk/README.md) · [简体中文](../zh-cn/README.md) · [繁體中文](../zh-tw/README.md)
 
 Gulo Link-in-Bio transforme une page WordPress en page « link in bio » : votre photo, un court texte, une liste de boutons et une rangée d’icônes de réseaux sociaux. L’extension est gratuite, sans suivi, et ne charge rien depuis des serveurs externes.
 

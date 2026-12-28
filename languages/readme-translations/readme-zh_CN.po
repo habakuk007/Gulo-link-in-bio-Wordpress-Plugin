@@ -1,0 +1,431 @@
+# Translation of Plugins - Gulo Link-in-Bio - Stable Readme (latest release) in Chinese (China)
+# This file is distributed under the same license as the Plugins - Gulo Link-in-Bio - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-28 12:00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: zh_CN\n"
+"Project-Id-Version: Plugins - Gulo Link-in-Bio - Stable Readme (latest release)\n"
+#. Short description.
+#, gp-priority: high
+msgid "A self-hosted link-in-bio page for WordPress: your domain, no subscription, no third-party tracking. Assign the template to any Page. No shortcodes."
+msgstr "自托管的 WordPress link-in-bio 页面：你的域名，无订阅，无第三方跟踪。将模板分配给任意页面。不使用简码。"
+
+#. Plugin name.
+#, gp-priority: high
+msgid "Gulo Link-in-Bio"
+msgstr "Gulo Link-in-Bio"
+
+#. Found in faq paragraph.
+msgid "In the <a href=\"https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/\">user and administrator guides</a> (English, German, French, Spanish, Ukrainian). The settings page has a \"Documentation\" link to the guide in your language. The plugin does not load anything from that site."
+msgstr "在<a href=\"https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/\">用户和管理员指南</a>中（英语、德语、法语、西班牙语、乌克兰语）。设置页面有一个“文档”链接，指向你语言的指南。插件不会从该网站加载任何内容。"
+
+#. Found in faq paragraph.
+msgid "Yes for Rank Math, All in One SEO, SEOPress and The SEO Framework. The plugin prints no social tags of its own there; it hands the profile name, bio and image (and noindex, if set) to the plugin's own filters, so each tag appears once and describes the profile instead of the WordPress page. The profile values replace the page's own title, description and image on this page. For other plugins, use the filter <code>guloli_social_meta_seo_plugin</code> and return <code>other</code> to stop the plugin printing social tags (return an empty string to stop the hand-over to the four plugins above). Jetpack and Jetpack Social are switched off on the link-in-bio page automatically."
+msgstr "对于 Rank Math、All in One SEO、SEOPress 和 The SEO Framework，可以。插件在这些插件中不会输出自己的社交标签；它把个人资料名称、简介和图片（如果设置了 noindex，还包括 noindex）交给这些 SEO 插件自己的过滤器，因此每个标签只出现一次，描述的是个人资料而不是 WordPress 页面。在此页面上，个人资料的数值会替换页面自身的标题、描述和图片。对于其他插件，使用过滤器 <code>guloli_social_meta_seo_plugin</code> 并返回 <code>other</code>，让插件停止输出社交标签（返回空字符串则停止向上述四个插件移交）。在 link-in-bio 页面上，Jetpack 和 Jetpack Social 会自动停用。"
+
+#. Found in faq paragraph.
+msgid "Yes. When Yoast SEO is active, the plugin hooks into Yoast's own filters (title, description, Open Graph and Twitter tags, robots) instead of emitting competing HTML tags. There are no duplicate meta tags, and an SEO title, description or social image you set for the page in Yoast wins. Without a social or featured image on the page, the profile image is used instead of Yoast's site-wide default image."
+msgstr "可以。启用 Yoast SEO 时，插件会接入 Yoast 自己的过滤器（标题、描述、Open Graph 和 Twitter 标签、robots），而不是输出互相冲突的 HTML 标签。不会出现重复的 meta 标签，你在 Yoast 中为页面设置的 SEO 标题、描述或社交图片优先生效。如果页面上没有社交图片或特色图片，则使用个人资料图片代替 Yoast 的全站默认图片。"
+
+#. Found in faq paragraph.
+msgid "Administrators and Editors can open the settings page. Both roles hold the <code>guloli_manage_settings</code> capability and can edit the content (profile name, bio and image, links, social links, blog section). Design and technical settings need the <code>guloli_manage_design</code> capability, which only Administrators hold by default; Editors see them as a read-only summary. Authors, Contributors, and Subscribers cannot access the settings."
+msgstr "管理员和编辑可以打开设置页面。这两种角色都拥有 <code>guloli_manage_settings</code> 权限，可以编辑内容（个人资料名称、简介和图片、链接、社交链接、博客区域）。设计和技术设置需要 <code>guloli_manage_design</code> 权限，默认只有管理员拥有；编辑看到的是一个只读摘要。作者、投稿者和订阅者无法访问设置。"
+
+#. Found in faq header.
+msgid "Where is the documentation?"
+msgstr "文档在哪里？"
+
+#. Found in description paragraph.
+msgid "<strong>Documentation:</strong> step-by-step guides for editors and administrators in English, German, French, Spanish and Ukrainian are at <a href=\"https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/\">habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin</a>. The plugin only links to this site; it never contacts it."
+msgstr "<strong>文档：</strong>面向编辑和管理员的分步指南（英语、德语、法语、西班牙语和乌克兰语）位于 <a href=\"https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/\">habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin</a>。插件只链接到该网站，绝不会主动联系它。"
+
+#. Found in description list item.
+msgid "<strong>Editor access</strong> — Editors can manage the profile and links; design and technical settings stay with Administrators (two custom capabilities)"
+msgstr "<strong>编辑权限</strong>——编辑可以管理个人资料和链接；设计和技术设置仍由管理员管理（两个自定义权限）"
+
+#. Found in description list item.
+msgid "<strong>Legal footer</strong> — optional links to your Imprint and Privacy Policy in the page footer"
+msgstr "<strong>法律页脚</strong>——在页面页脚中可选地链接到你的法律信息和隐私政策"
+
+#. Found in description list item.
+msgid "<strong>Theming</strong> — five one-click style presets, gradient or solid background, custom button colors (solid or glass/frosted style), custom text color"
+msgstr "<strong>外观定制</strong>——五个一键样式预设、渐变或纯色背景、自定义按钮颜色（实心或玻璃磨砂样式）、自定义文字颜色"
+
+#. Found in description list item.
+msgid "<strong>Latest blog posts</strong> — optionally list your newest posts as link buttons, updated automatically"
+msgstr "<strong>最新博客文章</strong>——可选择将最新文章以链接按钮列出，自动更新"
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen with the social icon row and the Blog section showing the latest posts."
+msgstr "移动设备屏幕上的前台个人资料页面，显示社交图标行和展示最新文章的博客区域。"
+
+#. Screenshot description.
+msgid "The settings page as an Editor sees it: profile and links can be edited, design and technical settings are managed by administrators."
+msgstr "编辑视角的设置页面：可以编辑个人资料和链接，设计和技术设置由管理员管理。"
+
+#. Screenshot description.
+msgid "The Legal and SEO settings, including the Performance \"Clean mode\" option, with the Save Settings and View page buttons."
+msgstr "法律信息与 SEO 设置，包括性能中的“清洁模式”选项，以及“保存设置”和“查看页面”按钮。"
+
+#. Screenshot description.
+msgid "The Links manager with active toggles, URL fields and move up/down buttons, followed by the Blog Posts section."
+msgstr "链接管理器，包含启用开关、URL 字段和上移/下移按钮，后面是博客文章区域。"
+
+#. Screenshot description.
+msgid "The Appearance settings — one-click style presets (Dark, Light, Minimal, Colorful, Glass), background type (gradient, solid color or Media Library image), and button style and colors."
+msgstr "外观设置——一键样式预设（深色、浅色、简约、多彩、玻璃）、背景类型（渐变、纯色或媒体库图片）以及按钮样式和颜色。"
+
+#. Screenshot description.
+msgid "The Gulo Link-in-Bio settings page — Documentation link, Page selection and Profile section."
+msgstr "Gulo Link-in-Bio 设置页面——“文档”链接、页面选择和个人资料区域。"
+
+#. Found in faq paragraph.
+msgid "Available properties: <code>--lib-font</code>, <code>--lib-content-width</code>, <code>--lib-gap</code>, <code>--lib-avatar-size</code>, <code>--lib-name-size</code>, <code>--lib-btn-radius</code>, <code>--lib-btn-padding</code>, <code>--lib-btn-font-size</code>, <code>--lib-btn-font-weight</code>, <code>--lib-btn-shadow</code> and <code>--lib-btn-shadow-hover</code>. These properties and the <code>lib-*</code> class names are not renamed without a changelog note. Colors are set on the plugin's settings page."
+msgstr "可用属性：<code>--lib-font</code>、<code>--lib-content-width</code>、<code>--lib-gap</code>、<code>--lib-avatar-size</code>、<code>--lib-name-size</code>、<code>--lib-btn-radius</code>、<code>--lib-btn-padding</code>、<code>--lib-btn-font-size</code>、<code>--lib-btn-font-weight</code>、<code>--lib-btn-shadow</code> 和 <code>--lib-btn-shadow-hover</code>。除非在变更日志中注明，否则这些属性和 <code>lib-*</code> 类名不会被改名。颜色在插件的设置页面上设置。"
+
+#. Found in faq paragraph.
+msgid "Use WordPress' own Additional CSS (Appearance &gt; Customize &gt; Additional CSS, or Appearance &gt; Editor &gt; Styles &gt; Additional CSS in block themes). It also loads on the link-in-bio page. Scope your rules so they only affect this page:"
+msgstr "使用 WordPress 自己的附加 CSS（外观 &gt; 定制 &gt; 附加 CSS，或者在区块主题中：外观 &gt; 编辑器 &gt; 样式 &gt; 附加 CSS）。它也会在 link-in-bio 页面上加载。请限定你的规则，使它们只影响这个页面："
+
+#. Found in faq paragraph.
+msgid "No. The plugin sets no cookies and loads nothing from another site on the link-in-bio page: no CDN, no external fonts, and the icons are bundled. Your web server may still write its usual access logs; that is outside the plugin's control. Cookies set by other plugins that run on the page, such as an analytics plugin, are not affected."
+msgstr "不会。插件不设置 Cookie，也不会在 link-in-bio 页面上从其他网站加载任何内容：没有 CDN，没有外部字体，图标都随插件打包。你的 Web 服务器仍可能写入通常的访问日志；这不受插件控制。页面上运行的其他插件（例如分析插件）设置的 Cookie 不受影响。"
+
+#. Found in faq paragraph.
+msgid "Deactivating the plugin keeps your settings. Deleting it under <strong>Plugins</strong> removes the saved settings (profile, colors, links and social icons) and the <code>guloli_manage_settings</code> and <code>guloli_manage_design</code> capabilities from all roles. Images you uploaded stay in your Media Library, and the WordPress Page you created is not deleted."
+msgstr "停用插件会保留你的设置。在<strong>插件</strong>下删除插件会移除已保存的设置（个人资料、颜色、链接和社交图标），并从所有角色移除 <code>guloli_manage_settings</code> 和 <code>guloli_manage_design</code> 权限。你上传的图片仍留在媒体库中，你创建的 WordPress 页面不会被删除。"
+
+#. Found in faq paragraph.
+msgid "Yes. The plugin is 100% free and licensed under GPL-2.0-or-later. There is no Pro version, no paid tier and no ads, and no feature is locked. If you like it, you can support the development with the donation link on this page."
+msgstr "是的。插件 100% 免费，采用 GPL-2.0-or-later 许可。没有 Pro 版本，没有付费层级，没有广告，也没有功能被锁定。如果你喜欢它，可以通过本页的捐赠链接支持其开发。"
+
+#. Found in faq header.
+msgid "How do I change fonts, button corners or spacing?"
+msgstr "如何更改字体、按钮圆角或间距？"
+
+#. Found in faq header.
+msgid "Does it use cookies?"
+msgstr "它使用 Cookie 吗？"
+
+#. Found in faq header.
+msgid "What happens when I uninstall it?"
+msgstr "卸载时会发生什么？"
+
+#. Found in faq header.
+msgid "Is it really free?"
+msgstr "它真的免费吗？"
+
+#. Found in faq header.
+msgid "Does it work with other SEO plugins (Rank Math, AIOSEO, SEOPress, Slim SEO ...)?"
+msgstr "它能与其他 SEO 插件（Rank Math、AIOSEO、SEOPress、Slim SEO 等）一起使用吗？"
+
+#. Found in description paragraph.
+msgid "<strong>No account. No subscription. No third-party tracking.</strong> This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells."
+msgstr "<strong>无需账户。无需订阅。无第三方跟踪。</strong>此插件 100% 免费并采用 GPL 许可，没有 Pro 版本，没有广告，也没有激进的追加销售。"
+
+#. Found in description paragraph.
+msgid "<strong>Your link in bio belongs to you:</strong> your domain, no subscription, and all the traffic stays with you."
+msgstr "<strong>你的 link in bio 属于你：</strong>你的域名，无订阅，所有流量都留在你这里。"
+
+#. Found in description list item.
+msgid "<strong>Cache friendly</strong> — purges the page from popular caching plugins when you save"
+msgstr "<strong>缓存友好</strong>——保存时从常用缓存插件中清除该页面"
+
+#. Found in description list item.
+msgid "<strong>Social icon row</strong> — 60+ platforms (including the Fediverse) as a compact row of icons, reorderable, in three sizes and color modes"
+msgstr "<strong>社交图标行</strong>——60 多个平台（包括 Fediverse）以紧凑的图标行呈现，可重新排序，有三种尺寸和颜色模式"
+
+#. Found in description list item.
+msgid "<strong>No limits</strong> — unlimited links, sub-headings, 60+ social icons and your own colors."
+msgstr "<strong>没有限制</strong>——无限数量的链接、子标题、60 多个社交图标和你自己的颜色。"
+
+#. Found in description list item.
+msgid "<strong>Your own domain</strong> — the page lives on your WordPress site, under your address, with your own SEO and analytics tools."
+msgstr "<strong>你自己的域名</strong>——页面位于你的 WordPress 网站上，在你的地址下，配有你自己的 SEO 和分析工具。"
+
+#. Found in description list item.
+msgid "<strong>Privacy</strong> — no account to create, no cookies, and nothing is loaded from an external host: the icons and styles are bundled with the plugin."
+msgstr "<strong>隐私</strong>——无需创建账户，没有 Cookie，也不从外部主机加载任何内容：图标和样式都随插件打包。"
+
+#. Found in description list item.
+msgid "<strong>Cost</strong> — free, with no paid tier. Every feature is included and the number of links is not limited."
+msgstr "<strong>费用</strong>——免费，没有付费层级。所有功能都包含在内，链接数量不受限制。"
+
+#. Found in description header.
+msgid "Why Gulo instead of Linktree?"
+msgstr "为什么选用 Gulo 而不是 Linktree？"
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen with the social icon row below the profile photo."
+msgstr "移动设备屏幕上的前台个人资料页面，个人资料照片下方是社交图标行。"
+
+#. Screenshot description.
+msgid "The Social Links settings — icon row options (position, size, color) and a sortable list of social profiles."
+msgstr "社交链接设置——图标行选项（位置、大小、颜色）和可排序的社交个人资料列表。"
+
+#. Found in description list item.
+msgid "<strong>Sub-headings</strong> — add headings between links to group them into sections"
+msgstr "<strong>子标题</strong>——在链接之间添加标题，将它们分组到区域中"
+
+#. Found in description list item.
+msgid "<strong>Translated</strong> — ships with German, French, Spanish, and Ukrainian translations"
+msgstr "<strong>已翻译</strong>——随附德语、法语、西班牙语和乌克兰语翻译"
+
+#. Found in description list item.
+msgid "<strong>Fully accessible</strong> — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support"
+msgstr "<strong>完全无障碍</strong>——对 WCAG 2.2 AA 友好，带跳至链接、语义地标、可见焦点，并支持减少动态效果"
+
+#. Found in description list item.
+msgid "<strong>Works cleanly with Yoast SEO</strong> — avoids duplicate meta tags"
+msgstr "<strong>与 Yoast SEO 干净协作</strong>——避免重复的 meta 标签"
+
+#. Found in faq paragraph.
+msgid "On <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a>."
+msgstr "在 <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/issues\">GitHub Issues</a> 上。"
+
+#. Found in faq paragraph.
+msgid "By default, yes. To exclude it, check <strong>Exclude this page from search engines (noindex)</strong> in the SEO section of the settings. This adds a <code>noindex</code> meta tag (and instructs Yoast SEO to do the same if installed)."
+msgstr "默认情况下，会。要排除它，请在设置的 SEO 区域勾选<strong>将此页面排除在搜索引擎之外（noindex）</strong>。这会添加一个 <code>noindex</code> meta 标签（如果安装了 Yoast SEO，还会指示它执行相同的操作）。"
+
+#. Found in faq paragraph.
+msgid "Yes. The plugin calls <code>wp_head()</code> and <code>wp_footer()</code> on the page, so any tracking code that hooks into those actions (Matomo via Connect Matomo, Google Site Kit, etc.) loads normally."
+msgstr "可以。插件会在页面上调用 <code>wp_head()</code> 和 <code>wp_footer()</code>，因此任何挂接到这些动作的跟踪代码（通过 Connect Matomo 的 Matomo、Google Site Kit 等）都能正常加载。"
+
+#. Found in faq paragraph.
+msgid "Yes. Whenever settings are saved, the plugin automatically purges the Gulo Link-in-Bio page from the following caches: WP Super Cache, WP Rocket, W3 Total Cache, WP Fastest Cache, LiteSpeed Cache, and Cache Enabler. It also calls <code>clean_post_cache()</code> for WordPress's built-in object cache. If you use a different caching plugin, purge the page manually after saving settings."
+msgstr "可以。每次保存设置时，插件都会自动从以下缓存中清除 Gulo Link-in-Bio 页面：WP Super Cache、WP Rocket、W3 Total Cache、WP Fastest Cache、LiteSpeed Cache 和 Cache Enabler。它还会为 WordPress 内置的对象缓存调用 <code>clean_post_cache()</code>。如果你使用其他缓存插件，请在保存设置后手动清除该页面。"
+
+#. Found in faq paragraph.
+msgid "Currently the plugin supports one Gulo Link-in-Bio page at a time. Select the page under <strong>Gulo Link-in-Bio → Gulo Link-in-Bio Page</strong> in the settings."
+msgstr "目前插件一次只支持一个 Gulo Link-in-Bio 页面。在设置中的 <strong>Gulo Link-in-Bio → Gulo Link-in-Bio 页面</strong>下选择该页面。"
+
+#. Found in faq paragraph.
+msgid "No. The plugin only affects the single WordPress Page you designate in settings. All other pages continue to use your active theme normally. The Gulo Link-in-Bio page is served as a completely standalone HTML document."
+msgstr "不会。插件只影响你在设置中指定的那个 WordPress 页面。所有其他页面仍正常使用你激活的主题。Gulo Link-in-Bio 页面作为完全独立的 HTML 文档提供。"
+
+#. Found in faq header.
+msgid "Where can I report a bug or request a feature?"
+msgstr "在哪里报告 Bug 或提出功能请求？"
+
+#. Found in faq header.
+msgid "Does the page appear in search results?"
+msgstr "该页面会出现在搜索结果中吗？"
+
+#. Found in faq header.
+msgid "Does it work with Matomo / other analytics?"
+msgstr "它能与 Matomo / 其他分析工具一起使用吗？"
+
+#. Found in faq header.
+msgid "Does it work with caching plugins?"
+msgstr "它能与缓存插件一起使用吗？"
+
+#. Found in faq header.
+msgid "Does it work with Yoast SEO?"
+msgstr "它能与 Yoast SEO 一起使用吗？"
+
+#. Found in faq header.
+msgid "Which user roles can edit the settings?"
+msgstr "哪些用户角色可以编辑设置？"
+
+#. Found in faq header.
+msgid "Can I use it on more than one page?"
+msgstr "可以在多个页面上使用它吗？"
+
+#. Found in faq header.
+msgid "Does this replace my theme?"
+msgstr "这会替换我的主题吗？"
+
+#. Found in installation list item.
+msgid "Visit the selected page — it will display the Gulo Link-in-Bio layout."
+msgstr "访问所选页面——它会显示 Gulo Link-in-Bio 布局。"
+
+#. Found in installation list item.
+msgid "Click <strong>Save Settings</strong>."
+msgstr "点击<strong>保存设置</strong>。"
+
+#. Found in installation list item.
+msgid "Add your <strong>Links</strong> (title + URL). Drag rows to reorder."
+msgstr "添加你的<strong>链接</strong>（标题 + URL）。拖曳行以重新排序。"
+
+#. Found in installation list item.
+msgid "Under <strong>Gulo Link-in-Bio Page</strong>, select the WordPress Page that should show the profile."
+msgstr "在 <strong>Gulo Link-in-Bio 页面</strong>下，选择应显示个人资料的 WordPress 页面。"
+
+#. Found in installation list item.
+msgid "Choose a <strong>Background</strong> (gradient or solid color) and <strong>Button Style</strong>."
+msgstr "选择<strong>背景</strong>（渐变或纯色）和<strong>按钮样式</strong>。"
+
+#. Found in installation list item.
+msgid "Set your <strong>Name</strong>, <strong>Bio / Tagline</strong>, and <strong>Profile Image</strong>."
+msgstr "设置你的<strong>名称</strong>、<strong>简介 / 标语</strong>和<strong>个人资料图片</strong>。"
+
+#. Found in installation list item.
+msgid "In the admin menu, click <strong>Gulo Link-in-Bio</strong>."
+msgstr "在管理菜单中，点击<strong>Gulo Link-in-Bio</strong>。"
+
+#. Found in installation list item.
+msgid "Upload the ZIP and click <strong>Install Now</strong>, then <strong>Activate</strong>."
+msgstr "上传 ZIP 并点击<strong>现在安装</strong>，然后点击<strong>启用</strong>。"
+
+#. Found in installation list item.
+msgid "Go to <strong>Plugins → Add New → Upload Plugin</strong>."
+msgstr "转到<strong>插件 → 安装插件 → 上传插件</strong>。"
+
+#. Found in installation list item.
+msgid "Download the ZIP from the <a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">plugin page</a> or <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">GitHub releases</a>."
+msgstr "从<a href=\"https://wordpress.org/plugins/gulo-link-in-bio/\">插件页面</a>或 <a href=\"https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plugin/releases\">GitHub Releases</a>下载 ZIP。"
+
+#. Found in installation list item.
+msgid "Click <strong>Install Now</strong>, then <strong>Activate</strong>."
+msgstr "点击<strong>现在安装</strong>，然后点击<strong>启用</strong>。"
+
+#. Found in installation list item.
+msgid "Search for <strong>Gulo Link-in-Bio</strong>."
+msgstr "搜索<strong>Gulo Link-in-Bio</strong>。"
+
+#. Found in installation list item.
+msgid "Go to <strong>Plugins → Add New</strong>."
+msgstr "转到<strong>插件 → 安装插件</strong>。"
+
+#. Found in installation header.
+msgid "First setup"
+msgstr "首次设置"
+
+#. Found in installation header.
+msgid "Manual installation"
+msgstr "手动安装"
+
+#. Found in installation header.
+msgid "From the WordPress Plugin Directory"
+msgstr "从 WordPress 插件目录"
+
+#. Found in description paragraph.
+msgid "The plugin serves a standalone HTML page (bypasses the active theme entirely), so your link-in-bio page looks identical no matter which theme is installed."
+msgstr "插件提供一个独立的 HTML 页面（完全绕过激活的主题），因此无论安装哪个主题，你的 link-in-bio 页面看起来都一样。"
+
+#. Found in description paragraph.
+msgid "<strong>Gulo Link-in-Bio</strong> turns a WordPress Page into a dedicated social landing page, without touching your active theme. It is a self-hosted alternative to Linktree and is ideal for social media bios, creator profiles, and landing pages that collect all your important links in one place."
+msgstr "<strong>Gulo Link-in-Bio</strong> 将一个 WordPress 页面变成专属的社交落地页，无需改动你激活的主题。它是 Linktree 的自托管替代品，非常适合社交媒体简介、创作者个人资料，以及把你所有重要链接集中在一处的落地页。"
+
+#. Found in description list item.
+msgid "<strong>No third-party tracking, no ads, no Pro version</strong> — fully free and open source (GPL-2.0-or-later)"
+msgstr "<strong>无第三方跟踪、无广告、无 Pro 版本</strong>——完全免费且开源（GPL-2.0-or-later）"
+
+#. Found in description list item.
+msgid "<strong>SEO options</strong> — optional noindex to keep the page out of search results"
+msgstr "<strong>SEO 选项</strong>——可选的 noindex，使页面不出现在搜索结果中"
+
+#. Found in description list item.
+msgid "<strong>Unlimited links</strong> — drag to reorder, toggle active/inactive without deleting"
+msgstr "<strong>无限链接</strong>——拖曳以重新排序，切换启用/停用而无需删除"
+
+#. Found in description list item.
+msgid "<strong>Profile section</strong> — circular avatar, name, and bio/tagline"
+msgstr "<strong>个人资料区域</strong>——圆形头像、名称和简介/标语"
+
+#. Found in description list item.
+msgid "Create any WordPress Page, select it in the settings, then publish it."
+msgstr "创建任意 WordPress 页面，在设置中选择它，然后发布。"
+
+#. Found in description list item.
+msgid "Go to <strong>Gulo Link-in-Bio</strong> in the admin menu and configure your profile."
+msgstr "在管理菜单中转到 <strong>Gulo Link-in-Bio</strong> 并配置你的个人资料。"
+
+#. Found in description list item.
+msgid "Install and activate the plugin."
+msgstr "安装并启用插件。"
+
+#. Found in description header.
+msgid "Features"
+msgstr "功能"
+
+#. Found in description header.
+msgid "How it works"
+msgstr "工作原理"
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen (solid buttons)."
+msgstr "移动设备屏幕上的前台个人资料页面（实心按钮）。"
+
+#. Screenshot description.
+msgid "The live frontend profile page on a mobile screen (glass buttons)."
+msgstr "移动设备屏幕上的前台个人资料页面（玻璃按钮）。"
+
+#. Screenshot description.
+msgid "The live frontend profile page as seen by a visitor (desktop view, with solid buttons, imprint and privacy policy)."
+msgstr "访客视角的前台个人资料页面（桌面视图，带实心按钮、法律信息和隐私政策）。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: The settings page now confirms a save with the \"Settings saved\" notice."
+msgstr "修复：设置页面现在以“设置已保存”提示确认保存。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: Updated German, French, Spanish and Ukrainian translations for the new settings."
+msgstr "变更：更新了德语、法语、西班牙语和乌克兰语翻译以适配新设置。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Added: Developers can give more roles the <code>guloli_manage_design</code> capability with the <code>guloli_design_roles</code> filter."
+msgstr "新增：开发者可以通过 <code>guloli_design_roles</code> 过滤器将 <code>guloli_manage_design</code> 权限授予更多角色。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Added: Optional short description under a heading in the link list; above the first heading it introduces the whole list. Administrators can align it centered or left (Appearance)."
+msgstr "新增：链接列表中可在标题下添加可选的简短描述；在第一个标题上方，它介绍整个列表。管理员可以将其居中对齐或左对齐（外观）。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, \"Logo link\"). The link opens in the same tab; default is no link."
+msgstr "新增：个人资料图片（Logo）可以链接到你的主页或自定义 URL（个人资料区域，“Logo 链接”）。链接在同一标签页中打开；默认为无链接。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Improved: The read-only design summary for Editors starts with a small preview of the page and groups the values like the Administrator's sections. It only lists values that apply: with an image background, the picture as a thumbnail, its overlay and the fallback background color instead of the gradient colors; the custom icon color only with the custom icon style."
+msgstr "改进：编辑的只读设计摘要以页面小预览开始，并按管理员的区域分组数值。它只列出适用的数值：使用图片背景时，显示图片缩略图、其遮罩和回退背景颜色，而不是渐变颜色；只有使用自定义图标样式时才显示自定义图标颜色。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: <code>rel=\"me\"</code> and the structured-data <code>sameAs</code> list only cover profiles, not WhatsApp, Telegram, Discord, Signal or Slack links, e-mail or feeds. Platforms added with the <code>guloli_social_platforms</code> filter can set <code>rel_me</code>."
+msgstr "修复：<code>rel=\"me\"</code> 和结构化数据 <code>sameAs</code> 列表只涵盖个人资料，不涵盖 WhatsApp、Telegram、Discord、Signal 或 Slack 链接、电子邮件或 Feed。通过 <code>guloli_social_platforms</code> 过滤器添加的平台可以设置 <code>rel_me</code>。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: With an image background, the Background Color field stays visible. That color shows while the picture loads and replaces a missing picture, but could only be changed by switching to Solid color."
+msgstr "修复：使用图片背景时，“背景颜色”字段保持可见。该颜色在图片加载时显示，并在图片缺失时代替图片，但之前只能通过切换到纯色来更改。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: Screen-reader labels of link buttons no longer contain stray whitespace."
+msgstr "修复：链接按钮的屏幕阅读器标签不再包含多余的空白字符。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: The social icon row has space to the links next to it."
+msgstr "修复：社交图标行与旁边的链接之间有间距。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: Focus rings of link buttons and social icons use the profile text color, so they stay visible on light backgrounds (also in Windows high-contrast mode)."
+msgstr "修复：链接按钮和社交图标的焦点环使用个人资料文字颜色，因此在浅色背景上保持可见（在 Windows 高对比度模式下也是如此）。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fixed: With Yoast SEO, the shared link preview (<code>og:description</code>) showed the text of the page itself (the placeholder) instead of the profile bio. The bio is now used unless a social or meta description is set for the page in Yoast. Yoast's reading-time label is no longer shown, and the breadcrumb names the page after the profile."
+msgstr "修复：使用 Yoast SEO 时，分享链接预览（<code>og:description</code>）显示页面自身的文本（占位符），而不是个人资料简介。现在使用简介，除非在 Yoast 中为页面设置了社交描述或元描述。不再显示 Yoast 的阅读时间标签，面包屑以个人资料命名页面。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: Monochrome social icons use the profile text color instead of the button color, so they stay visible on light backgrounds with any button style; the setting is now called \"Monochrome (matches the text color)\". A \"Custom color\" setting without a saved color also falls back to the text color."
+msgstr "变更：单色社交图标使用个人资料文字颜色而不是按钮颜色，因此在任何按钮样式下于浅色背景上都保持可见；该设置现在称为“单色（与文字颜色一致）”。没有保存颜色的“自定义颜色”设置也会回退到文字颜色。"
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid "See <code>changelog.txt</code> for older entries."
+msgstr "较早的条目见 <code>changelog.txt</code>。"

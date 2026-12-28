@@ -8,13 +8,13 @@ A short description is also in the [README](../README.md) and in `readme.txt` (t
 
 | Page | Content |
 |------|---------|
-| [User guide](user/README.md) | End-user guide in English, German, French, Spanish and Ukrainian, and how to add a language |
+| [User guide](user/README.md) | End-user guide in English, German, French, Spanish, Ukrainian and Chinese (Simplified and Traditional), and how to add a language |
 
 ## For administrators
 
 | Page | Content |
 |------|---------|
-| [Administrator guide](admin/en/README.md) | Capability and roles, stored data, backup, caching, SEO plugins, filters and hooks. Also in [Deutsch](admin/de/README.md), [Français](admin/fr/README.md), [Español](admin/es/README.md) and [Українська](admin/uk/README.md) |
+| [Administrator guide](admin/en/README.md) | Capability and roles, stored data, backup, caching, SEO plugins, filters and hooks. Also in [Deutsch](admin/de/README.md), [Français](admin/fr/README.md), [Español](admin/es/README.md), [Українська](admin/uk/README.md), [简体中文](admin/zh-cn/README.md) and [繁體中文](admin/zh-tw/README.md) |
 
 ## For developers
 
