@@ -326,6 +326,44 @@ final class Test_GULOLI_Plugin extends TestCase {
 	}
 
 	/**
+	 * The constructor hooks the loader to locale switches.
+	 */
+	public function test_constructor_reloads_translations_on_change_locale(): void {
+		$create = Closure::bind(
+			static function () {
+				return new GULOLI_Plugin();
+			},
+			null,
+			GULOLI_Plugin::class
+		);
+		$create();
+
+		$this->assertSame( 10, has_action( 'change_locale', array( GULOLI_Plugin::class, 'load_translations' ) ) );
+	}
+
+	/**
+	 * The translations of the current locale are loaded on init.
+	 */
+	public function test_init_loads_translations_of_the_current_locale(): void {
+		$this->stub_roles();
+		Functions\when( 'get_option' )->justReturn( '1' );
+		$this->stub_boot();
+		$this->stubClasses();
+		Functions\when( 'determine_locale' )->justReturn( 'fr_FR' );
+		$locales = array();
+		Functions\when( 'load_textdomain' )->alias(
+			static function ( $domain, $file, $locale ) use ( &$locales ) {
+				$locales[] = $locale;
+				return true;
+			}
+		);
+
+		$this->plugin()->init();
+
+		$this->assertSame( array( 'fr_FR', 'fr_FR' ), $locales );
+	}
+
+	/**
 	 * Locales and the bundled file they use.
 	 *
 	 * @return array<string, string[]>

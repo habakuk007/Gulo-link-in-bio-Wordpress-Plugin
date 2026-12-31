@@ -124,7 +124,8 @@ class GULOLI_Plugin {
 		$domain  = 'gulo-link-in-bio';
 		$bundled = self::BUNDLED_LOCALES[ $locale ] ?? $locale;
 
-		// Start clean: WordPress may have loaded the bundled file on its own, which would then win.
+		// Before WordPress 6.5, strings that are already loaded win over the files loaded here, and core
+		// may have loaded the bundled file on its own. Newer versions keep loaded files per locale.
 		unload_textdomain( $domain, true );
 
 		load_textdomain( $domain, WP_LANG_DIR . "/plugins/{$domain}-{$locale}.mo", $locale );
