@@ -232,15 +232,19 @@ final class Test_GULOLI_Admin extends TestCase {
 	 */
 	public function docs_url_provider(): array {
 		return array(
-			'german'        => array( 'de_DE', 'de' ),
-			'german formal' => array( 'de_DE_formal', 'de' ),
-			'swiss german'  => array( 'de_CH', 'de' ),
-			'french'        => array( 'fr_FR', 'fr' ),
-			'spanish'       => array( 'es_MX', 'es' ),
-			'ukrainian'     => array( 'uk', 'uk' ),
-			'english'       => array( 'en_US', 'en' ),
-			'other'         => array( 'ja', 'en' ),
-			'empty'         => array( '', 'en' ),
+			'german'            => array( 'de_DE', 'de' ),
+			'german formal'     => array( 'de_DE_formal', 'de' ),
+			'swiss german'      => array( 'de_CH', 'de' ),
+			'french'            => array( 'fr_FR', 'fr' ),
+			'spanish'           => array( 'es_MX', 'es' ),
+			'ukrainian'         => array( 'uk', 'uk' ),
+			'chinese china'     => array( 'zh_CN', 'zh-cn' ),
+			'chinese taiwan'    => array( 'zh_TW', 'zh-tw' ),
+			'chinese hong kong' => array( 'zh_HK', 'zh-tw' ),
+			'chinese singapore' => array( 'zh_SG', 'zh-cn' ),
+			'english'           => array( 'en_US', 'en' ),
+			'other'             => array( 'ja', 'en' ),
+			'empty'             => array( '', 'en' ),
 		);
 	}
 
