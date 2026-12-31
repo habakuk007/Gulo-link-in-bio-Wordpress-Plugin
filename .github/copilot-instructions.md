@@ -55,7 +55,7 @@ assets/
   js/admin.js                     ← Links repeater, media uploader, color pickers
 languages/
   gulo-link-in-bio.pot            ← Translation template (regenerate with: composer run make:pot)
-  gulo-link-in-bio-{de,de_DE_formal,es_ES,fr_FR,uk}.po/.mo
+  gulo-link-in-bio-{de,de_DE_formal,es_ES,fr_FR,uk,zh_CN,zh_TW,zh_HK}.po/.mo
 tests/
   unit/                           ← Brain\Monkey unit tests (no WordPress needed)
   integration/                    ← WP_UnitTestCase integration tests
