@@ -13,6 +13,7 @@ define( 'ABSPATH', '/' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 // Plugin constants that class constructors read; defined once so no test depends on another to set them.
 define( 'GULOLI_PLUGIN_BASENAME', 'gulo-link-in-bio/gulo-link-in-bio.php' );
 define( 'GULOLI_PLUGIN_DIR', '/plugin/' );
+define( 'WP_LANG_DIR', '/lang' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WP core constant.
 
 // Composer autoloader (PHPUnit, Brain\Monkey, polyfills).
 require dirname( __DIR__, 2 ) . '/vendor/autoload.php';

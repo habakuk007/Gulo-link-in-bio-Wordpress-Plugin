@@ -139,6 +139,15 @@ The key lists live in `GULOLI_Settings` (`CONTENT_KEYS`, `CAP_CONTENT`, `CAP_DES
 - **Contrast.** Every preset meets WCAG AA (4.5:1): the profile text on each background color, and the button text on the button background. For the glass button style the profile text is checked over the page color tinted with the button color at the hover opacity (28%). `Test_GULOLI_Presets` checks this for all presets, so a new preset that fails breaks the build.
 - **Adding a preset.** Add an entry to `PRESETS` and a label in `get_labels()` (and translate it). Keep all eight keys, and use a gradient or solid background.
 
+## Translations
+
+`GULOLI_Plugin::load_translations()` runs on `init` and on `change_locale` (`switch_to_locale()`). It loads two files for the locale, in this order:
+
+1. The language pack from translate.wordpress.org: `wp-content/languages/plugins/gulo-link-in-bio-<locale>.mo`, installed and updated by WordPress.
+2. The bundled file: `languages/gulo-link-in-bio-<locale>.mo`.
+
+WordPress takes a string from the first loaded file that has it. The language pack therefore wins, and the bundled file fills in strings the pack lacks, or everything when there is no pack. The bundled informal German file is named `de` while the WordPress locale is `de_DE`; `GULOLI_Plugin::BUNDLED_LOCALES` maps it. A corrected string in `languages/` does not show on a site whose language pack has the old text: fix it on translate.wordpress.org as well.
+
 ## Constants
 
 `GULOLI_VERSION`, `GULOLI_PLUGIN_FILE`, `GULOLI_PLUGIN_DIR`, `GULOLI_PLUGIN_URL`, `GULOLI_PLUGIN_BASENAME`, all defined in `gulo-link-in-bio.php`.

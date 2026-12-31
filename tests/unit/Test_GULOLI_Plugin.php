@@ -63,6 +63,9 @@ final class Test_GULOLI_Plugin extends TestCase {
 	 */
 	private function stub_boot( bool $admin = false ): void {
 		Functions\when( 'is_admin' )->justReturn( $admin );
+		Functions\when( 'determine_locale' )->justReturn( 'en_US' );
+		Functions\when( 'unload_textdomain' )->justReturn( true );
+		Functions\when( 'load_textdomain' )->justReturn( false );
 		Functions\when( 'wp_get_current_user' )->alias(
 			static function () {
 				return new WP_User( 7 );
@@ -284,6 +287,55 @@ final class Test_GULOLI_Plugin extends TestCase {
 		$this->assertTrue( $roles['editor']->has_cap( 'guloli_manage_design' ) );
 		$this->assertFalse( $roles['editor']->has_cap( 'guloli_manage_settings' ) );
 		$this->assertSame( array( 'get_role_caps:7' ), WP_User::$calls );
+	}
+
+	/**
+	 * The language pack is loaded before the bundled file, after a clean start.
+	 *
+	 * @dataProvider provide_locales
+	 *
+	 * @param string $locale  WordPress locale.
+	 * @param string $bundled Locale part of the bundled file name.
+	 */
+	public function test_language_pack_is_loaded_before_the_bundled_file( string $locale, string $bundled ): void {
+		$calls = array();
+		Functions\when( 'unload_textdomain' )->alias(
+			static function ( $domain, $reloadable ) use ( &$calls ) {
+				$calls[] = array( 'unload', $domain, $reloadable );
+				return true;
+			}
+		);
+		Functions\when( 'load_textdomain' )->alias(
+			static function ( $domain, $file, $locale ) use ( &$calls ) {
+				$calls[] = array( $domain, $file, $locale );
+				return true;
+			}
+		);
+
+		GULOLI_Plugin::load_translations( $locale );
+
+		$this->assertSame(
+			array(
+				array( 'unload', 'gulo-link-in-bio', true ),
+				array( 'gulo-link-in-bio', "/lang/plugins/gulo-link-in-bio-{$locale}.mo", $locale ),
+				array( 'gulo-link-in-bio', "/plugin/languages/gulo-link-in-bio-{$bundled}.mo", $locale ),
+			),
+			$calls
+		);
+		$this->assertFileExists( dirname( __DIR__, 2 ) . "/languages/gulo-link-in-bio-{$bundled}.mo" );
+	}
+
+	/**
+	 * Locales and the bundled file they use.
+	 *
+	 * @return array<string, string[]>
+	 */
+	public static function provide_locales(): array {
+		return array(
+			'German, file has another name' => array( 'de_DE', 'de' ),
+			'German formal'                 => array( 'de_DE_formal', 'de_DE_formal' ),
+			'French'                        => array( 'fr_FR', 'fr_FR' ),
+		);
 	}
 
 	/**

@@ -23,6 +23,13 @@ class GULOLI_Plugin {
 	const OPTION_USER_CAPS_CLEANED = 'guloli_user_caps_cleaned';
 
 	/**
+	 * WordPress locales whose bundled translation file has another name.
+	 *
+	 * @var array<string, string>
+	 */
+	const BUNDLED_LOCALES = array( 'de_DE' => 'de' );
+
+	/**
 	 * Single instance.
 	 *
 	 * @var GULOLI_Plugin|null
@@ -44,6 +51,7 @@ class GULOLI_Plugin {
 	/** Constructor — registers hooks. */
 	private function __construct() {
 		add_action( 'init', array( $this, 'init' ) );
+		add_action( 'change_locale', array( __CLASS__, 'load_translations' ) );
 	}
 
 	/**
@@ -55,6 +63,8 @@ class GULOLI_Plugin {
 	 * @return void
 	 */
 	public function init(): void {
+		self::load_translations( determine_locale() );
+
 		// Grant the capability if it is missing (handles plugin upgrades).
 		$changed = false;
 		$role    = get_role( 'administrator' );
@@ -97,6 +107,28 @@ class GULOLI_Plugin {
 		if ( is_admin() ) {
 			new GULOLI_Admin();
 		}
+	}
+
+	/**
+	 * Loads the translations: the language pack from translate.wordpress.org first,
+	 * then the file bundled in languages/.
+	 *
+	 * WordPress uses the first loaded file that has a string, so the bundled file
+	 * only fills in what the language pack lacks, or everything when no pack is
+	 * installed. Also runs on 'change_locale', for switch_to_locale().
+	 *
+	 * @param string $locale Locale to load.
+	 * @return void
+	 */
+	public static function load_translations( string $locale ): void {
+		$domain  = 'gulo-link-in-bio';
+		$bundled = self::BUNDLED_LOCALES[ $locale ] ?? $locale;
+
+		// Start clean: WordPress may have loaded the bundled file on its own, which would then win.
+		unload_textdomain( $domain, true );
+
+		load_textdomain( $domain, WP_LANG_DIR . "/plugins/{$domain}-{$locale}.mo", $locale );
+		load_textdomain( $domain, GULOLI_PLUGIN_DIR . "languages/{$domain}-{$bundled}.mo", $locale );
 	}
 
 	/**
