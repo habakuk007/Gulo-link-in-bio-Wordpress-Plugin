@@ -156,9 +156,9 @@ The key lists live in `GULOLI_Settings` (`CONTENT_KEYS`, `CAP_CONTENT`, `CAP_DES
 
 ### Dependency updates
 
-Dependabot checks the npm, Composer, GitHub Actions and pip (`requirements-docs.txt`) dependencies every week (`.github/dependabot.yml`) and opens pull requests against `develop`. Minor and patch updates are grouped into one pull request per ecosystem; each major update gets its own. Security updates are a separate repository setting and do not wait for the weekly run.
+Dependabot checks the npm, Composer, GitHub Actions and pip (`requirements-docs.txt`) dependencies every week (`.github/dependabot.yml`) and opens pull requests against `develop`. Minor and patch updates are grouped into one pull request per ecosystem; each major update gets its own. Two groups also include major updates, because their packages depend on each other: the `stylelint*` packages and all packages in `requirements-docs.txt`. Security updates are a separate repository setting and do not wait for the weekly run.
 
-No pull request check builds the docs site. Before merging an update of `requirements-docs.txt`, build it locally: `pip install -r requirements-docs.txt` and `bash .github/scripts/build-docs.sh _site`.
+No pull request check builds the docs site. Before merging an update of `requirements-docs.txt`, build it locally: `pip install -r requirements-docs.txt` and `bash .github/scripts/build-docs.sh _site`. The workflows `docs-pages.yml`, `deploy.yml` and `release-zip.yml` do not run on pull requests either, so read the release notes of an action that is only used there before merging its update.
 
 ### PHP versions
 

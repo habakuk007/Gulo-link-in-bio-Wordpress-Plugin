@@ -1,7 +1,8 @@
 # Weekly version updates by Dependabot, see docs/dev/architecture.md (Dependency updates).
 # Options: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 #
-# Minor and patch updates come as one pull request per ecosystem, each major update as its own.
+# Minor and patch updates come as one pull request per ecosystem, each major update as its own. Exceptions: the
+# stylelint packages and the pip packages are always updated together.
 # The groups only apply to version updates. Security updates run on their own (repository setting) and always use
 # the default branch, which is develop as well.
 # Commit messages and titles start with chore(deps): or chore(deps-dev):.
@@ -18,6 +19,11 @@ updates:
       prefix: "chore"
       include: "scope"
     groups:
+      # First matching group wins. stylelint-config-standard has stylelint as a peer dependency,
+      # so both move together, also for major updates.
+      stylelint:
+        patterns:
+          - "stylelint*"
       npm-minor-patch:
         update-types:
           - "minor"
@@ -63,7 +69,7 @@ updates:
       prefix: "chore"
       include: "scope"
     groups:
-      pip-minor-patch:
-        update-types:
-          - "minor"
-          - "patch"
+      # One pull request for everything: the file pins the whole set, also the transitive packages.
+      pip-all:
+        patterns:
+          - "*"
