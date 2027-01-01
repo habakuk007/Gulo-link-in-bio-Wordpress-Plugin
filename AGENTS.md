@@ -61,6 +61,7 @@ docs/                             <- Developer docs: dev/architecture, dev/secur
 zensical.toml                     <- Docs site config (Zensical); overrides/, requirements-docs.txt, .github/scripts/build-docs.sh (not shipped)
 .github/scripts/                  <- build-release.sh (release file set + ZIP), check-doc-links.mjs
 .github/workflows/                <- ci, deploy, release-zip (ZIP on tag), plugin-check, codacy
+.github/dependabot.yml            <- Weekly grouped dependency updates (npm, composer, github-actions, pip)
 .github/CODEOWNERS, pull_request_template.md, ISSUE_TEMPLATE/   <- review rules and templates
 includes/
   class-guloli-plugin.php         <- Singleton boot class; activate/deactivate statics

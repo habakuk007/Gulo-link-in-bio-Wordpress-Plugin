@@ -154,6 +154,12 @@ The key lists live in `GULOLI_Settings` (`CONTENT_KEYS`, `CAP_CONTENT`, `CAP_DES
 
 `composer run test:unit` runs the unit tests without WordPress (Brain Monkey). `composer run test` runs the integration tests and needs a WordPress test environment. `composer run lint:php` runs WPCS, `npm run lint:js` and `npm run lint:css` check the assets. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
+### Dependency updates
+
+Dependabot checks the npm, Composer, GitHub Actions and pip (`requirements-docs.txt`) dependencies every week (`.github/dependabot.yml`) and opens pull requests against `develop`. Minor and patch updates are grouped into one pull request per ecosystem; each major update gets its own. Security updates are a separate repository setting and do not wait for the weekly run.
+
+No pull request check builds the docs site. Before merging an update of `requirements-docs.txt`, build it locally: `pip install -r requirements-docs.txt` and `bash .github/scripts/build-docs.sh _site`.
+
 ### PHP versions
 
 The plugin declares `Requires PHP: 7.4` and uses no PHP 8-only syntax; `phpcompatibility` and the PHP 7.4 lint job guard that. The PHP versions per job are listed in the matrices of `.github/workflows/ci.yml`; lint, unit and integration tests all include 8.6. The PHP 8.6 jobs are marked `experimental` (`continue-on-error`) while 8.6 is not stable: a red 8.6 job does not fail the workflow, but read it. Remove the flag once 8.6 is stable and the jobs are green.
