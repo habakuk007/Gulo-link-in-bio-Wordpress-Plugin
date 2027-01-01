@@ -4,6 +4,7 @@
 
 /.github/workflows/ @habakuk007
 /.github/CODEOWNERS @habakuk007
+/.github/dependabot.yml @habakuk007
 /.distignore        @habakuk007
 /.agents/           @habakuk007
 /CLAUDE.md          @habakuk007
