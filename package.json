@@ -19,8 +19,8 @@
   },
   "overrides": {
     "flat-cache": {
-      "rimraf": "^6.1.4"
+      "rimraf": "^6.1.7"
     },
-    "glob": "^14.0.6"
+    "glob": "^15.0.21"
   }
 }
