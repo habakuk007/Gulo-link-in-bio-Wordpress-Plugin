@@ -147,6 +147,8 @@ correct page. Alternatively confirm that the page's Template (Page Attributes) i
 **Gulo Link-in-Bio** in the block editor.
 
 **Translations are not loading.**
+Language packs from translate.wordpress.org (`wp-content/languages/plugins/`) come first; the bundled files
+in `languages/` only fill in missing strings. If the wrong text shows, check the language pack too.
 Check that MO files exist in `languages/` (`gulo-link-in-bio-{locale}.mo`). If you added or changed
 PO files, run `composer run make:mo` to recompile them. Ensure the WordPress site language
 matches the locale (e.g., `de_DE`).

@@ -157,6 +157,8 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 
 = 1.1.1 =
 * Changed: The description under a heading in the link list has the same font size as the bio (16 px instead of 13 px), so it is easier to read.
+* Changed: Translations from translate.wordpress.org are used first. The translations bundled with the plugin fill in strings that are missing there, or everything when no language pack is installed.
+* Fixed: The bundled German (informal) translation is now found on sites set to "Deutsch", and the bundled translations also load on older WordPress versions.
 
 = 1.1.0 =
 * Added: The profile image (logo) can link to your homepage or a custom URL (Profile section, "Logo link"). The link opens in the same tab; default is no link.

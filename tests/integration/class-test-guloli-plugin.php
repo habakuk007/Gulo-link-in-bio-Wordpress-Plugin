@@ -490,4 +490,40 @@ final class Test_GULOLI_Plugin_Integration extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'Saved marker.', (string) ob_get_clean() );
 	}
+
+	/**
+	 * A language pack wins over the bundled file, which fills in the strings the pack lacks.
+	 *
+	 * The pack translates "Links" differently from the bundled German file and has no other string.
+	 */
+	public function test_language_pack_wins_and_bundled_file_fills_the_gaps(): void {
+		$pack = WP_LANG_DIR . '/plugins/gulo-link-in-bio-de_DE.mo';
+		$this->assertFileDoesNotExist( $pack );
+		wp_mkdir_p( dirname( $pack ) );
+
+		$mo = new MO();
+		$mo->set_header( 'Content-Type', 'text/plain; charset=UTF-8' );
+		$mo->add_entry(
+			array(
+				'singular'     => 'Links',
+				'translations' => array( 'Links from the pack' ),
+			)
+		);
+		$this->assertTrue( $mo->export_to_file( $pack ) );
+
+		try {
+			$this->assertTrue( switch_to_locale( 'de_DE' ) );
+			$from_pack    = __( 'Links', 'gulo-link-in-bio' );
+			$from_bundled = __( 'Save Settings', 'gulo-link-in-bio' );
+			restore_previous_locale();
+			$restored = __( 'Save Settings', 'gulo-link-in-bio' );
+		} finally {
+			wp_delete_file( $pack );
+			unload_textdomain( 'gulo-link-in-bio' );
+		}
+
+		$this->assertSame( 'Links from the pack', $from_pack );
+		$this->assertSame( 'Einstellungen speichern', $from_bundled );
+		$this->assertSame( 'Save Settings', $restored );
+	}
 }
