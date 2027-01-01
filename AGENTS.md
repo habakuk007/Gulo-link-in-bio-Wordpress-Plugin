@@ -73,7 +73,7 @@ templates/
   page-simple-bio-links.php       <- Full HTML page (DOCTYPE -> wp_footer)
   display.php                     <- Accessible profile + links + footer partial
 assets/{css,js}/                  <- frontend.css, admin.css, admin.js
-languages/                        <- .pot + de, de_DE_formal, es_ES, fr_FR, uk (.po/.mo)
+languages/                        <- .pot + de, de_DE_formal, es_ES, fr_FR, uk, zh_CN, zh_TW, zh_HK (.po/.mo)
 tests/{unit,integration}/         <- PHPUnit (Brain\Monkey / WP_UnitTestCase)
 .agents/                          <- instructions, agents, skills (source of truth for AI config)
 ```

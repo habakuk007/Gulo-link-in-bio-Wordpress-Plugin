@@ -26,7 +26,7 @@ class GULOLI_Admin {
 	const DOCS_BASE_URL = 'https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/';
 
 	/** Documentation languages; English is the fallback. */
-	const DOCS_LANGUAGES = array( 'en', 'de', 'fr', 'es', 'uk' );
+	const DOCS_LANGUAGES = array( 'en', 'de', 'fr', 'es', 'uk', 'zh-cn', 'zh-tw' );
 
 	/** Constructor — registers hooks. */
 	public function __construct() {
@@ -198,7 +198,8 @@ class GULOLI_Admin {
 	/**
 	 * Returns the URL of the user guide in the language matching a WordPress locale.
 	 *
-	 * German, French, Spanish and Ukrainian locales map to their guide; every other locale falls back to English.
+	 * German, French, Spanish and Ukrainian locales map to their guide. Chinese has two guides: zh_TW and zh_HK map to
+	 * Traditional Chinese, all other Chinese locales to Simplified Chinese. Every other locale falls back to English.
 	 *
 	 * @param string $locale WordPress locale, e.g. de_DE_formal or en_US.
 	 * @return string Documentation URL ending in a slash.
@@ -206,6 +207,9 @@ class GULOLI_Admin {
 	public static function get_docs_url( string $locale ): string {
 		// The first two letters are the language, so regional variants such as de_CH or de_DE_formal share one guide.
 		$lang = strtolower( substr( $locale, 0, 2 ) );
+		if ( 'zh' === $lang ) {
+			$lang = in_array( substr( $locale, 0, 5 ), array( 'zh_TW', 'zh_HK' ), true ) ? 'zh-tw' : 'zh-cn';
+		}
 		if ( ! in_array( $lang, self::DOCS_LANGUAGES, true ) ) {
 			$lang = 'en';
 		}

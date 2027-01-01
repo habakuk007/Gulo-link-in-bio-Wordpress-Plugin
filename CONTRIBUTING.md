@@ -56,7 +56,13 @@ gulo-link-in-bio/
 │   ├── gulo-link-in-bio-es_ES.po      ← Spanish (source)
 │   ├── gulo-link-in-bio-es_ES.mo      ← Spanish (compiled)
 │   ├── gulo-link-in-bio-uk.po         ← Ukrainian (source)
-│   └── gulo-link-in-bio-uk.mo         ← Ukrainian (compiled)
+│   ├── gulo-link-in-bio-uk.mo         ← Ukrainian (compiled)
+│   ├── gulo-link-in-bio-zh_CN.po      ← Chinese, Simplified (source)
+│   ├── gulo-link-in-bio-zh_CN.mo      ← Chinese, Simplified (compiled)
+│   ├── gulo-link-in-bio-zh_TW.po      ← Chinese, Traditional (Taiwan) (source)
+│   ├── gulo-link-in-bio-zh_TW.mo      ← Chinese, Traditional (Taiwan) (compiled)
+│   ├── gulo-link-in-bio-zh_HK.po      ← Chinese, Traditional (Hong Kong) (source)
+│   └── gulo-link-in-bio-zh_HK.mo      ← Chinese, Traditional (Hong Kong) (compiled)
 ├── docs/                         ← Developer docs (architecture, security model, release)
 ├── SECURITY.md                   ← Security policy (report problems privately)
 ├── .distignore                   ← Files excluded from the WordPress.org release
@@ -174,7 +180,7 @@ composer run make:pot
 composer run make:mo
 ```
 
-Shipped locales: `de` (informal, du), `de_DE_formal` (formal, Sie), `fr_FR`, `es_ES`, `uk`.
+Shipped locales: `de` (informal, du), `de_DE_formal` (formal, Sie), `fr_FR`, `es_ES`, `uk`, `zh_CN` (informal, 你), `zh_TW` and `zh_HK` (formal, 您).
 
 ---
 

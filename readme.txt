@@ -19,7 +19,7 @@ A self-hosted link-in-bio page for WordPress: your domain, no subscription, no t
 
 **No account. No subscription. No third-party tracking.** This plugin is 100% free and GPL licensed, with no Pro version, no ads, and no aggressive upsells.
 
-**Documentation:** step-by-step guides for editors and administrators in English, German, French, Spanish and Ukrainian are at [habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin](https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/). The plugin only links to this site; it never contacts it.
+**Documentation:** step-by-step guides for editors and administrators in English, German, French, Spanish, Ukrainian and Chinese (Simplified and Traditional) are at [habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin](https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/). The plugin only links to this site; it never contacts it.
 
 = Why Gulo instead of Linktree? =
 
@@ -50,7 +50,7 @@ The plugin serves a standalone HTML page (bypasses the active theme entirely), s
 * **Cache friendly** — purges the page from popular caching plugins when you save
 * **Editor access** — Editors can manage the profile and links; design and technical settings stay with Administrators (two custom capabilities)
 * **Fully accessible** — WCAG 2.2 AA friendly with skip link, semantic landmarks, visible focus, and reduced-motion support
-* **Translated** — ships with German, French, Spanish, and Ukrainian translations
+* **Translated** — ships with German, French, Spanish, Ukrainian, and Chinese (Simplified and Traditional) translations
 * **No third-party tracking, no ads, no Pro version** — fully free and open source (GPL-2.0-or-later)
 
 == Installation ==
@@ -133,7 +133,7 @@ Available properties: `--lib-font`, `--lib-content-width`, `--lib-gap`, `--lib-a
 
 = Where is the documentation? =
 
-In the [user and administrator guides](https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/) (English, German, French, Spanish, Ukrainian). The settings page has a "Documentation" link to the guide in your language. The plugin does not load anything from that site.
+In the [user and administrator guides](https://habakuk007.github.io/Gulo-link-in-bio-Wordpress-Plugin/) (English, German, French, Spanish, Ukrainian, Chinese). The settings page has a "Documentation" link to the guide in your language. The plugin does not load anything from that site.
 
 = Where can I report a bug or request a feature? =
 
@@ -156,6 +156,7 @@ On [GitHub Issues](https://github.com/habakuk007/Gulo-link-in-bio-Wordpress-Plug
 == Changelog ==
 
 = 1.1.1 =
+* Added: Chinese translations: Simplified (China) and Traditional (Taiwan, Hong Kong). The "Documentation" link on the settings page opens the Chinese guide for these languages.
 * Changed: The description under a heading in the link list has the same font size as the bio (16 px instead of 13 px), so it is easier to read.
 
 = 1.1.0 =
