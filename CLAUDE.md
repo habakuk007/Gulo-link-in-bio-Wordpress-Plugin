@@ -52,7 +52,7 @@ SECURITY.md                       Security policy: private reporting, response g
 docs/                             Developer docs (README.md index, dev/architecture, dev/security-model, dev/release) - not shipped
 .wordpress-org/blueprints/           Playground blueprint for the plugin page Live Preview (SVN assets, not in the ZIP); docs/dev/playground/ holds the develop-branch variant
 .github/dependabot.yml            Weekly grouped dependency updates (npm, composer, github-actions, pip) against develop
-.github/CODEOWNERS                Workflows, .distignore and AI config need maintainer review
+.github/CODEOWNERS                Workflows, dependabot.yml, .distignore and AI config need maintainer review
 .github/pull_request_template.md  PR checklist incl. security checklist
 .github/ISSUE_TEMPLATE/           Bug report + feature request forms (security reports go to private advisories)
 .github/scripts/                  build-release.sh (release file set + ZIP), check-doc-links.mjs (relative links), check-blueprints.mjs (Playground blueprint seed check)
